@@ -4,10 +4,12 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from model_runtime import CONTEXT_TOKENS
 
 import pymupdf
+
 import local_gemma as ollama
+from model_profiles import active_profile
+from model_runtime import CONTEXT_TOKENS
 
 
 ROOT = Path(__file__).resolve().parent
@@ -95,9 +97,9 @@ def scan_figures(pdf: str) -> tuple[Path, dict]:
 class FigureDescriptions:
     """Describe figures only when their PDF page is read, and cache the result."""
 
-    def __init__(self, pdf: str, model: str = "gemma-4-26B-A4B-it-UD-Q4_K_M") -> None:
+    def __init__(self, pdf: str, model: str | None = None) -> None:
         self.pdf = pdf
-        self.model = model
+        self.model = model or active_profile().target.stem
         self.cache, self.data = scan_figures(pdf)
         self.by_page: dict[int, list[dict]] = {}
         for figure in self.data["figures"]:

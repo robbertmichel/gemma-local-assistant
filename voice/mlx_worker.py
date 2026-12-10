@@ -5,6 +5,7 @@ import base64
 import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -15,6 +16,8 @@ import mlx.core as mx
 import numpy as np
 from mlx_audio.tts.utils import load_model
 
+from model_profiles import SMALL, active_profile
+from voice import DEFAULT_VOICE
 from voice.speed import DEFAULT_SPEED, speech_speed
 
 
@@ -41,21 +44,32 @@ def wav_audio(chunks: list[np.ndarray], sample_rate: int) -> bytes:
     return output_bytes.getvalue()
 
 
-def play_audio(wav: bytes) -> None:
+def _stop_worker(_signum, _frame):
+    raise SystemExit(0)
+
+
+def play_audio(wav: bytes, *, direct: bool = False) -> None:
     if not wav:
         return
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temporary:
         path = temporary.name
         temporary.write(wav)
+    command = ["/usr/bin/afplay", path]
+    if not direct:
+        command = ["launchctl", "asuser", str(os.getuid()), *command]
+    previous_handler = signal.signal(signal.SIGTERM, _stop_worker)
     try:
-        subprocess.run(["launchctl", "asuser", str(os.getuid()),
-                        "/usr/bin/afplay", path], check=True,
-                       capture_output=True, text=True)
+        subprocess.run(command, check=True, capture_output=True, text=True)
     finally:
+        signal.signal(signal.SIGTERM, previous_handler)
         os.unlink(path)
 
 
+
 def main() -> None:
+    small = active_profile() == SMALL
+    if small:
+        mx.set_cache_limit(0)
     with contextlib.redirect_stdout(sys.stderr):
         model = load_model(str(MODEL_PATH))
     if mx.default_device() != mx.gpu:
@@ -69,16 +83,17 @@ def main() -> None:
                     break
                 text = request["text"].strip()
                 if text:
+                    voice = request.get("voice", DEFAULT_VOICE)
                     chunks = [np.asarray(result.audio, dtype=np.float32).reshape(-1)
                               for result in model.generate(
-                                  text, voice=request.get("voice", "bf_emma"),
-                                  lang_code=request.get("lang_code", "b"),
+                                  text, voice=voice,
+                                  lang_code=request.get("lang_code", "b" if voice.startswith("bf_") else "a"),
                                   speed=speech_speed(request.get("speed", DEFAULT_SPEED)))]
                     wav = wav_audio(chunks, model.sample_rate)
                     if request.get("return_audio"):
                         response = {"ok": True, "audio": base64.b64encode(wav).decode("ascii")}
                     else:
-                        play_audio(wav)
+                        play_audio(wav, direct=small)
                         response = {"ok": True}
                 else:
                     response = {"ok": True, "audio": ""}

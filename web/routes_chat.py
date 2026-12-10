@@ -13,6 +13,7 @@ import local_gemma as ollama
 
 from flask import Blueprint, Response, abort, request, send_file, stream_with_context
 
+from voice import DEFAULT_VOICE
 from web.chat import run_chat
 from web.storage import uploaded_path
 from web.task_store import add_task, update_task
@@ -106,7 +107,7 @@ def chat():
         if task_id:
             threading.Thread(target=pulse, daemon=True).start()
         try:
-            answer = run_chat(prompt, history, path, payload.get("voice", "bf_emma"),
+            answer = run_chat(prompt, history, path, payload.get("voice", DEFAULT_VOICE),
                               bool(payload.get("speak", False)), emit,
                               allow_web=payload.get("internet") is True,
                               speed=payload.get("speed", 1.2), cancelled=cancelled)

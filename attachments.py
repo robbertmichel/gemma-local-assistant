@@ -7,10 +7,13 @@ from zipfile import ZipFile
 import pymupdf
 from pypdf import PdfReader
 
+from model_profiles import FULL
+from model_runtime import CONTEXT_TOKENS
+
 
 MAX_BYTES = 50 * 1024 * 1024
-MAX_CHARS = 48_000
-SECTION_CHARS = 18_000
+MAX_CHARS = 48_000 * CONTEXT_TOKENS // FULL.context
+SECTION_CHARS = 18_000 * CONTEXT_TOKENS // FULL.context
 TEXT_SUFFIXES = {".txt", ".md", ".csv", ".json", ".html", ".htm", ".xml", ".py"}
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp"}
 

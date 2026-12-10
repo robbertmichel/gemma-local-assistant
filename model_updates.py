@@ -1,7 +1,8 @@
 """Check and download the Hugging Face assets used by this project."""
 
-import json
+import fcntl
 import hashlib
+import json
 from functools import lru_cache
 import os
 import shutil
@@ -14,8 +15,10 @@ from typing import List, Tuple
 os.environ["HF_HUB_OFFLINE"] = "0"
 os.environ["TRANSFORMERS_OFFLINE"] = "0"
 
-from huggingface_hub import HfApi, snapshot_download
+from huggingface_hub import HfApi, hf_hub_download, snapshot_download
 from huggingface_hub.constants import HF_HUB_CACHE
+
+from model_profiles import FULL, ROOT, ModelProfile, active_profile
 
 
 ASSETS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
@@ -25,11 +28,10 @@ ASSETS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
         "voices/bf_emma.safetensors",
     )),
 )
-GEMMA_REPO = "unsloth/gemma-4-26B-A4B-it-GGUF"
-GEMMA_FILES = ("gemma-4-26B-A4B-it-UD-Q4_K_M.gguf", "mtp-gemma-4-26B-A4B-it.gguf", "mmproj-BF16.gguf")
+GEMMA_REPO = FULL.repo
+GEMMA_FILES = FULL.files
+GEMMA_DIR = FULL.directory
 FLUX_REPO = "mlx-community/flux2-klein-4b-4bit"
-ROOT = Path(__file__).resolve().parent
-GEMMA_DIR = ROOT / "benchmarks/gemma_mtp/models"
 FLUX_CACHE = ROOT / "flux/cache/hub"
 
 
@@ -46,7 +48,52 @@ def _file_hash(path: Path, size: int, modified_ns: int) -> str:
     return _sha256(path)
 
 
+def _matches(path: Path, checksum: str) -> bool:
+    try:
+        stat = path.stat()
+        return _file_hash(path, stat.st_size, stat.st_mtime_ns) == checksum
+    except FileNotFoundError:
+        return False
+
+
+def install_gemma(profile: ModelProfile, *, before_replace=None) -> None:
+    """Install model files, publishing each pinned file after verification."""
+    profile.directory.mkdir(parents=True, exist_ok=True)
+    if not profile.checksums:
+        for name in profile.files:
+            hf_hub_download(repo_id=profile.repo, filename=name, local_dir=profile.directory)
+        return
+    with (profile.directory / ".download.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        for name, checksum in zip(profile.files, profile.checksums, strict=True):
+            target = profile.directory / name
+            if _matches(target, checksum):
+                continue
+            partial = target.with_suffix(".gguf.part")
+            previous = ROOT / "models" / partial.name
+            if previous.is_file() and not partial.exists():
+                previous.replace(partial)
+            if not _matches(partial, checksum):
+                subprocess.run([
+                    "curl", "--fail", "--location", "--retry", "2",
+                    "--continue-at", "-", "--output", str(partial),
+                    f"https://huggingface.co/{profile.repo}/resolve/{profile.revision}/{name}",
+                ], check=True)
+            if not _matches(partial, checksum):
+                partial.unlink()
+                raise RuntimeError(f"Checksum mismatch for {name}. Run again to download a fresh copy.")
+            if before_replace is not None:
+                before_replace()
+            partial.replace(target)
+
+
 def _gemma_status(api) -> "UpdateStatus":
+    profile = active_profile()
+    if profile.checksums:
+        invalid = tuple(name for name, checksum in zip(profile.files, profile.checksums, strict=True)
+                        if not _matches(profile.directory / name, checksum))
+        revision = profile.revision
+        return UpdateStatus(profile.repo, profile.files, "" if invalid else revision, revision, invalid)
     info = api.model_info(GEMMA_REPO, revision="main", files_metadata=True)
     siblings = {item.rfilename: item for item in info.siblings}
     missing = tuple(name for name in GEMMA_FILES if not (GEMMA_DIR / name).is_file())
@@ -117,8 +164,14 @@ def check_updates() -> List[UpdateStatus]:
 def download_updates(statuses: List[UpdateStatus]) -> List[str]:
     """Download only the files this app uses; leave other models untouched."""
     updated = []
+    profile = active_profile()
     for status in statuses:
         if status.needs_update:
+            if profile.checksums and status.repo_id == profile.repo:
+                from local_gemma import stop_server
+                install_gemma(profile, before_replace=stop_server)
+                updated.append(status.repo_id)
+                continue
             if status.repo_id == GEMMA_REPO:
                 snapshot = Path(snapshot_download(repo_id=GEMMA_REPO, revision="main",
                                                   allow_patterns=list(GEMMA_FILES)))

@@ -7,9 +7,9 @@
   <title>Gemma · Your local assistant</title>
   <link rel="icon" type="image/png" href="/assets/gemma-avatar.png?v=3">
   <link rel="stylesheet" href="/assets/styles.css?v=14">
-  <script src="/assets/app.js?v=22" defer></script>
+  <script src="/assets/app.js?v=24" defer></script>
 </head>
-<body>
+<body{% if native_speech %} data-native-speech{% endif %}>
   <div class="app-shell">
     <aside class="sidebar">
       <a class="brand" href="/" aria-label="Gemma home">
@@ -66,7 +66,7 @@
 
     <aside id="toolsPanel" class="tools-panel">
       <div class="tools-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Gemma’s toolkit</h2></div><button id="closeTools" class="icon-btn mobile-only" type="button" aria-label="Close tools">×</button></div>
-      <section id="voiceCard" class="tool-card"><div class="card-icon violet">♫</div><div class="card-copy"><h3>Her voice</h3><p>Choose the sound that feels right.</p></div><label class="field-label" for="voiceSelect">KOKORO VOICE</label><select id="voiceSelect"><option value="bf_emma">Emma · British</option><option value="af_bella">Bella · American</option><option value="af_heart">Heart · American</option></select><div class="speed-heading"><label class="field-label" for="speedSlider">SPEECH SPEED</label><output id="speedValue" for="speedSlider">1.2×</output></div><input id="speedSlider" class="speed-slider" type="range" min="0.8" max="1.6" step="0.05" value="1.2"><div class="speed-range"><span>Slower</span><span>Faster</span></div><label class="toggle-row"><span>Speak replies on this Mac</span><input id="speakToggle" type="checkbox"><span class="toggle-track"></span></label></section>
+      <section id="voiceCard" class="tool-card"><div class="card-icon violet">♫</div><div class="card-copy"><h3>Her voice</h3><p>Choose the sound that feels right.</p></div><label class="field-label" for="voiceSelect">KOKORO VOICE</label><select id="voiceSelect"><option value="af_bella"{% if default_voice == "af_bella" %} selected{% endif %}>Bella · American</option><option value="bf_emma"{% if default_voice == "bf_emma" %} selected{% endif %}>Emma · British</option><option value="af_heart"{% if default_voice == "af_heart" %} selected{% endif %}>Heart · American</option></select><div class="speed-heading"><label class="field-label" for="speedSlider">SPEECH SPEED</label><output id="speedValue" for="speedSlider">1.2×</output></div><input id="speedSlider" class="speed-slider" type="range" min="0.8" max="1.6" step="0.05" value="1.2"><div class="speed-range"><span>Slower</span><span>Faster</span></div><label class="toggle-row"><span>Speak replies on this Mac</span><input id="speakToggle" type="checkbox"><span class="toggle-track"></span></label></section>
       <section id="internetCard" class="tool-card"><div class="card-icon aqua">◎</div><div class="card-copy"><h3>Internet access</h3><p>Search Qwant first, then read pages in Chrome. Find credited images on Wikimedia Commons.</p></div><label class="toggle-row"><span>Browse when needed</span><input id="internetToggle" type="checkbox"><span class="toggle-track"></span></label><p class="card-hint">Turn off for a fully local conversation.</p></section>
       <section id="documentCard" class="tool-card"><div class="card-icon aqua">▤</div><div class="card-copy"><h3>Document lab</h3><p>Chapters, diagrams, tables, and Excel workbooks in context.</p></div><div id="documentState" class="document-state">No document attached yet.</div><button id="reviewButton" class="card-action" type="button">Review PDF tables <span>↗</span></button><div class="library-heading"><strong>Gemma Files</strong><button id="openLibraryTool" type="button">Open</button><button id="refreshLibrary" type="button">Refresh</button></div><div id="libraryFiles" class="library-files">Checking folder…</div><p class="card-hint">Copy a file into Gemma Files, then select it here.</p><p class="card-hint">For Excel, attach an .xlsx file or click Excel in chat.</p><p class="card-hint">For an image, try “Describe the image on page 35”.</p></section>
       <section id="audioCard" class="tool-card"><div class="card-icon coral">◉</div><div class="card-copy"><h3>Audio studio</h3><p>Make an MP3 from a file, your text, or Gemma’s latest reply.</p></div><button id="exportButton" class="primary-action" type="button">Export MP3 <span>↗</span></button><div id="exportStatus" class="card-hint"></div></section>
@@ -74,11 +74,11 @@
       <div id="updatesStatus" class="updates-status"></div>
       <section class="model-info" aria-labelledby="modelInfoHeading">
         <h3 id="modelInfoHeading">Models on this Mac</h3>
-        <p>Gemma · <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" target="_blank" rel="noopener noreferrer">gemma-4-26B-A4B-it-UD-Q4_K_M</a></p>
+        <p>Gemma · <a href="https://huggingface.co/{{ model_repo }}" target="_blank" rel="noopener noreferrer">{{ model_name }}</a></p>
         <p><a href="https://huggingface.co/openai/whisper-small" target="_blank" rel="noopener noreferrer">Whisper small</a> · Voice transcription</p>
         <p><a href="https://huggingface.co/mlx-community/Kokoro-82M-bf16" target="_blank" rel="noopener noreferrer">Kokoro 82M</a> · Spoken replies and MP3s</p>
         <p>FLUX · <a href="https://huggingface.co/mlx-community/flux2-klein-4b-4bit" target="_blank" rel="noopener noreferrer">flux2-klein-4b-4bit</a></p>
-        <p>Internet · Uses <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" target="_blank" rel="noopener noreferrer">Gemma 4</a> to browse</p>
+        <p>Internet · Uses <a href="https://huggingface.co/{{ model_repo }}" target="_blank" rel="noopener noreferrer">Gemma 4</a> to browse</p>
       </section>
     </aside>
   </div>

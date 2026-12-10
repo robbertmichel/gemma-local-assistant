@@ -15,7 +15,7 @@ function toast(message, error=false) {
   clearTimeout(toast.timer); toast.timer = setTimeout(() => element.classList.add('hidden'), 5000);
 }
 function unlockAudio() {
-  if (!$('speakToggle').checked) return;
+  if (document.body.hasAttribute('data-native-speech') || !$('speakToggle').checked) return;
   const AudioContextClass=window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) { toast('This browser cannot play audio.',true); return; }
   state.audioContext ||= new AudioContextClass();
@@ -495,7 +495,8 @@ function wireInterface() {
     try { const result=await jsonPost('/api/open-webui',{}); window.open(result.url,'_blank','noopener'); }
     catch(error) { toast(error.message,true); }
   });
-  $('voiceSelect').value=localStorage.getItem('gemma.voice') || 'bf_emma';
+  const savedVoice=localStorage.getItem('gemma.voice');
+  if(Array.from($('voiceSelect').options).some(option=>option.value===savedVoice)) $('voiceSelect').value=savedVoice;
   $('voiceSelect').addEventListener('change',()=>localStorage.setItem('gemma.voice',$('voiceSelect').value));
   const savedSpeed=Number(localStorage.getItem('gemma.speed'));
   $('speedSlider').value=Number.isFinite(savedSpeed) && savedSpeed>=0.8 && savedSpeed<=1.6 ? String(savedSpeed) : '1.2';

@@ -1,4 +1,4 @@
-"""Ollama-shaped Gemma client backed by a private llama.cpp MTP server."""
+"""Ollama-shaped Gemma client backed by a private llama.cpp server."""
 
 import atexit
 import base64
@@ -15,11 +15,12 @@ from urllib.request import Request, urlopen
 import ollama as native_ollama
 
 
-ROOT = Path(__file__).resolve().parent
-MODELS = ROOT / "benchmarks" / "gemma_mtp" / "models"
-TARGET = MODELS / "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf"
-DRAFT = MODELS / "mtp-gemma-4-26B-A4B-it.gguf"
-MMPROJ = MODELS / "mmproj-BF16.gguf"
+from model_profiles import PROFILES, ROOT, active_profile
+
+PROFILE = active_profile()
+TARGET = PROFILE.target
+DRAFT = PROFILE.directory / PROFILE.draft if PROFILE.draft else None
+MMPROJ = PROFILE.directory / PROFILE.projector if PROFILE.projector else None
 BASE = "http://127.0.0.1:18082"
 PID_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.pid"
 LOG_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.log"
@@ -58,21 +59,39 @@ def _healthy():
         return False
 
 
-def _managed_pid():
+def _managed_pid(target=None):
+    target = target or TARGET
     try:
         pid = int(PID_FILE.read_text().strip())
         command = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
                                  capture_output=True, text=True, timeout=3)
-        if command.returncode == 0 and "llama-server" in command.stdout and str(TARGET) in command.stdout:
+        if command.returncode == 0 and "llama-server" in command.stdout and str(target) in command.stdout:
             return pid
     except (OSError, ValueError, subprocess.TimeoutExpired):
         pass
     return None
 
 
+def _server_command():
+    command = ["llama-server", "--model", str(TARGET)]
+    if DRAFT:
+        command += ["--spec-type", "draft-mtp", "--spec-draft-model", str(DRAFT),
+                    "--spec-draft-n-max", "2", "--spec-draft-ngl", "all"]
+    command += ["--host", "127.0.0.1", "--port", "18082",
+                "--ctx-size", str(PROFILE.context), "--parallel", "1",
+                "--gpu-layers", "all", "--flash-attn", "on", "--jinja",
+                "--no-webui"]
+    if MMPROJ:
+        command += ["--mmproj", str(MMPROJ), "--cache-type-k", "q8_0", "--cache-type-v", "q8_0"]
+    return command
+
+
 def ensure_server():
     global _process
     with _lock:
+        for profile in PROFILES.values():
+            if profile.target != TARGET and _managed_pid(profile.target) is not None:
+                stop_server(profile.target)
         if _healthy():
             pid = _managed_pid()
             if pid is None:
@@ -88,16 +107,10 @@ def ensure_server():
                 time.sleep(0.5)
             if _managed_pid() is not None:
                 raise RequestError(f"Existing Gemma model server did not become ready; see {LOG_FILE}")
-        for path in (TARGET, DRAFT):
-            if not path.is_file():
+        for path in (TARGET, DRAFT, MMPROJ):
+            if path is not None and not path.is_file():
                 raise RequestError(f"Gemma model file is missing: {path}")
-        command = ["llama-server", "--model", str(TARGET),
-                   "--spec-type", "draft-mtp", "--spec-draft-model", str(DRAFT),
-                   "--spec-draft-n-max", "2", "--spec-draft-ngl", "all",
-                   "--host", "127.0.0.1", "--port", "18082",
-                   "--ctx-size", "16384", "--parallel", "1",
-                   "--gpu-layers", "all", "--flash-attn", "on", "--jinja",
-                   "--no-webui"]
+        command = _server_command()
         with LOG_FILE.open("a") as log:
             _process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
                                         stdout=log, stderr=subprocess.STDOUT)
@@ -112,11 +125,11 @@ def ensure_server():
         raise RequestError(f"Gemma model server did not start; see {LOG_FILE}")
 
 
-def stop_server():
-    """Release Gemma's unified memory before FLUX runs."""
+def stop_server(target=None):
+    """Release the managed model server and its unified memory."""
     global _process
     with _lock:
-        pid = _managed_pid()
+        pid = _managed_pid(target)
         if pid is None:
             return
         try:
@@ -230,7 +243,7 @@ def _messages_for_api(messages):
 def chat(model, messages, stream=False, think=False, options=None, tools=None, **_kwargs):
     options = options or {}
     vision = any(isinstance(item, dict) and item.get("images") for item in messages)
-    if vision:
+    if vision and MMPROJ is None:
         if stream:
             def vision_chunks():
                 with _lock:

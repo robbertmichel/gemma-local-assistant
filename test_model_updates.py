@@ -1,5 +1,6 @@
 """Checks that update detection stays scoped to installed model assets."""
 
+from dataclasses import replace
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import model_updates
+from model_profiles import FULL, SMALL
 
 
 class ModelUpdateTest(unittest.TestCase):
@@ -50,10 +52,25 @@ class ModelUpdateTest(unittest.TestCase):
                         for name in files]
             api = SimpleNamespace(model_info=lambda *args, **kwargs: SimpleNamespace(sha="new", siblings=siblings))
             with patch.object(model_updates, "GEMMA_DIR", Path(directory)), \
-                 patch.object(model_updates, "GEMMA_FILES", files):
+                 patch.object(model_updates, "GEMMA_FILES", files), \
+                 patch.object(model_updates, "active_profile", return_value=FULL):
                 self.assertFalse(model_updates._gemma_status(api).needs_update)
                 (Path(directory) / files[0]).write_bytes(b"changed")
                 self.assertTrue(model_updates._gemma_status(api).needs_update)
+
+    def test_pinned_small_files_are_verified_before_publication(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            partial = root / "model.gguf.part"
+            partial.write_bytes(b"verified model")
+            profile = replace(SMALL, directory=root, files=("model.gguf",),
+                              checksums=(model_updates._sha256(partial),))
+            with patch.object(model_updates.subprocess, "run") as download, \
+                 patch.object(model_updates, "active_profile", return_value=profile):
+                model_updates.install_gemma(profile)
+                download.assert_not_called()
+                self.assertFalse(partial.exists())
+                self.assertFalse(model_updates._gemma_status(None).needs_update)
 
     def test_flux_uses_its_separate_cache(self):
         with tempfile.TemporaryDirectory() as directory:

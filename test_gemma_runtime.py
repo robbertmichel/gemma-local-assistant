@@ -4,12 +4,36 @@ import unittest
 from unittest.mock import patch
 
 import assistant
+import local_gemma
+from model_profiles import FULL, SMALL
 from model_runtime import CONTEXT_TOKENS
 from web import chat
 from web.context_filter import relevant_history
 
 
 class GemmaRuntimeTest(unittest.TestCase):
+    def test_full_server_command_preserves_original_arguments(self):
+        with patch.multiple(local_gemma, PROFILE=FULL, TARGET=FULL.target,
+                            DRAFT=FULL.directory / FULL.draft, MMPROJ=None):
+            self.assertEqual(local_gemma._server_command(), [
+                "llama-server", "--model", str(FULL.target),
+                "--spec-type", "draft-mtp", "--spec-draft-model",
+                str(FULL.directory / FULL.draft), "--spec-draft-n-max", "2",
+                "--spec-draft-ngl", "all", "--host", "127.0.0.1",
+                "--port", "18082", "--ctx-size", "16384", "--parallel", "1",
+                "--gpu-layers", "all", "--flash-attn", "on", "--jinja", "--no-webui",
+            ])
+
+    def test_small_uses_its_own_model_and_projector_without_mtp(self):
+        projector = SMALL.directory / SMALL.projector
+        with patch.multiple(local_gemma, PROFILE=SMALL, TARGET=SMALL.target,
+                            DRAFT=None, MMPROJ=projector):
+            command = local_gemma._server_command()
+        self.assertEqual(command[command.index("--model") + 1], str(SMALL.target))
+        self.assertEqual(command[command.index("--mmproj") + 1], str(projector))
+        self.assertEqual(command[command.index("--ctx-size") + 1], "8192")
+        self.assertNotIn("--spec-type", command)
+
     def test_dama_files_remain_available_for_later_questions(self):
         history = [{"role": "assistant", "content": "DAMA page 261 defines interoperability."}]
         self.assertEqual(relevant_history("Tell me more", history), history)

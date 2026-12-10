@@ -1,11 +1,14 @@
 """Loopback-only Flask app for the standalone Gemma assistant."""
 
-from flask import Flask, abort, request, send_from_directory
+from flask import Flask, abort, request, render_template
 
 from attachments import MAX_BYTES
+from local_gemma import PROFILE
+from model_profiles import SMALL
+from voice import DEFAULT_VOICE
 
 
-app = Flask(__name__, static_folder="static", static_url_path="/assets")
+app = Flask(__name__, static_folder="static", static_url_path="/assets", template_folder="static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_BYTES + 1024 * 1024
 app.config["TRUSTED_HOSTS"] = ["127.0.0.1:8765", "localhost:8765"]
 
@@ -20,7 +23,9 @@ def same_origin() -> None:
 
 @app.get("/")
 def index():
-    return send_from_directory(app.static_folder, "index.html")
+    return render_template("index.html", model_name=PROFILE.target.stem,
+                           model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
+                           native_speech=PROFILE == SMALL)
 
 
 @app.get("/api/health")

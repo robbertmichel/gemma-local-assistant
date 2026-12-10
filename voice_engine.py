@@ -6,6 +6,7 @@ import os
 import subprocess
 from pathlib import Path
 
+from voice import DEFAULT_VOICE
 from voice.speed import DEFAULT_SPEED, speech_speed
 
 
@@ -15,7 +16,7 @@ WORKER_PYTHON = PROJECT_ROOT / ".venv-mlx315" / "bin" / "python"
 class KokoroVoice:
     def __init__(self, lang_code: str | None = None, voice: str | None = None,
                  speed: float = DEFAULT_SPEED) -> None:
-        self.voice = voice or os.getenv("KOKORO_VOICE", "bf_emma")
+        self.voice = voice or os.getenv("KOKORO_VOICE", DEFAULT_VOICE)
         self.speed = speech_speed(speed)
         expected_language = {"af_heart": "a", "af_bella": "a", "bf_emma": "b"}.get(self.voice)
         self.lang_code = lang_code or expected_language

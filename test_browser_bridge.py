@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 import assistant
 from browser_agent.bridge import browse
+from model_profiles import FULL, SMALL
 
 
 class BrowserBridgeTest(unittest.TestCase):
@@ -14,14 +15,19 @@ class BrowserBridgeTest(unittest.TestCase):
             browse("example.com", "What is on this page?")
 
     def test_browser_agent_uses_gemma_server(self):
-        with patch("browser_agent.bridge.local_gemma.ensure_server") as start, \
-             patch("browser_agent.bridge.subprocess.run", return_value=SimpleNamespace(
-                 returncode=0, stdout='{"url":"https://example.com","answer":"ok"}')) as launch:
-            result = browse("https://example.com", "Read this page")
-        start.assert_called_once()
-        self.assertEqual(launch.call_args.kwargs["env"]["LLAMA_SERVER_URL"], "http://127.0.0.1:18082")
-        self.assertEqual(launch.call_args.kwargs["env"]["LLAMA_MODEL"], "gemma-4-26B-A4B-it-UD-Q4_K_M")
-        self.assertEqual(result["answer"], "ok")
+        for profile in (FULL, SMALL):
+            with self.subTest(model=profile.target.stem), \
+                 patch("browser_agent.bridge.STAGEHAND_PYTHON"), \
+                 patch("browser_agent.bridge.local_gemma.TARGET", profile.target), \
+                 patch("browser_agent.bridge.local_gemma.ensure_server") as start, \
+                 patch("browser_agent.bridge.subprocess.run", return_value=SimpleNamespace(
+                     returncode=0, stdout='{"url":"https://example.com","answer":"ok"}')) as launch:
+                result = browse("https://example.com", "Read this page")
+                start.assert_called_once()
+                environment = launch.call_args.kwargs["env"]
+                self.assertEqual(environment["LLAMA_SERVER_URL"], "http://127.0.0.1:18082")
+                self.assertEqual(environment["LLAMA_MODEL"], profile.target.stem)
+                self.assertEqual(result["answer"], "ok")
 
     def test_browser_answer_is_spoken_and_returned(self):
         with patch("browser_agent.bridge.browse", return_value={"answer": "**Version 0.13.5.**"}) as agent, \

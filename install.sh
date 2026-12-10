@@ -5,28 +5,36 @@ usage() {
   cat <<'EOF'
 Install Gemma from this checkout on an Apple Silicon Mac.
 
-Usage: bash install.sh [--core-only] [--with-launch-agent]
+Usage: bash install.sh [--profile small|full] [--core-only] [--with-launch-agent]
 
-The default installs core chat, voice, image and browser dependencies, downloads
+The full profile is the default. The small profile uses Gemma 4 E4B.
+The installer sets up core chat, voice, image and browser dependencies, downloads
 the Gemma and Kokoro models, and builds the local app wrapper. FLUX downloads its
 model on first use. --core-only stops after the core chat setup. The monthly
 browser hosts refresh is installed and activated only with --with-launch-agent.
 EOF
 }
 
+profile=full
 core_only=0
 with_launch_agent=0
-for argument in "$@"; do
-  case "$argument" in
+while [[ "$#" -gt 0 ]]; do
+  case "$1" in
+    --profile)
+      case "${2-}" in
+        small|full) profile="$2"; shift ;;
+        *) printf '%s\n' '--profile requires small or full.' >&2; exit 2 ;;
+      esac ;;
     --core-only) core_only=1 ;;
     --with-launch-agent) with_launch_agent=1 ;;
     -h|--help) usage; exit 0 ;;
-    *) printf 'Unknown option: %s\n' "$argument" >&2; usage >&2; exit 2 ;;
+    *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
   esac
+  shift
 done
 
 if [[ "$core_only" -eq 1 && "$with_launch_agent" -eq 1 ]]; then
-  printf '%s\n' '--with-launch-agent requires the full installation.' >&2
+  printf '%s\n' '--with-launch-agent cannot be combined with --core-only.' >&2
   exit 2
 fi
 if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
@@ -58,7 +66,7 @@ if ! command -v llama-server >/dev/null 2>&1; then
   exit 1
 fi
 llama_help="$(llama-server --help 2>&1)"
-if [[ "$llama_help" != *draft-mtp* ]]; then
+if [[ "$profile" == full && "$llama_help" != *draft-mtp* ]]; then
   printf '%s\n' 'This llama-server build does not support draft-mtp.' >&2
   exit 1
 fi
@@ -74,15 +82,14 @@ printf '%s\n' 'Installing core Python packages...'
 create_venv .venv-app
 .venv-app/bin/python -m pip install -r requirements-app.txt
 
-printf '%s\n' 'Downloading the Gemma model files (this can take a while)...'
-.venv-app/bin/python - <<'PY'
-from huggingface_hub import hf_hub_download
-from model_updates import GEMMA_DIR, GEMMA_FILES, GEMMA_REPO
+printf 'Downloading Gemma model files for %s (this can take a while)...\n' "$profile"
+.venv-app/bin/python - "$profile" <<'DOWNLOAD'
+import sys
+from model_updates import install_gemma
+from model_profiles import PROFILES
 
-GEMMA_DIR.mkdir(parents=True, exist_ok=True)
-for filename in GEMMA_FILES:
-    hf_hub_download(repo_id=GEMMA_REPO, filename=filename, local_dir=GEMMA_DIR)
-PY
+install_gemma(PROFILES[sys.argv[1]])
+DOWNLOAD
 
 if [[ "$core_only" -eq 0 ]]; then
   printf '%s\n' 'Installing speech packages and building Kokoro...'
@@ -113,6 +120,18 @@ if [[ "$core_only" -eq 0 ]]; then
     fi
   fi
 fi
+
+.venv-app/bin/python - "$profile" <<'SELECT'
+import sys
+from tempfile import NamedTemporaryFile
+from pathlib import Path
+from model_profiles import PROFILE_FILE
+
+PROFILE_FILE.parent.mkdir(exist_ok=True)
+with NamedTemporaryFile(mode="w", dir=PROFILE_FILE.parent, delete=False) as selection:
+    selection.write(sys.argv[1] + "\n")
+Path(selection.name).replace(PROFILE_FILE)
+SELECT
 
 printf '\n%s\n' 'Installed versions:'
 brew list --versions "${brew_packages[@]}"

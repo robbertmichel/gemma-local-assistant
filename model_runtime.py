@@ -1,3 +1,5 @@
-"""Shared Gemma context setting for the 26B llama.cpp model."""
+"""Shared Gemma context limit for the installed profile."""
 
-CONTEXT_TOKENS = 16_384
+from model_profiles import active_profile
+
+CONTEXT_TOKENS = active_profile().context

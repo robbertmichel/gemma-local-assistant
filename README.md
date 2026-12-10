@@ -4,7 +4,7 @@ Gemma is a personal assistant that runs on an Apple Silicon Mac. It brings local
 
 <img src="web/static/gemma-avatar.png" alt="Gemma avatar" width="144">
 
-This is a working personal project rather than a packaged installer. It has been developed on a 24 GB Apple Silicon Mac. The 26B model and image generation need substantial disk space and unified memory; smaller Macs have not been tested.
+This personal project was developed on a 24 GB Apple Silicon Mac. The small profile has been tested on an 8 GB M1 for chat, PDF questions, image attachments, and Kokoro speech. The 26B model and FLUX image generation need substantial disk space and unified memory.
 
 ## What it can do
 
@@ -22,19 +22,50 @@ The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `
 
 ## Install
 
-You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). From the project directory, run:
+You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the installer from this checkout.
+
+| Profile | Model | Context |
+| --- | --- | --- |
+| `small` | [Gemma 4 E4B Q5_K_M](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF), the same GGUF used in Otter AI Lab, plus its vision projector | 8,192 tokens |
+| `full` (default) | [Gemma 4 26B A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) with MTP | 16,384 tokens |
+
+### Small profile on an 8 GB Mac
 
 ```bash
-bash install.sh
+bash install.sh --profile small
 ```
 
-The installer sets up core chat, voice, image generation, browser dependencies, and the local `.app` wrapper. It downloads the Gemma and Kokoro models; FLUX downloads its model on first use. These are large downloads. Browser use also needs local Chrome, and the separate Ollama vision model is optional. The script prints the installed tool versions when it finishes. It does not start the app or enable the optional monthly browser filter schedule.
+The installer pins and verifies the E4B weights and projector, about 6.5 GB total. Files go in `models/small/`. Rerun the same command to resume an interrupted download.
 
-For core chat only, use `bash install.sh --core-only`. To install and activate the monthly browser hosts refresh as part of the full setup, use `bash install.sh --with-launch-agent`. Then start Gemma with `.venv-app/bin/python web_server.py`, or open `dist/Voice Assistant.app` after the full install.
+### Full profile
 
-Tested on this Mac with Python 3.15.3, llama.cpp 1.1.1 (build 12977), FFmpeg 9.1, Stagehand 4.5.0, MLX Audio 0.6.9, spaCy 3.8.18, and MFLUX 0.24.0. Python package versions are pinned in `requirements-app.txt`, `voice/requirements-mlx.txt`, `browser_agent/requirements.txt`, and `flux/requirements.txt`. Homebrew installs its current package versions, so check the printed versions if your setup differs.
+```bash
+bash install.sh --profile full
+```
 
-### Install step by step
+Running `bash install.sh` also selects `full`. It uses the original model files in `benchmarks/gemma_mtp/models/`.
+
+Either command installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
+
+### Start or switch profiles
+
+Open `dist/Voice Assistant.app` if you installed the wrapper, or start the server and open <http://127.0.0.1:8765>.
+
+```bash
+.venv-app/bin/python web_server.py
+```
+
+To switch profiles, stop the running `web_server.py` process and rerun the installer with the other profile. Press Ctrl-C if you started it in a terminal, or quit the background process in Activity Monitor if you started it from the wrapper. The installer saves your choice in `models/gemma-profile`. Git ignores both model directories and the selection file.
+
+### Verification on the 8 GB M1
+
+The small installer built the macOS app. Streaming chat, PDF questions, image attachments, Kokoro WAV generation, and Stagehand browsing passed live checks. A live `/draw` request also produced a 768 × 768 PNG in about 2 minutes 45 seconds, including the first model download. FLUX ran four denoising steps in about 72 seconds in low-RAM mode. The FLUX worker peaked at about 4 GB of physical footprint, and system-wide swap use reached about 4.9 GB during the test.
+
+Each profile passed 123 regression tests, with one Tk test skipped in the sandbox. The full-profile regression check verified the original llama.cpp launch arguments.
+
+The tested setup used Python 3.15.3, llama.cpp 1.1.1 (build 12977), FFmpeg 9.1, Stagehand 4.5.0, MLX Audio 0.6.9, spaCy 3.8.18, and MFLUX 0.24.0. Requirements files pin Python packages. Homebrew supplies the versions it currently offers.
+
+### Install the full profile step by step
 
 You need macOS on Apple Silicon, [Homebrew](https://brew.sh/), Python 3.15, and a `llama-server` build that supports the MTP draft model. This project currently uses Homebrew's Python and llama.cpp packages.
 
@@ -50,12 +81,12 @@ The model files are deliberately excluded from Git. Download the three GGUF file
 
 ```bash
 .venv-app/bin/python - <<'PY'
-from huggingface_hub import hf_hub_download
-from model_updates import GEMMA_DIR, GEMMA_FILES, GEMMA_REPO
+from model_profiles import FULL, PROFILE_FILE
+from model_updates import install_gemma
 
-GEMMA_DIR.mkdir(parents=True, exist_ok=True)
-for filename in GEMMA_FILES:
-    hf_hub_download(repo_id=GEMMA_REPO, filename=filename, local_dir=GEMMA_DIR)
+install_gemma(FULL)
+PROFILE_FILE.parent.mkdir(exist_ok=True)
+PROFILE_FILE.write_text("full\n")
 PY
 ```
 
@@ -89,7 +120,7 @@ python3.15 -m venv .venv-image
 .venv-image/bin/python -m pip install -r flux/requirements.txt
 ```
 
-The first `/draw` request downloads the FLUX model. Image attachments that need visual understanding use a separate local Ollama vision model. The current code expects that model under the tag `gemma4-26b-16k:latest`; configure or change the tag in `local_gemma.py` for your Ollama setup. MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
+The first `/draw` request downloads the FLUX model. For image attachments, `small` uses its llama.cpp projector. The `full` profile uses an optional local Ollama model under the tag `gemma4-26b-16k:latest`. Configure that tag in Ollama or change it in `local_gemma.py`. MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
 
 For web browsing, install the separate Stagehand environment and follow the [browser agent guide](browser_agent/README.md). Browsing uses local Chrome and is enabled per chat with **Browse when needed**. The guide also covers the optional monthly LaunchAgent that refreshes the browser's hosts list.
 
@@ -154,7 +185,7 @@ The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and ver
 
 This project connects existing open-source tools; it does not include their source or model weights. Thanks to the teams behind:
 
-- [Google DeepMind's Gemma repository](https://github.com/google-deepmind/gemma) for the reference implementation and tool-use guidance. This app runs a separate [Unsloth Gemma 4 GGUF build](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) through [llama.cpp](https://github.com/ggml-org/llama.cpp).
+- [Google DeepMind's Gemma repository](https://github.com/google-deepmind/gemma) for the reference implementation and tool-use guidance. Both profiles run Unsloth’s Gemma 4 GGUF builds through [llama.cpp](https://github.com/ggml-org/llama.cpp).
 - [OpenAI Whisper](https://github.com/openai/whisper) for transcription, [MLX Audio](https://github.com/Neywa-Labs/mlx-audio) for Kokoro speech, and the [Kokoro model files](https://huggingface.co/mlx-community/Kokoro-82M-bf16).
 - [MFLUX](https://github.com/mflux-community/mflux) for local image generation with the [FLUX.2 Klein MLX model](https://huggingface.co/mlx-community/flux2-klein-4b-4bit).
 - [Stagehand](https://github.com/browserbase/stagehand) for browser work and [StevenBlack/hosts](https://github.com/StevenBlack/hosts) for the optional page filter, following the [Pi-hole Docker project's default-list source](https://github.com/pi-hole/docker-pi-hole). [Vane](https://github.com/ItzCrazyKns/Vane) informed the search flow and source attribution; this app does not embed Vane.

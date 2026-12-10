@@ -14,8 +14,10 @@ from voice.speech_text import complete_sentences, prepare_for_speech
 from attachments import read_attachment
 from document_chat import describe_pdf_page, discuss_pdf, requested_figure_page
 
+from model_profiles import active_profile
+
 # --- Configuration ---
-MODEL_NAME = 'gemma-4-26B-A4B-it-UD-Q4_K_M'
+MODEL_NAME = active_profile().target.stem
 PERSONA_PROMPT = (
     "You are Gemma, a friendly local assistant. Sound upbeat, curious, and pleasantly geeky. "
     "You run locally on this user's Mac through llama.cpp, with Kokoro for speech. "

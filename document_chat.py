@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 
 import local_gemma as ollama
+from model_profiles import FULL
 from model_runtime import CONTEXT_TOKENS
 
 from pdf_sections import pdf_sections
@@ -79,6 +80,7 @@ def discuss_pdf(path: str, question: str, model_name: str,
         save_checkpoint(location, checkpoint)
         announce(f"Finished {chapter}")
 
+    notes_limit = 20_000 * CONTEXT_TOKENS // FULL.context
     for number, section in enumerate(pdf_sections(path, overrides, figure_notes), start=1):
         if section.title != chapter:
             if chapter is not None and chapter_index >= completed:
@@ -106,7 +108,7 @@ def discuss_pdf(path: str, question: str, model_name: str,
             chapter_display += summary + "\n\n"
         last_page = section.last_page
         notes.append(f"{label}: {summary}")
-        if sum(map(len, notes)) > 20_000:
+        if sum(map(len, notes)) > notes_limit:
             notes = [_condense(notes, model_name, question)]
     if chapter is not None and chapter_index >= completed:
         finish_chapter()

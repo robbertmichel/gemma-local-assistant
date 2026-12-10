@@ -6,6 +6,7 @@ from flask import Blueprint, request, send_file
 
 from model_updates import check_updates, download_updates
 from mp3_export import export_mp3
+from voice import DEFAULT_VOICE
 from web.jobs import get_job, start_job
 from web.storage import export_path, uploaded_path
 from voice.speed import DEFAULT_SPEED, speech_speed
@@ -47,7 +48,7 @@ def make_mp3():
         return {"error": str(exc)}, 400
     if not path and not text.strip():
         return {"error": "Attach a file, type text, or wait for a reply"}, 400
-    voice = data.get("voice", "bf_emma")
+    voice = data.get("voice", DEFAULT_VOICE)
     try:
         speed = speech_speed(data.get("speed", DEFAULT_SPEED))
     except ValueError as exc:
