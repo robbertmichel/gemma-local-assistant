@@ -20,7 +20,21 @@ This is a working personal project rather than a packaged installer. It has been
 
 The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `llama-server` on `127.0.0.1:18082`. The Excel and document tools run as local stdio MCP servers. Browsing, model downloads, and optional Open WebUI use the network when you choose those features.
 
-## Set up the core chat
+## Install
+
+You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). From the project directory, run:
+
+```bash
+bash install.sh
+```
+
+The installer sets up core chat, voice, image generation, browser dependencies, and the local `.app` wrapper. It downloads the Gemma and Kokoro models; FLUX downloads its model on first use. These are large downloads. Browser use also needs local Chrome, and the separate Ollama vision model is optional. The script prints the installed tool versions when it finishes. It does not start the app or enable the optional monthly browser filter schedule.
+
+For core chat only, use `bash install.sh --core-only`. To install and activate the monthly browser hosts refresh as part of the full setup, use `bash install.sh --with-launch-agent`. Then start Gemma with `.venv-app/bin/python web_server.py`, or open `dist/Voice Assistant.app` after the full install.
+
+Tested on this Mac with Python 3.15.3, llama.cpp 1.1.1 (build 12977), FFmpeg 9.1, Stagehand 4.5.0, MLX Audio 0.6.9, spaCy 3.8.18, and MFLUX 0.24.0. Python package versions are pinned in `requirements-app.txt`, `voice/requirements-mlx.txt`, `browser_agent/requirements.txt`, and `flux/requirements.txt`. Homebrew installs its current package versions, so check the printed versions if your setup differs.
+
+### Install step by step
 
 You need macOS on Apple Silicon, [Homebrew](https://brew.sh/), Python 3.15, and a `llama-server` build that supports the MTP draft model. This project currently uses Homebrew's Python and llama.cpp packages.
 
@@ -72,7 +86,7 @@ For locally generated pictures:
 
 ```bash
 python3.15 -m venv .venv-image
-.venv-image/bin/python -m pip install mflux
+.venv-image/bin/python -m pip install -r flux/requirements.txt
 ```
 
 The first `/draw` request downloads the FLUX model. Image attachments that need visual understanding use a separate local Ollama vision model. The current code expects that model under the tag `gemma4-26b-16k:latest`; configure or change the tag in `local_gemma.py` for your Ollama setup. MP3 export also needs `ffmpeg` (`brew install ffmpeg`).

@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## GitHub installer (2026-12-10)
+
+- Scope: add one install command for the documented core, voice, image, browser, and app setup; keep the manual README steps. The monthly LaunchAgent requires an explicit option.
+- Edited: `install.sh`, `flux/requirements.txt`, `README.md`, and this checkpoint.
+- Versions documented from the current Mac: Python 3.15.3, llama.cpp 1.1.1 (build 12977), FFmpeg 9.1, Stagehand 4.5.0, MLX Audio 0.6.9, spaCy 3.8.18, MFLUX 0.24.0. Python package requirements are pinned; Homebrew packages are not pinned.
+- Checks: `bash -n install.sh`, installer help, invalid-option combination, and `git diff --check` passed. Full installation was not run because it installs packages and downloads large model files.
+
 ## Working rules
 
 - Reuse the configured Gemma model across sequential requests. Keep each role's system instructions, history, and permissions in its own request; never merge role histories.
