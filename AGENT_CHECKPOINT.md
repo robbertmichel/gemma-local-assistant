@@ -81,3 +81,18 @@
 - Checks: `git check-ignore` matched representative generated files; `git ls-files --others --exclude-standard` showed 130 remaining source/documentation files, none over 5 MB; `.venv-app/bin/python -m unittest discover -v` passed 119 tests with one environment-related skip.
 - Next action: review the untracked source list and make the initial commit when ready. No files are staged.
 
+# Portable Pi-hole refresh LaunchAgent (2026-12-10)
+
+- Scope: replace the username-specific tracked plist with a reusable template and installer for each checkout, while preserving detection of the existing installed legacy job.
+- Edited: `browser_agent/com.gemma.pihole-update.plist.in`, `browser_agent/install_launchagent.py`, `browser_agent/README.md`, `web/task_store.py`, `test_task_store.py`, `test_launchagent.py`, and this checkpoint. The old tracked plist was removed from the working tree.
+- Behavior: installer renders absolute Python, working-directory, and log paths into `~/Library/LaunchAgents/com.gemma.pihole-update.plist`; installation and activation are explicit commands in the browser-agent README. The app lists both generic and legacy schedule names.
+- Checks: template passed `plutil -lint`; rendering found the active Python environment; full unittest discovery passed 121 tests with one environment-related skip.
+- Limit: the previously installed username-specific LaunchAgent copy is unchanged. The initial Git commit still contains the old plist in history until that commit is rewritten.
+
+# One-command local app build (2026-12-10)
+
+- Scope: make the GitHub setup path build the macOS alias app with a generic bundle identifier and optionally generate the current user's LaunchAgent plist.
+- Edited: `setup_local.py`, `setup_app.py`, `Voice Assistant.command`, `README.md`, `browser_agent/README.md`, and this checkpoint.
+- Checks: `.venv-app/bin/python setup_local.py` built and signed `dist/Voice Assistant.app`; its Info.plist reports `com.gemma.voiceassistant` and the Gemma icon resolves; Flask served the web avatar as a 200 PNG; `zsh -n` passed for the launcher; 12 focused tests passed; `git diff --check` passed.
+- Limit: alias-mode bundles refer back to this checkout. The `--install-launch-agent` option writes the user plist only when invoked and does not activate it; the previously installed legacy job was not changed.
+

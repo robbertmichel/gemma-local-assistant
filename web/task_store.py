@@ -84,7 +84,9 @@ def delete_task(identifier: str) -> None:
 
 def scheduled_jobs() -> list[dict]:
     jobs = []
-    for path in sorted(LAUNCH_AGENTS.glob("com.robbertmichel.gemma-*.plist")):
+    paths = sorted({*LAUNCH_AGENTS.glob("com.gemma.*.plist"),
+                    *LAUNCH_AGENTS.glob("com.*.gemma-*.plist")})
+    for path in paths:
         try:
             with path.open("rb") as source:
                 data = plistlib.load(source)

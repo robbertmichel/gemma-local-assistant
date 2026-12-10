@@ -16,7 +16,7 @@
 - For large changes, apply them in multiple steps and verify between steps.
 - Create new files separately from modifying existing files when practical.
 - After every edit, run diagnostics before continuing.
-- While working keep tw files to track progress: TODO.md lists the items from the plan still to do, DONE.md lists the items that are done. the itmes are physically removed from TODO and added to DONE when done.
+- While working, keep a local `TODO.md` for unfinished plan items; Git ignores it. Record completed items in `DONE.md` and remove them from the local TODO list.
 
 ### Tool Reliability Rules
 

@@ -107,8 +107,8 @@ class TaskStoreTest(unittest.TestCase):
     def test_schedule_reads_installed_launch_agent(self):
         with tempfile.TemporaryDirectory() as temporary:
             folder = Path(temporary)
-            path = folder / "com.robbertmichel.gemma-pihole-update.plist"
-            path.write_bytes(plistlib.dumps({"Label": "com.robbertmichel.gemma-pihole-update",
+            path = folder / "com.gemma.pihole-update.plist"
+            path.write_bytes(plistlib.dumps({"Label": "com.gemma.pihole-update",
                                              "StartCalendarInterval": {"Day": 1, "Hour": 9, "Minute": 0}}))
             with patch("web.task_store.LAUNCH_AGENTS", folder), \
                  patch("web.task_store.subprocess.run", return_value=Mock(returncode=0)):
@@ -117,6 +117,18 @@ class TaskStoreTest(unittest.TestCase):
             self.assertTrue(jobs[0]["active"])
             with patch("web.task_commands.scheduled_jobs", return_value=jobs):
                 self.assertIn("Pi-hole hosts refresh", task_command("/jobs"))
+
+    def test_schedule_still_reads_legacy_launch_agent(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            path = folder / "com.example.gemma-pihole-update.plist"
+            path.write_bytes(plistlib.dumps({"Label": "com.example.gemma-pihole-update",
+                                             "StartCalendarInterval": {"Day": 1, "Hour": 9}}))
+            with patch("web.task_store.LAUNCH_AGENTS", folder), \
+                 patch("web.task_store.subprocess.run", return_value=Mock(returncode=0)):
+                jobs = scheduled_jobs()
+            self.assertEqual(len(jobs), 1)
+            self.assertEqual(jobs[0]["title"], "Pi-hole hosts refresh")
 
 
 if __name__ == "__main__":

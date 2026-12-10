@@ -11,7 +11,7 @@ setup(
         "argv_emulation": False,
         "iconfile": "Gemma.icns",
         "plist": {
-            "CFBundleIdentifier": "com.robbertmichel.voiceassistant",
+            "CFBundleIdentifier": "com.gemma.voiceassistant",
             "CFBundleDisplayName": "Voice Assistant",
             "NSMicrophoneUsageDescription": (
                 "Voice Assistant uses the microphone only when voice mode is started."

@@ -8,6 +8,17 @@ In Gemma's web chat, enable **Internet access** to let her choose when a questio
 
 Before Stagehand reads a page, the browser removes ad and tracker elements using [Pi-hole's default StevenBlack hosts-list source](https://github.com/pi-hole/docker-pi-hole/blob/master/src/bash_functions.sh), plus marked sponsored blocks. Oversized pages are reduced to their main text and useful links so they fit the local model. The cached list is `browser_agent/data/pihole-default-hosts.txt`. A macOS LaunchAgent checks for a fresh copy on the first of each month at 09:00; `.venv-stagehand315/bin/python -m browser_agent.pihole_filter` runs the refresh manually. This filtering affects Gemma's browser view, not system DNS.
 
+To install the monthly LaunchAgent for the current macOS user, run these from the project root after creating `.venv-stagehand315`:
+
+```bash
+.venv-app/bin/python -m browser_agent.install_launchagent
+launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.gemma.pihole-update.plist"
+```
+
+You can use `.venv-app/bin/python setup_local.py --install-launch-agent` instead of the first command to build the app and write the plist together.
+
+The tracked `.plist.in` file is a template. The installer writes a plist with absolute paths for this checkout because launchd does not expand `~` in plist paths. If you move the project, boot out the installed job, rerun the installer, and bootstrap it again. Existing `com.<user>.gemma-pihole-update` jobs remain visible in To-do & jobs; remove an older job before enabling the new one to avoid two monthly refreshes.
+
 If the environment needs to be recreated:
 
 ```bash
