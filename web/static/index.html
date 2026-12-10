@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15182d">
+  <title>Gemma · Your local assistant</title>
+  <link rel="icon" type="image/png" href="/assets/gemma-avatar.png?v=3">
+  <link rel="stylesheet" href="/assets/styles.css?v=14">
+  <script src="/assets/app.js?v=22" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Gemma home">
+        <span class="brand-icon"><img src="/assets/gemma-avatar.png?v=3" alt="Gemma"></span>
+        <span><strong>Gemma</strong><small>LOCAL ASSISTANT</small></span>
+      </a>
+      <button id="newChat" class="new-chat" type="button"><span>＋</span> New conversation</button>
+      <p class="sidebar-label">WORKSPACE</p>
+      <nav class="nav-list" aria-label="Workspace">
+        <button class="nav-item active" type="button" data-target="chat"><span>✦</span> Chat <span class="nav-dot"></span></button>
+        <button class="nav-item" type="button" data-target="document"><span>▤</span> Documents</button>
+        <button class="nav-item" type="button" data-target="audio"><span>♫</span> Audio studio</button>
+        <button class="nav-item" id="openTasks" type="button"><span>☑</span> To-do &amp; jobs</button>
+        <button class="nav-item" id="openLibrary" type="button" title="Open Gemma Files in Finder"><span>▣</span> Open Gemma Files</button>
+        <button class="nav-item" id="openFluxFiles" type="button" title="Open flux files in Finder"><span>✧</span> Open flux files</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="local-card"><span class="live-dot"></span><div><strong>Runs on your Mac</strong><small>Gemma · Whisper · Kokoro</small></div></div>
+      <button id="openWebUI" class="sidebar-link" type="button">↗ &nbsp;Open WebUI</button>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="breadcrumbs">Workspace <span>/</span> <strong>Chat</strong></div>
+        <div class="top-actions"><span class="model-pill"><span class="live-dot"></span> Gemma 4 · Local</span><button id="themeButton" class="theme-button" type="button" aria-label="Switch to dark mode" title="Switch theme">☾ <span>Dark</span></button><button id="mobileTools" class="icon-btn mobile-only" type="button" aria-label="Open tools">☷</button></div>
+      </header>
+      <div class="chat-scroll" id="chatScroll">
+        <section id="welcome" class="welcome">
+          <div class="avatar-orbit"><div class="orbit-ring"></div><img src="/assets/gemma-avatar.png?v=3" alt="Gemma avatar"></div>
+          <div class="eyebrow">YOUR CURIOUS LITTLE CORNER OF THE INTERNET</div>
+          <h1>Hi, I’m <em>Gemma.</em></h1>
+          <p>Ask me anything, hand me a document, or turn a good answer into an MP3. Gemma runs on your Mac.</p>
+          <div class="suggestions">
+            <button type="button" data-prompt="Explain a tricky idea with a fun analogy."><span>✧</span><strong>Make it click</strong><small>Explain a tricky idea</small></button>
+            <button type="button" data-prompt="Give me a quick, geeky fact I might not know."><span>⌘</span><strong>Surprise me</strong><small>A small geeky discovery</small></button>
+            <button type="button" id="suggestDocument"><span>▤</span><strong>Explore a PDF</strong><small>Ask about a chapter or figure</small></button>
+          </div>
+        </section>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </div>
+      <div class="composer-area">
+        <div id="attachmentChip" class="attachment-chip hidden"><span>▤</span><span id="attachmentName"></span><button id="removeAttachment" type="button" aria-label="Remove attachment">×</button></div>
+        <form id="chatForm" class="composer">
+          <textarea id="prompt" rows="2" placeholder="Ask Gemma anything…" aria-label="Message Gemma"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-tools"><button id="attachButton" class="tool-button" type="button" title="Attach a document or image">＋ <span>Attach</span></button><button id="findButton" class="tool-button" type="button" title="Search Gemma Files with local document MCP">⌕ <span>Find</span></button><button id="excelButton" class="tool-button" type="button" title="Ask Gemma to use the local Excel MCP">▦ <span>Excel</span></button><button id="imageButton" class="tool-button" type="button" title="Find images online">▧ <span>Images</span></button><button id="drawButton" class="tool-button" type="button" title="Create an image locally with FLUX">✧ <span>Create</span></button><button id="micButton" class="tool-button" type="button" title="Record with local Whisper">◉ <span>Record</span></button></div>
+            <div class="composer-send"><span>↵ to send</span><button id="stopButton" class="stop-button hidden" type="button" aria-label="Stop Gemma's reply and speech" title="Stop reply and speech">■ <span>Stop</span></button><button id="steerButton" class="steer-button hidden" type="button" aria-label="Steer Gemma with the typed message" title="Stop this reply and send your new message">↪ <span>Steer</span></button><button id="sendButton" type="submit" aria-label="Send message">➤</button></div>
+          </div>
+        </form>
+        <p id="privacyLine" class="privacy-line">Gemma runs locally. Web pages open in Chrome only when needed.</p>
+        <input id="fileInput" type="file" accept=".txt,.md,.csv,.json,.html,.htm,.xml,.py,.pdf,.docx,.xlsx,.png,.jpg,.jpeg,.webp" hidden>
+      </div>
+    </main>
+
+    <aside id="toolsPanel" class="tools-panel">
+      <div class="tools-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Gemma’s toolkit</h2></div><button id="closeTools" class="icon-btn mobile-only" type="button" aria-label="Close tools">×</button></div>
+      <section id="voiceCard" class="tool-card"><div class="card-icon violet">♫</div><div class="card-copy"><h3>Her voice</h3><p>Choose the sound that feels right.</p></div><label class="field-label" for="voiceSelect">KOKORO VOICE</label><select id="voiceSelect"><option value="bf_emma">Emma · British</option><option value="af_bella">Bella · American</option><option value="af_heart">Heart · American</option></select><div class="speed-heading"><label class="field-label" for="speedSlider">SPEECH SPEED</label><output id="speedValue" for="speedSlider">1.2×</output></div><input id="speedSlider" class="speed-slider" type="range" min="0.8" max="1.6" step="0.05" value="1.2"><div class="speed-range"><span>Slower</span><span>Faster</span></div><label class="toggle-row"><span>Speak replies on this Mac</span><input id="speakToggle" type="checkbox"><span class="toggle-track"></span></label></section>
+      <section id="internetCard" class="tool-card"><div class="card-icon aqua">◎</div><div class="card-copy"><h3>Internet access</h3><p>Search Qwant first, then read pages in Chrome. Find credited images on Wikimedia Commons.</p></div><label class="toggle-row"><span>Browse when needed</span><input id="internetToggle" type="checkbox"><span class="toggle-track"></span></label><p class="card-hint">Turn off for a fully local conversation.</p></section>
+      <section id="documentCard" class="tool-card"><div class="card-icon aqua">▤</div><div class="card-copy"><h3>Document lab</h3><p>Chapters, diagrams, tables, and Excel workbooks in context.</p></div><div id="documentState" class="document-state">No document attached yet.</div><button id="reviewButton" class="card-action" type="button">Review PDF tables <span>↗</span></button><div class="library-heading"><strong>Gemma Files</strong><button id="openLibraryTool" type="button">Open</button><button id="refreshLibrary" type="button">Refresh</button></div><div id="libraryFiles" class="library-files">Checking folder…</div><p class="card-hint">Copy a file into Gemma Files, then select it here.</p><p class="card-hint">For Excel, attach an .xlsx file or click Excel in chat.</p><p class="card-hint">For an image, try “Describe the image on page 35”.</p></section>
+      <section id="audioCard" class="tool-card"><div class="card-icon coral">◉</div><div class="card-copy"><h3>Audio studio</h3><p>Make an MP3 from a file, your text, or Gemma’s latest reply.</p></div><button id="exportButton" class="primary-action" type="button">Export MP3 <span>↗</span></button><div id="exportStatus" class="card-hint"></div></section>
+      <button id="updatesButton" class="updates-button" type="button">⟳ &nbsp;Check model updates</button>
+      <div id="updatesStatus" class="updates-status"></div>
+      <section class="model-info" aria-labelledby="modelInfoHeading">
+        <h3 id="modelInfoHeading">Models on this Mac</h3>
+        <p>Gemma · <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" target="_blank" rel="noopener noreferrer">gemma-4-26B-A4B-it-UD-Q4_K_M</a></p>
+        <p><a href="https://huggingface.co/openai/whisper-small" target="_blank" rel="noopener noreferrer">Whisper small</a> · Voice transcription</p>
+        <p><a href="https://huggingface.co/mlx-community/Kokoro-82M-bf16" target="_blank" rel="noopener noreferrer">Kokoro 82M</a> · Spoken replies and MP3s</p>
+        <p>FLUX · <a href="https://huggingface.co/mlx-community/flux2-klein-4b-4bit" target="_blank" rel="noopener noreferrer">flux2-klein-4b-4bit</a></p>
+        <p>Internet · Uses <a href="https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF" target="_blank" rel="noopener noreferrer">Gemma 4</a> to browse</p>
+      </section>
+    </aside>
+  </div>
+
+  <div id="reviewModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Review PDF tables"><div class="modal-card"><div class="modal-header"><div><span class="eyebrow">DOCUMENT REVIEW</span><h2>Table reading order</h2><p id="reviewProgress"></p></div><button id="closeReview" class="icon-btn" type="button" aria-label="Close review">×</button></div><div class="review-body"><div class="review-image-wrap"><img id="reviewImage" alt="Rendered PDF page with table regions"><span id="reviewReason"></span></div><div class="review-text"><div class="review-tabs"><button id="showOriginal" type="button">Current order</button><button id="showProposed" type="button" class="active">Proposed narration</button></div><textarea id="reviewText" aria-label="Page narration"></textarea><p>Compare the text with the page image, then choose what Gemma should read.</p></div></div><div class="modal-footer"><button id="previousReview" type="button">← Previous</button><div><button id="keepOriginal" type="button">Keep current</button><button id="skipReview" type="button">Skip page</button><button id="saveReview" class="primary-action" type="button">Use this narration</button></div><button id="nextReview" type="button">Next →</button></div></div></div>
+  <div id="tasksModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Gemma to-do and scheduled jobs"><div class="modal-card tasks-modal-card"><div class="modal-header"><div><span class="eyebrow">GEMMA'S WORK</span><h2>To-do &amp; scheduled jobs</h2><p>Tasks are saved on this Mac.</p></div><button id="closeTasks" class="icon-btn" type="button" aria-label="Close to-do list">×</button></div><div class="tasks-modal-body"><form id="addTaskForm" class="task-add"><input id="newTaskTitle" maxlength="200" placeholder="Add a task for Gemma…" aria-label="New task"><button type="submit">Add</button></form><h3>To-do</h3><div id="taskList" class="task-list">Loading…</div><h3>Scheduled jobs</h3><div id="scheduledJobs" class="scheduled-list">Loading…</div></div></div></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,154 @@
+"""Check and download the Hugging Face assets used by this project."""
+
+import json
+import hashlib
+from functools import lru_cache
+import os
+import shutil
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+from typing import List, Tuple
+
+# The check button explicitly needs network access; normal Kokoro use stays offline.
+os.environ["HF_HUB_OFFLINE"] = "0"
+os.environ["TRANSFORMERS_OFFLINE"] = "0"
+
+from huggingface_hub import HfApi, snapshot_download
+from huggingface_hub.constants import HF_HUB_CACHE
+
+
+ASSETS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
+    ("mlx-community/Kokoro-82M-bf16", (
+        "config.json", "kokoro-v1_0.safetensors", "voices/af_heart.safetensors",
+        "voices/af_bella.safetensors",
+        "voices/bf_emma.safetensors",
+    )),
+)
+GEMMA_REPO = "unsloth/gemma-4-26B-A4B-it-GGUF"
+GEMMA_FILES = ("gemma-4-26B-A4B-it-UD-Q4_K_M.gguf", "mtp-gemma-4-26B-A4B-it.gguf", "mmproj-BF16.gguf")
+FLUX_REPO = "mlx-community/flux2-klein-4b-4bit"
+ROOT = Path(__file__).resolve().parent
+GEMMA_DIR = ROOT / "benchmarks/gemma_mtp/models"
+FLUX_CACHE = ROOT / "flux/cache/hub"
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for chunk in iter(lambda: source.read(8 * 1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+@lru_cache(maxsize=12)
+def _file_hash(path: Path, size: int, modified_ns: int) -> str:
+    return _sha256(path)
+
+
+def _gemma_status(api) -> "UpdateStatus":
+    info = api.model_info(GEMMA_REPO, revision="main", files_metadata=True)
+    siblings = {item.rfilename: item for item in info.siblings}
+    missing = tuple(name for name in GEMMA_FILES if not (GEMMA_DIR / name).is_file())
+    # GGUF files were installed directly, so no Hugging Face cache revision exists.
+    # Compare their actual contents with the Hub's LFS hashes.
+    current = not missing and all(
+        name in siblings and getattr(siblings[name], "lfs", None)
+        and _file_hash(GEMMA_DIR / name, (GEMMA_DIR / name).stat().st_size,
+                       (GEMMA_DIR / name).stat().st_mtime_ns) == siblings[name].lfs["sha256"]
+        for name in GEMMA_FILES
+    )
+    return UpdateStatus(GEMMA_REPO, GEMMA_FILES, info.sha if current else "",
+                        info.sha, missing)
+
+
+def _flux_status(api) -> "UpdateStatus":
+    cache = FLUX_CACHE / ("models--" + FLUX_REPO.replace("/", "--"))
+    ref = cache / "refs/main"
+    local_revision = ref.read_text().strip() if ref.exists() else ""
+    snapshot = cache / "snapshots" / local_revision
+    info = api.model_info(FLUX_REPO, revision="main")
+    required = tuple(item.rfilename for item in info.siblings
+                     if item.rfilename.endswith((".safetensors", ".json", ".jinja", ".txt")))
+    missing = tuple(name for name in required if not (snapshot / name).is_file())
+    remote_revision = info.sha
+    return UpdateStatus(FLUX_REPO, (), local_revision, remote_revision, missing)
+
+
+@dataclass(frozen=True)
+class UpdateStatus:
+    repo_id: str
+    files: Tuple[str, ...]
+    local_revision: str
+    remote_revision: str
+    missing_files: Tuple[str, ...]
+
+    @property
+    def needs_update(self) -> bool:
+        return self.local_revision != self.remote_revision or bool(self.missing_files)
+
+
+def check_updates() -> List[UpdateStatus]:
+    """Compare installed cache revisions and required files with the Hub."""
+    api = HfApi()
+    statuses = []
+    for repo_id, files in ASSETS:
+        cache = Path(HF_HUB_CACHE) / ("models--" + repo_id.replace("/", "--"))
+        ref = cache / "refs" / "main"
+        local_revision = ref.read_text().strip() if ref.exists() else ""
+        snapshot = cache / "snapshots" / local_revision
+        missing = tuple(name for name in files if not (snapshot / name).exists())
+        if repo_id == "mlx-community/Kokoro-82M-bf16":
+            built = Path(__file__).resolve().parent / "models/kokoro-82m-v1.0-fp16"
+            manifest = built / "BUILD_INFO.json"
+            built_revision = json.loads(manifest.read_text()).get("source_revision") if manifest.exists() else ""
+            if (built_revision != local_revision or not (built / "model.safetensors").exists()
+                    or not (built / "voices/af_heart.safetensors").exists()
+                    or not (built / "voices/af_bella.safetensors").exists()
+                    or not (built / "voices/bf_emma.safetensors").exists()):
+                missing += ("local FP16 build",)
+        remote_revision = api.model_info(repo_id, revision="main").sha
+        statuses.append(UpdateStatus(repo_id, files, local_revision, remote_revision, missing))
+    statuses.append(_gemma_status(api))
+    statuses.append(_flux_status(api))
+    return statuses
+
+
+def download_updates(statuses: List[UpdateStatus]) -> List[str]:
+    """Download only the files this app uses; leave other models untouched."""
+    updated = []
+    for status in statuses:
+        if status.needs_update:
+            if status.repo_id == GEMMA_REPO:
+                snapshot = Path(snapshot_download(repo_id=GEMMA_REPO, revision="main",
+                                                  allow_patterns=list(GEMMA_FILES)))
+                staged = []
+                try:
+                    for name in GEMMA_FILES:
+                        target = GEMMA_DIR / name
+                        temporary = target.with_name(target.name + ".update")
+                        shutil.copy2(snapshot / name, temporary)
+                        staged.append((temporary, target))
+                    from local_gemma import stop_server
+                    stop_server()
+                    for temporary, target in staged:
+                        os.replace(temporary, target)
+                finally:
+                    for temporary, _ in staged:
+                        temporary.unlink(missing_ok=True)
+                updated.append(status.repo_id)
+                continue
+            if status.repo_id == FLUX_REPO:
+                snapshot_download(repo_id=FLUX_REPO, revision="main",
+                                  cache_dir=str(FLUX_CACHE))
+                updated.append(status.repo_id)
+                continue
+            snapshot_download(repo_id=status.repo_id, revision="main",
+                              allow_patterns=list(status.files))
+            if status.repo_id == "mlx-community/Kokoro-82M-bf16":
+                root = Path(__file__).resolve().parent
+                subprocess.run([str(root / ".venv-mlx315/bin/python"),
+                                "-m", "voice.build_mlx_model"],
+                               cwd=str(root), check=True)
+            updated.append(status.repo_id)
+    return updated

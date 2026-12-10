@@ -1,0 +1,342 @@
+{
+  "plain": [
+    {
+      "case": "small_edit",
+      "iteration": 0,
+      "wall_seconds": 1.358,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 646.086,
+        "prompt_per_token_ms": 9.501264705882353,
+        "prompt_per_second": 105.24914639846708,
+        "predicted_n": 24,
+        "predicted_ms": 695.329,
+        "predicted_per_token_ms": 30.23169565217391,
+        "predicted_per_second": 33.077866736465765
+      }
+    },
+    {
+      "case": "small_edit",
+      "iteration": 1,
+      "wall_seconds": 0.774,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 63,
+        "prompt_n": 5,
+        "prompt_ms": 77.406,
+        "prompt_per_token_ms": 15.481200000000001,
+        "prompt_per_second": 64.59447588042269,
+        "predicted_n": 24,
+        "predicted_ms": 694.66,
+        "predicted_per_token_ms": 30.202608695652174,
+        "predicted_per_second": 33.10972274206087
+      }
+    },
+    {
+      "case": "small_edit",
+      "iteration": 2,
+      "wall_seconds": 0.769,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 63,
+        "prompt_n": 5,
+        "prompt_ms": 75.847,
+        "prompt_per_token_ms": 15.1694,
+        "prompt_per_second": 65.92218545229213,
+        "predicted_n": 24,
+        "predicted_ms": 692.441,
+        "predicted_per_token_ms": 30.10613043478261,
+        "predicted_per_second": 33.215826330329946
+      }
+    },
+    {
+      "case": "small_edit",
+      "iteration": 3,
+      "wall_seconds": 0.775,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 63,
+        "prompt_n": 5,
+        "prompt_ms": 75.943,
+        "prompt_per_token_ms": 15.1886,
+        "prompt_per_second": 65.8388528238284,
+        "predicted_n": 24,
+        "predicted_ms": 698.18,
+        "predicted_per_token_ms": 30.35565217391304,
+        "predicted_per_second": 32.9427941218597
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 0,
+      "wall_seconds": 8.125,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 21,
+        "prompt_n": 34,
+        "prompt_ms": 273.41,
+        "prompt_per_token_ms": 8.041470588235295,
+        "prompt_per_second": 124.35536373943893,
+        "predicted_n": 256,
+        "predicted_ms": 7835.156,
+        "predicted_per_token_ms": 30.726101960784312,
+        "predicted_per_second": 32.54561874709323
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 1,
+      "wall_seconds": 7.914,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 50,
+        "prompt_n": 5,
+        "prompt_ms": 84.759,
+        "prompt_per_token_ms": 16.9518,
+        "prompt_per_second": 58.99078563928314,
+        "predicted_n": 256,
+        "predicted_ms": 7814.381,
+        "predicted_per_token_ms": 30.64463137254902,
+        "predicted_per_second": 32.63214322414021
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 2,
+      "wall_seconds": 7.904,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 50,
+        "prompt_n": 5,
+        "prompt_ms": 78.945,
+        "prompt_per_token_ms": 15.788999999999998,
+        "prompt_per_second": 63.33523339033505,
+        "predicted_n": 256,
+        "predicted_ms": 7821.997,
+        "predicted_per_token_ms": 30.67449803921569,
+        "predicted_per_second": 32.60037046805311
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 3,
+      "wall_seconds": 7.902,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 50,
+        "prompt_n": 5,
+        "prompt_ms": 79.654,
+        "prompt_per_token_ms": 15.9308,
+        "prompt_per_second": 62.77148667989053,
+        "predicted_n": 256,
+        "predicted_ms": 7817.897,
+        "predicted_per_token_ms": 30.658419607843136,
+        "predicted_per_second": 32.61746733168779
+      }
+    }
+  ],
+  "mtp": [
+    {
+      "case": "small_edit",
+      "iteration": 0,
+      "wall_seconds": 0.882,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 68,
+        "prompt_ms": 378.026,
+        "prompt_per_token_ms": 5.559205882352941,
+        "prompt_per_second": 179.8818070714713,
+        "predicted_n": 24,
+        "predicted_ms": 495.862,
+        "predicted_per_token_ms": 21.559217391304347,
+        "predicted_per_second": 46.38387293238844,
+        "draft_n": 24,
+        "draft_n_accepted": 17
+      }
+    },
+    {
+      "case": "small_edit",
+      "iteration": 1,
+      "wall_seconds": 0.541,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 63,
+        "prompt_n": 5,
+        "prompt_ms": 85.62,
+        "prompt_per_token_ms": 17.124000000000002,
+        "prompt_per_second": 58.3975706610605,
+        "predicted_n": 24,
+        "predicted_ms": 451.55,
+        "predicted_per_token_ms": 19.632608695652173,
+        "predicted_per_second": 50.93566603919831,
+        "draft_n": 24,
+        "draft_n_accepted": 17
+      }
+    },
+    {
+      "case": "small_edit",
+      "iteration": 2,
+      "wall_seconds": 0.522,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 63,
+        "prompt_n": 5,
+        "prompt_ms": 79.542,
+        "prompt_per_token_ms": 15.9084,
+        "prompt_per_second": 62.85987277161751,
+        "predicted_n": 24,
+        "predicted_ms": 438.979,
+        "predicted_per_token_ms": 19.08604347826087,
+        "predicted_per_second": 52.39430587795772,
+        "draft_n": 24,
+        "draft_n_accepted": 17
+      }
+    },
+    {
+      "case": "small_edit",
+      "iteration": 3,
+      "wall_seconds": 0.521,
+      "prompt_tokens": 68,
+      "completion_tokens": 24,
+      "finish_reason": "stop",
+      "content": "```python\ndef fetch(url, timeout=5): return get(url, timeout=timeout)\n```",
+      "timings": {
+        "cache_n": 63,
+        "prompt_n": 5,
+        "prompt_ms": 77.433,
+        "prompt_per_token_ms": 15.486600000000001,
+        "prompt_per_second": 64.5719525267005,
+        "predicted_n": 24,
+        "predicted_ms": 441.836,
+        "predicted_per_token_ms": 19.210260869565218,
+        "predicted_per_second": 52.05551381055414,
+        "draft_n": 24,
+        "draft_n_accepted": 17
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 0,
+      "wall_seconds": 5.5,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 21,
+        "prompt_n": 34,
+        "prompt_ms": 275.04,
+        "prompt_per_token_ms": 8.089411764705883,
+        "prompt_per_second": 123.61838278068645,
+        "predicted_n": 256,
+        "predicted_ms": 5221.8,
+        "predicted_per_token_ms": 20.47764705882353,
+        "predicted_per_second": 48.83373549350799,
+        "draft_n": 284,
+        "draft_n_accepted": 184
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 1,
+      "wall_seconds": 5.346,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 50,
+        "prompt_n": 5,
+        "prompt_ms": 80.998,
+        "prompt_per_token_ms": 16.1996,
+        "prompt_per_second": 61.72991925726561,
+        "predicted_n": 256,
+        "predicted_ms": 5254.559,
+        "predicted_per_token_ms": 20.606113725490196,
+        "predicted_per_second": 48.52928666325756,
+        "draft_n": 284,
+        "draft_n_accepted": 184
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 2,
+      "wall_seconds": 5.36,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 50,
+        "prompt_n": 5,
+        "prompt_ms": 81.398,
+        "prompt_per_token_ms": 16.2796,
+        "prompt_per_second": 61.42657067741222,
+        "predicted_n": 256,
+        "predicted_ms": 5271.718,
+        "predicted_per_token_ms": 20.673403921568628,
+        "predicted_per_second": 48.37132790486896,
+        "draft_n": 284,
+        "draft_n_accepted": 184
+      }
+    },
+    {
+      "case": "new_code",
+      "iteration": 3,
+      "wall_seconds": 5.423,
+      "prompt_tokens": 55,
+      "completion_tokens": 256,
+      "finish_reason": "length",
+      "content": "To solve this problem, the most robust and efficient way is to use the `pandas` library. It handles date parsing, grouping, and aggregation with very little code.\n\nHere is a complete implementation including a sample CSV creation for testing.\n\n```python\nimport pandas as pd\nimport io\n\ndef get_monthly_averages(csv_data):\n    \"\"\"\n    Parses a CSV containing 'date' and 'value' columns and returns \n    the average value for each month.\n    \n    Args:\n        csv_data (str or file-like object): The CSV content.\n        \n    Returns:\n        pd.Series: A series indexed by month (Period) with the average values.\n    \"\"\"\n    # 1. Load the CSV\n    # We use io.StringIO if a string is passed, otherwise assume a file object\n    df = pd.read_csv(io.StringIO(csv_data) if isinstance(csv_data, str) else csv_data)\n    \n    # 2. Convert 'date' column to datetime objects\n    # errors='coerce' will turn unparseable dates into NaT (Not a Time)\n    df['date']",
+      "timings": {
+        "cache_n": 50,
+        "prompt_n": 5,
+        "prompt_ms": 78.467,
+        "prompt_per_token_ms": 15.6934,
+        "prompt_per_second": 63.721054710897576,
+        "predicted_n": 256,
+        "predicted_ms": 5335.594,
+        "predicted_per_token_ms": 20.923898039215686,
+        "predicted_per_second": 47.79224206339538,
+        "draft_n": 284,
+        "draft_n_accepted": 184
+      }
+    }
+  ]
+}

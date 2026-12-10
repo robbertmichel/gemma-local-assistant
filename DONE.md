@@ -1,0 +1,106 @@
+# Done
+
+- Fixed Excel requests that hit the tool-step limit: Gemma now returns a partial answer with unfinished checks stated instead of a TaskGroup error.
+
+- Added a Gemma bookkeeping review skill for source-backed, read-only Excel analysis; routed relevant requests to it and kept write tools unavailable during review.
+
+- Reviewed the project and Open WebUI v0.13.5 release.
+- Removed duplicate voice functions that broke `assistant.py`.
+- Pinned the Open WebUI launcher and setup example to v0.13.5.
+- Added container creation, startup timeout, and browser fallback to the launcher.
+- Verified Python syntax and launcher import.
+- Downloaded and started the v0.13.5 Open WebUI container with a persistent data volume.
+- Installed llama.cpp 1.1.0 and downloaded Qwen2.5 7B Instruct GGUF.
+- Switched the Stagehand 4.5.0 browser agent to llama.cpp schema constrained output.
+- Verified local Chrome page reading and navigation to a linked page with a structured answer.
+- Verified the built-in microphone captures speech and Whisper base transcribes "Test Microphone".
+- Verified the configured Ollama model returns a response and Kokoro playback is audible through the MacBook Air speakers.
+- Replaced the five-second microphone cutoff with pause based capture (up to 30 seconds), verified with live speech and a regression test.
+- Streamed Ollama text by sentence to Kokoro, played generated chunks, and confirmed both sentences were audible.
+- Added `--no-listen` typed mode, default "Hey Gemma" activation, and `--always-listen` voice mode.
+- Confirmed Kokoro initializes from cached files with Hugging Face offline mode.
+- Verified live Whisper transcription of "Hey Gemma, tell me the time" activates the intended command.
+- Added a two-minute follow-up conversation window after each reply; boundary tests pass.
+- Added launcher buttons to check Hugging Face revisions and download only the Kokoro and Qwen files this project uses.
+- Verified the live update check reports both cached repositories current.
+- Replaced the PyTorch Kokoro speaker with Kokoro-82M v1.0 FP16 weights on MLX/Metal.
+- Verified all loaded model parameters are float16 on the Metal GPU and the new voice is audible.
+- Updated the model check to track the MLX source and rebuild the local FP16 model after downloads.
+- Added a double-click macOS launcher and voice start/stop controls to the desktop window.
+- Stopped opening Open WebUI automatically when the desktop window starts.
+- Removed the 180-character speech cutoff, added Markdown cleanup, and pipelined sentence playback with model streaming.
+- Added regression checks for long sentences, abbreviations, Markdown, and streamed speech order.
+- Added a desktop Message field that starts typed chat with the microphone off.
+- Set Gemma as Open WebUI's default chat model and repaired the two chats pinned to Nomic after backing up the database.
+- Verified the desktop typing interaction in a real Tk window with a mocked assistant process.
+- Connected `/browse URL question` to Stagehand and the local llama.cpp model; verified it read Open WebUI's version page.
+- Added a native WebKit Open WebUI window alongside the browser option and verified the window starts.
+- Migrated the launcher, Whisper assistant, Stagehand, and MLX Kokoro worker to Python 3.15.2 environments.
+- Verified saved-sample Whisper transcription, FP16 Kokoro generation on Metal, Stagehand page reading, native windows, model updates, and desktop typing on Python 3.15.2.
+- Documented the Misaki Python metadata override and preserved the prior environments as rollback copies.
+- Packaged the desktop control window as a named Voice Assistant macOS app without Terminal.
+- Added visible startup guidance in the conversation area and verified the first typed message replaces it.
+- Made Gemma more cheerful, lightly nerdy, and concise with Australian English wording.
+- Added Kokoro British Emma as the default local FP16 voice with Heart available in the desktop selector.
+- Routed Kokoro worker diagnostics to a log instead of the conversation window.
+- Added Kokoro Bella to the local FP16 voice build and desktop selector; verified silent Metal synthesis.
+- Added local TXT, Markdown, CSV, JSON, HTML, XML, Python, PDF, and DOCX attachments to typed chat.
+- Rebuilt the macOS app wrapper with the new voice and attachment controls.
+- Raised attachment size to 50 MB and made PDFs process in chapter or page sections without a document-wide text cutoff.
+- Verified extraction from a generated 14 MB PDF and rebuilt the app wrapper.
+- Added local Kokoro MP3 export for attached documents, typed text, and Gemma's latest reply, with the selected voice.
+- Verified a 22.6-second MP3 sample from the supplied 592-page PDF and rebuilt Voice Assistant.app.
+- Added visual review of uncertain PDF tables, with saved per-page choices for row order, edited text, original order, or skipping.
+- Applied reviewed page text to both Gemma's PDF reading and MP3 export, and blocked uncertain pages until reviewed.
+- Found 64 uncertain table pages in the supplied DAMA PDF; verified the review window and six regression tests, then rebuilt the app.
+- Added local Gemma vision descriptions for captioned PDF figures, including vector diagrams, and cached them per file.
+- Added direct attached-PDF requests such as "Describe the image on page 35" and included figure descriptions in chapter reading and MP3 export.
+- Verified the DAMA page 35 cycle and disposal branch description, eight regression tests, and rebuilt Voice Assistant.app.
+- Added whole-page vision fallback for direct image requests when a page has no detected figure caption.
+- Built a local responsive Gemma web interface with streaming chat, file upload, PDF table review, optional microphone transcription and spoken replies, MP3 export, and model update controls.
+- Created an original anime-style Gemma avatar for the web interface and changed her persona from nerdy to geeky.
+- Updated and rebuilt Voice Assistant.app to launch the new local web interface in the browser.
+- Verified the page in headless Chrome, API upload and chat streaming, and a real reply from the local Gemma model.
+- Renamed the web header to Local Assistant, added a saved light/dark theme switch, and placed faint circuit traces behind the chat.
+- Revised Gemma's anime avatar to read as an adult around 30 while retaining her glasses, headphones, and circuitry clip; verified both themes in Chrome.
+- Restored Gemma's original younger anime avatar at the user's request.
+- Added optional automatic web lookup with a saved internet switch, browsing progress, and a clickable source link in Gemma's web chat.
+- Set Qwant as the first search attempt, with visible GitHub or general search fallback when Qwant is unavailable.
+- Filtered Stagehand's page view with the Pi-hole default hosts-list source and sponsored-content markers, and reduced oversized pages for the local browser model.
+- Installed and verified a per-user macOS schedule to refresh the hosts list monthly on the first day at 09:00.
+- Verified a full release lookup through the chat API, including the GitHub source link, plus nine relevant regression tests.
+- Reworked the faint web background after the Apple II schematic reference, using parallel buses, TTL package pins, logic symbols, junctions, and small signal labels; verified light and dark modes in Chrome.
+- Updated Gemma's web-chat capability instructions to reflect the saved internet switch and correct earlier claims that browsing is unavailable.
+- Verified the real web chat endpoint with browsing both on and off, including a history containing the prior incorrect claim, then restarted the server.
+- Added sourced Wikimedia Commons image cards to Gemma's web chat, with an Images button, artist and licence credits, and chat-history restoration.
+- Gated image search by the Internet access switch; verified the live chat stream against Commons and three image-search tests.
+- Filtered leaked model control markers from streamed chat text and speech, including markers split across output chunks; verified with regression tests and restarted the local server.
+- Preserved partial chat replies and restored the user's prompt after a dropped chat connection, so a network error can be retried without retyping.
+- Added an immediate Working… indicator with animated dots and stage-specific progress labels during chat, web search, and document work; it clears when reply text begins.
+- Set Kokoro speech to 1.2× by default and added a saved 0.8×–1.6× slider for spoken chat replies and new MP3 exports.
+- Kept the composer at the bottom, made the chat follow incoming replies, and gave the navigation and toolkit their own scroll areas; checked the desktop layout in Chrome.
+- Generated a short MP3 with Kokoro on Metal at the new 1.2× default and verified the speed bounds and Python regression tests.
+- Created a local Gemma Files drop folder, added a left-panel Finder button, and made supported files in the folder selectable from Document lab.
+- Verified folder listing, Finder opening, path and symlink protection, file attachment tests, and the updated desktop layout in Chrome.
+- Cleaned LaTeX arrow notation from spoken PDF figure descriptions and kept numbered sequences together at sentence boundaries; verified live speech text and MP3 chunk output against the page 65 example.
+- Made named documents in Gemma Files available to chat automatically and kept manual attachments selected for follow-up questions.
+- Added a chapter-by-chapter abbreviation and regulation extraction route for PDFs that reports lists without section summaries, merges duplicate entries, includes PDF locations, and checks government sources for official links when browsing is enabled.
+- Verified the installed Gemma model's plain JSON extraction on sample text, the DAMA file's availability, the web page, and 14 regression tests; restarted the local server.
+- Added a Stop button beside Send that cancels the active chat stream, preserves partial text, restores the prompt, and terminates Kokoro playback.
+- Verified request-specific cancellation with unit tests and a live long Gemma reply that ended with a stopped event immediately after the stop request.
+- Added a persistent Gemma to-do list with a left-panel view, direct editing, chat commands, and automatic progress tracking for longer document work.
+- Listed installed Gemma LaunchAgent schedules in the same view; verified the active Pi-hole hosts refresh is configured monthly on day 1 at 09:00.
+- Added the outstanding DAMA extraction to the to-do list, checked the panel in Chrome, verified `/todo list` and `/jobs` live, and passed 20 regression tests.
+- Diagnosed repeated local chat failures while an unintended "resume" request was scanning the entire 592-page DAMA PDF; stopped that run and guarded short PDF follow-ups against whole-book scans.
+- Added local chat exception logging and clearer Ollama error messages; verified an attached-DAMA "resume" returns immediately and ordinary local Gemma chat completes.
+- Added durable per-chapter PDF checkpoints for reference lists and general document questions. Typing “resume” continues the latest unfinished task after its last completed chapter, including after an app restart; tested interruption and replay for both paths.
+- Added 15-second chat-stream keepalives for long local model calls, restored selected attachments after browser reloads, and routed “continue …” to PDF checkpoints. Confirmed no Ollama error entries in the local chat log during the reported browser disconnects.
+- Added chapter Markdown export, saved 22 DAMA chapter files with PDF page markers and reviewed table text in Gemma Files, and made chapter subfolder files selectable in the Document lab. Rebuilt the launcher, restarted Gemma, and passed 22 focused tests.
+- Gave Gemma an accurate Gemma Files capability prompt and a direct folder listing/status route. Verified live that she identifies the DAMA PDF and its 22 chapter files without scanning the book; rebuilt the launcher and restarted the local server.
+- Diagnosed that the DAMA extraction had remained a to-do item after a chat acknowledgement. Added a separate section-checkpointed local extraction job using the 22 chapter Markdown files and started it; the task now reports live progress in To-do & jobs.
+- Added Gemma Files/work for persistent task notes and chapter results, with `/work list`, `/work read`, `/work save`, and `/work append` commands. Moved the running DAMA checkpoint and completed chapter lists there, resumed from the saved section, and verified the job continued advancing.
+- Diagnosed the DAMA job stopping at section 89/257 because Gemma returned malformed JSON. Added a syntax-repair pass and per-section retry markers; verified the failed section parsed correctly and resumed from the 88 saved sections.
+- Routed progress questions such as “How far are you?” to the saved task state even when a PDF is attached, and made English the default reply language unless the user asks otherwise. Verified the live response reported the DAMA section count in English.
+- Removed the unqualified 30-minute Ollama residency override while retaining the configured Gemma model and chat context settings. Updated the local benchmark to record streaming first-token time and per-workload medians. Verified 20 focused tests and a separate 21-test web/task group; the full suite's GUI window test aborted in this execution environment. Recorded the exact result and next action in AGENT_CHECKPOINT.md.
+- Prevented the Tk GUI regression test from aborting the full suite inside the Codex seatbelt sandbox; it now skips there and passes when run with GUI access. Full discovery completes without SIGABRT and exposes one separate PDF test fixture error involving a missing `book.pdf`.
+- Added Google DeepMind's Gemma repository as a reference and compared its MCP handler with the app's local handler. Both discovered and called a test tool; the app rejected invalid and unknown calls before MCP execution. Repaired malformed JSON handling and complete responses for excess model tool calls; 23 focused tests and both MCP schema checks passed.

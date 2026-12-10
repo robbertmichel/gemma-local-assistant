@@ -1,0 +1,2 @@
+stagehand==4.5.0
+pywebview==6.2.1

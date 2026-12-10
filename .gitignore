@@ -1,0 +1,27 @@
+/Gemma Files/
+/flux/images/
+
+# Local Python environments and generated Python files
+/.venv*/
+/venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded models and runtime state
+/models/
+/benchmarks/gemma_mtp/models/
+/flux/cache/
+/web/data/
+/browser_agent/data/pihole-default-hosts.txt
+
+# Generated applications, output, and logs
+/build/
+/dist/
+/Voice Assistant.app/
+/Voice Assistant.pre-mtp.app/
+/exports/
+/reviews/
+/.playwright-mcp/
+/*.wav
+*.log
+.DS_Store

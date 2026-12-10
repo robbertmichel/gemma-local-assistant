@@ -1,0 +1,517 @@
+const $ = id => document.getElementById(id);
+const state = {history: [], attachment: null, attachmentFresh: false, lastReply: '', busy: false, review: null, reviewIndex: 0, reviewPage: null, reviewView: 'proposed', recorder: null, requestId: null, controller: null, stopRequested: false, pendingSteer: null, currentTurn: null, replyStatus: null, tasksTimer: null, audioContext: null, audioQueue: Promise.resolve(), audioSource: null, audioGeneration: 0};
+try { state.history = JSON.parse(localStorage.getItem('gemma.history') || '[]'); } catch { state.history = []; }
+const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function formatText(text) {
+  return escapeHtml(text)
+    .replace(/^#{2,3}\s+(.+)$/gm, '<strong class="report-heading">$1</strong>')
+    .replace(/\*\*(.+?)\*\*/gs, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\((https:\/\/[^\s)]+)\)/g,
+             '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
+}
+function toast(message, error=false) {
+  const element = $('toast'); element.textContent = message; element.classList.toggle('error', error); element.classList.remove('hidden');
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => element.classList.add('hidden'), 5000);
+}
+function unlockAudio() {
+  if (!$('speakToggle').checked) return;
+  const AudioContextClass=window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) { toast('This browser cannot play audio.',true); return; }
+  state.audioContext ||= new AudioContextClass();
+  state.audioContext.resume().catch(error=>toast(`Audio could not start: ${error.message}`,true));
+}
+function stopSpeech() {
+  state.audioGeneration++;
+  try { state.audioSource?.stop(); } catch { /* Already finished. */ }
+  state.audioSource=null;
+}
+function queueAudio(encoded) {
+  const generation=state.audioGeneration;
+  state.audioQueue=state.audioQueue.then(async()=>{
+    if (generation!==state.audioGeneration) return;
+    if (!state.audioContext) throw new Error('Browser audio is unavailable');
+    const raw=atob(encoded), bytes=new Uint8Array(raw.length);
+    for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+    const buffer=await state.audioContext.decodeAudioData(bytes.buffer);
+    if (generation!==state.audioGeneration) return;
+    await state.audioContext.resume();
+    await new Promise(resolve=>{
+      const source=state.audioContext.createBufferSource(); source.buffer=buffer;
+      source.connect(state.audioContext.destination); state.audioSource=source;
+      source.onended=()=>{ if (state.audioSource===source) state.audioSource=null; resolve(); };
+      source.start();
+    });
+  }).catch(error=>toast(`Voice playback failed: ${error.message}`,true));
+}
+async function api(url, options={}) {
+  const response = await fetch(url, options);
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+  return data;
+}
+const jsonPost = (url, data) => api(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+let scrollQueued=false;
+function scrollBottom() {
+  if (scrollQueued) return;
+  scrollQueued=true;
+  requestAnimationFrame(()=>{ const panel=$('chatScroll'); panel.scrollTop=panel.scrollHeight; scrollQueued=false; });
+}
+function addSource(body, source) {
+  try {
+    const url=new URL(source.url,location.origin);
+    if (!['http:','https:'].includes(url.protocol)) return;
+    if (source.url.startsWith('/api/document-source/') && url.origin!==location.origin) return;
+    const link=document.createElement('a'); link.className='message-source';
+    link.href=url.href; link.target='_blank'; link.rel='noopener noreferrer';
+    link.textContent=`↗ Source: ${source.title || url.hostname}`; body.append(link);
+  } catch { /* Ignore malformed source links. */ }
+}
+function addImage(body, item) {
+  try {
+    if (item.type==='generated_image') {
+      if (!/^\/api\/flux\/images\/[0-9a-f]{32}$/.test(item.url)) return;
+      const figure=document.createElement('figure'); figure.className='message-image generated-image';
+      const link=document.createElement('a'); link.href=item.url; link.target='_blank'; link.rel='noopener noreferrer';
+      const img=document.createElement('img'); img.src=item.url; img.alt=item.prompt || 'Image made with FLUX'; img.loading='lazy';
+      const caption=document.createElement('figcaption'); caption.textContent=`Made with FLUX.2 Klein · ${item.prompt || 'Open image'} ↗`;
+      link.append(img,caption); figure.append(link); body.append(figure); return;
+    }
+    const url=new URL(item.url), source=new URL(item.source);
+    if (url.protocol!=='https:' || !['upload.wikimedia.org','thumb.wikimedia.org'].includes(url.hostname) || source.protocol!=='https:' || source.hostname!=='commons.wikimedia.org') return;
+    const figure=document.createElement('figure'); figure.className='message-image';
+    const link=document.createElement('a'); link.href=source.href; link.target='_blank'; link.rel='noopener noreferrer';
+    const img=document.createElement('img'); img.src=url.href; img.alt=item.title || 'Image from Wikimedia Commons'; img.loading='lazy';
+    const caption=document.createElement('figcaption'); caption.textContent=`${item.title || 'Image'}${item.artist ? ' · '+item.artist : ''}${item.license ? ' · '+item.license : ''} · Wikimedia Commons ↗`;
+    link.append(img,caption); figure.append(link); body.append(figure);
+  } catch { /* Ignore malformed image results. */ }
+}
+function addMessage(role, text, fileName='', sources=[], images=[], timestamp=new Date().toISOString()) {
+  $('welcome').classList.add('hidden');
+  const row = document.createElement('article'); row.className = `message ${role}`;
+  if (role === 'assistant') { const image=document.createElement('img'); image.className='message-avatar'; image.src='/assets/gemma-avatar.png?v=3'; image.alt=''; row.append(image); }
+  const body=document.createElement('div'); body.className='message-body';
+  const heading=document.createElement('div'); heading.className='message-heading';
+  const name=document.createElement('div'); name.className='message-name'; name.textContent=role==='assistant'?'GEMMA':'YOU';
+  const time=document.createElement('time'); time.className='message-time'; time.dateTime=timestamp;
+  time.textContent=new Intl.DateTimeFormat(undefined,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(new Date(timestamp));
+  heading.append(name,time);
+  const content=document.createElement('div'); content.className='message-content'; content.innerHTML=formatText(text);
+  body.append(heading,content);
+  if (fileName) { const chip=document.createElement('span'); chip.className='message-file'; chip.textContent=`▤ ${fileName}`; body.append(chip); }
+  for (const source of sources) addSource(body,source);
+  for (const item of images) addImage(body,item);
+  row.append(body); $('messages').append(row); scrollBottom(); return {row,body,content,timestamp};
+}
+function setAttachment(item, fresh=true) {
+  state.attachment=item;
+  state.attachmentFresh=!!item && fresh;
+  if (item && !/\.(png|jpe?g|webp)$/i.test(item.name)) localStorage.setItem('gemma.attachment',JSON.stringify({id:item.id,name:item.name,pdf:item.pdf,fresh:state.attachmentFresh}));
+  else localStorage.removeItem('gemma.attachment');
+  $('attachmentChip').classList.toggle('hidden',!item);
+  $('attachmentName').textContent=item?.name || '';
+  $('documentState').textContent=item ? `${item.name} · saved locally` : 'No document attached yet.';
+  $('reviewButton').disabled=!item?.pdf;
+}
+async function restoreAttachment() {
+  let saved;
+  try { saved=JSON.parse(localStorage.getItem('gemma.attachment') || 'null'); }
+  catch { localStorage.removeItem('gemma.attachment'); return; }
+  if (!saved?.id || !/^[0-9a-f]{32}$/.test(saved.id)) return;
+  try {
+    const item=await api(`/api/upload/${saved.id}`);
+    const image=/\.(png|jpe?g|webp)$/i.test(item.name);
+    if (image) setAttachment(null);
+    else setAttachment(item,saved.fresh===true);
+  }
+  catch { setAttachment(null); }
+}
+async function loadLibrary() {
+  const list=$('libraryFiles'); list.textContent='Checking folder…';
+  try {
+    const data=await api('/api/library'); list.replaceChildren();
+    if (!data.files.length) { list.textContent='No supported files here yet.'; return; }
+    for (const file of data.files) {
+      const button=document.createElement('button'); button.type='button'; button.className='library-file';
+      button.textContent=`${file.pdf ? '▤' : '▥'} ${file.name} · ${(file.bytes/1048576).toFixed(1)} MB`;
+      button.title=`Attach ${file.name}`;
+      button.addEventListener('click',async()=>{
+        try { const item=await jsonPost('/api/library/attach',{name:file.name}); setAttachment(item); state.review=null; toast(`${item.name} is ready.`); if (item.pdf) scanPdf(false); }
+        catch(error) { toast(error.message,true); }
+      });
+      list.append(button);
+    }
+  } catch(error) { list.textContent='Could not read Gemma Files.'; toast(error.message,true); }
+}
+async function openLibrary() {
+  try { await jsonPost('/api/library/open',{}); loadLibrary(); }
+  catch(error) { toast(error.message,true); }
+}
+async function openFluxFiles() {
+  try { await jsonPost('/api/flux/open',{}); }
+  catch(error) { toast(error.message,true); }
+}
+async function loadTasks() {
+  try {
+    const data=await api('/api/tasks');
+    const list=$('taskList'); list.replaceChildren();
+    if (!data.tasks.length) list.textContent='Nothing on the list yet.';
+    for (const task of data.tasks) {
+      const row=document.createElement('div'); row.className='task-row';
+      const toggle=document.createElement('button'); toggle.type='button'; toggle.className='task-toggle';
+      toggle.textContent=task.state==='done'?'✓':'○'; toggle.title=task.state==='done'?'Reopen task':'Mark done';
+      toggle.addEventListener('click',async()=>{ await api(`/api/tasks/${task.id}`,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({state:task.state==='done'?'todo':'done'})}); loadTasks(); });
+      const words=document.createElement('div'); words.className='task-words';
+      const title=document.createElement('strong'); title.textContent=task.title;
+      const detail=document.createElement('small'); detail.textContent=`${task.state} · ${task.source}${task.progress ? ' · '+task.progress : ''}`;
+      words.append(title,detail);
+      const remove=document.createElement('button'); remove.type='button'; remove.className='task-remove'; remove.textContent='×'; remove.title='Remove task';
+      remove.addEventListener('click',async()=>{ await api(`/api/tasks/${task.id}`,{method:'DELETE'}); loadTasks(); });
+      row.append(toggle,words,remove); list.append(row);
+    }
+    const schedules=$('scheduledJobs'); schedules.replaceChildren();
+    if (!data.scheduled.length) schedules.textContent='No Gemma jobs are scheduled.';
+    for (const job of data.scheduled) {
+      const row=document.createElement('div'); row.className='scheduled-row';
+      const title=document.createElement('strong'); title.textContent=job.title;
+      const detail=document.createElement('small'); detail.textContent=`${job.schedule} · ${job.active?'Active':'Installed, not loaded'}`;
+      row.append(title,detail); schedules.append(row);
+    }
+  } catch(error) { $('taskList').textContent='Could not load tasks.'; toast(error.message,true); }
+}
+function closeTasks() { $('tasksModal').classList.add('hidden'); clearInterval(state.tasksTimer); state.tasksTimer=null; if (location.hash==='#tasks') history.replaceState(null,'',location.pathname+location.search); }
+function openTasks() { $('tasksModal').classList.remove('hidden'); $('toolsPanel').classList.remove('open'); history.replaceState(null,'','#tasks'); loadTasks(); clearInterval(state.tasksTimer); state.tasksTimer=setInterval(loadTasks,3000); }
+function setBusy(value) {
+  state.busy=value; $('sendButton').disabled=value;
+  $('sendButton').textContent=value?'···':'➤';
+  $('stopButton').classList.toggle('hidden',!value); $('stopButton').disabled=!value;
+  $('steerButton').classList.toggle('hidden',!value); $('steerButton').disabled=!value;
+}
+async function steerChat() {
+  if (!state.busy || state.stopRequested) return;
+  const guidance=$('prompt').value.trim();
+  if (!guidance) { $('prompt').focus(); return; }
+  state.pendingSteer=guidance;
+  $('prompt').value='';
+  await stopChat();
+}
+async function stopChat() {
+  if (!state.busy || state.stopRequested) return;
+  stopSpeech();
+  state.stopRequested=true; $('stopButton').disabled=true;
+  if (state.replyStatus) state.replyStatus.textContent='Stopping…';
+  try {
+    const result=await jsonPost('/api/chat/stop',{request_id:state.requestId});
+    if (!result.stopped) state.controller?.abort();
+  } catch { state.controller?.abort(); }
+}
+function showWorking(status, label='Working') {
+  status.replaceChildren(); status.classList.add('working-status');
+  const words=document.createElement('span'); words.textContent=label.replace(/[.\u2026]+$/, '')+'…';
+  const dots=document.createElement('span'); dots.className='typing-dots'; dots.setAttribute('aria-hidden','true');
+  for (let i=0;i<3;i++) dots.append(document.createElement('i'));
+  status.append(words,dots);
+}
+async function sendChat(event, continuation=null) {
+  event?.preventDefault(); if (state.busy) { await steerChat(); return; }
+  stopSpeech(); unlockAudio();
+  const prompt=continuation?.prompt || $('prompt').value.trim(), attachment=continuation?.attachment ?? state.attachment;
+  const attachmentFresh=continuation?.attachmentFresh ?? state.attachmentFresh;
+  const imageFile=/\.(png|jpe?g|webp)$/i.test(attachment?.name || '');
+  const useAttachment=!!attachment && (!imageFile || attachmentFresh || /\b(image|photo|picture|diagram|screenshot|attached|attachment)\b/i.test(prompt));
+  if (!prompt && !attachment) return;
+  const shown=continuation?.shown || prompt || (attachment?.pdf ? 'Summarise this PDF chapter by chapter.' : /\.(png|jpe?g|webp)$/i.test(attachment?.name || '') ? 'Describe this image.' : 'Summarise this file.');
+  const previous=continuation?.previous || state.history.slice(-16);
+  const userMessage=continuation?.userMessage || addMessage('user',shown,useAttachment ? attachment.name : ''); $('prompt').value='';
+  const reply=continuation?.reply || addMessage('assistant','');
+  if (continuation) {
+    reply.content.textContent='';
+    reply.body.querySelector('.message-status')?.remove();
+    reply.body.querySelectorAll('.message-image,.message-source').forEach(item=>item.remove());
+  }
+  const status=document.createElement('div'); status.className='message-status'; status.setAttribute('role','status'); reply.body.append(status);
+  showWorking(status);
+  state.currentTurn={prompt,shown,previous,attachment,attachmentFresh,userMessage,reply};
+  state.requestId=crypto.randomUUID().replaceAll('-',''); state.controller=new AbortController(); state.stopRequested=false; state.replyStatus=status;
+  setBusy(true); let visible='', finalAnswer='', succeeded=false; const sources=[], images=[];
+  try {
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,body:JSON.stringify({request_id:state.requestId,prompt,history:previous,upload_id:useAttachment ? attachment.id : null,image_fresh:imageFile && attachmentFresh,voice:$('voiceSelect').value,speed:Number($('speedSlider').value),speak:$('speakToggle').checked,internet:$('internetToggle').checked})});
+    if (!response.ok) { const data=await response.json(); throw new Error(data.error || 'Chat failed'); }
+    const reader=response.body.getReader(), decoder=new TextDecoder(); let buffer='';
+    while (true) {
+      const {value,done}=await reader.read(); if (done) break;
+      buffer+=decoder.decode(value,{stream:true}); const lines=buffer.split('\n'); buffer=lines.pop();
+      for (const line of lines) {
+        if (!line.trim()) continue; const item=JSON.parse(line);
+        if (item.type==='status') { showWorking(status,item.text); if (item.text.startsWith('Reading section')) visible+=`\n\n${item.text}\n`; }
+        if (item.type==='source') { sources.push(item); addSource(reply.body,item); }
+        if (item.type==='image' || item.type==='generated_image') { images.push(item); addImage(reply.body,item); }
+        if (item.type==='token') { visible+=item.text; status.replaceChildren(); status.classList.remove('working-status'); }
+        if (item.type==='speech_error') toast(item.message,true);
+        if (item.type==='audio') queueAudio(item.data);
+        if (item.type==='error') throw new Error(item.message);
+        if (item.type==='stopped') { const stopped=new Error('Stopped'); stopped.name='AbortError'; throw stopped; }
+        if (item.type==='done') { finalAnswer=item.answer; succeeded=true; status.replaceChildren(); status.classList.remove('working-status'); }
+        if (visible) reply.content.innerHTML=formatText(visible);
+        scrollBottom();
+      }
+    }
+    if (!succeeded) throw new Error('Connection closed before Gemma finished');
+    if (!state.pendingSteer) {
+      state.history.push({role:'user',content:shown,timestamp:userMessage.timestamp},{role:'assistant',content:finalAnswer,sources,images,timestamp:reply.timestamp});
+      state.history=state.history.slice(-24); localStorage.setItem('gemma.history',JSON.stringify(state.history));
+      state.lastReply=finalAnswer;
+    }
+  } catch (error) {
+    if (state.stopRequested || error.name==='AbortError') {
+      reply.content.innerHTML=formatText(visible || 'Stopped.'); status.classList.remove('working-status'); status.textContent='Stopped.';
+      if (!state.pendingSteer && !$('prompt').value.trim()) $('prompt').value=prompt;
+      return;
+    }
+    const reason=/network|fetch|connection|closed/i.test(error.message) ? 'Connection interrupted' : 'Request stopped';
+    reply.content.innerHTML=formatText(visible || 'I couldn’t finish that request.');
+    status.classList.remove('working-status');
+    status.textContent=`${reason}: ${error.message}. Your message is ready to retry.`;
+    if (!$('prompt').value.trim()) $('prompt').value=prompt;
+    toast(`${reason}: ${error.message}`,true);
+  }
+  finally {
+    if (imageFile && !state.pendingSteer && state.attachment?.id===attachment.id) setAttachment(null);
+    setBusy(false); state.requestId=null; state.controller=null; state.replyStatus=null; state.stopRequested=false;
+    const steer=state.pendingSteer, turn=state.currentTurn; state.pendingSteer=null; state.currentTurn=null;
+    if (steer) {
+      const guidance=steer + ($('prompt').value.trim() ? '\n' + $('prompt').value.trim() : '');
+      const nextPrompt=turn.prompt + '\n\nAdditional guidance for this same request: ' + guidance;
+      const nextShown=turn.shown + '\n\n↪ ' + guidance;
+      turn.userMessage.content.innerHTML=formatText(nextShown);
+      queueMicrotask(()=>sendChat(null,{...turn,prompt:nextPrompt,shown:nextShown}));
+    } else $('prompt').focus();
+    scrollBottom();
+  }
+}
+
+async function uploadFile(file) {
+  if (!file) return;
+  if (file.size > 50*1024*1024) return toast('Files must be under 50 MB.',true);
+  const form=new FormData(); form.append('file',file);
+  $('documentState').textContent='Uploading locally…';
+  try {
+    const item=await api('/api/upload',{method:'POST',body:form});
+    setAttachment(item); state.review=null; toast(`${item.name} is ready.`);
+    if (item.pdf) scanPdf(false);
+  } catch(error) { $('documentState').textContent='No document attached yet.'; toast(error.message,true); }
+}
+async function scanPdf(open=true) {
+  if (!state.attachment?.pdf) return toast('Attach a PDF first.',true);
+  const identifier=state.attachment.id;
+  $('documentState').textContent=`${state.attachment.name} · checking tables…`;
+  try {
+    const review=await jsonPost('/api/pdf/scan',{upload_id:identifier});
+    if (state.attachment?.id!==identifier) return;
+    state.review=review;
+    $('documentState').textContent=`${state.attachment.name} · ${review.remaining} table pages to review`;
+    if (!open) return;
+    if (!review.issues.length) return toast('No uncertain table pages were detected.');
+    state.reviewIndex=review.issues.findIndex(item=>!review.choices[String(item.page)]);
+    if (state.reviewIndex<0) state.reviewIndex=0;
+    $('reviewModal').classList.remove('hidden'); await loadReviewPage();
+  } catch(error) { toast(error.message,true); $('documentState').textContent=state.attachment?.name || 'No document attached yet.'; }
+}
+async function loadReviewPage() {
+  const issue=state.review.issues[state.reviewIndex]; if (!issue) return;
+  try {
+    const data=await api(`/api/pdf/review/${state.attachment.id}/${issue.page}`);
+    state.reviewPage=data; $('reviewImage').src=`data:image/png;base64,${data.image}`;
+    $('reviewReason').textContent=data.reason;
+    $('reviewProgress').textContent=`PDF page ${issue.page} · ${state.reviewIndex+1} of ${state.review.issues.length} flagged · ${state.review.remaining} left to review`;
+    setReviewView(data.choice?.mode==='original'?'original':'proposed');
+  } catch(error) { toast(error.message,true); }
+}
+function setReviewView(view) {
+  state.reviewView=view;
+  $('showOriginal').classList.toggle('active',view==='original');
+  $('showProposed').classList.toggle('active',view==='proposed');
+  $('reviewText').readOnly=view==='original';
+  $('reviewText').value=view==='original' ? state.reviewPage.raw : (state.reviewPage.choice?.text || state.reviewPage.proposed);
+}
+async function saveReview(mode) {
+  const issue=state.review?.issues[state.reviewIndex]; if (!issue) return;
+  let text='';
+  if (mode==='selected') {
+    if (state.reviewView==='original') mode='original';
+    else { text=$('reviewText').value.trim(); mode=text===state.reviewPage.proposed.trim()?'rows':'custom'; }
+  }
+  try {
+    const result=await jsonPost(`/api/pdf/review/${state.attachment.id}/${issue.page}`,{mode,text});
+    state.review.choices[String(issue.page)]={mode,text}; state.review.remaining=result.remaining;
+    $('documentState').textContent=`${state.attachment.name} · ${result.remaining} table pages to review`;
+    if (!result.remaining) { $('reviewModal').classList.add('hidden'); toast('PDF table review complete. Ready to read or export.'); return; }
+    for (let offset=1;offset<=state.review.issues.length;offset++) {
+      const index=(state.reviewIndex+offset)%state.review.issues.length;
+      if (!state.review.choices[String(state.review.issues[index].page)]) { state.reviewIndex=index; break; }
+    }
+    await loadReviewPage();
+  } catch(error) { toast(error.message,true); }
+}
+
+async function waitForJob(identifier, target) {
+  for (;;) {
+    const job=await api(`/api/jobs/${identifier}`);
+    if (job.state==='done') return job;
+    if (job.state==='error') throw new Error(job.error || 'Job failed');
+    $(target).textContent=job.kind==='mp3'?'Making your MP3 locally…':'Checking local models…';
+    await new Promise(resolve=>setTimeout(resolve,1200));
+  }
+}
+async function exportMp3() {
+  const text=$('prompt').value.trim() || state.lastReply;
+  if (!state.attachment && !text) return toast('Attach a file, type text, or wait for a reply first.',true);
+  $('exportButton').disabled=true;
+  try {
+    const result=await jsonPost('/api/mp3',{text,upload_id:state.attachment?.id,voice:$('voiceSelect').value,speed:Number($('speedSlider').value)});
+    const job=await waitForJob(result.job,'exportStatus');
+    $('exportStatus').innerHTML=`<a href="${job.download}" download="Gemma.mp3">Download your MP3 ↓</a>`;
+    toast('Your MP3 is ready.');
+  } catch(error) { $('exportStatus').textContent=error.message; toast(error.message,true); }
+  finally { $('exportButton').disabled=false; }
+}
+async function checkUpdates() {
+  $('updatesButton').disabled=true;
+  try {
+    const result=await jsonPost('/api/updates/check',{});
+    const job=await waitForJob(result.job,'updatesStatus');
+    const needed=job.result.filter(item=>item.needed);
+    if (!needed.length) $('updatesStatus').textContent='Local models are up to date.';
+    else {
+      const names=needed.map(item=>item.repo.split('/').pop().replace('-GGUF',''));
+      $('updatesStatus').textContent=`Updates available: ${names.join(', ')}. `;
+      const button=document.createElement('button'); button.textContent='Download updates';
+      button.addEventListener('click',downloadUpdates); $('updatesStatus').append(button);
+    }
+  } catch(error) { $('updatesStatus').textContent=error.message; toast(error.message,true); }
+  finally { $('updatesButton').disabled=false; }
+}
+async function downloadUpdates() {
+  try {
+    const result=await jsonPost('/api/updates/download',{});
+    await waitForJob(result.job,'updatesStatus');
+    $('updatesStatus').textContent='Model updates downloaded.';
+  } catch(error) { $('updatesStatus').textContent=error.message; toast(error.message,true); }
+}
+
+async function toggleRecording() {
+  if (state.recorder) { state.recorder.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('This browser cannot record audio.',true);
+  try {
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[], recorder=new MediaRecorder(stream);
+    state.recorder=recorder; $('micButton').classList.add('recording'); $('micButton').innerHTML='■ <span>Stop</span>';
+    recorder.ondataavailable=event=>{ if (event.data.size) chunks.push(event.data); };
+    recorder.onstop=async()=>{
+      state.recorder=null; $('micButton').classList.remove('recording'); $('micButton').innerHTML='◉ <span>Record</span>';
+      stream.getTracks().forEach(track=>track.stop());
+      if (!chunks.length) return;
+      const form=new FormData(); form.append('audio',new Blob(chunks,{type:recorder.mimeType}),`recording.${recorder.mimeType.includes('mp4')?'mp4':'webm'}`);
+      toast('Transcribing locally…');
+      try { const result=await api('/api/transcribe',{method:'POST',body:form}); $('prompt').value=result.text; $('prompt').focus(); toast('Transcription is ready to review.'); }
+      catch(error) { toast(error.message,true); }
+    };
+    recorder.start(); toast('Recording. Click Stop when you finish.');
+  } catch(error) { toast(error.message,true); }
+}
+function beginNewChat() {
+  state.history=[]; state.lastReply=''; localStorage.removeItem('gemma.history');
+  $('messages').replaceChildren(); $('welcome').classList.remove('hidden');
+  setAttachment(null); $('prompt').value=''; $('prompt').focus();
+}
+function restoreChat() {
+  if (!state.history.length) return;
+  for (const message of state.history) addMessage(message.role,message.content,'',message.sources || [],message.images || [],message.timestamp || new Date().toISOString());
+  state.lastReply=[...state.history].reverse().find(item=>item.role==='assistant')?.content || '';
+}
+function setTheme(theme) {
+  const dark=theme==='dark';
+  document.documentElement.dataset.theme=dark?'dark':'light';
+  $('themeButton').innerHTML=dark?'☀ <span>Light</span>':'☾ <span>Dark</span>';
+  $('themeButton').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  document.querySelector('meta[name="theme-color"]').content=dark?'#101322':'#15182d';
+  localStorage.setItem('gemma.theme',dark?'dark':'light');
+}
+function setPromptCommand(command) {
+  const value=$('prompt').value.trim().replace(/^\/(?:find|search-files|excel|draw|create-image|image)\s*/i,'');
+  $('prompt').value=`/${command} ${value}`;
+  $('prompt').focus();
+}
+function wireInterface() {
+  $('chatForm').addEventListener('submit',sendChat);
+  $('openTasks').addEventListener('click',openTasks);
+  $('closeTasks').addEventListener('click',closeTasks);
+  document.addEventListener('keydown',event=>{ if (event.key==='Escape' && !$('tasksModal').classList.contains('hidden')) closeTasks(); });
+  $('addTaskForm').addEventListener('submit',async event=>{
+    event.preventDefault(); const title=$('newTaskTitle').value.trim(); if (!title) return;
+    try { await jsonPost('/api/tasks',{title}); $('newTaskTitle').value=''; loadTasks(); }
+    catch(error) { toast(error.message,true); }
+  });
+  $('stopButton').addEventListener('click',stopChat);
+  $('steerButton').addEventListener('click',steerChat);
+  $('prompt').addEventListener('keydown',event=>{ if (event.key==='Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); sendChat(event); } });
+  $('attachButton').addEventListener('click',()=>$('fileInput').click());
+  $('openLibrary').addEventListener('click',openLibrary);
+  $('openFluxFiles').addEventListener('click',openFluxFiles);
+  $('openLibraryTool').addEventListener('click',openLibrary);
+  $('refreshLibrary').addEventListener('click',loadLibrary);
+  $('imageButton').addEventListener('click',()=>{ $('prompt').value='/image '; $('prompt').focus(); });
+  $('findButton').addEventListener('click',()=>setPromptCommand('find'));
+  $('excelButton').addEventListener('click',()=>setPromptCommand('excel'));
+  $('drawButton').addEventListener('click',()=>setPromptCommand('draw'));
+  $('suggestDocument').addEventListener('click',()=>$('fileInput').click());
+  $('fileInput').addEventListener('change',event=>{ uploadFile(event.target.files[0]); event.target.value=''; });
+  $('removeAttachment').addEventListener('click',()=>setAttachment(null));
+  $('micButton').addEventListener('click',toggleRecording);
+  $('newChat').addEventListener('click',beginNewChat);
+  $('exportButton').addEventListener('click',exportMp3);
+  $('updatesButton').addEventListener('click',checkUpdates);
+  $('reviewButton').addEventListener('click',()=>scanPdf(true));
+  $('closeReview').addEventListener('click',()=>$('reviewModal').classList.add('hidden'));
+  $('showOriginal').addEventListener('click',()=>setReviewView('original'));
+  $('showProposed').addEventListener('click',()=>setReviewView('proposed'));
+  $('saveReview').addEventListener('click',()=>saveReview('selected'));
+  $('keepOriginal').addEventListener('click',()=>saveReview('original'));
+  $('skipReview').addEventListener('click',()=>saveReview('skip'));
+  $('previousReview').addEventListener('click',()=>{ state.reviewIndex=(state.reviewIndex-1+state.review.issues.length)%state.review.issues.length; loadReviewPage(); });
+  $('nextReview').addEventListener('click',()=>{ state.reviewIndex=(state.reviewIndex+1)%state.review.issues.length; loadReviewPage(); });
+  document.querySelectorAll('[data-prompt]').forEach(button=>button.addEventListener('click',()=>{ $('prompt').value=button.dataset.prompt; $('prompt').focus(); }));
+  document.querySelectorAll('[data-target]').forEach(button=>button.addEventListener('click',()=>{
+    document.querySelectorAll('.nav-item').forEach(item=>item.classList.toggle('active',item===button));
+    if (button.dataset.target==='document') $('documentCard').scrollIntoView({behavior:'smooth'});
+    else if (button.dataset.target==='audio') $('audioCard').scrollIntoView({behavior:'smooth'});
+    else $('chatScroll').scrollIntoView({behavior:'smooth'});
+    $('toolsPanel').classList.remove('open');
+  }));
+  $('mobileTools').addEventListener('click',()=>$('toolsPanel').classList.add('open'));
+  $('closeTools').addEventListener('click',()=>$('toolsPanel').classList.remove('open'));
+  $('themeButton').addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
+  $('openWebUI').addEventListener('click',async()=>{
+    try { const result=await jsonPost('/api/open-webui',{}); window.open(result.url,'_blank','noopener'); }
+    catch(error) { toast(error.message,true); }
+  });
+  $('voiceSelect').value=localStorage.getItem('gemma.voice') || 'bf_emma';
+  $('voiceSelect').addEventListener('change',()=>localStorage.setItem('gemma.voice',$('voiceSelect').value));
+  const savedSpeed=Number(localStorage.getItem('gemma.speed'));
+  $('speedSlider').value=Number.isFinite(savedSpeed) && savedSpeed>=0.8 && savedSpeed<=1.6 ? String(savedSpeed) : '1.2';
+  const updateSpeed=()=>{ $('speedValue').textContent=`${Number($('speedSlider').value).toFixed(2).replace(/0$/,'')}×`; localStorage.setItem('gemma.speed',$('speedSlider').value); };
+  $('speedSlider').addEventListener('input',updateSpeed); updateSpeed();
+  $('speakToggle').checked=localStorage.getItem('gemma.speak')==='true';
+  $('speakToggle').addEventListener('change',()=>localStorage.setItem('gemma.speak',String($('speakToggle').checked)));
+  $('internetToggle').checked=localStorage.getItem('gemma.internet')!=='false';
+  const updatePrivacy=()=>$('privacyLine').textContent=$('internetToggle').checked
+    ? 'Gemma runs locally. Web pages open in Chrome only when needed.'
+    : 'Local-only mode. Gemma will not open web pages.';
+  $('internetToggle').addEventListener('change',()=>{
+    localStorage.setItem('gemma.internet',String($('internetToggle').checked)); updatePrivacy();
+  });
+  updatePrivacy();
+}
+wireInterface(); restoreChat(); restoreAttachment(); loadLibrary();
+if (location.hash==='#tasks') openTasks();
+setTheme(localStorage.getItem('gemma.theme') || (matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));

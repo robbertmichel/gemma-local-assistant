@@ -1,0 +1,36 @@
+{
+  "mtp": [
+    {
+      "wall": 7.989,
+      "chars": 341
+    },
+    {
+      "wall": 1.838,
+      "chars": 341
+    },
+    {
+      "wall": 1.925,
+      "chars": 341
+    }
+  ],
+  "ollama": [
+    {
+      "wall": 18.574,
+      "tokens": 63,
+      "decode_seconds": 1.53,
+      "chars": 324
+    },
+    {
+      "wall": 1.566,
+      "tokens": 73,
+      "decode_seconds": 1.561,
+      "chars": 355
+    },
+    {
+      "wall": 1.677,
+      "tokens": 73,
+      "decode_seconds": 1.664,
+      "chars": 355
+    }
+  ]
+}

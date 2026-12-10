@@ -1,0 +1,7 @@
+mlx-audio[tts]==0.6.9
+misaki==0.9.4
+spacy==3.8.18
+num2words==0.5.14
+espeakng-loader==0.2.4
+phonemizer-fork==3.3.2
+sounddevice==0.5.6

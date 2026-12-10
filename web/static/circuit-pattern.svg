@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="420" viewBox="0 0 520 420" fill="none">
+  <g stroke="#000" stroke-width="1" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Parallel signal buses and right-angle branches, after the Apple II sheets. -->
+    <path d="M0 38H156V126H183 M0 46H149V140H183 M0 54H142V154H183 M0 62H135V168H183 M0 70H128V182H183 M0 78H121V196H183"/>
+    <path d="M0 318H133V294H237 M0 326H143V302H244 M0 334H153V310H251 M0 342H163V318H258 M0 350H173V326H265 M0 358H183V334H272"/>
+    <path d="M283 126H349V45H520 M283 140H357V53H520 M283 154H365V61H520 M283 168H373V69H520 M283 182H381V77H520 M283 196H389V85H520"/>
+    <path d="M520 318H439V274H414 M520 326H447V282H414 M520 334H455V290H414 M520 342H463V298H414 M520 350H471V306H414 M520 358H479V314H414"/>
+    <!-- Sixteen-pin TTL package and its pin stubs. -->
+    <rect x="183" y="114" width="100" height="94"/>
+    <path d="M183 126h-18m18 14h-18m18 14h-18m18 14h-18m18 14h-18m18 14h-18M283 126h18m-18 14h18m-18 14h18m-18 14h18m-18 14h18m-18 14h18"/>
+    <circle cx="156" cy="38" r="2" fill="#000"/><circle cx="143" cy="326" r="2" fill="#000"/>
+    <circle cx="357" cy="53" r="2" fill="#000"/><circle cx="455" cy="290" r="2" fill="#000"/>
+    <!-- A small gate, transistor, resistor and capacitor. -->
+    <path d="M359 236h21v-24c25 0 25 48 0 48v-24h-21m47 0h14"/>
+    <circle cx="422" cy="236" r="3"/>
+    <path d="M77 222h20l5-6 7 12 7-12 7 12 7-12 6 6h24M93 253h26m4-8v16m7-16v16m4-8h24"/>
+    <path d="M350 115v22h-14l-8 12 16 11-16 11 16 11-8 12h14v22m-14-79h28m-28 57h28"/>
+    <circle cx="350" cy="137" r="2" fill="#000"/><circle cx="350" cy="194" r="2" fill="#000"/>
+    <!-- Break marks and connector endpoints. -->
+    <path d="M18 219v-8m-4 4h8m486-9v-8m-4 4h8M18 386h25m-3-4 4 4-4 4M477 386h25m-3-4 4 4-4 4"/>
+  </g>
+  <g fill="#000" font-family="monospace" font-size="7" letter-spacing=".45">
+    <text x="198" y="135">U3  74LS157</text><text x="198" y="153">DATA SELECT</text>
+    <text x="168" y="123">A0</text><text x="168" y="151">A1</text><text x="168" y="179">A2</text>
+    <text x="288" y="123">D0</text><text x="288" y="151">D1</text><text x="288" y="179">D2</text>
+    <text x="67" y="208">R/W</text><text x="356" y="108">R1</text><text x="422" y="226">CLK</text>
+    <text x="27" y="374">ADDRESS BUS</text><text x="425" y="374">DATA BUS</text>
+  </g>
+</svg>
