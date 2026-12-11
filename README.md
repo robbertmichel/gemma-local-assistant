@@ -165,7 +165,7 @@ Image attachments load the selected profile’s vision projector on demand. The 
 
 MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
 
-For web browsing, install the separate Stagehand environment and follow the [browser agent guide](browser_agent/README.md). Gemma uses local Chrome for browsing. **Browse when needed** is on by default. Turn it off to disable web search, page browsing, and online image search in chat. Gemma remembers that setting in the app window. The guide also covers the optional monthly LaunchAgent that refreshes the browser's hosts list.
+For web browsing, install the separate Stagehand environment and follow the [browser agent guide](browser_agent/README.md). General searches try DuckDuckGo first, then Google and Bing; Gemma uses local Chrome to read source pages. **Browse when needed** is on by default. Turn it off to disable web search, page browsing, and online image search in chat. Gemma remembers that setting in the app window. The guide also covers the optional monthly LaunchAgent that refreshes the browser's hosts list.
 
 ### Optional macOS launcher
 

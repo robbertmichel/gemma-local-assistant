@@ -4,7 +4,7 @@ Architecture: the app's Gemma 4 llama.cpp server → small decision loop → Sta
 
 Stagehand runs in the separate Python 3.15.2 environment `.venv-stagehand315`.
 
-In Gemma's web chat, enable **Internet access** to let her choose when a question needs current information. Release questions can use GitHub's repository index. General web and news queries try Google in a separate Chrome session, with Bing's feed as a fallback when Google supplies no relevant links. Gemma shows the page link under her answer. The switch also controls explicit `/browse https://example.com What does this page say?` commands. The assistant starts the local llama.cpp server when needed.
+In Gemma's web chat, enable **Internet access** to let her choose when a question needs current information. Release questions can use GitHub's repository index. General web searches try DuckDuckGo Lite first, then Google in a separate Chrome session, then Bing's feed. Factual questions can fall back to Wikipedia's search API when those results are irrelevant. News searches continue through Google and Bing. Gemma shows the page link under her answer. The switch also controls explicit `/browse https://example.com What does this page say?` commands. The assistant starts the local llama.cpp server when needed.
 
 Before Stagehand reads a page, the browser removes ad and tracker elements using [Pi-hole's default StevenBlack hosts-list source](https://github.com/pi-hole/docker-pi-hole/blob/master/src/bash_functions.sh), plus marked sponsored blocks. Oversized pages are reduced to their main text and useful links so they fit the local model. The cached list is `browser_agent/data/pihole-default-hosts.txt`. A macOS LaunchAgent checks for a fresh copy on the first of each month at 09:00; `.venv-stagehand315/bin/python -m browser_agent.pihole_filter` runs the refresh manually. This filtering affects Gemma's browser view, not system DNS.
 
@@ -39,4 +39,4 @@ Then run a browser task in another terminal:
   http://localhost:3000/api/version "What Open WebUI version is shown?"
 ```
 
-The agent prints a JSON object with `url`, `answer`, `evidence`, and `steps`. The model server binds only to localhost. Stagehand's model callback and the decision loop both use Gemma's schema constrained chat endpoint.
+The agent prints a JSON object with `url`, `answer`, `evidence`, `source_date`, `uncertainty`, and `steps`. Dates are included only when visible on the opened page; otherwise `source_date` is null. The model server binds only to localhost. Stagehand's model callback and the decision loop both use Gemma's schema constrained chat endpoint.

@@ -1,14 +1,37 @@
 """Checks for Gemma's optional web access and ad filtering."""
 
+from io import BytesIO
 import unittest
 from unittest.mock import patch
 
 from browser_agent.pihole_filter import is_blocked, load_domains
 from web.chat import run_chat
-from web.internet import browse_decision, pick_source, rank_sources, search_pages
+from web.internet import _search_duckduckgo, browse_decision, pick_source, rank_sources, search_pages
 
 
 class InternetTests(unittest.TestCase):
+    def setUp(self):
+        patcher = patch("web.internet._search_duckduckgo", return_value=[])
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def test_duckduckgo_precedes_google_when_relevant(self):
+        source = {"title": "Open WebUI", "url": "https://example.com/open-webui",
+                  "provider": "DuckDuckGo"}
+        with (patch("web.internet._search_duckduckgo", return_value=[source]) as duckduckgo,
+              patch("web.internet._search_google") as google):
+            self.assertEqual(search_pages("Open WebUI", "WEB"), [source])
+        duckduckgo.assert_called_once()
+        google.assert_not_called()
+
+    def test_duckduckgo_lite_unwraps_only_organic_https_links(self):
+        page = (b'<a class="result-link" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.com%2Fanswer">'
+                b'Genghis Khan answer</a><a href="https://example.com/ad">Sponsored result</a>')
+        with patch("web.internet.urlopen", return_value=BytesIO(page)):
+            found = _search_duckduckgo("Genghis Khan", set())
+        self.assertEqual(found, [{"title": "Genghis Khan answer",
+                                  "url": "https://example.com/answer", "provider": "DuckDuckGo"}])
+
     def test_current_pope_lookup_uses_vatican(self):
         question = "who is the current pope?"
         with patch("web.internet.ollama.chat") as classify:
@@ -17,6 +40,38 @@ class InternetTests(unittest.TestCase):
         sources = rank_sources(search_pages(query, kind, question), question, query)
         self.assertEqual(kind, "WEB")
         self.assertEqual(sources[0]["url"], "https://www.vatican.va/content/vatican/en.html")
+
+    def test_pope_runner_up_question_ignores_film_context(self):
+        history = [{"role": "assistant", "content": "In the film Conclave, Benítez becomes Innocent XIV."}]
+        with patch("web.internet.ollama.chat") as classify:
+            for question in ("who was the runner up for pope?",
+                             "who was the runner up for pope? the most recent one",
+                             "In the real 2025 papal conclave, was there an officially confirmed runner-up? "
+                             "If not, who was reported as a leading contender? Please check sources and "
+                             "ignore the film Conclave."):
+                self.assertEqual(
+                    browse_decision(question, history),
+                    ("WEB", "2025 papal conclave runner up cardinal votes"),
+                )
+        classify.assert_not_called()
+        results = [
+            {"title": "Conclave movie: Innocent XIV", "url": "https://example.com/conclave-movie-2025"},
+            {"title": "2025 papal conclave: Parolin vote reports",
+             "url": "https://example.com/2025-conclave-parolin"},
+        ]
+        self.assertEqual(rank_sources(results, question, "2025 papal conclave runner up cardinal votes"),
+                         [results[1]])
+
+    def test_conclave_search_adds_reported_contender_results(self):
+        question = "In the real 2025 papal conclave, who was the runner-up?"
+        source = {"title": "2025 conclave: Parolin a leading contender",
+                  "url": "https://example.com/2025-conclave-parolin", "provider": "DuckDuckGo"}
+        with (patch("web.internet._search_duckduckgo", return_value=[source]) as search,
+              patch("web.internet._search_google") as google):
+            self.assertEqual(search_pages("2025 papal conclave runner up cardinal votes",
+                                          "WEB", question), [source])
+        self.assertIn("Parolin leading contender", search.call_args.args[0])
+        google.assert_not_called()
 
     def test_empty_news_feed_retries_web(self):
         source = {"title": "Public announcement", "url": "https://example.com/announcement"}
@@ -27,16 +82,15 @@ class InternetTests(unittest.TestCase):
 
     def test_repository_model_question_reads_readme_without_search(self):
         question = "Hi gemma, what models are used in https://github.com/example/project"
-        for prompt in (question, "/browse https://github.com/example/project What models does the README list?"):
-            events = []
-            with (patch("web.internet.read_github_readme", return_value="Gemma handles chat.") as read,
-                  patch("web.internet.search_pages") as search,
-                  patch("web.chat._reply", return_value="Gemma handles chat.") as reply):
-                run_chat(prompt, [], None, "bf_emma", False, events.append, allow_web=True)
-            read.assert_called_once_with("example", "project")
-            search.assert_not_called()
-            self.assertIn("Gemma handles chat.", reply.call_args.args[0][-1]["content"])
-            self.assertEqual(events[1]["url"], "https://github.com/example/project#readme")
+        events = []
+        with (patch("web.internet.read_github_readme", return_value="Gemma handles chat.") as read,
+              patch("web.internet.search_pages") as search,
+              patch("web.chat._reply", return_value="Gemma handles chat.") as reply):
+            run_chat(question, [], None, "bf_emma", False, events.append, allow_web=True)
+        read.assert_called_once_with("example", "project")
+        search.assert_not_called()
+        self.assertIn("Gemma handles chat.", reply.call_args.args[0][-1]["content"])
+        self.assertEqual(events[1]["url"], "https://github.com/example/project#readme")
 
     def test_slovak_word_lookup_uses_dictionary(self):
         question = "look up the Slovak🇸🇰  word for pasta"
@@ -126,9 +180,42 @@ class InternetTests(unittest.TestCase):
     def test_irrelevant_google_results_fall_back_to_bing(self):
         source = {"title": "Other project", "url": "https://example.com/other", "provider": "Google"}
         with (patch("web.internet._search_google", return_value=[source]),
-              patch("web.internet._search_bing", return_value=[{"provider": "Bing fallback"}]) as search):
+              patch("web.internet._search_bing", return_value=[{
+                  "title": "Open WebUI", "url": "https://example.com/open-webui", "provider": "Bing fallback"}]) as search):
             self.assertEqual(search_pages("Open WebUI", "WEB")[0]["provider"], "Bing fallback")
         self.assertEqual(search.call_args.args[:2], ("Open WebUI", "WEB"))
+
+    def test_irrelevant_search_feeds_fall_back_to_wikipedia_for_factual_question(self):
+        article = {"title": "Wives of Genghis Khan",
+                   "url": "https://en.wikipedia.org/wiki/Wives_of_Genghis_Khan",
+                   "provider": "Wikipedia fallback"}
+        query = "who was Genghis Khan's second wife"
+        with (patch("web.internet._search_google", return_value=[]),
+              patch("web.internet._search_bing", return_value=[{
+                  "title": "Outlook help", "url": "https://example.com/outlook",
+                  "provider": "Bing fallback"}]),
+              patch("web.internet._search_wikipedia", return_value=[article]) as wikipedia):
+            found = search_pages(query, "WEB", "who was genghis khan 2nd wife")
+            self.assertEqual(rank_sources(found, "who was genghis khan 2nd wife",
+                                          query), [article])
+        wikipedia.assert_called_once_with(query)
+
+    def test_wikipedia_fallback_stops_after_verified_source(self):
+        sources = [
+            {"title": "Wives of Genghis Khan", "url": "https://en.wikipedia.org/wiki/Wives_of_Genghis_Khan",
+             "provider": "Wikipedia fallback"},
+            {"title": "Kublai Khan", "url": "https://en.wikipedia.org/wiki/Kublai_Khan",
+             "provider": "Wikipedia fallback", "snippet": "Kublai was a grandson of Genghis Khan; his mother was a wife of Tolui, and he was a second son."},
+        ]
+        with (patch("web.internet.browse_decision", return_value=("WEB", "Genghis Khan second wife")),
+              patch("web.internet.search_pages", return_value=sources),
+              patch("browser_agent.bridge.browse", return_value={
+                  "url": sources[0]["url"], "answer": "Yesugen was second-ranking khatun.",
+                  "evidence": ["second-ranking khatun"]}) as browse,
+              patch("web.chat._reply", return_value="Yesugen was second-ranking khatun.")):
+            run_chat("Who was Genghis Khan's second wife?", [], None, "bf_emma", False,
+                     lambda _event: None, allow_web=True)
+        browse.assert_called_once()
 
     def test_release_question_uses_github(self):
         with (patch("web.internet._search_github_releases", return_value=[
@@ -211,7 +298,7 @@ class InternetTests(unittest.TestCase):
         self.assertEqual(events[2]["url"],
                          "https://github.com/open-webui/open-webui/releases")
 
-    def test_auto_browse_links_top_three_without_feeding_links_to_reply(self):
+    def test_auto_browse_keeps_source_links_with_findings(self):
         results = [{"title": f"Vane source {i}", "url": f"https://example.com/vane/{i}"}
                    for i in range(4)]
         events = []
@@ -224,7 +311,20 @@ class InternetTests(unittest.TestCase):
             run_chat("What is Vane?", [], None, "bf_emma", False, events.append, allow_web=True)
         self.assertEqual([event["url"] for event in events if event["type"] == "source"],
                          [source["url"] for source in results[:3]])
-        self.assertNotIn("https://example.com", reply.call_args.args[0][-1]["content"])
+        self.assertIn("https://example.com/vane/0", reply.call_args.args[0][-1]["content"])
+        self.assertIn("Publication date: not verified", reply.call_args.args[0][-1]["content"])
+
+    def test_browser_finding_preserves_date_and_uncertainty(self):
+        from web.chat import _source_finding
+
+        finding = _source_finding({
+            "url": "https://example.com/report", "title": "Conclave report",
+            "source_date": "2025-05-09", "answer": "Parolin was a contender.",
+            "evidence": ["Parolin entered as a favourite"],
+            "uncertainty": "Ballot totals were not published.",
+        }, 1)
+        self.assertIn("Publication date: 2025-05-09", finding)
+        self.assertIn("Uncertainty: Ballot totals were not published.", finding)
 
     def test_auto_browse_tries_second_source_after_failure(self):
         events = []
@@ -240,8 +340,55 @@ class InternetTests(unittest.TestCase):
               patch("web.chat._reply", return_value="Verified fact") as reply):
             run_chat("What is Vane?", [], None, "bf_emma", False,
                      events.append, allow_web=True)
-        self.assertIn("[1] Answer: Verified fact", reply.call_args.args[0][-1]["content"])
+        self.assertIn("[1] Opened source: https://github.com/ItzCrazyKns/Vane",
+                      reply.call_args.args[0][-1]["content"])
+        self.assertIn("Reported finding: Verified fact", reply.call_args.args[0][-1]["content"])
         self.assertEqual(len([event for event in events if event["type"] == "source"]), 1)
+        self.assertTrue(any("Could not read example.com" in event.get("text", "")
+                            for event in events))
+
+    def test_auto_browse_rejects_page_without_answer(self):
+        results = [
+            {"title": "Conclave blocked article", "url": "https://example.com/blocked"},
+            {"title": "Conclave readable article", "url": "https://example.org/report"},
+        ]
+        events = []
+        with (patch("web.internet.browse_decision", return_value=("WEB", "conclave")),
+              patch("web.internet.search_pages", return_value=results),
+              patch("browser_agent.bridge.browse", side_effect=[
+                  {"url": results[0]["url"], "answer": "The provided text does not contain information regarding contenders.", "evidence": []},
+                  {"url": results[1]["url"], "answer": "Parolin was a contender.", "evidence": ["Parolin"]},
+              ]), patch("web.chat._reply", return_value="Parolin was a contender.") as reply):
+            run_chat("Find conclave contenders", [], None, "bf_emma", False,
+                     events.append, allow_web=True)
+        self.assertEqual([event["url"] for event in events if event["type"] == "source"],
+                         [results[1]["url"]])
+        self.assertNotIn(results[0]["url"], reply.call_args.args[0][-1]["content"])
+
+    def test_auto_browse_reports_failed_pages_without_exposing_raw_error(self):
+        events = []
+        with (patch("web.internet.browse_decision", return_value=("WEB", "Vane")),
+              patch("web.internet.search_pages", return_value=[
+                  {"title": "Vane", "url": "https://example.com/vane"}]),
+              patch("browser_agent.bridge.browse", side_effect=RuntimeError(
+                  "Unterminated string containing private page text"))):
+            with self.assertRaisesRegex(RuntimeError, "Web lookup failed while reading pages: example.com: the browser model returned an invalid response"):
+                run_chat("Find Vane online", [], None, "bf_emma", False,
+                         events.append, allow_web=True)
+        self.assertNotIn("private page text", str(events))
+
+    def test_auto_browse_reports_search_stage_failure(self):
+        with (patch("web.internet.browse_decision", return_value=("WEB", "Vane")),
+              patch("web.internet.search_pages", side_effect=RuntimeError("search service failed"))):
+            with self.assertRaisesRegex(RuntimeError, "Web search failed before pages could be opened"):
+                run_chat("Find Vane online", [], None, "bf_emma", False,
+                         lambda _event: None, allow_web=True)
+
+    def test_explicit_browse_reports_page_stage_failure(self):
+        with patch("browser_agent.bridge.browse", side_effect=RuntimeError("RPC client is closed")):
+            with self.assertRaisesRegex(RuntimeError, "Web lookup failed while reading example.com: the browser session closed"):
+                run_chat("/browse https://example.com What does it say?", [], None,
+                         "bf_emma", False, lambda _event: None, allow_web=True)
 
 
 if __name__ == "__main__":

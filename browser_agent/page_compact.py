@@ -15,7 +15,7 @@ async def compact_page(page) -> bool:
         href: a.href
       })).filter(x => x.text && /^https?:/.test(x.href)).slice(0,8);
       const heading = document.createElement('h1'); heading.textContent = document.title;
-      const content = document.createElement('pre'); content.textContent = text.slice(0,2800);
+      const content = document.createElement('pre'); content.textContent = text.slice(0,6000);
       content.style.whiteSpace = 'pre-wrap';
       const list = document.createElement('section');
       const label = document.createElement('h2'); label.textContent = 'Useful page links';

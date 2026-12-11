@@ -192,3 +192,21 @@
 - The new WebKit window has fresh local storage; the voice switch previously initialized off when no setting was saved. `web/static/app.js` now enables spoken replies by default unless the user has explicitly saved off. Updated the visible label, asset version, and README.
 - `install.sh` now defaults to medium and documents small/medium/full requirements; README matches. The installer completed successfully on rerun after an in-flight script edit disrupted the first run. `bash -n`, JavaScript syntax, `git diff --check`, and 22 focused tests passed.
 - The app is open on the medium profile. Actual speaker output cannot be heard by this agent; user should confirm audibility in the window. The medium profile's memory use has not yet been benchmarked under extended conversation.
+
+# Browser lookup diagnostics (2026-12-11)
+
+- Scoped change: distinguish failed web search from failed page reading, report a short reason for each failed source in the chat status, and retain fallback to another source. Log each failed source's host, exception type, and reason locally without placing raw page content in the user-facing error.
+- Edited `web/chat.py`, `test_internet.py`, and this checkpoint. The explicit `/browse` route now reports page-reading failures with the same safe reason. Corrected an existing test that expected `/browse` to take the GitHub README shortcut.
+- Checks: 28 focused internet and browser bridge tests passed. No live external site was used for this diagnostic change; the tests cover failed search, failed page, explicit browse failure, and successful second-source fallback.
+
+# Historical web lookup repair (2026-12-11)
+
+- User supplied a screenshot of “who was genghis khan 2nd wife” failing before pages opened. Logs identified `rank_sources`: Google redirected the headless helper to its unusual-traffic page, and Bing RSS returned unrelated Outlook/phone results. Stagehand action formatting was not involved.
+- Added Wikipedia API fallback for noncurrent factual questions when search feeds lack relevant sources, with ordinal and question-word normalization, result snippets for ranking, and a title relevance boost. Kept current information questions on the existing search path. Increased compacted page text to 6,000 characters and the answer excerpt to 7,000 so the relevant spouses section is visible. Stop after the first verified Wikipedia finding and reject “page does not state” as an answer.
+- Live search ranked `Wives of Genghis Khan` first for the model's actual query. Live Stagehand read the section identifying Yesugen Khatun as a second-ranking khatun; full `run_chat` returned a sourced answer. 30 focused internet/browser tests passed and `git diff --check` passed. The running web server still needs restart to load this repair.
+
+# DuckDuckGo-first web discovery (2026-12-11)
+
+- General WEB searches now try DuckDuckGo Lite's organic links before Google Chrome search, Bing RSS, and the existing Wikipedia fallback. News and explicit GitHub release lookups retain their existing paths. Source URLs are unwrapped and checked for HTTPS, blocked hosts, and ad titles before the relevance filter.
+- Tested the `ddgs` package's DuckDuckGo backend; it returned no results locally. DuckDuckGo Lite returned direct links, so the app uses a small standard-library HTML parser and has no new install dependency. The temporary `ddgs`, `primp`, and `lxml` packages were removed after the comparison.
+- Live search found relevant links for the Genghis Khan question and for Hilversum weather. A complete chat lookup used DuckDuckGo, read the Wikipedia spouses page through Stagehand, emitted its source link, and answered with Yesugen Khatun as second-ranking wife. Updated README and browser guide; 32 focused internet/browser tests passed and `git diff --check` passed. Relaunched the dist app; its server health endpoint returned HTTP 200 with the new search order loaded.
