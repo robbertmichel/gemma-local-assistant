@@ -37,8 +37,6 @@ bash install.sh --profile small
 
 The installer verifies the pinned E2B weights and vision projector, about 4.1 GB total. Rerun the same command to resume an interrupted download.
 
-If you’re upgrading from E4B, stop the running web server before running the installer. Once E2B is working, you can remove the old E4B weights and their projector from `models/small/` to reclaim disk space.
-
 ### Full profile
 
 ```bash
@@ -114,6 +112,8 @@ python3.15 -m venv .venv-mlx315
 ```
 
 The `--ignore-requires-python` flag is needed because Misaki 0.9.4 declares an older Python range; this combination has been tested here on Python 3.15. Whisper transcription is installed with the main environment and downloads its model on first use. macOS will ask for microphone permission when you record.
+
+For both model profiles, Kokoro plays spoken replies through the Mac running the app and clears its MLX cache to limit memory use.
 
 For locally generated pictures:
 

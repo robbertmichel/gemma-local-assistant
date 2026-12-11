@@ -17,7 +17,6 @@ class ModelProfile:
     projector: str | None = None
     checksums: tuple[str, ...] = ()
     revision: str = "main"
-    native_speech: bool = False
 
     @property
     def target(self) -> Path:
@@ -32,7 +31,7 @@ FULL = ModelProfile(
 SMALL = ModelProfile(
     "unsloth/gemma-4-E2B-it-GGUF", ROOT / "models/e2b",
     ("gemma-4-E2B-it-Q4_K_M.gguf", "mmproj-BF16.gguf"),
-    8_192, projector="mmproj-BF16.gguf", native_speech=True,
+    8_192, projector="mmproj-BF16.gguf",
     revision="e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a",
     checksums=(
         "f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3",

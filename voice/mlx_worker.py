@@ -16,7 +16,6 @@ import mlx.core as mx
 import numpy as np
 from mlx_audio.tts.utils import load_model
 
-from model_profiles import active_profile
 from voice import DEFAULT_VOICE
 from voice.speed import DEFAULT_SPEED, speech_speed
 
@@ -67,9 +66,7 @@ def play_audio(wav: bytes, *, direct: bool = False) -> None:
 
 
 def main() -> None:
-    small = active_profile().native_speech
-    if small:
-        mx.set_cache_limit(0)
+    mx.set_cache_limit(0)
     with contextlib.redirect_stdout(sys.stderr):
         model = load_model(str(MODEL_PATH))
     if mx.default_device() != mx.gpu:
@@ -93,7 +90,7 @@ def main() -> None:
                     if request.get("return_audio"):
                         response = {"ok": True, "audio": base64.b64encode(wav).decode("ascii")}
                     else:
-                        play_audio(wav, direct=small)
+                        play_audio(wav, direct=True)
                         response = {"ok": True}
                 else:
                     response = {"ok": True, "audio": ""}

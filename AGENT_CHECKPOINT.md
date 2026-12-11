@@ -103,3 +103,10 @@
 - Checks: `.venv-app/bin/python setup_local.py` built and signed `dist/Voice Assistant.app`; its Info.plist reports `com.gemma.voiceassistant` and the Gemma icon resolves; Flask served the web avatar as a 200 PNG; `zsh -n` passed for the launcher; 12 focused tests passed; `git diff --check` passed.
 - Limit: alias-mode bundles refer back to this checkout. The `--install-launch-agent` option writes the user plist only when invoked and does not activate it; the previously installed legacy job was not changed.
 
+# Profile-independent Kokoro playback (2026-12-11)
+
+- Scope: use the small profile's Kokoro cache and direct Mac playback settings for both model sizes. Gemma model selection and context settings are unchanged.
+- Edited: `model_profiles.py`, `voice/mlx_worker.py`, `web/app.py`, `web/chat.py`, `web/static/index.html`, `test_chat_reliability.py`, `README.md`, and this checkpoint. The prior README E4B removal remains in the working tree.
+- Checks: 128 unit tests passed (one skipped), MCP tool schemas passed, the web page rendered with native speech, and a live full-profile Kokoro direct playback completed. `git diff --check` passed.
+- Limit: playback now comes from the Mac running the app for both profiles; a remote browser does not receive speech audio events.
+

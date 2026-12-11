@@ -23,8 +23,7 @@ def same_origin() -> None:
 @app.get("/")
 def index():
     return render_template("index.html", model_name=PROFILE.target.stem,
-                           model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
-                           native_speech=PROFILE.native_speech)
+                           model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE)
 
 
 @app.get("/api/health")
