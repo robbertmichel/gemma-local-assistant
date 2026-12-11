@@ -31,6 +31,7 @@ DECISION_PROMPT = (
     "An acknowledgment alone is LOCAL unless the previous message proposed a web lookup."
 )
 AD_MARKERS = ("sponsored", "advertisement", "advertorial", "paid promotion")
+PREFERRED_NEWS_DOMAINS = ("ground.news", "reuters.com")
 SEARCH_WORDS = {"github", "release", "releases", "version", "versions", "latest",
                 "current", "today", "date", "when", "what", "who", "was", "were",
                 "is", "are", "the", "of", "on"}
@@ -176,6 +177,21 @@ def _direct_link(link: str) -> str:
 
 
 def search_pages(query: str, kind: str, question: str = "") -> list[dict[str, str]]:
+    """Discover sources for both search modes when looking up news."""
+    if kind != "NEWS":
+        return _search_pages(query, kind, question)
+
+    results = []
+    for mode in ("NEWS", "WEB"):
+        try:
+            results.extend({**source, "news_search_mode": mode}
+                           for source in _search_pages(query, mode, question))
+        except (OSError, ValueError, ET.ParseError):
+            continue
+    return results
+
+
+def _search_pages(query: str, kind: str, question: str) -> list[dict[str, str]]:
     """Discover public sources, preferring Google for general web and news searches."""
     if CURRENT_POPE.fullmatch(question.strip()):
         return [{"title": "Current pope | Vatican",
@@ -222,8 +238,6 @@ def search_pages(query: str, kind: str, question: str = "") -> list[dict[str, st
         except RuntimeError:
             pass
     bing = _search_bing(query, kind, blocked_domains)
-    if kind == "NEWS" and not bing:
-        return _search_bing(query, "WEB", blocked_domains)
     if kind == "WEB" and not re.search(
             r"\b(?:current|latest|today|news|weather|forecast|price|stock|release|version|schedule)\b",
             question, re.I):
@@ -437,8 +451,17 @@ def rank_sources(results: list[dict[str, str]], question: str,
             points -= 100
         return points
 
+    def priority(result: dict[str, str]) -> tuple[bool, bool, int]:
+        mode = result.get("news_search_mode")
+        host = urlparse(result["url"]).hostname or ""
+        preferred = mode is not None and any(
+            host == domain or host.endswith("." + domain)
+            for domain in PREFERRED_NEWS_DOMAINS
+        )
+        return mode == "NEWS", preferred, score(result)
+
     ranked = sorted((item for item in results if score(item) >= 0),
-                    key=score, reverse=True)
+                    key=priority, reverse=True)
     if not ranked:
         raise RuntimeError("Search did not return a relevant source page")
     selected = []

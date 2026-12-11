@@ -74,12 +74,36 @@ class InternetTests(unittest.TestCase):
         self.assertIn("Parolin leading contender", search.call_args.args[0])
         google.assert_not_called()
 
-    def test_empty_news_feed_retries_web(self):
-        source = {"title": "Public announcement", "url": "https://example.com/announcement"}
-        with (patch("web.internet._search_google", return_value=[]),
-              patch("web.internet._search_bing", side_effect=[[], [source]]) as bing):
-            self.assertEqual(search_pages("announcement", "NEWS"), [source])
-        self.assertEqual([call.args[1] for call in bing.call_args_list], ["NEWS", "WEB"])
+    def test_news_always_combines_news_and_web_sources(self):
+        news = {"title": "Public announcement", "url": "https://example.com/news"}
+        web = {"title": "Official announcement", "url": "https://example.com/announcement"}
+        for news_results, expected in (([news], [news, web]), ([], [web]),
+                                       (OSError("News unavailable"), [web])):
+            with (self.subTest(news_results=news_results),
+                  patch("web.internet._search_duckduckgo", return_value=[web]) as duckduckgo,
+                  patch("web.internet._search_google", return_value=[]) as google,
+                  patch("web.internet._search_bing", side_effect=[news_results])):
+                results = search_pages("announcement", "NEWS")
+                self.assertEqual([source["url"] for source in results],
+                                 [source["url"] for source in expected])
+                self.assertEqual([source["news_search_mode"] for source in results],
+                                 ["NEWS", "WEB"] if news_results == [news] else ["WEB"])
+                self.assertEqual(google.call_args.args[1], "NEWS")
+                duckduckgo.assert_called_once()
+
+    def test_news_sources_rank_before_web_and_prefer_reuters_and_ground_news(self):
+        results = [
+            {"title": "Announcement", "url": "https://www.reuters.com/web",
+             "news_search_mode": "WEB"},
+            {"title": "Announcement", "url": "https://example.com/news",
+             "news_search_mode": "NEWS"},
+            {"title": "Announcement", "url": "https://ground.news/news",
+             "news_search_mode": "NEWS"},
+            {"title": "Announcement", "url": "https://www.reuters.com/news",
+             "news_search_mode": "NEWS"},
+        ]
+        ranked = rank_sources(results, "Find the announcement", "announcement")
+        self.assertEqual(ranked, [results[2], results[3], results[1], results[0]])
 
     def test_repository_model_question_reads_readme_without_search(self):
         question = "Hi gemma, what models are used in https://github.com/example/project"
