@@ -59,8 +59,8 @@ def _recent_conclave_runner_up(question: str) -> bool:
     return bool(
         (RECENT_CONCLAVE_RUNNER_UP.fullmatch(question.strip())
          or (re.search(r"runner[ -]?up", text)
-             and re.search(r"\b(?:pope|papal conclave)\b", text)
-             and re.search(r"\b(?:2025|most recent|latest|real)\b", text)))
+             and re.search(r"\b(?:pope|papal conclave|last conclave)\b", text)
+             and re.search(r"\b(?:2025|most recent|latest|real|last conclave)\b", text)))
         and not (re.search(r"\b(?:film|movie)\b", text)
                  and not re.search(r"\b(?:ignore|not|real)\b", text))
     )

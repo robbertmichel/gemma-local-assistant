@@ -45,6 +45,7 @@ class InternetTests(unittest.TestCase):
         history = [{"role": "assistant", "content": "In the film Conclave, Benítez becomes Innocent XIV."}]
         with patch("web.internet.ollama.chat") as classify:
             for question in ("who was the runner up for pope?",
+                             "at the last conclave, who was the runner up for pope",
                              "who was the runner up for pope? the most recent one",
                              "In the real 2025 papal conclave, was there an officially confirmed runner-up? "
                              "If not, who was reported as a leading contender? Please check sources and "
