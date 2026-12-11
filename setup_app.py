@@ -13,8 +13,8 @@ setup(
         "plist": {
             "CFBundleIdentifier": "com.gemma.voiceassistant",
             "CFBundleDisplayName": "Voice Assistant",
-            "NSMicrophoneUsageDescription": (
-                "Voice Assistant uses the microphone only when voice mode is started."
+            "NSAppleEventsUsageDescription": (
+                "Voice Assistant checks Chrome for an existing Gemma tab so it can reuse it."
             ),
         },
     }},

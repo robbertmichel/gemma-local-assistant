@@ -6,13 +6,16 @@ async def compact_page(page) -> bool:
     return await page.evaluate("""(() => {
       const root = document.querySelector('main') || document.querySelector('article') || document.body;
       const text = root.innerText || '';
-      if (text.length < 6000) return false;
+      const bodyText = document.body.innerText || '';
+      if (bodyText.length <= 2800 && document.body.querySelectorAll('*').length <= 100) {
+        return false;
+      }
       const links = Array.from(root.querySelectorAll('a[href]')).map(a => ({
-        text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0,120),
+        text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0,80),
         href: a.href
-      })).filter(x => x.text && /^https?:/.test(x.href)).slice(0,12);
+      })).filter(x => x.text && /^https?:/.test(x.href)).slice(0,8);
       const heading = document.createElement('h1'); heading.textContent = document.title;
-      const content = document.createElement('pre'); content.textContent = text.slice(0,5000);
+      const content = document.createElement('pre'); content.textContent = text.slice(0,2800);
       content.style.whiteSpace = 'pre-wrap';
       const list = document.createElement('section');
       const label = document.createElement('h2'); label.textContent = 'Useful page links';

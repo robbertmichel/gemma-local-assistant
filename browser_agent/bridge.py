@@ -32,7 +32,7 @@ def browse(url: str, task: str) -> dict:
         raise RuntimeError("Stagehand environment is missing; see browser_agent/README.md")
     ensure_server()
     result = subprocess.run(
-        [str(STAGEHAND_PYTHON), "-m", "browser_agent.agent", url, task],
+        [str(STAGEHAND_PYTHON), "-m", "browser_agent.agent", "--headless", "--", url, task],
         cwd=ROOT, env=model_environment(), capture_output=True, text=True, timeout=300,
     )
     if result.returncode:

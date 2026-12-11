@@ -17,7 +17,7 @@ This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start 
 | Local search | Search text and PDFs in **Gemma Files** through a read-only MCP server, with file and page links beside the answer. |
 | Excel | Inspect, filter, and audit `.xlsx` workbooks through a local MCP server. Edits show a preview and save a new copy. |
 | Images | Make illustrations with FLUX.2 Klein, or show attributed Wikimedia Commons images when browsing is enabled. |
-| Web | Let Stagehand open pages in local Chrome when you enable **Browse when needed**. Gemma shows the page links it used. |
+| Web | Stagehand can open pages in local Chrome. **Browse when needed** is on by default. Gemma shows the page links it used. |
 | Tasks | Keep a local to-do list and see the status of longer jobs and installed schedules. |
 
 The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `llama-server` on `127.0.0.1:18082`. The Excel and document tools run as local stdio MCP servers. Browsing, model downloads, and optional Open WebUI use the network when you choose those features.
@@ -64,7 +64,7 @@ Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS a
 
 ### Start or switch profiles
 
-After installation, find **Voice Assistant.app** in this project's `dist` folder (`my_voice_project/dist/Voice Assistant.app`). Double-click it in Finder to start Gemma in its own window. Close the window or choose **Quit Voice Assistant** from the app menu or Dock to stop the app, web server, and local model or image workers it started.
+After installation, find **Voice Assistant.app** in this project's `dist` folder (`my_voice_project/dist/Voice Assistant.app`). Double-click it in Finder to open Gemma in your Mac’s default browser. When Chrome is the default, the launcher focuses an existing Gemma tab if it finds one. Choose **Quit Voice Assistant** from the Dock to stop the app and the server and workers it started.
 
 Alternatively, start the server yourself and open <http://127.0.0.1:8765>:
 
@@ -145,7 +145,7 @@ Image attachments load the selected profile’s vision projector on demand. The 
 
 MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
 
-For web browsing, install the separate Stagehand environment and follow the [browser agent guide](browser_agent/README.md). Browsing uses local Chrome and is enabled per chat with **Browse when needed**. The guide also covers the optional monthly LaunchAgent that refreshes the browser's hosts list.
+For web browsing, install the separate Stagehand environment and follow the [browser agent guide](browser_agent/README.md). Gemma uses local Chrome for browsing. **Browse when needed** is on by default. Turn it off to disable web search, page browsing, and online image search in chat. Gemma remembers that setting in the app window. The guide also covers the optional monthly LaunchAgent that refreshes the browser's hosts list.
 
 ### Optional macOS launcher
 
@@ -156,7 +156,7 @@ The repository does not include a built `.app`. Run the setup script to build th
 open "dist/Voice Assistant.app"
 ```
 
-The built app is at `my_voice_project/dist/Voice Assistant.app`. It starts the local web server, opens the chat in its own WebKit window, and stops the server and its workers when you close the window or quit the app. It leaves a server you started separately in Terminal alone. Gemma looks for `llama-server` on `PATH` and in Homebrew’s standard locations, so it can also start from Finder. This is an alias-mode app tied to the checkout: keep the actual `.app` in `dist` with the project and its Python environments. To launch it from Applications, create a Finder alias of `Voice Assistant.app` and move that alias into Applications; do not move the actual app bundle there. You can also double-click `Voice Assistant.command` after building. The command-line voice assistant is available with `.venv-app/bin/python assistant.py`; use `--no-listen` for typed input.
+The built app is at `my_voice_project/dist/Voice Assistant.app`. It starts the local web server and opens the chat in your default browser. If Chrome is the default, it reuses an existing Gemma tab or opens one in your regular Chrome profile. If macOS prompts for permission to control Chrome, allow it so the launcher can find existing tabs. Quit Voice Assistant to stop the server and workers it started. It leaves a server you started separately in Terminal alone. Gemma looks for `llama-server` on `PATH` and in Homebrew’s standard locations, so it can also start from Finder. This is an alias-mode app tied to the checkout: keep the actual `.app` in `dist` with the project and its Python environments. To launch it from Applications, create a Finder alias of `Voice Assistant.app` and move that alias into Applications; do not move the actual app bundle there. You can also double-click `Voice Assistant.command` after building. The command-line voice assistant is available with `.venv-app/bin/python assistant.py`; use `--no-listen` for typed input.
 
 If you also want the monthly browser filter schedule, create the Stagehand environment first, then build the app and write your personal LaunchAgent plist in one command:
 

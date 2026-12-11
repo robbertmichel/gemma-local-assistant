@@ -32,21 +32,40 @@ class AppWindowTest(unittest.TestCase):
             stop_owned_server()
         kill_group.assert_not_called()
 
-    def test_microphone_permission_is_limited_to_local_chat(self):
-        delegate = app.GemmaWebDelegate.alloc().init()
-        origin = unittest.mock.Mock()
-        origin.protocol.return_value = "http"
-        origin.host.return_value = "127.0.0.1"
-        origin.port.return_value = 8765
-        decision = unittest.mock.Mock()
-        delegate.webView_requestMediaCapturePermissionForOrigin_initiatedByFrame_type_decisionHandler_(
-            None, origin, None, app.WKMediaCaptureTypeMicrophone, decision)
-        decision.assert_called_once_with(app.WKPermissionDecisionGrant)
-        origin.host.return_value = "example.com"
-        decision.reset_mock()
-        delegate.webView_requestMediaCapturePermissionForOrigin_initiatedByFrame_type_decisionHandler_(
-            None, origin, None, app.WKMediaCaptureTypeMicrophone, decision)
-        decision.assert_called_once_with(app.WKPermissionDecisionDeny)
+    def test_other_default_browser_opens_through_macos(self):
+        for browser in ("com.apple.Safari", "org.mozilla.firefox", None):
+            with (self.subTest(browser=browser),
+                  patch("app.default_browser_id", return_value=browser),
+                  patch("app.subprocess.run") as run):
+                app.show_gemma_window()
+            run.assert_called_once_with(["/usr/bin/open", GEMMA_URL], check=True)
+
+    def test_existing_chrome_tab_does_not_open_another(self):
+        with (patch("app.default_browser_id", return_value="com.google.Chrome"),
+              patch("app.subprocess.run") as run):
+            run.return_value.returncode = 0
+            run.return_value.stdout = "true"
+            app.show_gemma_window()
+        run.assert_called_once()
+        self.assertEqual(run.call_args.args[0][-1], GEMMA_URL)
+
+    def test_missing_chrome_tab_opens_in_regular_chrome(self):
+        with (patch("app.default_browser_id", return_value="com.google.Chrome"),
+              patch("app.subprocess.run") as run):
+            run.return_value.returncode = 0
+            run.return_value.stdout = "false"
+            app.show_gemma_window()
+        self.assertEqual(run.call_count, 2)
+        run.assert_called_with(["/usr/bin/open", "-b", "com.google.Chrome", GEMMA_URL], check=True)
+
+    def test_automation_failure_does_not_open_duplicate_tab(self):
+        with (patch("app.default_browser_id", return_value="com.google.Chrome"),
+              patch("app.subprocess.run") as run):
+            run.return_value.returncode = 1
+            run.return_value.stderr = "Automation denied"
+            with self.assertRaisesRegex(RuntimeError, "Automation denied"):
+                app.show_gemma_window()
+        run.assert_called_once()
 
 
 if __name__ == "__main__":

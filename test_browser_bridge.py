@@ -24,6 +24,7 @@ class BrowserBridgeTest(unittest.TestCase):
                      returncode=0, stdout='{"url":"https://example.com","answer":"ok"}')) as launch:
                 result = browse("https://example.com", "Read this page")
                 start.assert_called_once()
+                self.assertIn("--headless", launch.call_args.args[0])
                 environment = launch.call_args.kwargs["env"]
                 self.assertEqual(environment["LLAMA_SERVER_URL"], "http://127.0.0.1:18082")
                 self.assertEqual(environment["LLAMA_MODEL"], profile.target.stem)

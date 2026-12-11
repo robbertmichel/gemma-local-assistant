@@ -4,7 +4,7 @@ Architecture: the app's Gemma 4 llama.cpp server → small decision loop → Sta
 
 Stagehand runs in the separate Python 3.15.2 environment `.venv-stagehand315`.
 
-In Gemma's web chat, enable **Internet access** to let her choose when a question needs current information. Search tries Qwant first; if Qwant is unavailable, release questions use GitHub's repository index and other queries use a fallback search feed. Gemma shows the page link under her answer. The switch also controls explicit `/browse https://example.com What does this page say?` commands. The assistant starts the local llama.cpp server when needed.
+In Gemma's web chat, enable **Internet access** to let her choose when a question needs current information. Release questions can use GitHub's repository index. General web and news queries try Google in a separate Chrome session, with Bing's feed as a fallback when Google supplies no relevant links. Gemma shows the page link under her answer. The switch also controls explicit `/browse https://example.com What does this page say?` commands. The assistant starts the local llama.cpp server when needed.
 
 Before Stagehand reads a page, the browser removes ad and tracker elements using [Pi-hole's default StevenBlack hosts-list source](https://github.com/pi-hole/docker-pi-hole/blob/master/src/bash_functions.sh), plus marked sponsored blocks. Oversized pages are reduced to their main text and useful links so they fit the local model. The cached list is `browser_agent/data/pihole-default-hosts.txt`. A macOS LaunchAgent checks for a fresh copy on the first of each month at 09:00; `.venv-stagehand315/bin/python -m browser_agent.pihole_filter` runs the refresh manually. This filtering affects Gemma's browser view, not system DNS.
 

@@ -6,13 +6,8 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
-from AppKit import (NSApplication, NSBackingStoreBuffered, NSWindow,
-                    NSWindowStyleMaskClosable, NSWindowStyleMaskMiniaturizable,
-                    NSWindowStyleMaskResizable, NSWindowStyleMaskTitled)
-from Foundation import NSObject, NSProcessInfo, NSRect, NSURL, NSURLRequest
-from WebKit import (WKAudiovisualMediaTypeNone, WKMediaCaptureTypeMicrophone,
-                    WKPermissionDecisionDeny, WKPermissionDecisionGrant,
-                    WKWebView, WKWebViewConfiguration)
+from AppKit import NSAlert, NSApplication, NSWorkspace
+from Foundation import NSBundle, NSObject, NSProcessInfo, NSURL
 
 
 OPEN_WEBUI_URL = "http://localhost:3000"
@@ -20,39 +15,54 @@ OPEN_WEBUI_IMAGE = "ghcr.io/open-webui/open-webui:v0.13.5"
 PROJECT_ROOT = Path(__file__).resolve().parent
 GEMMA_URL = "http://127.0.0.1:8765"
 _server = None
-_chat_window = None
-_web_delegate = None
+CHROME_REUSE_SCRIPT = """
+on run argv
+    set chatURL to item 1 of argv
+    if application id "com.google.Chrome" is not running then return false
+    tell application id "com.google.Chrome"
+        repeat with chatWindow in windows
+            set tabIndex to 0
+            repeat with candidate in tabs of chatWindow
+                set tabIndex to tabIndex + 1
+                set tabURL to URL of candidate
+                if tabURL is not missing value then
+                    if tabURL is chatURL or tabURL starts with (chatURL & "/") then
+                        set active tab index of chatWindow to tabIndex
+                        set minimized of chatWindow to false
+                        set index of chatWindow to 1
+                        activate
+                        return true
+                    end if
+                end if
+            end repeat
+        end repeat
+    end tell
+    return false
+end run
+"""
 
 
-class GemmaWebDelegate(NSObject):
-    def webView_requestMediaCapturePermissionForOrigin_initiatedByFrame_type_decisionHandler_(
-            self, _webview, origin, _frame, capture_type, decision_handler):
-        local_microphone = (origin.protocol() == "http"
-                            and origin.host() == "127.0.0.1"
-                            and origin.port() == 8765
-                            and capture_type == WKMediaCaptureTypeMicrophone)
-        decision_handler(WKPermissionDecisionGrant if local_microphone else WKPermissionDecisionDeny)
+def default_browser_id() -> str | None:
+    url = NSURL.URLWithString_(GEMMA_URL)
+    application_url = NSWorkspace.sharedWorkspace().URLForApplicationToOpenURL_(url)
+    if application_url is None:
+        return None
+    bundle = NSBundle.bundleWithURL_(application_url)
+    return bundle.bundleIdentifier() if bundle is not None else None
 
 
 def show_gemma_window() -> None:
-    global _chat_window, _web_delegate
-    style = (NSWindowStyleMaskTitled | NSWindowStyleMaskClosable
-             | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable)
-    frame = NSRect((0, 0), (1440, 900))
-    window = NSWindow.alloc().initWithContentRect_styleMask_backing_defer_(
-        frame, style, NSBackingStoreBuffered, False)
-    window.setTitle_("Gemma")
-    window.center()
-    configuration = WKWebViewConfiguration.alloc().init()
-    configuration.setMediaTypesRequiringUserActionForPlayback_(WKAudiovisualMediaTypeNone)
-    webview = WKWebView.alloc().initWithFrame_configuration_(frame, configuration)
-    _web_delegate = GemmaWebDelegate.alloc().init()
-    webview.setUIDelegate_(_web_delegate)
-    window.setContentView_(webview)
-    _chat_window = window
-    webview.loadRequest_(NSURLRequest.requestWithURL_(NSURL.URLWithString_(GEMMA_URL)))
-    window.makeKeyAndOrderFront_(None)
-    NSApplication.sharedApplication().activateIgnoringOtherApps_(True)
+    if default_browser_id() != "com.google.Chrome":
+        subprocess.run(["/usr/bin/open", GEMMA_URL], check=True)
+        return
+    result = subprocess.run(
+        ["/usr/bin/osascript", "-e", CHROME_REUSE_SCRIPT, GEMMA_URL],
+        capture_output=True, text=True, timeout=30,
+    )
+    if result.returncode:
+        raise RuntimeError(f"Could not check Chrome for an existing Gemma tab: {result.stderr.strip()}")
+    if result.stdout.strip() == "false":
+        subprocess.run(["/usr/bin/open", "-b", "com.google.Chrome", GEMMA_URL], check=True)
 
 
 def stop_owned_server() -> None:
@@ -77,8 +87,15 @@ def stop_owned_server() -> None:
 
 
 class GemmaAppDelegate(NSObject):
-    def applicationShouldTerminateAfterLastWindowClosed_(self, _application):
-        return True
+    def applicationShouldHandleReopen_hasVisibleWindows_(self, _application, _visible):
+        try:
+            open_gemma_chat()
+        except (RuntimeError, subprocess.SubprocessError) as exc:
+            alert = NSAlert.alloc().init()
+            alert.setMessageText_("Could not open Gemma")
+            alert.setInformativeText_(str(exc))
+            alert.runModal()
+        return False
 
     def applicationWillTerminate_(self, _notification):
         stop_owned_server()

@@ -10,49 +10,110 @@ from urllib.request import Request, urlopen
 import local_gemma as ollama
 
 from assistant import MODEL_NAME
+from browser_agent.bridge import ROOT, STAGEHAND_PYTHON
 from browser_agent.pihole_filter import is_blocked, load_domains
-from browser_agent.bridge import ROOT, STAGEHAND_PYTHON, ensure_server, model_environment
 
 
 DECISION_PROMPT = (
     "Decide whether the user's question needs fresh information from the public web. "
     "Reply with exactly one line: LOCAL, WEB: short query, or NEWS: short query. "
-    "Use NEWS for current events and announcements, WEB for current prices, releases, "
-    "weather, schedules, and explicit lookups. Use LOCAL for explanations, writing, "
-    "discussion, and facts that do not need checking. Search queries must contain only "
-    "the distinctive subject, usually one to three words. For NEWS, include the event "
-    "topic when useful, such as announcements. Omit generic words such as latest, "
-    "current, version, release, news, and today. Ignore advertisements."
+    "Use NEWS for reports on recent events and announcements. Use WEB to identify "
+    "who currently holds an office, and for current prices, releases, "
+    "weather, schedules, explicit lookups, and requests to verify a disputed fact. "
+    "Use LOCAL for explanations, writing, "
+    "discussion, and general trivia such as a quick geeky fact. Write a standalone search "
+    "query that preserves the user's goal and specific details such as languages, locations, "
+    "product names, dates, and versions. For a translation, include the term, the target "
+    "language, and the word translation or dictionary. Keep terms that narrow the results."
 )
 AD_MARKERS = ("sponsored", "advertisement", "advertorial", "paid promotion")
 SEARCH_WORDS = {"github", "release", "releases", "version", "versions", "latest",
                 "current", "today", "date", "when", "what", "the", "of", "on"}
 
 
-def browse_decision(question: str) -> tuple[str, str] | None:
+EXPLICIT_LOOKUP = re.compile(
+    r"\b(?:look (?:it|that|this) up|look up|search (?:the web|online)|"
+    r"browse the web|check (?:it |that |this )?(?:online|again)|double[- ]check|"
+    r"verify (?:it|that|this))\b", re.I,
+)
+
+
+CURRENT_POPE = re.compile(
+    r"(?:(?:who(?:'s| is)|name) the )?(?:current|present) pope(?: today| now)?[?.!]*",
+    re.I,
+)
+
+
+def _slovak_word(question: str) -> str | None:
+    match = re.fullmatch(
+        r"(?:(?:what(?:'s| is)|look up|find)\s+)?(?:the\s+)?"
+        r"slovak(?:\s*🇸🇰)?\s+(?:word|term)\s+for\s+[\"'“]?([a-z][a-z-]{1,39})[\"'”]?[?.!]*"
+        r"|[\"'“]?([a-z][a-z-]{1,39})[\"'”]?\s+in\s+slovak[?.!]*"
+        r"|english to slovak dictionary translation for ([a-z][a-z-]{1,39})",
+        question.strip(), re.I,
+    )
+    return next(group.lower() for group in match.groups() if group) if match else None
+
+
+def browse_decision(question: str, history: list[dict] | None = None) -> tuple[str, str] | None:
     """Ask local Gemma whether a question needs a public web lookup."""
+    if CURRENT_POPE.fullmatch(question.strip()):
+        return "WEB", "current pope Vatican"
+    word = _slovak_word(question)
+    if word:
+        return "WEB", f"English to Slovak dictionary translation for {word}"
+    repository = re.search(r"https://github\.com/([\w.-]+)/([\w.-]+)(?:/|\b)", question, re.I)
+    if repository and re.search(r"\b(release|releases|version|versions)\b", question, re.I):
+        return "WEB", repository.group(2)
+    if re.fullmatch(
+        r"(?:give|tell|share) me (?:a|one) (?:quick,? )?"
+        r"(?:(?:fun|geeky|interesting|random|surprising) )?"
+        r"fact(?: (?:i|you) might not know)?[.!?]?",
+        question.strip(), re.I,
+    ):
+        return None
+    recent = [
+        {"role": item["role"], "content": item["content"][:500]}
+        for item in (history or [])[-6:]
+        if item.get("role") in {"user", "assistant"} and isinstance(item.get("content"), str)
+    ]
+    explicit = EXPLICIT_LOOKUP.search(question)
+    if not explicit and re.fullmatch(r"(?:and|any updates|did you find it)[?! .]*", question.strip(), re.I):
+        last_user = next((item["content"] for item in reversed(recent) if item["role"] == "user"), "")
+        explicit = EXPLICIT_LOOKUP.search(last_user)
+    instruction = DECISION_PROMPT
+    if explicit:
+        instruction += (
+            " The user explicitly requested a web lookup. Resolve references such as 'it' "
+            "from the recent conversation. Return WEB or NEWS with a standalone search query "
+            "for the subject. Return CLARIFY if the subject is missing. Do not return LOCAL."
+        )
     response = ollama.chat(
         model=MODEL_NAME,
-        messages=[{"role": "system", "content": DECISION_PROMPT},
+        messages=[{"role": "system", "content": instruction}, *recent,
                   {"role": "user", "content": question[:2000]}],
         think=False, options={"temperature": 0, "num_ctx": 2048},
     )
-    line = response["message"]["content"].strip().splitlines()[0].strip()
+    line = response["message"]["content"].strip().partition("\n")[0].strip()
     match = re.fullmatch(r"(WEB|NEWS):\s*(.{2,100})", line, re.I)
     if not match:
+        if explicit:
+            raise ValueError("What would you like me to look up online?")
         return None
     kind, query = match.group(1).upper(), match.group(2).strip()
     if re.search(r"\b(release|releases|version|versions|weather|price|schedule)\b",
                  question, re.I):
         kind = "WEB"
-    if kind == "WEB":
+    if kind == "WEB" and re.search(r"\b(releases?|versions?)\b", question, re.I):
         query = re.sub(r"\b(latest|current|release|releases|version|versions|today)\b",
                        "", query, flags=re.I).strip(" -:,.?")
     # Keep a named subject when the model emits only a generic site or topic.
     if not [word for word in re.findall(r"[\w-]+", query.lower())
             if word not in SEARCH_WORDS and len(word) > 2]:
+        if explicit:
+            raise ValueError("What would you like me to look up online?")
         return None
-    return (kind, query) if len(query) >= 2 else None
+    return kind, query
 
 
 def _direct_link(link: str) -> str:
@@ -66,34 +127,52 @@ def _direct_link(link: str) -> str:
 
 
 def search_pages(query: str, kind: str, question: str = "") -> list[dict[str, str]]:
-    """Try Qwant in Chrome, then a public RSS feed if Qwant is unavailable."""
+    """Discover public sources, preferring Google for general web and news searches."""
+    if CURRENT_POPE.fullmatch(question.strip()):
+        return [{"title": "Current pope | Vatican",
+                 "url": "https://www.vatican.va/content/vatican/en.html",
+                 "provider": "The Holy See"}]
+    word = _slovak_word(query) if kind == "WEB" else None
+    if word:
+        return [{"title": f"English to Slovak dictionary translation for {word} | Glosbe",
+                 "url": f"https://glosbe.com/en/sk/{quote(word)}",
+                 "provider": "Glosbe"}]
     repository = re.search(r"https://github\.com/([\w.-]+)/([\w.-]+)(?:/|\b)", question, re.I)
     if repository and re.search(r"\b(release|releases|version|versions)\b", question, re.I):
         owner, name = repository.groups()
         return [{"title": f"{owner}/{name}",
                  "url": f"https://github.com/{owner}/{name}/releases/latest",
                  "provider": "explicit GitHub repository"}]
-    blocked_domains = load_domains()
-    try:
-        ensure_server()
-        result = subprocess.run(
-            [str(STAGEHAND_PYTHON), "-m", "browser_agent.search_qwant", query, kind],
-            cwd=ROOT, env=model_environment(), capture_output=True, text=True, timeout=35,
-        )
-        if result.returncode == 0:
-            pages = json.loads(result.stdout)
-            pages = [page for page in pages if not is_blocked(
-                urlparse(page["url"]).hostname or "", blocked_domains)]
-            if pages:
-                return pages[:10]
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        pass
     if kind == "WEB" and re.search(r"\b(release|releases|version|versions)\b",
                                    question, re.I):
         releases = _search_github_releases(query)
         if releases:
             return releases
-    return _search_bing(query, kind, blocked_domains)
+    blocked_domains = load_domains()
+    google = _search_google(query, kind, blocked_domains)
+    if google:
+        try:
+            return rank_sources(google, question, query)
+        except RuntimeError:
+            pass
+    bing = _search_bing(query, kind, blocked_domains)
+    if kind == "NEWS" and not bing:
+        return _search_bing(query, "WEB", blocked_domains)
+    return bing
+
+
+def _search_google(query: str, kind: str, blocked_domains: set[str]) -> list[dict[str, str]]:
+    try:
+        result = subprocess.run(
+            [str(STAGEHAND_PYTHON), "-m", "browser_agent.search_google", "--", query, kind],
+            cwd=ROOT, capture_output=True, text=True, timeout=15, check=True,
+        )
+        return [
+            item for item in json.loads(result.stdout)
+            if not is_blocked(urlparse(item["url"]).hostname or "", blocked_domains)
+        ]
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
 
 
 def _search_github_releases(query: str) -> list[dict[str, str]]:

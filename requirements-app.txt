@@ -4,7 +4,6 @@ sounddevice==0.5.6
 huggingface_hub==2.5.0
 pyobjc-core==13.1
 pyobjc-framework-Cocoa==13.1
-pyobjc-framework-WebKit==13.1
 py2app==0.28.10
 pypdf==6.5.0
 pymupdf==1.28.2
