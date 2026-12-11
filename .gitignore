@@ -13,6 +13,7 @@ __pycache__/
 /models/
 /benchmarks/gemma_mtp/models/
 /benchmarks/gemma_mtp/app-server.lock
+/benchmarks/gemma_mtp/app-server.pid
 /flux/cache/
 /web/data/
 /browser_agent/data/pihole-default-hosts.txt
