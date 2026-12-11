@@ -7,7 +7,7 @@ Install Gemma from this checkout on an Apple Silicon Mac.
 
 Usage: bash install.sh [--profile small|full] [--core-only] [--with-launch-agent]
 
-The full profile is the default. The small profile uses Gemma 4 E4B.
+The full profile is the default. The small profile uses Gemma 4 E2B.
 The installer sets up core chat, voice, image and browser dependencies, downloads
 the Gemma and Kokoro models, and builds the local app wrapper. FLUX downloads its
 model on first use. --core-only stops after the core chat setup. The monthly

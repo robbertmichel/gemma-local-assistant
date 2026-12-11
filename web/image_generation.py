@@ -104,52 +104,56 @@ def generate_image(request: str, history: list[dict], emit, cancelled: threading
     try:
         emit({"type": "status", "text": "Gemma is preparing the image prompt"})
         prompt = compose_prompt(request, history)
-        emit({"type": "status", "text": "Loading FLUX and creating the image"})
-        # Release Gemma's unified memory before loading the image model.
-        ollama.generate(model=MODEL_NAME, prompt="", keep_alive=0)
-        IMAGES.mkdir(parents=True, exist_ok=True)
-        CACHE.mkdir(parents=True, exist_ok=True)
-        identifier = uuid4().hex
-        output = IMAGES / f"{identifier}.png"
-        prompt_file = output.with_suffix(".txt")
-        command = [str(WORKER), "--model", MODEL, "--base-model", "flux2-klein-4b",
-                   "--low-ram", "--prompt", prompt,
-                   "--steps", "4", "--width", "768", "--height", "768",
-                   "--output", str(output)]
-        env = os.environ.copy()
-        env["HF_HOME"] = str(CACHE)
-        log_path = ROOT / "worker.log"
-        if cancelled and cancelled.is_set():
-            raise InterruptedError("Image generation stopped")
-        with log_path.open("w") as log:
-            process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
-                                       env=env)
-            start = time.monotonic()
-            try:
-                while process.poll() is None:
-                    if cancelled and cancelled.is_set():
-                        raise InterruptedError("Image generation stopped")
-                    if time.monotonic() - start > 900:
-                        raise TimeoutError("FLUX took longer than 15 minutes")
-                    time.sleep(0.2)
-                if process.returncode or not output.is_file():
-                    output_text = log_path.read_text(errors="replace")[-3000:]
-                    raise RuntimeError(f"FLUX could not create the image: {output_text.strip() or 'no output'}")
-                prompt_file.write_text(prompt + "\n", encoding="utf-8")
-                emit({"type": "generated_image", "url": f"/api/flux/images/{identifier}",
-                      "prompt": prompt})
-                answer = "I made this image with FLUX.2 Klein 4B."
-                emit({"type": "token", "text": answer})
-                return answer
-            except BaseException:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=5)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                output.unlink(missing_ok=True)
-                prompt_file.unlink(missing_ok=True)
-                raise
+        with ollama.exclusive_model_runtime():
+            if cancelled and cancelled.is_set():
+                raise InterruptedError("Image generation stopped")
+            emit({"type": "status", "text": "Loading FLUX and creating the image"})
+            # Release Gemma's unified memory before loading the image model.
+            ollama.stop_server()
+            IMAGES.mkdir(parents=True, exist_ok=True)
+            CACHE.mkdir(parents=True, exist_ok=True)
+            identifier = uuid4().hex
+            output = IMAGES / f"{identifier}.png"
+            prompt_file = output.with_suffix(".txt")
+            command = [str(WORKER), "--model", MODEL, "--base-model", "flux2-klein-4b",
+                       "--low-ram", "--prompt", prompt,
+                       "--steps", "4", "--width", "768", "--height", "768",
+                       "--output", str(output)]
+            env = os.environ.copy()
+            env["HF_HOME"] = str(CACHE)
+            log_path = ROOT / "worker.log"
+            if cancelled and cancelled.is_set():
+                raise InterruptedError("Image generation stopped")
+            with log_path.open("w") as log:
+                process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT,
+                                           env=env)
+                start = time.monotonic()
+                try:
+                    while process.poll() is None:
+                        if cancelled and cancelled.is_set():
+                            raise InterruptedError("Image generation stopped")
+                        if time.monotonic() - start > 900:
+                            raise TimeoutError("FLUX took longer than 15 minutes")
+                        time.sleep(0.2)
+                    if process.returncode or not output.is_file():
+                        output_text = log_path.read_text(errors="replace")[-3000:]
+                        raise RuntimeError(f"FLUX could not create the image: {output_text.strip() or 'no output'}")
+                    prompt_file.write_text(prompt + "\n", encoding="utf-8")
+                    emit({"type": "generated_image", "url": f"/api/flux/images/{identifier}",
+                          "prompt": prompt})
+                    answer = "I made this image with FLUX.2 Klein 4B."
+                    emit({"type": "token", "text": answer})
+                    return answer
+                except BaseException:
+                    if process.poll() is None:
+                        process.terminate()
+                        try:
+                            process.wait(timeout=5)
+                        except subprocess.TimeoutExpired:
+                            process.kill()
+                            process.wait()
+                    output.unlink(missing_ok=True)
+                    prompt_file.unlink(missing_ok=True)
+                    raise
     finally:
         _generation_lock.release()

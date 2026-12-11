@@ -2,9 +2,12 @@
 
 import atexit
 import base64
+from contextlib import contextmanager
+import fcntl
 import json
 import os
 from pathlib import Path
+import shutil
 import signal
 import subprocess
 import threading
@@ -15,7 +18,7 @@ from urllib.request import Request, urlopen
 import ollama as native_ollama
 
 
-from model_profiles import PROFILES, ROOT, active_profile
+from model_profiles import FULL, PROFILES, ROOT, active_profile
 
 PROFILE = active_profile()
 TARGET = PROFILE.target
@@ -26,6 +29,24 @@ PID_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.pid"
 LOG_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.log"
 _lock = threading.RLock()
 _process = None
+_runtime_locked = False
+
+
+@contextmanager
+def exclusive_model_runtime():
+    """Keep local Gemma and FLUX from running at the same time."""
+    global _runtime_locked
+    with _lock:
+        if _runtime_locked:
+            yield
+            return
+        with PID_FILE.with_suffix(".lock").open("a") as lock_file:
+            fcntl.flock(lock_file, fcntl.LOCK_EX)
+            _runtime_locked = True
+            try:
+                yield
+            finally:
+                _runtime_locked = False
 
 
 class RequestError(RuntimeError):
@@ -59,45 +80,55 @@ def _healthy():
         return False
 
 
-def _managed_pid(target=None):
+def _managed_pid(target=None, *, vision=None):
     target = target or TARGET
     try:
         pid = int(PID_FILE.read_text().strip())
         command = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
                                  capture_output=True, text=True, timeout=3)
         if command.returncode == 0 and "llama-server" in command.stdout and str(target) in command.stdout:
-            return pid
+            if vision is None or (" --mmproj " in command.stdout) == vision:
+                return pid
     except (OSError, ValueError, subprocess.TimeoutExpired):
         pass
     return None
 
 
-def _server_command():
+def _server_command(*, vision=False):
     command = ["llama-server", "--model", str(TARGET)]
-    if DRAFT:
+    if DRAFT and not vision:
         command += ["--spec-type", "draft-mtp", "--spec-draft-model", str(DRAFT),
                     "--spec-draft-n-max", "2", "--spec-draft-ngl", "all"]
     command += ["--host", "127.0.0.1", "--port", "18082",
                 "--ctx-size", str(PROFILE.context), "--parallel", "1",
                 "--gpu-layers", "all", "--flash-attn", "on", "--jinja",
                 "--no-webui"]
-    if MMPROJ:
-        command += ["--mmproj", str(MMPROJ), "--cache-type-k", "q8_0", "--cache-type-v", "q8_0"]
+    if vision:
+        command += ["--mmproj", str(MMPROJ)]
+    else:
+        command.append("--no-mmproj")
+    if MMPROJ and DRAFT is None:
+        command += ["--cache-type-k", "q8_0", "--cache-type-v", "q8_0"]
     return command
 
 
-def ensure_server():
+def ensure_server(*, vision=False):
     global _process
-    with _lock:
+    with exclusive_model_runtime():
         for profile in PROFILES.values():
             if profile.target != TARGET and _managed_pid(profile.target) is not None:
                 stop_server(profile.target)
+        if vision and (MMPROJ is None or not MMPROJ.is_file()):
+            raise RequestError(f"Gemma vision projector is missing: {MMPROJ}")
+        pid = _managed_pid()
+        if pid is not None and _managed_pid(vision=vision) != pid:
+            stop_server()
+            pid = None
         if _healthy():
-            pid = _managed_pid()
             if pid is None:
                 raise RequestError(f"Port 18082 is occupied by a different server; see {BASE}")
             return
-        if _managed_pid() is not None:
+        if pid is not None:
             deadline = time.monotonic() + 180
             while time.monotonic() < deadline:
                 if _healthy():
@@ -107,10 +138,16 @@ def ensure_server():
                 time.sleep(0.5)
             if _managed_pid() is not None:
                 raise RequestError(f"Existing Gemma model server did not become ready; see {LOG_FILE}")
-        for path in (TARGET, DRAFT, MMPROJ):
+        for path in (TARGET, None if vision else DRAFT):
             if path is not None and not path.is_file():
                 raise RequestError(f"Gemma model file is missing: {path}")
-        command = _server_command()
+        command = _server_command(vision=vision)
+        executable = shutil.which(command[0]) or shutil.which(
+            command[0], path="/opt/homebrew/bin:/usr/local/bin",
+        )
+        if executable is None:
+            raise RequestError("llama-server is missing. Install it with brew install llama.cpp.")
+        command[0] = executable
         with LOG_FILE.open("a") as log:
             _process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
                                         stdout=log, stderr=subprocess.STDOUT)
@@ -144,8 +181,10 @@ def stop_server(target=None):
                 _process.wait()
         else:
             deadline = time.monotonic() + 20
-            while time.monotonic() < deadline and _healthy():
+            while time.monotonic() < deadline and _managed_pid(target) == pid:
                 time.sleep(0.2)
+            if _managed_pid(target) == pid:
+                raise RequestError("Gemma model server did not stop")
         PID_FILE.unlink(missing_ok=True)
         _process = None
 
@@ -242,11 +281,12 @@ def _messages_for_api(messages):
 
 def chat(model, messages, stream=False, think=False, options=None, tools=None, **_kwargs):
     options = options or {}
-    vision = any(isinstance(item, dict) and item.get("images") for item in messages)
-    if vision and MMPROJ is None:
+    api_messages = _messages_for_api(messages)
+    vision = any(isinstance(message["content"], list) for message in api_messages)
+    if vision and PROFILE == FULL and (not TARGET.is_file() or not MMPROJ.is_file()):
         if stream:
             def vision_chunks():
-                with _lock:
+                with exclusive_model_runtime():
                     stop_server()
                     try:
                         response = native_ollama.chat(
@@ -258,7 +298,7 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
                 if content:
                     yield {"message": {"content": content}}
             return vision_chunks()
-        with _lock:
+        with exclusive_model_runtime():
             stop_server()
             try:
                 return native_ollama.chat(model="gemma4-26b-16k:latest",
@@ -266,7 +306,7 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
                                           think=think, options=options)
             finally:
                 native_ollama.generate(model="gemma4-26b-16k:latest", prompt="", keep_alive=0)
-    payload = {"model": TARGET.stem, "messages": _messages_for_api(messages),
+    payload = {"model": TARGET.stem, "messages": api_messages,
                "stream": stream, "chat_template_kwargs": {"enable_thinking": bool(think)}}
     if "num_predict" in options:
         payload["max_tokens"] = options["num_predict"]
@@ -276,8 +316,8 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
         payload["tools"] = tools
     if stream:
         def chunks():
-            with _lock:
-                ensure_server()
+            with exclusive_model_runtime():
+                ensure_server(vision=vision)
                 with _request("/v1/chat/completions", payload) as response:
                     for line in response:
                         if not line.startswith(b"data: "):
@@ -291,8 +331,8 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
                             if content:
                                 yield {"message": {"content": content}}
         return chunks()
-    with _lock:
-        ensure_server()
+    with exclusive_model_runtime():
+        ensure_server(vision=vision)
         with _request("/v1/chat/completions", payload) as response:
             result = json.load(response)
     return _ChatResponse({"message": result["choices"][0]["message"]})

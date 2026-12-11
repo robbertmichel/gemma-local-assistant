@@ -13,7 +13,6 @@ import threading
 import local_gemma as ollama
 
 from assistant import MODEL_NAME, PERSONA_PROMPT
-from model_profiles import SMALL
 from model_runtime import CONTEXT_TOKENS
 from attachments import IMAGE_SUFFIXES, read_attachment, read_image_attachment
 from document_chat import describe_pdf_page, discuss_pdf, requested_figure_page
@@ -244,7 +243,7 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
         raise ValueError("Unknown voice")
     prompt = prompt.strip()
     browser_audio = None
-    if ollama.PROFILE != SMALL:
+    if not ollama.PROFILE.native_speech:
         browser_audio = lambda audio: emit({"type": "audio", "data": audio})
     speech = SpeechQueue(voice, speak, speed, cancelled,
                          on_error=lambda message: emit({"type": "speech_error", "message": message}),

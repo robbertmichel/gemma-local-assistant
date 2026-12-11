@@ -12,6 +12,7 @@ __pycache__/
 # Downloaded models and runtime state
 /models/
 /benchmarks/gemma_mtp/models/
+/benchmarks/gemma_mtp/app-server.lock
 /flux/cache/
 /web/data/
 /browser_agent/data/pihole-default-hosts.txt

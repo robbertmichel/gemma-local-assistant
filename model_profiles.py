@@ -17,6 +17,7 @@ class ModelProfile:
     projector: str | None = None
     checksums: tuple[str, ...] = ()
     revision: str = "main"
+    native_speech: bool = False
 
     @property
     def target(self) -> Path:
@@ -26,19 +27,19 @@ class ModelProfile:
 FULL = ModelProfile(
     "unsloth/gemma-4-26B-A4B-it-GGUF", ROOT / "benchmarks/gemma_mtp/models",
     ("gemma-4-26B-A4B-it-UD-Q4_K_M.gguf", "mtp-gemma-4-26B-A4B-it.gguf", "mmproj-BF16.gguf"),
-    16_384, draft="mtp-gemma-4-26B-A4B-it.gguf",
+    16_384, draft="mtp-gemma-4-26B-A4B-it.gguf", projector="mmproj-BF16.gguf",
 )
 SMALL = ModelProfile(
-    "unsloth/gemma-4-E4B-it-GGUF", ROOT / "models/small",
-    ("gemma-4-E4B-it-Q5_K_M.gguf", "mmproj-BF16.gguf"),
-    8_192, projector="mmproj-BF16.gguf",
-    revision="bfc15c382204943c3a8fff0c750b94ae2364d7a3",
+    "unsloth/gemma-4-E2B-it-GGUF", ROOT / "models/e2b",
+    ("gemma-4-E2B-it-Q4_K_M.gguf", "mmproj-BF16.gguf"),
+    8_192, projector="mmproj-BF16.gguf", native_speech=True,
+    revision="e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a",
     checksums=(
-        "a5d6e634db151368d2caa4270fd32ab604d96c2d1291950586989f46d8e17d36",
-        "ee01cba03fd9c71ea2ea722225d24a84f72e7197714367e550ef705ef8851bc6",
+        "f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3",
+        "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
     ),
 )
-PROFILES = {"full": FULL, "small": SMALL}
+PROFILES = {"small": SMALL, "full": FULL}
 
 
 def active_profile() -> ModelProfile:
@@ -46,4 +47,6 @@ def active_profile() -> ModelProfile:
         name = PROFILE_FILE.read_text().strip()
     except FileNotFoundError:
         return FULL
+    if name in {"small-q4", "e2b"}:
+        name = "small"
     return PROFILES[name]

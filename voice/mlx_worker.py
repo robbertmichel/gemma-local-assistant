@@ -16,7 +16,7 @@ import mlx.core as mx
 import numpy as np
 from mlx_audio.tts.utils import load_model
 
-from model_profiles import SMALL, active_profile
+from model_profiles import active_profile
 from voice import DEFAULT_VOICE
 from voice.speed import DEFAULT_SPEED, speech_speed
 
@@ -67,7 +67,7 @@ def play_audio(wav: bytes, *, direct: bool = False) -> None:
 
 
 def main() -> None:
-    small = active_profile() == SMALL
+    small = active_profile().native_speech
     if small:
         mx.set_cache_limit(0)
     with contextlib.redirect_stdout(sys.stderr):

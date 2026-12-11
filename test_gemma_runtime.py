@@ -1,11 +1,13 @@
 """Checks for stable instructions and configured Gemma runtime behaviour."""
 
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import assistant
 import local_gemma
-from model_profiles import FULL, SMALL
+from model_profiles import FULL, SMALL, active_profile
 from model_runtime import CONTEXT_TOKENS
 from web import chat
 from web.context_filter import relevant_history
@@ -14,25 +16,79 @@ from web.context_filter import relevant_history
 class GemmaRuntimeTest(unittest.TestCase):
     def test_full_server_command_preserves_original_arguments(self):
         with patch.multiple(local_gemma, PROFILE=FULL, TARGET=FULL.target,
-                            DRAFT=FULL.directory / FULL.draft, MMPROJ=None):
+                            DRAFT=FULL.directory / FULL.draft, MMPROJ=FULL.directory / FULL.projector):
             self.assertEqual(local_gemma._server_command(), [
                 "llama-server", "--model", str(FULL.target),
                 "--spec-type", "draft-mtp", "--spec-draft-model",
                 str(FULL.directory / FULL.draft), "--spec-draft-n-max", "2",
                 "--spec-draft-ngl", "all", "--host", "127.0.0.1",
                 "--port", "18082", "--ctx-size", "16384", "--parallel", "1",
-                "--gpu-layers", "all", "--flash-attn", "on", "--jinja", "--no-webui",
+                "--gpu-layers", "all", "--flash-attn", "on", "--jinja", "--no-webui", "--no-mmproj",
             ])
 
-    def test_small_uses_its_own_model_and_projector_without_mtp(self):
-        projector = SMALL.directory / SMALL.projector
-        with patch.multiple(local_gemma, PROFILE=SMALL, TARGET=SMALL.target,
-                            DRAFT=None, MMPROJ=projector):
-            command = local_gemma._server_command()
-        self.assertEqual(command[command.index("--model") + 1], str(SMALL.target))
-        self.assertEqual(command[command.index("--mmproj") + 1], str(projector))
-        self.assertEqual(command[command.index("--ctx-size") + 1], "8192")
-        self.assertNotIn("--spec-type", command)
+    def test_previous_small_profile_names_select_e2b(self):
+        with TemporaryDirectory() as directory:
+            selection = Path(directory) / "gemma-profile"
+            with patch("model_profiles.PROFILE_FILE", selection):
+                for name in ("small", "small-q4", "e2b"):
+                    with self.subTest(name=name):
+                        selection.write_text(name + "\n")
+                        self.assertEqual(active_profile(), SMALL)
+
+    def test_projector_is_enabled_only_in_vision_mode(self):
+        for profile in (SMALL, FULL):
+            projector = profile.directory / profile.projector
+            draft = profile.directory / profile.draft if profile.draft else None
+            with self.subTest(profile=profile.target.name), patch.multiple(
+                local_gemma, PROFILE=profile, TARGET=profile.target, DRAFT=draft, MMPROJ=projector,
+            ):
+                text = local_gemma._server_command()
+                vision = local_gemma._server_command(vision=True)
+                self.assertNotIn("--mmproj", text)
+                self.assertIn("--no-mmproj", text)
+                self.assertEqual(vision[vision.index("--mmproj") + 1], str(projector))
+                self.assertEqual(vision[vision.index("--model") + 1], str(profile.target))
+                self.assertEqual(vision[vision.index("--ctx-size") + 1], str(profile.context))
+                self.assertNotIn("--spec-type", vision)
+
+    def test_server_restarts_when_a_healthy_worker_has_the_wrong_mode(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            projector = root / "projector.gguf"
+            projector.touch()
+            target = root / "model.gguf"
+            target.touch()
+            for vision in (True, False):
+                with self.subTest(vision=vision), patch.multiple(
+                    local_gemma, TARGET=target, DRAFT=None, MMPROJ=projector, _process=None,
+                    PID_FILE=root / "server.pid", LOG_FILE=root / "server.log",
+                ), patch.object(local_gemma, "_managed_pid", side_effect=[None] * len(local_gemma.PROFILES) + [10, None]), \
+                     patch.object(local_gemma, "_healthy", side_effect=[False, True]), \
+                     patch.object(local_gemma, "stop_server") as stop, \
+                     patch.object(local_gemma.shutil, "which", side_effect=[None, "/opt/homebrew/bin/llama-server"]) as find, \
+                     patch.object(local_gemma.subprocess, "Popen") as launch:
+                    launch.return_value.pid = 20
+                    launch.return_value.poll.return_value = None
+                    local_gemma.ensure_server(vision=vision)
+                    stop.assert_called_once_with()
+                    self.assertEqual("--mmproj" in launch.call_args.args[0], vision)
+                    self.assertEqual(launch.call_args.args[0][0], "/opt/homebrew/bin/llama-server")
+                    find.assert_called_with("llama-server", path="/opt/homebrew/bin:/usr/local/bin")
+
+    def test_full_vision_falls_back_to_ollama_when_local_weights_are_missing(self):
+        image = {"role": "user", "content": "Describe this", "images": [b"image"]}
+        answer = {"message": {"content": "A square."}}
+        with TemporaryDirectory() as folder, patch.multiple(
+            local_gemma, PROFILE=FULL, TARGET=Path(folder) / "model.gguf",
+            MMPROJ=Path(folder) / "projector.gguf", PID_FILE=Path(folder) / "server.pid",
+        ), patch.object(local_gemma, "stop_server"), \
+             patch.object(local_gemma.native_ollama, "chat", return_value=answer) as ollama, \
+             patch.object(local_gemma.native_ollama, "generate") as unload, \
+             patch.object(local_gemma, "ensure_server") as start:
+            self.assertEqual(local_gemma.chat("gemma", [image]), answer)
+            ollama.assert_called_once()
+            unload.assert_called_once()
+            start.assert_not_called()
 
     def test_dama_files_remain_available_for_later_questions(self):
         history = [{"role": "assistant", "content": "DAMA page 261 defines interoperability."}]

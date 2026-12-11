@@ -4,7 +4,7 @@ Gemma is a personal assistant that runs on an Apple Silicon Mac. It brings local
 
 <img src="web/static/gemma-avatar.png" alt="Gemma avatar" width="144">
 
-This personal project was developed on a 24 GB Apple Silicon Mac. The small profile has been tested on an 8 GB M1 for chat, PDF questions, image attachments, and Kokoro speech. The 26B model and FLUX image generation need substantial disk space and unified memory.
+This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start with the `small` profile. Its Gemma 4 E2B model has been tested on an 8 GB M1 for chat, image attachments, and Kokoro speech. The `full` profile and FLUX image generation need more memory.
 
 ## What it can do
 
@@ -24,10 +24,10 @@ The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `
 
 You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the installer from this checkout.
 
-| Profile | Model | Context |
-| --- | --- | --- |
-| `small` | [Gemma 4 E4B Q5_K_M](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF), the same GGUF used in Otter AI Lab, plus its vision projector | 8,192 tokens |
-| `full` (default) | [Gemma 4 26B A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) with MTP | 16,384 tokens |
+| Profile | Model | Context | Model directory |
+| --- | --- | --- | --- |
+| `small` | [Gemma 4 E2B Q4_K_M](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/tree/e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a) | 8,192 tokens | `models/e2b/` |
+| `full` (default) | [Gemma 4 26B A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) with an MTP draft model for text | 16,384 tokens | `benchmarks/gemma_mtp/models/` |
 
 ### Small profile on an 8 GB Mac
 
@@ -35,7 +35,9 @@ You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the instal
 bash install.sh --profile small
 ```
 
-The installer pins and verifies the E4B weights and projector, about 6.5 GB total. Files go in `models/small/`. Rerun the same command to resume an interrupted download.
+The installer verifies the pinned E2B weights and vision projector, about 4.1 GB total. Rerun the same command to resume an interrupted download.
+
+If you’re upgrading from E4B, stop the running web server before running the installer. Once E2B is working, you can remove the old E4B weights and their projector from `models/small/` to reclaim disk space.
 
 ### Full profile
 
@@ -43,9 +45,9 @@ The installer pins and verifies the E4B weights and projector, about 6.5 GB tota
 bash install.sh --profile full
 ```
 
-Running `bash install.sh` also selects `full`. It uses the original model files in `benchmarks/gemma_mtp/models/`.
+Running `bash install.sh` also selects `full`. It downloads the 26B weights, MTP draft model, and matching vision projector. MTP proposes tokens that the main model checks during text generation.
 
-Either command installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
+Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
 
 ### Start or switch profiles
 
@@ -59,9 +61,9 @@ To switch profiles, stop the running `web_server.py` process and rerun the insta
 
 ### Verification on the 8 GB M1
 
-The small installer built the macOS app. Streaming chat, PDF questions, image attachments, Kokoro WAV generation, and Stagehand browsing passed live checks. A live `/draw` request also produced a 768 × 768 PNG in about 2 minutes 45 seconds, including the first model download. FLUX ran four denoising steps in about 72 seconds in low-RAM mode. The FLUX worker peaked at about 4 GB of physical footprint, and system-wide swap use reached about 4.9 GB during the test.
+At 8,192 tokens, E2B completed two cold text runs, two spoken replies, and an image attachment check with zero new swap-outs. These measurements count new writes to swap during each test. An earlier 768 × 768 `/draw` test measured a peak physical footprint of about 4 GB for the FLUX worker.
 
-Each profile passed 123 regression tests, with one Tk test skipped in the sandbox. The full-profile regression check verified the original llama.cpp launch arguments.
+All 127 automated tests passed under each profile configuration. The 26B weights were absent on the 8 GB test Mac, so full-profile verification covered launch settings and fallback behavior with mocks.
 
 The tested setup used Python 3.15.3, llama.cpp 1.1.1 (build 12977), FFmpeg 9.1, Stagehand 4.5.0, MLX Audio 0.6.9, spaCy 3.8.18, and MFLUX 0.24.0. Requirements files pin Python packages. Homebrew supplies the versions it currently offers.
 
@@ -120,7 +122,11 @@ python3.15 -m venv .venv-image
 .venv-image/bin/python -m pip install -r flux/requirements.txt
 ```
 
-The first `/draw` request downloads the FLUX model. For image attachments, `small` uses its llama.cpp projector. The `full` profile uses an optional local Ollama model under the tag `gemma4-26b-16k:latest`. Configure that tag in Ollama or change it in `local_gemma.py`. MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
+The first `/draw` request downloads the FLUX model. Gemma drafts the image prompt, then unloads before FLUX starts. Chat waits until FLUX finishes.
+
+Image attachments load the selected profile’s vision projector on demand. The next text-only chat returns to the text runtime. The full profile uses its MTP draft model during text generation. If the full model or its projector is missing, image requests can use the optional local Ollama model tagged `gemma4-26b-16k:latest`.
+
+MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
 
 For web browsing, install the separate Stagehand environment and follow the [browser agent guide](browser_agent/README.md). Browsing uses local Chrome and is enabled per chat with **Browse when needed**. The guide also covers the optional monthly LaunchAgent that refreshes the browser's hosts list.
 
@@ -133,7 +139,7 @@ The repository does not include a built `.app`. Run the setup script to build th
 open "dist/Voice Assistant.app"
 ```
 
-The wrapper starts the same local web app and opens it in your browser. Because it is an alias build, keep the app with this checkout and its Python environments. You can also double-click `Voice Assistant.command` after building. The command-line voice assistant is available with `.venv-app/bin/python assistant.py`; it waits for **Hey Gemma** by default. Use `--no-listen` for typed input.
+The wrapper starts the local web app and opens it in your browser. Gemma looks for `llama-server` on `PATH` and in Homebrew’s standard locations, so it can also start from Finder. Keep the alias app with this checkout and its Python environments. You can also double-click `Voice Assistant.command` after building. The command-line voice assistant is available with `.venv-app/bin/python assistant.py`; it waits for **Hey Gemma** by default. Use `--no-listen` for typed input.
 
 If you also want the monthly browser filter schedule, create the Stagehand environment first, then build the app and write your personal LaunchAgent plist in one command:
 
