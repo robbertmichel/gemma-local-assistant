@@ -33,6 +33,8 @@ class ImageGenerationTest(unittest.TestCase):
                          "me a drawing of a fox")
         self.assertEqual(images.image_request("Can you create a picture of a fox?"),
                          "a picture of a fox?")
+        self.assertEqual(images.image_request("please create a diagram of models used"),
+                         "a diagram of models used")
         self.assertIsNone(images.image_request("Can you create a spreadsheet?"))
         self.assertIsNone(images.image_request("Draw conclusions from this data"))
         self.assertIsNone(images.image_request("What can you draw?"))
@@ -42,6 +44,19 @@ class ImageGenerationTest(unittest.TestCase):
         with patch("web.image_generation.ollama.chat", return_value={"message": {"content": "A blue boat at dawn"}}) as chat:
             self.assertEqual(images.compose_prompt("Show that scene", history), "A blue boat at dawn")
         self.assertIn("blue boat", chat.call_args.kwargs["messages"][1]["content"])
+
+    def test_vision_review_receives_image_and_requested_lettering(self):
+        request = 'A six-armed character holding a sign that says "HELLO!"'
+        with (patch.object(images, "read_image_attachment", return_value=b"image"),
+              patch.object(images.ollama, "chat", return_value={
+                  "message": {"content": "The lettering reads HEL0 instead of HELLO!"}
+              }) as chat):
+            review = images.review_image(Path("drawing.png"), request, request)
+        messages = chat.call_args.kwargs["messages"]
+        self.assertIn("unless the user requested otherwise", messages[0]["content"])
+        self.assertIn('HELLO!', messages[1]["content"])
+        self.assertEqual(messages[1]["images"], [b"image"])
+        self.assertIn("HEL0", review)
 
     def test_chat_hands_draw_request_to_image_worker(self):
         events = []

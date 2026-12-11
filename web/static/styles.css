@@ -154,3 +154,7 @@ html[data-theme="dark"] .action-form input,html[data-theme="dark"] .action-form 
 html[data-theme="dark"] .action-form input:read-only{background:#383a53}html[data-theme="dark"] .action-row{border-color:#4b4c65}
 html[data-theme="dark"] .action-row button,html[data-theme="dark"] .action-form-buttons button{background:#393551;border-color:#5a507b;color:#dcc7ff}
 html[data-theme="dark"] .action-row small{color:#b8b7cc}
+
+.message-visualization{width:min(100%,760px);margin:12px 0 0;padding:12px;border:1px solid #ded9ef;border-radius:12px;background:#fbfaff;color:#202845}
+.message-visualization figcaption{font-size:14px;font-weight:700;padding:3px 4px 8px}
+.message-visualization canvas{display:block;width:100%;height:auto}

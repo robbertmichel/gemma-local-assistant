@@ -4,7 +4,7 @@
 
 <br clear="all">
 
-![Gemma chat interface with a generated image and local assistant controls](docs/images/gemma-chat-screenshot.png)
+![Gemma chat in Chrome showing a hand-drawn flowchart beneath the reply](docs/images/gemma-chat-screenshot.png)
 
 This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start with the `small` profile. Its Gemma 4 E2B model has been tested on an 8 GB M1 for chat, image attachments, and Kokoro speech. The `medium` profile is intended for a 24 GB Mac. **The `full` 26B profile needs at least 32 GB of unified memory** for practical use with speech and other apps open. FLUX image generation also needs memory headroom.
 
@@ -21,6 +21,26 @@ This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start 
 | Tasks | Keep a local to-do list and see the status of longer jobs and installed schedules. |
 
 The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `llama-server` on `127.0.0.1:18082`. The Excel and document tools run as local stdio MCP servers. Browsing, model downloads, and optional Open WebUI use the network when you choose those features.
+
+### Models and how they fit together
+
+See [Model architecture](MODEL_ARCHITECTURE.md) for what each model does, which profile to run, and how chat, voice, images, and diagrams fit together.
+
+```mermaid
+---
+config:
+  look: handDrawn
+---
+flowchart TD
+    A["Gemma Local Assistant"] --> B["Gemma 4 · Chat and vision"]
+    A --> C["Whisper · Speech to text"]
+    A --> D["Kokoro · Text to speech"]
+    A --> E["FLUX.2 Klein · Images"]
+    B --> F["Small: E2B · Medium: 12B · Full: 26B A4B"]
+    G["Intern · MTP draft model · Medium and full text chat"] --> B
+```
+
+Ask Gemma to **show me a diagram of the models used by Gemma** to see this diagram in chat. For bar charts, line charts, scatter plots, and two- or three-set Venn diagrams, provide the values or set relationships in chat or in a readable attachment. Gemma prepares the labels and data, and the chat renders the result locally. Flowcharts and Venn diagrams use a hand-drawn style. FLUX handles illustrations and photos.
 
 ### Voice input
 

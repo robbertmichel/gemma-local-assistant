@@ -1,0 +1,48 @@
+# Model architecture
+
+Gemma runs on my Mac. I use Gemma 4 for chat and image understanding, Whisper to turn my voice into text, Kokoro to speak the reply, and FLUX to make new images. Each model has its own job.
+
+```mermaid
+---
+config:
+  look: handDrawn
+---
+flowchart TD
+    A["Gemma Local Assistant"] --> B["Gemma 4 · Chat and vision"]
+    A --> C["Whisper · Speech to text"]
+    A --> D["Kokoro · Text to speech"]
+    A --> E["FLUX.2 Klein · Images"]
+    B --> F["Small: E2B · Medium: 12B · Full: 26B A4B"]
+    G["Intern · MTP draft model · Medium and full text chat"] --> B
+```
+
+## Which Gemma model to run
+
+| Profile | Model | Context |
+| --- | --- | --- |
+| `small` | Gemma 4 E2B Q4_K_M | 8,192 tokens |
+| `medium` | Gemma 4 12B Q5_K_M | 16,384 tokens |
+| `full` | Gemma 4 26B A4B UD Q4_K_M | 16,384 tokens |
+
+Start with `small` on an 8 GB Mac. The installer defaults to `medium`, intended for a 24 GB Mac. Use `full` with at least 32 GB of unified memory if you want to run speech and keep other apps open. The selected profile supplies the model and the vision projector.
+
+## The "intern"
+
+I call the **MTP (Multi-Token Prediction) draft model** the "intern". When Gemma writes a reply, the "intern" proposes a short run of tokens. The main Gemma 4 model checks the proposals and accepts the ones that fit. If a proposal fails the check, Gemma continues from the last accepted token. This can speed up text generation by letting Gemma check several proposed tokens together.
+
+| Profile | "Intern" model file |
+| --- | --- |
+| `medium` | `mtp-gemma-4-12b-it.gguf` |
+| `full` | `mtp-gemma-4-26B-A4B-it.gguf` |
+
+The small profile runs without a draft model. Image requests use the vision projector and skip draft generation.
+
+## What happens when I ask Gemma something
+
+- **Chat.** The app sends the conversation to Gemma 4 through local llama.cpp. If I attach an image, Gemma uses the vision projector to read it.
+- **Voice.** Whisper small transcribes the recording. Gemma answers the transcript, then Kokoro 82M reads the reply aloud when speech is enabled.
+- **Images.** Gemma writes the prompt, then gives the memory back before FLUX.2 Klein 4B renders the image. Gemma Vision can then look for visible anatomy and lettering issues.
+- **Charts and diagrams.** Gemma prepares the labels, values, and connections. The chat draws them locally. Flowcharts and Venn diagrams have a hand-drawn look. A chart uses the values supplied in the conversation or attachment.
+- **Web.** With browsing enabled, Gemma can check public sources and put up to three links below the answer. Chrome reads pages in the background. Gemma answers locally and leaves the links out of the spoken reply.
+
+Ask **“Show me a diagram of the models used by Gemma”** to see the architecture in chat. For installation and switching profiles, see the [README](README.md#install).

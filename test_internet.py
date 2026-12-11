@@ -25,6 +25,19 @@ class InternetTests(unittest.TestCase):
             self.assertEqual(search_pages("announcement", "NEWS"), [source])
         self.assertEqual([call.args[1] for call in bing.call_args_list], ["NEWS", "WEB"])
 
+    def test_repository_model_question_reads_readme_without_search(self):
+        question = "Hi gemma, what models are used in https://github.com/example/project"
+        for prompt in (question, "/browse https://github.com/example/project What models does the README list?"):
+            events = []
+            with (patch("web.internet.read_github_readme", return_value="Gemma handles chat.") as read,
+                  patch("web.internet.search_pages") as search,
+                  patch("web.chat._reply", return_value="Gemma handles chat.") as reply):
+                run_chat(prompt, [], None, "bf_emma", False, events.append, allow_web=True)
+            read.assert_called_once_with("example", "project")
+            search.assert_not_called()
+            self.assertIn("Gemma handles chat.", reply.call_args.args[0][-1]["content"])
+            self.assertEqual(events[1]["url"], "https://github.com/example/project#readme")
+
     def test_slovak_word_lookup_uses_dictionary(self):
         question = "look up the Slovak🇸🇰  word for pasta"
         with patch("web.internet.ollama.chat") as classify, patch("web.internet._search_bing") as bing:

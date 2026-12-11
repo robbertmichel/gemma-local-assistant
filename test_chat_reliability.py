@@ -33,6 +33,80 @@ class ChatReliabilityTest(unittest.TestCase):
         self.assertIn("timezone Europe/Amsterdam", request[-1]["content"])
         self.assertIn("What time should we start tomorrow?", request[-1]["content"])
 
+    def test_that_followup_keeps_the_previous_answer_in_context(self):
+        history = [{"role": "assistant", "content": "DAMA explains data governance."}]
+        with patch("web.chat._reply", return_value="Data governance") as reply:
+            run_chat("summarize that", history, None, "bf_emma", False, lambda _event: None)
+        messages = reply.call_args.args[0]
+        self.assertIn("'that' refers to your immediately previous answer", messages[0]["content"])
+        self.assertEqual(messages[-2], history[-1])
+
+    def test_short_assent_keeps_the_previous_proposal_in_context(self):
+        history = [{"role": "assistant", "content": "Shall I summarize the DAMA chapter?"}]
+        for prompt in ("let's do that", "Let’s do that!", "do it", "ok", "confirmed", "approved"):
+            with self.subTest(prompt=prompt), patch("web.chat._reply", return_value="Summary") as reply:
+                run_chat(prompt, history, None, "bf_emma", False, lambda _event: None)
+                messages = reply.call_args.args[0]
+                self.assertEqual(messages[-2], history[-1])
+                self.assertIn("Short replies", messages[0]["content"])
+
+    def test_comic_followup_uses_chat_history_without_showing_draw_command(self):
+        history = [{"role": "assistant", "content": "The scarecrow was outstanding in his field!"}]
+        messages = [*history, {"role": "user", "content": "make a comic of that"}]
+        self.assertEqual(_with_clock(messages), messages)
+        events = []
+        with patch("web.image_generation.generate_image", return_value="Comic created") as generate:
+            result = run_chat("make a comic of that", history, None, "bf_emma",
+                              False, events.append, allow_web=True)
+        self.assertEqual(result, "Comic created")
+        self.assertEqual(generate.call_args.args[:2], ("a comic of that", history))
+        self.assertEqual(events, [])
+
+    def test_architecture_diagram_renders_without_image_generation(self):
+        events = []
+        with patch("web.image_generation.generate_image") as flux:
+            run_chat("Show me a diagram of the models used by Gemma", [], None,
+                     "bf_emma", False, events.append, allow_web=False)
+        flux.assert_not_called()
+        spec = next(event["spec"] for event in events if event["type"] == "visualization")
+        self.assertIn("Whisper · Speech to text", spec["rows"][1])
+        self.assertIn([1, 5], spec["edges"])
+
+    def test_show_it_replays_saved_diagram(self):
+        spec = {"kind": "flow", "title": "Voice", "rows": [["Whisper"], ["Gemma"], ["Kokoro"]],
+                "edges": [[0, 1], [1, 2]]}
+        history = [{"role": "assistant", "content": "I made the Voice visualization.",
+                    "images": [{"type": "visualization", "spec": spec}]}]
+        events = []
+        with patch("web.chat._reply") as reply:
+            run_chat("show it", history, None, "bf_emma", False, events.append)
+        reply.assert_not_called()
+        self.assertEqual(events[0], {"type": "visualization", "spec": spec})
+
+    def test_bar_chart_preserves_categories_and_values(self):
+        events = []
+        reply = {"message": {"content": (
+            '{"title":"Sales","x_label":"Month","y_label":"Sales",'
+            '"points":[{"x":"January","y":12},{"x":"February","y":-9}]}'
+        )}}
+        with patch("web.visualizations.local_gemma.chat", return_value=reply):
+            run_chat("Make a bar chart of sales: January 12, February -9", [], None,
+                     "bf_emma", False, events.append)
+        spec = next(event["spec"] for event in events if event["type"] == "visualization")
+        self.assertEqual(spec["points"], [{"x": "January", "y": 12}, {"x": "February", "y": -9}])
+
+    def test_venn_keeps_explicit_region_counts(self):
+        events = []
+        reply = {"message": {"content": (
+            '{"title":"Drinks","sets":["Tea","Coffee"],'
+            '"regions":{"1":"Tea only","2":"Coffee only","3":"Both"}}'
+        )}}
+        with patch("web.visualizations.local_gemma.chat", return_value=reply):
+            run_chat("Draw a Venn diagram: tea only 4, coffee only 7, both 3.",
+                     [], None, "bf_emma", False, events.append)
+        spec = next(event["spec"] for event in events if event["type"] == "visualization")
+        self.assertEqual(spec["regions"], {"1": "4", "2": "7", "3": "3"})
+
     def test_speech_failure_does_not_fail_completed_text_answer(self):
         failures = []
         with patch.object(SpeechQueue, "_speak", side_effect=RuntimeError("speaker failed")), \

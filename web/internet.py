@@ -12,6 +12,7 @@ import local_gemma as ollama
 from assistant import MODEL_NAME
 from browser_agent.bridge import ROOT, STAGEHAND_PYTHON
 from browser_agent.pihole_filter import is_blocked, load_domains
+from web.context_filter import FOLLOWUP_REFERENCE
 
 
 DECISION_PROMPT = (
@@ -24,7 +25,8 @@ DECISION_PROMPT = (
     "discussion, and general trivia such as a quick geeky fact. Write a standalone search "
     "query that preserves the user's goal and specific details such as languages, locations, "
     "product names, dates, and versions. For a translation, include the term, the target "
-    "language, and the word translation or dictionary. Keep terms that narrow the results."
+    "language, and the word translation or dictionary. Keep terms that narrow the results. "
+    "An acknowledgment alone is LOCAL unless the previous message proposed a web lookup."
 )
 AD_MARKERS = ("sponsored", "advertisement", "advertorial", "paid promotion")
 SEARCH_WORDS = {"github", "release", "releases", "version", "versions", "latest",
@@ -55,6 +57,31 @@ def _slovak_word(question: str) -> str | None:
     return next(group.lower() for group in match.groups() if group) if match else None
 
 
+def github_readme_request(question: str) -> tuple[str, str] | None:
+    if not re.search(r"\b(?:readme|models?)\b", question, re.I):
+        return None
+    if re.search(r"\b(?:releases?|versions?)\b", question, re.I) and not re.search(
+            r"\breadme\b", question, re.I):
+        return None
+    repository = re.search(
+        r"https://github\.com/([\w-]+)/([\w.-]+?)/?(?=$|[\s?#),])", question, re.I,
+    )
+    return repository.groups() if repository else None
+
+
+def read_github_readme(owner: str, repository: str) -> str:
+    endpoint = f"https://api.github.com/repos/{quote(owner)}/{quote(repository)}/readme"
+    request = Request(endpoint, headers={
+        "Accept": "application/vnd.github.raw+json",
+        "User-Agent": "Gemma Local Assistant/1.0",
+    })
+    with urlopen(request, timeout=15) as response:
+        readme = response.read(64_000).decode("utf-8", errors="replace")
+    if len(readme) > 14_000:
+        readme = readme[:9_000] + "\n[Middle omitted]\n" + readme[-5_000:]
+    return readme
+
+
 def browse_decision(question: str, history: list[dict] | None = None) -> tuple[str, str] | None:
     """Ask local Gemma whether a question needs a public web lookup."""
     if CURRENT_POPE.fullmatch(question.strip()):
@@ -81,7 +108,7 @@ def browse_decision(question: str, history: list[dict] | None = None) -> tuple[s
     if not explicit and re.fullmatch(r"(?:and|any updates|did you find it)[?! .]*", question.strip(), re.I):
         last_user = next((item["content"] for item in reversed(recent) if item["role"] == "user"), "")
         explicit = EXPLICIT_LOOKUP.search(last_user)
-    instruction = DECISION_PROMPT
+    instruction = f"{DECISION_PROMPT} {FOLLOWUP_REFERENCE}"
     if explicit:
         instruction += (
             " The user explicitly requested a web lookup. Resolve references such as 'it' "

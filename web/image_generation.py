@@ -11,6 +11,8 @@ from uuid import uuid4
 import local_gemma as ollama
 
 from assistant import MODEL_NAME
+from attachments import read_image_attachment
+from web.context_filter import FOLLOWUP_REFERENCE
 
 
 ROOT = Path(__file__).resolve().parents[1] / "flux"
@@ -26,10 +28,10 @@ DRAW_INTENT = re.compile(
     r"will you|i want you to|i(?:'d| would) like you to)\s+)?"
     r"(?:(?:have|get|ask)\s+(?:flux(?:\.2)?\s+)?(?:to\s+)?|use\s+flux(?:\.2)?\s+to\s+)?"
     r"(?:draw|paint|illustrate|sketch|generate|create|make)\s+(.+)$", re.I)
-IMAGE_NOUN = re.compile(r"\b(?:image|picture|illustration|artwork|drawing|portrait|photo)\b", re.I)
+IMAGE_NOUN = re.compile(r"\b(?:image|picture|illustration|artwork|drawing|portrait|photo|diagram|comic(?: strip)?)\b", re.I)
 CAPABILITY_QUESTION = re.compile(r"^(?:what|how|why|when|where)\b", re.I)
 IMAGE_DESIRE = re.compile(r"^(?:i want|i(?:'d| would) like)\s+(?:an?\s+)?"
-                          r"(image|picture|illustration|artwork|drawing|portrait|photo)\b(.+)$", re.I)
+                          r"(image|picture|illustration|artwork|drawing|portrait|photo|diagram|comic(?: strip)?)\b(.+)$", re.I)
 _generation_lock = threading.Lock()
 
 
@@ -82,6 +84,14 @@ def compose_prompt(request: str, history: list[dict]) -> str:
     messages = [{"role": "system", "content": (
         "Write one concise English prompt for a text-to-image model. Use the user's request "
         "and relevant conversation context for subject, style, composition and colors. "
+        f"{FOLLOWUP_REFERENCE} "
+        "For every human or animal in the scene, the final prompt MUST include an explicit "
+        "limb count in a separate sentence, even when the user omitted it. For example: "
+        "'The person has exactly two arms and two legs. The fox has exactly four legs.' "
+        "Use normal species anatomy by default. Keep any deliberate exceptions from the user. "
+        "If hands are visible, specify five fingers per human hand unless requested otherwise. "
+        "For requested lettering, quote the exact text with its original spelling, case, "
+        "and punctuation, and ask for clear, correctly formed letters. "
         "Preserve the user's intent. Do not invent facts, labels, or exact text. "
         "Return only the image prompt, with no preface or Markdown."
     )}]
@@ -93,6 +103,27 @@ def compose_prompt(request: str, history: list[dict]) -> str:
                            options={"num_ctx": 4096, "num_predict": 180})
     result = (response["message"]["content"] or "").strip().strip('"')
     return result[:1200] or request[:1200]
+
+
+def review_image(path: Path, request: str, prompt: str) -> str:
+    """Use local Gemma vision to flag visible anatomy and lettering issues."""
+    messages = [
+        {"role": "system", "content": (
+            "Review the finished image for visible anatomy and lettering. Check each person "
+            "or animal for extra, missing, duplicated, or incorrectly attached visible limbs "
+            "and fingers, using normal species anatomy unless the user requested otherwise. "
+            "Do not count obscured or out-of-frame limbs as missing. Check visible letters "
+            "for malformed glyphs and compare requested text character by character, including "
+            "spelling, capitalization and punctuation. Report only a clear issue, or uncertainty "
+            "if requested lettering cannot be read. Reply PASS if you see no issue or the check "
+            "does not apply. Otherwise reply with one short sentence describing what you see."
+        )},
+        {"role": "user", "content": f"User request: {request[:2000]}\nImage prompt: {prompt}",
+         "images": [read_image_attachment(str(path))]},
+    ]
+    response = ollama.chat(model=MODEL_NAME, messages=messages, think=False,
+                           options={"num_predict": 100, "temperature": 0})
+    return (response["message"]["content"] or "").strip()
 
 
 def generate_image(request: str, history: list[dict], emit, cancelled: threading.Event | None = None) -> str:
@@ -138,10 +169,23 @@ def generate_image(request: str, history: list[dict], emit, cancelled: threading
                     if process.returncode or not output.is_file():
                         output_text = log_path.read_text(errors="replace")[-3000:]
                         raise RuntimeError(f"FLUX could not create the image: {output_text.strip() or 'no output'}")
+                    if cancelled and cancelled.is_set():
+                        raise InterruptedError("Image generation stopped")
+                    emit({"type": "status", "text": "Gemma is checking anatomy and lettering"})
+                    try:
+                        review = review_image(output, request, prompt)
+                    except (ollama.RequestError, ollama.ResponseError, OSError, ValueError):
+                        review = ""
+                    if cancelled and cancelled.is_set():
+                        raise InterruptedError("Image generation stopped")
                     prompt_file.write_text(prompt + "\n", encoding="utf-8")
                     emit({"type": "generated_image", "url": f"/api/flux/images/{identifier}",
                           "prompt": prompt})
                     answer = "I made this image with FLUX.2 Klein 4B."
+                    if not review:
+                        answer += " I couldn’t complete the anatomy and lettering check."
+                    elif review.rstrip(".").casefold() != "pass":
+                        answer += f" Image check: {review}"
                     emit({"type": "token", "text": answer})
                     return answer
                 except BaseException:

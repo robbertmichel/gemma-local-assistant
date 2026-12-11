@@ -82,6 +82,18 @@ function addSource(body, source) {
   } catch { /* Ignore malformed source links. */ }
 }
 function addImage(body, item) {
+  if (item.type==='visualization') {
+    try {
+      window.addGemmaVisualization(body, item.spec);
+    } catch (error) {
+      console.error('Could not render the diagram', error);
+      const message = document.createElement('p');
+      message.className = 'message-visualization';
+      message.textContent = 'The diagram was created but could not be displayed. Refresh this tab to try again.';
+      body.append(message);
+    }
+    return;
+  }
   try {
     if (item.type==='generated_image') {
       if (!/^\/api\/flux\/images\/[0-9a-f]{32}$/.test(item.url)) return;
@@ -241,7 +253,7 @@ async function sendChat(event, continuation=null) {
   if (continuation) {
     reply.content.textContent='';
     reply.body.querySelector('.message-status')?.remove();
-    reply.body.querySelectorAll('.message-image,.message-source').forEach(item=>item.remove());
+    reply.body.querySelectorAll('.message-image,.message-source,.message-visualization').forEach(item=>item.remove());
   }
   const status=document.createElement('div'); status.className='message-status'; status.setAttribute('role','status'); reply.body.append(status);
   showWorking(status);
@@ -259,7 +271,7 @@ async function sendChat(event, continuation=null) {
         if (!line.trim()) continue; const item=JSON.parse(line);
         if (item.type==='status') { showWorking(status,item.text); if (item.text.startsWith('Reading section')) visible+=`\n\n${item.text}\n`; }
         if (item.type==='source') { sources.push(item); addSource(reply.body,item); }
-        if (item.type==='image' || item.type==='generated_image') { images.push(item); addImage(reply.body,item); }
+        if (item.type==='image' || item.type==='generated_image' || item.type==='visualization') { images.push(item); addImage(reply.body,item); }
         if (item.type==='token') { visible+=item.text; status.replaceChildren(); status.classList.remove('working-status'); }
         if (item.type==='speech_error') toast(item.message,true);
         if (item.type==='audio') queueAudio(item.data);
