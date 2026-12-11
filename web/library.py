@@ -77,10 +77,12 @@ def attach_file(name: str) -> dict:
 def mentioned_file(prompt: str) -> Path | None:
     """Use a dropped document only when its distinctive name is in the request."""
     words = set(re.findall(r"[a-z0-9]{4,}", prompt.casefold()))
+    words.discard("gemma")  # The assistant's name is not a request for gemma-avatar.png.
     matches = []
     for item in list_files():
         stem = Path(item["name"]).stem.casefold()
         distinctive = set(re.findall(r"[a-z0-9]{4,}", stem))
+        distinctive.discard("gemma")
         if distinctive & words:
             matches.append(FOLDER / item["name"])
     direct = [path for path in matches if path.parent == FOLDER]

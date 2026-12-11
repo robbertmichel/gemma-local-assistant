@@ -7,7 +7,7 @@ from unittest.mock import patch
 
 import assistant
 import local_gemma
-from model_profiles import FULL, SMALL, active_profile
+from model_profiles import FULL, MEDIUM, SMALL, active_profile
 from model_runtime import CONTEXT_TOKENS
 from web import chat
 from web.context_filter import relevant_history
@@ -35,8 +35,22 @@ class GemmaRuntimeTest(unittest.TestCase):
                         selection.write_text(name + "\n")
                         self.assertEqual(active_profile(), SMALL)
 
+    def test_medium_profile_selects_12b_with_drafter(self):
+        with TemporaryDirectory() as directory:
+            selection = Path(directory) / "gemma-profile"
+            selection.write_text("medium\n")
+            with patch("model_profiles.PROFILE_FILE", selection):
+                self.assertEqual(active_profile(), MEDIUM)
+        with patch.multiple(local_gemma, PROFILE=MEDIUM, TARGET=MEDIUM.target,
+                            DRAFT=MEDIUM.directory / MEDIUM.draft,
+                            MMPROJ=MEDIUM.directory / MEDIUM.projector):
+            command = local_gemma._server_command()
+        self.assertIn("--spec-type", command)
+        self.assertEqual(command[command.index("--model") + 1], str(MEDIUM.target))
+        self.assertEqual(command[command.index("--ctx-size") + 1], "16384")
+
     def test_projector_is_enabled_only_in_vision_mode(self):
-        for profile in (SMALL, FULL):
+        for profile in (SMALL, MEDIUM, FULL):
             projector = profile.directory / profile.projector
             draft = profile.directory / profile.draft if profile.draft else None
             with self.subTest(profile=profile.target.name), patch.multiple(

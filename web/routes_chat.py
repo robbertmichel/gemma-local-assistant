@@ -18,9 +18,34 @@ from web.chat import run_chat
 from web.storage import uploaded_path
 from web.task_store import add_task, update_task
 from web.task_commands import status_intent
+from web.custom_actions import delete_action, expand_action, list_actions, upsert_action
 
 
 chat_api = Blueprint("chat_api", __name__)
+
+
+@chat_api.get("/api/actions")
+def actions_list():
+    return {"actions": list_actions()}
+
+
+@chat_api.post("/api/actions")
+def actions_save():
+    payload = request.get_json(silent=True) or {}
+    name, template = payload.get("name"), payload.get("template")
+    if not isinstance(name, str) or not isinstance(template, str):
+        return {"error": "Enter an action name and template"}, 400
+    try:
+        return upsert_action(name, template)
+    except ValueError as exc:
+        return {"error": str(exc)}, 400
+
+
+@chat_api.delete("/api/actions/<name>")
+def actions_delete(name: str):
+    if not delete_action(name):
+        return {"error": "Action not found"}, 404
+    return {"deleted": name}
 
 
 @chat_api.get("/api/flux/images/<identifier>")
@@ -67,6 +92,10 @@ def chat():
     history = payload.get("history", [])
     if not isinstance(prompt, str) or not isinstance(history, list):
         return {"error": "Invalid chat request"}, 400
+    try:
+        prompt = expand_action(prompt)
+    except ValueError as exc:
+        return {"error": str(exc)}, 400
     try:
         path = str(uploaded_path(payload["upload_id"])) if payload.get("upload_id") else None
     except ValueError as exc:

@@ -62,6 +62,18 @@ class LibraryTest(unittest.TestCase):
             self.assertIn("notes.md", listing)
             discuss.assert_not_called()
 
+    def test_saying_gemma_does_not_attach_avatar(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)
+            (folder / "gemma-avatar.png").write_bytes(b"mock image")
+            with patch("web.library.FOLDER", folder):
+                self.assertIsNone(mentioned_file("Gemma seems very slow"))
+                self.assertEqual(mentioned_file("Describe the avatar"), folder / "gemma-avatar.png")
+                events = []
+                with patch("web.chat.ollama.chat", return_value=[{"message": {"content": "Hello."}}]):
+                    run_chat("Hello Gemma", [], None, "bf_emma", False, events.append)
+                self.assertFalse(any("Using gemma-avatar.png" in item.get("text", "") for item in events))
+
 
 if __name__ == "__main__":
     unittest.main()

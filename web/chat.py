@@ -243,7 +243,8 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
         raise ValueError("Unknown voice")
     prompt = prompt.strip()
     speech = SpeechQueue(voice, speak, speed, cancelled,
-                         on_error=lambda message: emit({"type": "speech_error", "message": message}))
+                         on_error=lambda message: emit({"type": "speech_error", "message": message}),
+                         on_audio=lambda audio: emit({"type": "audio", "data": audio}))
     finished = threading.Event()
     if cancelled and speak:
         threading.Thread(target=_watch_stop, args=(cancelled, finished, speech),

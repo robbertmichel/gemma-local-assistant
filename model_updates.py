@@ -18,7 +18,7 @@ os.environ["TRANSFORMERS_OFFLINE"] = "0"
 from huggingface_hub import HfApi, hf_hub_download, snapshot_download
 from huggingface_hub.constants import HF_HUB_CACHE
 
-from model_profiles import FULL, ROOT, ModelProfile, active_profile
+from model_profiles import ROOT, ModelProfile, active_profile
 
 
 ASSETS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
@@ -28,9 +28,6 @@ ASSETS: Tuple[Tuple[str, Tuple[str, ...]], ...] = (
         "voices/bf_emma.safetensors",
     )),
 )
-GEMMA_REPO = FULL.repo
-GEMMA_FILES = FULL.files
-GEMMA_DIR = FULL.directory
 FLUX_REPO = "mlx-community/flux2-klein-4b-4bit"
 FLUX_CACHE = ROOT / "flux/cache/hub"
 
@@ -94,18 +91,18 @@ def _gemma_status(api) -> "UpdateStatus":
                         if not _matches(profile.directory / name, checksum))
         revision = profile.revision
         return UpdateStatus(profile.repo, profile.files, "" if invalid else revision, revision, invalid)
-    info = api.model_info(GEMMA_REPO, revision="main", files_metadata=True)
+    info = api.model_info(profile.repo, revision="main", files_metadata=True)
     siblings = {item.rfilename: item for item in info.siblings}
-    missing = tuple(name for name in GEMMA_FILES if not (GEMMA_DIR / name).is_file())
+    missing = tuple(name for name in profile.files if not (profile.directory / name).is_file())
     # GGUF files were installed directly, so no Hugging Face cache revision exists.
     # Compare their actual contents with the Hub's LFS hashes.
     current = not missing and all(
         name in siblings and getattr(siblings[name], "lfs", None)
-        and _file_hash(GEMMA_DIR / name, (GEMMA_DIR / name).stat().st_size,
-                       (GEMMA_DIR / name).stat().st_mtime_ns) == siblings[name].lfs["sha256"]
-        for name in GEMMA_FILES
+        and _file_hash(profile.directory / name, (profile.directory / name).stat().st_size,
+                       (profile.directory / name).stat().st_mtime_ns) == siblings[name].lfs["sha256"]
+        for name in profile.files
     )
-    return UpdateStatus(GEMMA_REPO, GEMMA_FILES, info.sha if current else "",
+    return UpdateStatus(profile.repo, profile.files, info.sha if current else "",
                         info.sha, missing)
 
 
@@ -172,13 +169,13 @@ def download_updates(statuses: List[UpdateStatus]) -> List[str]:
                 install_gemma(profile, before_replace=stop_server)
                 updated.append(status.repo_id)
                 continue
-            if status.repo_id == GEMMA_REPO:
-                snapshot = Path(snapshot_download(repo_id=GEMMA_REPO, revision="main",
-                                                  allow_patterns=list(GEMMA_FILES)))
+            if status.repo_id == profile.repo:
+                snapshot = Path(snapshot_download(repo_id=profile.repo, revision="main",
+                                                  allow_patterns=list(profile.files)))
                 staged = []
                 try:
-                    for name in GEMMA_FILES:
-                        target = GEMMA_DIR / name
+                    for name in profile.files:
+                        target = profile.directory / name
                         temporary = target.with_name(target.name + ".update")
                         shutil.copy2(snapshot / name, temporary)
                         staged.append((temporary, target))

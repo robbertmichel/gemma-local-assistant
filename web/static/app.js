@@ -1,5 +1,7 @@
 const $ = id => document.getElementById(id);
-const state = {history: [], attachment: null, attachmentFresh: false, lastReply: '', busy: false, review: null, reviewIndex: 0, reviewPage: null, reviewView: 'proposed', recorder: null, requestId: null, controller: null, stopRequested: false, pendingSteer: null, currentTurn: null, replyStatus: null, tasksTimer: null, audioContext: null, audioQueue: Promise.resolve(), audioSource: null, audioGeneration: 0};
+const WAKE_SILENCE_SECONDS=2;
+const WAKE_MAX_UTTERANCE_SECONDS=60;
+const state = {history: [], attachment: null, attachmentFresh: false, lastReply: '', busy: false, review: null, reviewIndex: 0, reviewPage: null, reviewView: 'proposed', recorder: null, wake: null, wakeTranscribing: false, wakeActiveUntil: 0, wakeResumeAt: 0, requestId: null, controller: null, stopRequested: false, pendingSteer: null, currentTurn: null, replyStatus: null, tasksTimer: null, audioContext: null, audioQueue: Promise.resolve(), audioSource: null, audioPending: 0, audioGeneration: 0};
 try { state.history = JSON.parse(localStorage.getItem('gemma.history') || '[]'); } catch { state.history = []; }
 const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function formatText(text) {
@@ -15,7 +17,7 @@ function toast(message, error=false) {
   clearTimeout(toast.timer); toast.timer = setTimeout(() => element.classList.add('hidden'), 5000);
 }
 function unlockAudio() {
-  if (document.body.hasAttribute('data-native-speech') || !$('speakToggle').checked) return;
+  if (!$('speakToggle').checked) return;
   const AudioContextClass=window.AudioContext || window.webkitAudioContext;
   if (!AudioContextClass) { toast('This browser cannot play audio.',true); return; }
   state.audioContext ||= new AudioContextClass();
@@ -28,6 +30,8 @@ function stopSpeech() {
 }
 function queueAudio(encoded) {
   const generation=state.audioGeneration;
+  state.audioPending++;
+  if (state.wake) wakeStatus('Gemma is speaking. Listening is paused.');
   state.audioQueue=state.audioQueue.then(async()=>{
     if (generation!==state.audioGeneration) return;
     if (!state.audioContext) throw new Error('Browser audio is unavailable');
@@ -42,10 +46,20 @@ function queueAudio(encoded) {
       source.onended=()=>{ if (state.audioSource===source) state.audioSource=null; resolve(); };
       source.start();
     });
-  }).catch(error=>toast(`Voice playback failed: ${error.message}`,true));
+  }).catch(error=>toast(`Voice playback failed: ${error.message}`,true)).finally(()=>{
+    state.audioPending--;
+    state.wakeResumeAt=Date.now()+700;
+    if (state.wake && !state.audioPending) wakeStatus('Listening for “Hey Gemma”…');
+  });
 }
 async function api(url, options={}) {
   const response = await fetch(url, options);
+  const contentType=response.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    if (url.startsWith('/api/actions') && response.status===404)
+      throw new Error('Custom actions need the updated Gemma server. Restart Gemma, then try again.');
+    throw new Error(`Request failed (${response.status}): the server returned an unexpected response.`);
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
   return data;
@@ -278,6 +292,7 @@ async function sendChat(event, continuation=null) {
   finally {
     if (imageFile && !state.pendingSteer && state.attachment?.id===attachment.id) setAttachment(null);
     setBusy(false); state.requestId=null; state.controller=null; state.replyStatus=null; state.stopRequested=false;
+    if (state.wake && !state.audioPending) wakeStatus('Listening for “Hey Gemma”…');
     const steer=state.pendingSteer, turn=state.currentTurn; state.pendingSteer=null; state.currentTurn=null;
     if (steer) {
       const guidance=steer + ($('prompt').value.trim() ? '\n' + $('prompt').value.trim() : '');
@@ -399,7 +414,102 @@ async function downloadUpdates() {
   } catch(error) { $('updatesStatus').textContent=error.message; toast(error.message,true); }
 }
 
+function wakeStatus(message) { $('wakeStatus').textContent=message; }
+function stopWakeListening(message='Microphone off. Turn this on to use the wake phrase.') {
+  const wake=state.wake; state.wake=null; state.wakeActiveUntil=0;
+  if (wake) {
+    clearInterval(wake.healthTimer);
+    wake.source.disconnect(); wake.processor.disconnect(); wake.silent.disconnect();
+    wake.stream.getTracks().forEach(track=>track.stop()); wake.context.close();
+  }
+  $('wakeToggle').checked=false; wakeStatus(message);
+}
+function wakeWav(chunks, sampleRate) {
+  const length=chunks.reduce((total,chunk)=>total+chunk.length,0);
+  const buffer=new ArrayBuffer(44+length*2), view=new DataView(buffer);
+  const label=(offset,value)=>{ for (let i=0;i<4;i++) view.setUint8(offset+i,value.charCodeAt(i)); };
+  label(0,'RIFF'); view.setUint32(4,36+length*2,true); label(8,'WAVE'); label(12,'fmt ');
+  view.setUint32(16,16,true); view.setUint16(20,1,true); view.setUint16(22,1,true);
+  view.setUint32(24,sampleRate,true); view.setUint32(28,sampleRate*2,true);
+  view.setUint16(32,2,true); view.setUint16(34,16,true); label(36,'data'); view.setUint32(40,length*2,true);
+  let offset=44;
+  for (const chunk of chunks) for (const value of chunk) {
+    const sample=Math.max(-1,Math.min(1,value));
+    view.setInt16(offset,sample<0?sample*32768:sample*32767,true); offset+=2;
+  }
+  return new Blob([buffer],{type:'audio/wav'});
+}
+async function handleWakeUtterance(chunks, sampleRate) {
+  if (!state.wake || state.wakeTranscribing) return;
+  state.wakeTranscribing=true; wakeStatus('Checking speech locally…');
+  try {
+    const form=new FormData(); form.append('audio',wakeWav(chunks,sampleRate),'wake.wav'); form.append('wake','1');
+    const {text}=await api('/api/transcribe',{method:'POST',body:form});
+    if (!state.wake) return;
+    if (/^\s*bye[\s,]+gemma\b[\s,.:;!?-]*$/i.test(text)) {
+      stopWakeListening('“Bye Gemma” heard. Microphone off.');
+      return;
+    }
+    const match=/^\s*hey[\s,]+gemma\b[\s,.:;!?-]*/i.exec(text);
+    const command=match ? text.slice(match[0].length).trim() :
+      Date.now()<state.wakeActiveUntil ? text.trim() : '';
+    if (match) state.wakeActiveUntil=Date.now()+120000;
+    if (match && !command) wakeStatus(`Heard “${text}”. Activated; say your request.`);
+    else if (command && !state.busy && !$('prompt').value.trim()) {
+      wakeStatus(`Heard: ${command}`); $('prompt').value=command; sendChat();
+    } else wakeStatus(text.trim() ? `Heard “${text.trim()}”. Say “Hey Gemma” first.` : 'Listening for “Hey Gemma”…');
+  } catch(error) {
+    if (state.wake) { wakeStatus('Could not transcribe speech. Listening again…'); toast(error.message,true); }
+  } finally { state.wakeTranscribing=false; }
+}
+async function startWakeListening() {
+  if (state.wake) return;
+  if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser cannot access the microphone.');
+  if (state.recorder) throw new Error('Stop the current recording first.');
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  if (!$('wakeToggle').checked) { stream.getTracks().forEach(track=>track.stop()); return; }
+  const AudioContextClass=window.AudioContext || window.webkitAudioContext;
+  if (!AudioContextClass) { stream.getTracks().forEach(track=>track.stop()); throw new Error('This browser cannot monitor microphone audio.'); }
+  const context=new AudioContextClass();
+  try {
+    const source=context.createMediaStreamSource(stream), processor=context.createScriptProcessor(4096,1,1);
+    const silent=context.createGain(); silent.gain.value=0;
+    const wake={stream,context,source,processor,silent,preRoll:[],chunks:[],speaking:false,quiet:0,active:0,healthTimer:null};
+    source.connect(processor); processor.connect(silent); silent.connect(context.destination);
+    processor.onaudioprocess=event=>{
+      if (state.wake!==wake) return;
+      if (state.wakeTranscribing || state.busy || state.recorder || state.audioPending ||
+          state.audioSource || Date.now()<state.wakeResumeAt) {
+        wake.preRoll=[]; wake.chunks=[]; wake.speaking=false; wake.active=0; wake.quiet=0;
+        return;
+      }
+      const chunk=new Float32Array(event.inputBuffer.getChannelData(0));
+      const rms=Math.sqrt(chunk.reduce((sum,value)=>sum+value*value,0)/chunk.length);
+      wake.preRoll.push(chunk); if (wake.preRoll.length>8) wake.preRoll.shift();
+      if (!wake.speaking) {
+        wake.active=rms>0.012 ? wake.active+1 : 0;
+        if (wake.active>=2) { wake.speaking=true; wake.chunks=[...wake.preRoll]; wake.quiet=0; }
+        return;
+      }
+      wake.chunks.push(chunk);
+      wake.quiet=rms<0.009 ? wake.quiet+1 : 0;
+      if (wake.quiet*chunk.length/context.sampleRate>=WAKE_SILENCE_SECONDS ||
+          wake.chunks.length*chunk.length/context.sampleRate>=WAKE_MAX_UTTERANCE_SECONDS) {
+        const utterance=wake.chunks; wake.chunks=[]; wake.speaking=false; wake.active=0;
+        if (utterance.length*chunk.length/context.sampleRate>=0.5) handleWakeUtterance(utterance,context.sampleRate);
+      }
+    };
+    state.wake=wake;
+    stream.getTracks().forEach(track=>track.addEventListener('ended',()=>stopWakeListening('Microphone disconnected.')));
+    wake.healthTimer=setInterval(async()=>{
+      try { await api('/api/health'); } catch { if (state.wake===wake) stopWakeListening('Gemma closed. Microphone off.'); }
+    },10000);
+    await context.resume(); wakeStatus('Listening for “Hey Gemma”…');
+  } catch(error) { stopWakeListening(); stream.getTracks().forEach(track=>track.stop()); await context.close(); throw error; }
+}
+
 async function toggleRecording() {
+  if (state.wake) stopWakeListening('Wake listening paused for recording.');
   if (state.recorder) { state.recorder.stop(); return; }
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('This browser cannot record audio.',true);
   try {
@@ -442,7 +552,50 @@ function setPromptCommand(command) {
   $('prompt').value=`/${command} ${value}`;
   $('prompt').focus();
 }
+function closeAbout() { $('aboutModal').classList.add('hidden'); $('aboutButton').focus(); }
+function openAbout() { $('aboutModal').classList.remove('hidden'); $('closeAbout').focus(); loadActions(); }
+async function loadActions() {
+  const list=$('actionsList'); list.replaceChildren();
+  try {
+    const {actions}=await api('/api/actions');
+    if (!actions.length) { list.textContent='No custom actions yet.'; return; }
+    for (const action of actions) {
+      const row=document.createElement('div'); row.className='action-row';
+      const details=document.createElement('div');
+      const name=document.createElement('strong'); name.textContent=`/${action.name}`;
+      const template=document.createElement('small'); template.textContent=action.template;
+      details.append(name,template);
+      const use=document.createElement('button'); use.type='button'; use.textContent='Use';
+      use.addEventListener('click',()=>{ $('prompt').value=`/${action.name} `; closeAbout(); $('prompt').focus(); });
+      const edit=document.createElement('button'); edit.type='button'; edit.textContent='Edit';
+      edit.addEventListener('click',()=>{ $('actionName').value=action.name; $('actionName').readOnly=true; $('actionTemplate').value=action.template; $('actionTemplate').focus(); });
+      const remove=document.createElement('button'); remove.type='button'; remove.textContent='Delete';
+      remove.addEventListener('click',async()=>{
+        try { await api(`/api/actions/${encodeURIComponent(action.name)}`,{method:'DELETE'}); loadActions(); }
+        catch(error) { toast(error.message,true); }
+      });
+      row.append(details,use,edit,remove); list.append(row);
+    }
+  } catch(error) { list.textContent='Could not load actions.'; toast(error.message,true); }
+}
 function wireInterface() {
+  $('clearAction').addEventListener('click',()=>{ $('actionForm').reset(); $('actionName').readOnly=false; $('actionName').focus(); });
+  $('actionForm').addEventListener('submit',async event=>{
+    event.preventDefault();
+    try {
+      const action=await jsonPost('/api/actions',{name:$('actionName').value,template:$('actionTemplate').value});
+      $('actionForm').reset(); $('actionName').readOnly=false; loadActions(); toast(`Saved /${action.name}`);
+    } catch(error) { toast(error.message,true); }
+  });
+  $('aboutButton').addEventListener('click',openAbout);
+  $('closeAbout').addEventListener('click',closeAbout);
+  $('aboutModal').addEventListener('click',event=>{ if (event.target===$('aboutModal')) closeAbout(); });
+  document.addEventListener('keydown',event=>{ if (event.key==='Escape' && !$('aboutModal').classList.contains('hidden')) closeAbout(); });
+  document.querySelectorAll('[data-about-prompt]').forEach(button=>button.addEventListener('click',()=>{
+    $('prompt').value=button.dataset.aboutPrompt;
+    closeAbout();
+    $('prompt').focus();
+  }));
   $('chatForm').addEventListener('submit',sendChat);
   $('openTasks').addEventListener('click',openTasks);
   $('closeTasks').addEventListener('click',closeTasks);
@@ -468,6 +621,14 @@ function wireInterface() {
   $('fileInput').addEventListener('change',event=>{ uploadFile(event.target.files[0]); event.target.value=''; });
   $('removeAttachment').addEventListener('click',()=>setAttachment(null));
   $('micButton').addEventListener('click',toggleRecording);
+  $('wakeToggle').addEventListener('change',async()=>{
+    if (!$('wakeToggle').checked) { stopWakeListening(); return; }
+    unlockAudio();
+    wakeStatus('Starting microphone…');
+    try { await startWakeListening(); }
+    catch(error) { stopWakeListening(); toast(error.message,true); }
+  });
+  window.addEventListener('pagehide',()=>stopWakeListening());
   $('newChat').addEventListener('click',beginNewChat);
   $('exportButton').addEventListener('click',exportMp3);
   $('updatesButton').addEventListener('click',checkUpdates);
@@ -502,8 +663,8 @@ function wireInterface() {
   $('speedSlider').value=Number.isFinite(savedSpeed) && savedSpeed>=0.8 && savedSpeed<=1.6 ? String(savedSpeed) : '1.2';
   const updateSpeed=()=>{ $('speedValue').textContent=`${Number($('speedSlider').value).toFixed(2).replace(/0$/,'')}×`; localStorage.setItem('gemma.speed',$('speedSlider').value); };
   $('speedSlider').addEventListener('input',updateSpeed); updateSpeed();
-  $('speakToggle').checked=localStorage.getItem('gemma.speak')==='true';
-  $('speakToggle').addEventListener('change',()=>localStorage.setItem('gemma.speak',String($('speakToggle').checked)));
+  $('speakToggle').checked=localStorage.getItem('gemma.speak')!=='false';
+  $('speakToggle').addEventListener('change',()=>{ localStorage.setItem('gemma.speak',String($('speakToggle').checked)); unlockAudio(); });
   $('internetToggle').checked=localStorage.getItem('gemma.internet')!=='false';
   const updatePrivacy=()=>$('privacyLine').textContent=$('internetToggle').checked
     ? 'Gemma runs locally. Web pages open in Chrome only when needed.'

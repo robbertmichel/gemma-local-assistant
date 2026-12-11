@@ -1,5 +1,27 @@
 # Gemma agent checkpoint
 
+## Full-profile Kokoro off/on benchmark (2026-12-11)
+
+- Scope: four identical `/api/chat` requests through the running app with its full 26B server already loaded; order off, on, on, off. Same prompt and Bella voice; no browser preference was changed. Spoken requests synthesized audio but did not play it in a browser.
+- Results: speech off took 1.933 s and 1.230 s total, with 58.8 MiB and 0 MiB new system swapouts. Speech on took 4.076 s and 3.774 s total, with 671.8 MiB and 6.9 MiB new swapouts. Each spoken turn produced one audio event; text answers were similar. First-token times were 1.129/0.391 s off and 0.387/0.370 s on.
+- Interpretation: Kokoro roughly added 2.2-2.5 s to end-to-end completion for these short replies. The first spoken run coincided with much more swapping than the others, so swap volume is sensitive to current system memory state. `vm_stat` swapouts are system-wide, not attributable solely to Gemma. No runtime setting was changed.
+
+## Medium 12B profile and full-profile RAM warning (2026-12-11)
+
+- Scope: keep `full` as the existing 26B default, document a 32 GB unified-memory recommendation for it, and add an installable `medium` Gemma 4 12B option for 24 GB Macs. The active full profile was not changed.
+- Selection: Unsloth `gemma-4-12b-it-Q5_K_M.gguf` (8.41 GB), its `mtp-gemma-4-12b-it.gguf` drafter (465 MB), and `mmproj-BF16.gguf` projector (210 MB), all listed in the model repository. Medium uses a 16,384-token context and MTP for text.
+- Edited for this package: `model_profiles.py`, `install.sh`, `model_updates.py`, `browser_agent/llama_model.py`, `README.md`, `test_gemma_runtime.py`, `test_model_updates.py`, `test_browser_bridge.py`, and this checkpoint.
+- Checks: 139 unit tests passed (one skipped); installer shell syntax, help text, and `git diff --check` passed. Medium download calls, profile selection, model server launch flags, and browser agent environment are covered by focused tests. Medium weights have not been downloaded, so live 12B inference and memory fit remain unverified.
+- Kokoro measurement: with the 26B server unloaded, the worker used about 236 MiB RSS after loading and 457 MiB RSS after synthesizing one short Bella line; `vmmap` showed a 451 MiB physical footprint after synthesis. Metal allocations may not be fully reflected in these process figures. The current app-owned full server was reloaded afterward.
+
+## Pre-small large-profile comparison (2026-12-11)
+
+- Scope: compare commit `7bfdd8a` (immediately before the small profile) with the current full profile, using the same installed 26B GGUF and llama.cpp binary. No project settings or tracked code were changed for this test.
+- Source comparison: both launch the 26B target with the same MTP draft, 16,384-token context, one slot, full GPU offload and Flash Attention. The current Kokoro worker adds `mx.set_cache_limit(0)`; speech queue behavior is otherwise nearly unchanged.
+- Isolated baseline archive: `/private/tmp/gemma-pre-small-compare`, with symlinks to the current model files and environments. Sequential runs kept only one large model server loaded. The fixed prompt was “In one sentence, explain what a paper kite is.” Voice was Bella; one text-only and one spoken turn per version.
+- Baseline: text 4.506 s, 64.0 MiB swapouts; spoken 3.963 s, 1,495.8 MiB swapouts. Current after unloading the baseline: text 3.868 s, 0 MiB swapouts; spoken 3.531 s, 0 MiB swapouts. A prior current run under severe memory pressure took about 65 s for each turn, so results are sensitive to system memory state and order; this is not a robust performance ranking.
+- Conclusion: adding the small profile did not change the large-profile launch flags or model files. The pre-small version also showed substantial swapping during speech, so the small-profile change does not explain the regression. The current app-owned full server was reloaded through `/api/chat` and confirmed running afterward.
+
 ## GitHub installer (2026-12-10)
 
 - Scope: add one install command for the documented core, voice, image, browser, and app setup; keep the manual README steps. The monthly LaunchAgent requires an explicit option.
@@ -110,3 +132,63 @@
 - Checks: 128 unit tests passed (one skipped), MCP tool schemas passed, the web page rendered with native speech, and a live full-profile Kokoro direct playback completed. `git diff --check` passed.
 - Limit: playback now comes from the Mac running the app for both profiles; a remote browser does not receive speech audio events.
 
+# About dialog (2026-12-11)
+
+- Scope: add an in-app About button with a short product overview and built-in chat command examples. No screenshot or installation instructions appear in the dialog.
+- Edited: `web/static/index.html`, `web/static/app.js`, `web/static/styles.css`, and this checkpoint.
+- Checks: `node --check web/static/app.js`, HTML parser, and `git diff --check` passed.
+- Limit: users cannot define custom slash commands in the current app. Unknown slash text goes to normal chat.
+
+# Custom chat actions (2026-12-11)
+
+- Scope: add locally saved user-defined slash actions, editable in About → My actions. A template contains `{input}` once, and `/name words` expands before existing chat routing. Built-in command names are reserved.
+- Edited: `web/custom_actions.py`, `web/routes_chat.py`, `web/static/index.html`, `web/static/app.js`, `web/static/styles.css`, `README.md`, `test_custom_actions.py`, and this checkpoint.
+- Checks: 18 focused unit tests passed; JavaScript syntax, HTML parsing, and `git diff --check` passed.
+- Limit: actions are local to this Mac and do not sync across installations. An unknown slash name remains a normal chat message.
+- Follow-up: The About editor showed “Unexpected token” when a running server returned HTML for `/api/actions` (consistent with the Python server not having been restarted after the route was added). `web/static/app.js` now reports a restart instruction for an HTML 404. Flask test client accepted the user's `ghibli` template, listed it, and expanded `/ghibli a forest`; JavaScript syntax and `git diff --check` passed. The sandbox could not reach the user's loopback server, so its live process remains unverified.
+
+# App-owned process lifetime (2026-12-11)
+
+- Scope: keep the macOS wrapper running after opening Chrome and stop the process group of the web server it launched when the app quits.
+- Edited: `app.py`, `test_app_launcher.py`, `README.md`, and this checkpoint. Rebuilt `dist/Voice Assistant.app` locally.
+- Checks: focused launcher and custom-action tests passed; py2app alias build completed and signed the app.
+- Limit: closing a Chrome tab does not quit the app. A web server already running before app launch is not owned by that app instance and is not stopped by it.
+
+# Browser wake phrase (2026-12-11)
+
+- Scope: opt-in hands-free browser listening under Her voice. Browser microphone audio is segmented by local voice activity detection, sent as WAV to the existing local Whisper transcription route, and only a transcript beginning with “Hey Gemma” (or a follow-up during its two-minute window) is sent to chat. “Bye Gemma” turns listening off.
+- Edited: `web/static/index.html`, `web/static/app.js`, `README.md`, and this checkpoint.
+- Checks: JavaScript syntax and HTML parsing passed; 17 focused speech/chat tests passed; `git diff --check` passed.
+- Limit: microphone recognition quality and permissions require an interactive Chrome test on the user's Mac. The microphone is released on switch-off, stop phrase, page exit, or failed server health check.
+- Follow-up: hands-free utterances now end after three seconds of silence, with a 60-second maximum recording instead of 20 seconds. Updated the voice-card hint and README. JavaScript syntax and `git diff --check` passed.
+
+
+- Latest adjustment: hands-free silence threshold changed to two seconds in `web/static/app.js`, the voice-card hint, and README.
+- Transcription repair: live `/api/transcribe` returned HTML 500 because Finder's minimal PATH omitted the installed `/opt/homebrew/bin/ffmpeg`. `web/routes_speech.py` now finds Homebrew FFmpeg and returns JSON 503 if absent; `test_transcribe_ffmpeg.py` covers both cases. Restarted the root alias app as the current `dist/Voice Assistant.app`. A one-second silent WAV sent to the live endpoint returned HTTP 200 with a JSON `text` field. Focused tests and `git diff --check` passed.
+- Kokoro follow-up: live logs showed `afplay` failing after Kokoro synthesis. Chat replies now stream Kokoro WAV audio to the browser. The browser ignores wake microphone input while chat is busy, audio is pending/playing, and for 700 ms afterward. Updated voice label and README. Restarted `dist/Voice Assistant.app`; live spoken `/api/chat` returned `token`, `audio` (441,660 base64 bytes), and `done` without errors. Seven focused tests, JavaScript syntax, and `git diff --check` passed. Interactive speaker and microphone echo behavior still need user verification.
+- User paused hands-free rollout after breathing produced “okay/okey” and spoken words were misheard. The wake toggle and status are hidden in the browser UI; Record remains visible. README describes it as temporarily hidden. Added the repair to `TODO.md` and the app's local to-do list (id `45d202b3957f4c07af86722b977e9ff0`). Relaunched the app and verified served HTML hides wake controls and shows Record. Ten focused tests, JavaScript syntax, and `git diff --check` passed.
+
+# Avatar false file match and slow chat (2026-12-11)
+
+- Scope: stop generic mentions of Gemma from automatically selecting `Gemma Files/gemma-avatar.png` and switching ordinary chat to vision mode.
+- Edited: `web/library.py`, `test_web_library.py`, and this checkpoint.
+- Evidence: `mentioned_file` matched the word “Gemma” against `gemma-avatar.png`; recent model logs showed a vision model load and a 1,051-token prompt taking 45.35 seconds. The user's CPU screenshot showed 74.35% idle, so CPU saturation was not the observed bottleneck.
+- Checks: 11 focused tests passed, including a regression that “Hello Gemma” does not attach the avatar while “Describe the avatar” still does. `git diff --check` passed. Restarted `dist/Voice Assistant.app`; port 8765 is live and no llama-server remains loaded until the next request.
+- Limit: the full 26B profile can still have meaningful cold-start and generation latency. No runtime/model settings were changed without a controlled measurement.
+- After the restart, two identical text-only `/api/chat` probes returned `hello` without errors. Cold request: 10.02 s total, 9.50 s to first byte; warm request: 0.77 s total, 0.69 s to first byte. Model log showed 1.87 s and 0.73 s inference totals respectively. This supports the avatar/vision switch as the immediate regression; it does not characterize longer replies or concurrent workloads. The user-provided Activity Monitor screenshots showed 74.35% CPU idle and green current memory pressure; cumulative swap used is not evidence of active swapping during a request.
+- Memory correction: the user's screenshot showed pressure spikes during Gemma use. A 57-word text-only reply took 7.57 s and produced 15,700 new 16 KiB swap-out pages (about 245 MB), while system swap used reached 5.8 GB of 6 GB. This confirms pressure even without accidental vision mode. The full model weighs 16 GB with a 16,384-token context; the smaller E2B model is not installed. Asked the user which tradeoff to apply before changing profile/context settings.
+- Follow-up with user's authorization to keep the current profile: process inventory found one current `Voice Assistant.app`, one web server, one managed `llama-server`, and an idle Ollama service with no model loaded. No older Gemma instance was found. With the full model loaded, macOS reported 23 GB used and 20 GB wired. A warm 57-word text-only reply took 2.27 s with 0 new swap-outs. The same prompt with speech caused about 304 MB swap-outs; a trial deferring Kokoro until generation completed caused about 472 MB and was reverted. Kokoro alone, after unloading the 26B model, took 2.28 s with 0 swap-outs. Thus combined 26B plus Kokoro and other open apps causes memory contention; the current model/context profile remains unchanged.
+- Browser UI test: launched a fresh headless local Chrome with Stagehand, opened `http://127.0.0.1:8765/` (HTTP 200), sent `Reply with one word: hello.` (reply `hello`, 8.3 s including cold model load), then sent `/draw a simple blue paper boat on a white background` (generated image after 22.9 s). The image was saved as `flux/images/bbac4fcae44440838a56cad51df88cad.png` and visually inspected. FLUX unloaded the text model as designed. The temporary speech-order change was reverted and the app relaunched with its existing full profile.
+
+# Native Gemma window (2026-12-11)
+
+- The app wrapper now presents the local chat in a single `WKWebView` window instead of launching Chrome. The window uses the existing app lifecycle, so closing it terminates the app and stops any server it owns. The microphone capture delegate grants requests only to the local chat origin; macOS microphone permission still applies.
+- Added `pyobjc-framework-WebKit==13.1` to app requirements, updated launcher tests and README, and rebuilt the alias app. Four focused launcher tests passed. A second app instance launched and stayed running for a smoke test, then was closed; the prior instance and its server were left running.
+- Interactive Record and spoken audio inside the new window still need a user check on the Mac. Optional Stagehand browsing remains in Chrome.
+
+# Medium profile and first-launch speech (2026-12-11)
+
+- Installed Gemma 4 12B Q5_K_M, its MTP draft model, and vision projector in `models/12b`; `models/gemma-profile` now selects `medium`. Rebuilt and relaunched the app. A live spoken `/api/chat` request returned a short answer and a 345,660-character Kokoro audio payload with no speech error. The running `llama-server` command uses the medium model and draft model.
+- The new WebKit window has fresh local storage; the voice switch previously initialized off when no setting was saved. `web/static/app.js` now enables spoken replies by default unless the user has explicitly saved off. Updated the visible label, asset version, and README.
+- `install.sh` now defaults to medium and documents small/medium/full requirements; README matches. The installer completed successfully on rerun after an in-flight script edit disrupted the first run. `bash -n`, JavaScript syntax, `git diff --check`, and 22 focused tests passed.
+- The app is open on the medium profile. Actual speaker output cannot be heard by this agent; user should confirm audibility in the window. The medium profile's memory use has not yet been benchmarked under extended conversation.

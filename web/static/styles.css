@@ -128,3 +128,29 @@ html[data-theme="dark"] .task-add input,html[data-theme="dark"] .task-row,html[d
 html[data-theme="dark"] .task-words strong,html[data-theme="dark"] .scheduled-row strong{color:#f1effb}
 html[data-theme="dark"] .task-words small,html[data-theme="dark"] .scheduled-row small{color:#b8b7cc}
 @media(max-width:650px){.tasks-modal-card{height:100dvh}.tasks-modal-body{padding:14px}}
+.about-modal-card{width:min(680px,100%);height:min(740px,92dvh)}
+.about-body{padding:18px 24px 28px;overflow-y:auto;line-height:1.55;font-size:13px;color:#56576c}
+.about-body>p{margin:0 0 17px}.about-body h3{margin:21px 0 6px;font-size:15px;color:#34344d}
+.about-commands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.about-commands button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:10px 12px;border:1px solid #e8e4ef;border-radius:10px;background:#fbfaff;color:#56576c;text-align:left}
+.about-commands button:hover,.about-commands button:focus-visible{background:#eee9f8;border-color:#bca9de;outline:none}
+.about-commands code{color:#684ba0;font-size:12px;overflow-wrap:anywhere}.about-commands span{font-size:11px}
+.about-note{margin-top:20px!important;color:#77798e}
+html[data-theme="dark"] .about-body{color:#c9c9dc}html[data-theme="dark"] .about-body h3{color:#f0effa}
+html[data-theme="dark"] .about-commands button{background:#2e314b;border-color:#4b4c65;color:#c9c9dc}
+html[data-theme="dark"] .about-commands button:hover,html[data-theme="dark"] .about-commands button:focus-visible{background:#3d405c;border-color:#8c76ba}
+html[data-theme="dark"] .about-commands code{color:#d5b9ff}html[data-theme="dark"] .about-note{color:#b8b7cc}
+@media(max-width:650px){.about-modal-card{height:100dvh}.about-body{padding:16px}.about-commands{grid-template-columns:1fr}#aboutButton span{display:none}}
+.my-actions{margin-top:24px;padding-top:5px;border-top:1px solid #e8e4ef}.my-actions>p{margin:0 0 12px}.my-actions code{color:#684ba0}
+.action-form{display:grid;gap:9px}.action-form label{display:grid;gap:4px;font-size:11px;font-weight:700}
+.action-form input,.action-form textarea{width:100%;border:1px solid #ded9e9;border-radius:8px;padding:9px 10px;background:#fff;color:#2d3048;font:inherit;font-size:12px;resize:vertical}
+.action-form input:read-only{background:#f2eff8}.action-form-buttons{display:flex;gap:8px}
+.action-form-buttons button,.action-row button{border:1px solid #dcd5ec;border-radius:8px;background:#f5f0ff;color:#684ba0;padding:7px 10px;font-size:11px;font-weight:700}
+.action-form-buttons button:hover,.action-row button:hover{background:#e8ddfb}.actions-list{display:grid;gap:7px;margin-top:12px}
+.action-row{display:flex;align-items:center;gap:6px;padding:8px;border:1px solid #e8e4ef;border-radius:9px}.action-row>div{flex:1;min-width:0}
+.action-row strong,.action-row small{display:block;overflow-wrap:anywhere}.action-row small{font-size:11px;color:#77798e}
+html[data-theme="dark"] .my-actions{border-color:#41445b}html[data-theme="dark"] .my-actions code{color:#d5b9ff}
+html[data-theme="dark"] .action-form input,html[data-theme="dark"] .action-form textarea{background:#2e314b;border-color:#4b4c65;color:#f1effb}
+html[data-theme="dark"] .action-form input:read-only{background:#383a53}html[data-theme="dark"] .action-row{border-color:#4b4c65}
+html[data-theme="dark"] .action-row button,html[data-theme="dark"] .action-form-buttons button{background:#393551;border-color:#5a507b;color:#dcc7ff}
+html[data-theme="dark"] .action-row small{color:#b8b7cc}

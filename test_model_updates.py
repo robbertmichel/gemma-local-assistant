@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import model_updates
-from model_profiles import FULL, SMALL
+from model_profiles import FULL, MEDIUM, SMALL
 
 
 class ModelUpdateTest(unittest.TestCase):
@@ -51,12 +51,15 @@ class ModelUpdateTest(unittest.TestCase):
             siblings = [SimpleNamespace(rfilename=name, lfs={"sha256": model_updates._sha256(Path(directory) / name)})
                         for name in files]
             api = SimpleNamespace(model_info=lambda *args, **kwargs: SimpleNamespace(sha="new", siblings=siblings))
-            with patch.object(model_updates, "GEMMA_DIR", Path(directory)), \
-                 patch.object(model_updates, "GEMMA_FILES", files), \
-                 patch.object(model_updates, "active_profile", return_value=FULL):
-                self.assertFalse(model_updates._gemma_status(api).needs_update)
-                (Path(directory) / files[0]).write_bytes(b"changed")
-                self.assertTrue(model_updates._gemma_status(api).needs_update)
+            for profile in (FULL, MEDIUM):
+                from dataclasses import replace
+                installed = replace(profile, directory=Path(directory), files=files)
+                with self.subTest(profile=profile.repo), \
+                     patch.object(model_updates, "active_profile", return_value=installed):
+                    self.assertFalse(model_updates._gemma_status(api).needs_update)
+                    (Path(directory) / files[0]).write_bytes(b"changed")
+                    self.assertTrue(model_updates._gemma_status(api).needs_update)
+                    (Path(directory) / files[0]).write_bytes(files[0].encode())
 
     def test_pinned_small_files_are_verified_before_publication(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -71,6 +74,19 @@ class ModelUpdateTest(unittest.TestCase):
                 download.assert_not_called()
                 self.assertFalse(partial.exists())
                 self.assertFalse(model_updates._gemma_status(None).needs_update)
+
+    def test_medium_install_downloads_its_three_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            profile = replace(MEDIUM, directory=Path(directory))
+            with patch.object(model_updates, "hf_hub_download") as download:
+                model_updates.install_gemma(profile)
+            self.assertEqual(download.call_count, 3)
+            self.assertEqual(
+                [call.kwargs["filename"] for call in download.call_args_list],
+                list(MEDIUM.files),
+            )
+            self.assertTrue(all(call.kwargs["repo_id"] == MEDIUM.repo
+                                for call in download.call_args_list))
 
     def test_flux_uses_its_separate_cache(self):
         with tempfile.TemporaryDirectory() as directory:

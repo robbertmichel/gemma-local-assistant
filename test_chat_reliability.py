@@ -52,15 +52,17 @@ class ChatReliabilityTest(unittest.TestCase):
         engine.return_value.speak.assert_called_once_with("Hello, world.", return_audio=True)
         self.assertEqual(audio, ["UklGRg=="])
 
-    def test_app_speech_plays_on_mac_without_browser_audio(self):
+    def test_app_speech_streams_audio_to_browser(self):
         events = []
         with patch("web.chat.ollama.chat", return_value=[{"message": {"content": "Hello, world."}}]), \
              patch("voice_engine.KokoroVoice") as engine:
+            engine.return_value.speak.return_value = "UklGRg=="
             answer = run_chat("Say hello.", [], None, "bf_emma", True, events.append)
         self.assertEqual(answer, "Hello, world.")
-        engine.return_value.speak.assert_called_once_with("Hello, world.")
-        self.assertFalse(any(event["type"] == "audio" for event in events))
-        self.assertIn(b"data-native-speech", app.test_client().get("/").data)
+        engine.return_value.speak.assert_called_once_with("Hello, world.", return_audio=True)
+        self.assertIn({"type": "audio", "data": "UklGRg=="}, events)
+        self.assertNotIn(b"data-native-speech", app.test_client().get("/").data)
+
 
     def test_idle_stream_sends_heartbeat(self):
         with patch("web.routes_chat.run_chat", return_value="done"), \

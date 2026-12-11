@@ -1,16 +1,18 @@
 # Gemma — a local voice assistant for macOS
 
-Gemma is a personal assistant that runs on an Apple Silicon Mac. It brings local chat, speech, document work, spreadsheet tools, and optional web browsing into one browser interface. The microphone stays off until you press **Record**. Your chats stay in the browser, and files you give Gemma stay on your Mac.
+<p><img src="web/static/gemma-avatar.png" alt="Gemma avatar" width="144" align="left" hspace="16">Gemma is a personal assistant that runs on an Apple Silicon Mac. It brings local chat, speech, document work, spreadsheet tools, and optional web browsing into one app window. The microphone stays off until you press <strong>Record</strong>. Your chats stay in the app, and files you give Gemma stay on your Mac.</p>
 
-<img src="web/static/gemma-avatar.png" alt="Gemma avatar" width="144">
+<br clear="all">
 
-This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start with the `small` profile. Its Gemma 4 E2B model has been tested on an 8 GB M1 for chat, image attachments, and Kokoro speech. The `full` profile and FLUX image generation need more memory.
+![Gemma chat interface with a generated image and local assistant controls](docs/images/gemma-chat-screenshot.png)
+
+This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start with the `small` profile. Its Gemma 4 E2B model has been tested on an 8 GB M1 for chat, image attachments, and Kokoro speech. The `medium` profile is intended for a 24 GB Mac. **The `full` 26B profile needs at least 32 GB of unified memory** for practical use with speech and other apps open. FLUX image generation also needs memory headroom.
 
 ## What it can do
 
 | Area | What is available |
 | --- | --- |
-| Chat and voice | Stream replies from Gemma 4, record with Whisper, and speak with Kokoro. You can stop a reply or steer it while it runs. |
+| Chat and voice | Stream replies from Gemma 4, record with Whisper, and hear Kokoro replies. You can stop a reply or steer it while it runs. |
 | Documents | Attach text, PDF, DOCX, images, and other supported files. Review PDF table reading order, resume long PDF jobs, and export speech as MP3. |
 | Local search | Search text and PDFs in **Gemma Files** through a read-only MCP server, with file and page links beside the answer. |
 | Excel | Inspect, filter, and audit `.xlsx` workbooks through a local MCP server. Edits show a preview and save a new copy. |
@@ -20,6 +22,10 @@ This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start 
 
 The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `llama-server` on `127.0.0.1:18082`. The Excel and document tools run as local stdio MCP servers. Browsing, model downloads, and optional Open WebUI use the network when you choose those features.
 
+### Voice input
+
+Press **Record** to dictate one message with local Whisper transcription.
+
 ## Install
 
 You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the installer from this checkout.
@@ -27,7 +33,8 @@ You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the instal
 | Profile | Model | Context | Model directory |
 | --- | --- | --- | --- |
 | `small` | [Gemma 4 E2B Q4_K_M](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/tree/e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a) | 8,192 tokens | `models/e2b/` |
-| `full` (default) | [Gemma 4 26B A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) with an MTP draft model for text | 16,384 tokens | `benchmarks/gemma_mtp/models/` |
+| `medium` (default) | [Gemma 4 12B Q5_K_M](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF) with an MTP draft model for text | 16,384 tokens | `models/12b/` |
+| `full` | [Gemma 4 26B A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) with an MTP draft model for text | 16,384 tokens | `benchmarks/gemma_mtp/models/` |
 
 ### Small profile on an 8 GB Mac
 
@@ -37,25 +44,35 @@ bash install.sh --profile small
 
 The installer verifies the pinned E2B weights and vision projector, about 4.1 GB total. Rerun the same command to resume an interrupted download.
 
+### Medium profile on a 24 GB Mac
+
+```bash
+bash install.sh --profile medium
+```
+
+This installs the 12B Q5_K_M weights (about 8.4 GB), its MTP draft model, and its vision projector. The 12B profile has more memory headroom for Kokoro and other apps than `full`. Running `bash install.sh` also selects `medium`.
+
 ### Full profile
 
 ```bash
 bash install.sh --profile full
 ```
 
-Running `bash install.sh` also selects `full`. It downloads the 26B weights, MTP draft model, and matching vision projector. MTP proposes tokens that the main model checks during text generation.
+Use at least 32 GB of unified memory for this profile. It downloads the 26B weights, MTP draft model, and matching vision projector. MTP proposes tokens that the main model checks during text generation.
 
 Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
 
 ### Start or switch profiles
 
-Open `dist/Voice Assistant.app` if you installed the wrapper, or start the server and open <http://127.0.0.1:8765>.
+After installation, find **Voice Assistant.app** in this project's `dist` folder (`my_voice_project/dist/Voice Assistant.app`). Double-click it in Finder to start Gemma in its own window. Close the window or choose **Quit Voice Assistant** from the app menu or Dock to stop the app, web server, and local model or image workers it started.
+
+Alternatively, start the server yourself and open <http://127.0.0.1:8765>:
 
 ```bash
 .venv-app/bin/python web_server.py
 ```
 
-To switch profiles, stop the running `web_server.py` process and rerun the installer with the other profile. Press Ctrl-C if you started it in a terminal, or quit the background process in Activity Monitor if you started it from the wrapper. The installer saves your choice in `models/gemma-profile`. Git ignores both model directories and the selection file.
+To switch profiles, stop the running `web_server.py` process and rerun the installer with the other profile. Press Ctrl-C if you started it in a terminal, or quit **Voice Assistant** if you started it from the app. The installer saves your choice in `models/gemma-profile`. Git ignores both model directories and the selection file.
 
 ### Verification on the 8 GB M1
 
@@ -113,7 +130,7 @@ python3.15 -m venv .venv-mlx315
 
 The `--ignore-requires-python` flag is needed because Misaki 0.9.4 declares an older Python range; this combination has been tested here on Python 3.15. Whisper transcription is installed with the main environment and downloads its model on first use. macOS will ask for microphone permission when you record.
 
-For both model profiles, Kokoro plays spoken replies through the Mac running the app and clears its MLX cache to limit memory use.
+For all model profiles, Kokoro streams spoken replies to the Gemma window and clears its MLX cache to limit memory use. **Speak replies in this window** starts on by default; switch it off under **Her voice** if you prefer silent replies.
 
 For locally generated pictures:
 
@@ -124,7 +141,7 @@ python3.15 -m venv .venv-image
 
 The first `/draw` request downloads the FLUX model. Gemma drafts the image prompt, then unloads before FLUX starts. Chat waits until FLUX finishes.
 
-Image attachments load the selected profile’s vision projector on demand. The next text-only chat returns to the text runtime. The full profile uses its MTP draft model during text generation. If the full model or its projector is missing, image requests can use the optional local Ollama model tagged `gemma4-26b-16k:latest`.
+Image attachments load the selected profile’s vision projector on demand. The next text-only chat returns to the text runtime. The medium and full profiles use MTP draft models during text generation. If the full model or its projector is missing, image requests can use the optional local Ollama model tagged `gemma4-26b-16k:latest`.
 
 MP3 export also needs `ffmpeg` (`brew install ffmpeg`).
 
@@ -139,7 +156,7 @@ The repository does not include a built `.app`. Run the setup script to build th
 open "dist/Voice Assistant.app"
 ```
 
-The wrapper starts the local web app and opens it in your browser. Gemma looks for `llama-server` on `PATH` and in Homebrew’s standard locations, so it can also start from Finder. Keep the alias app with this checkout and its Python environments. You can also double-click `Voice Assistant.command` after building. The command-line voice assistant is available with `.venv-app/bin/python assistant.py`; it waits for **Hey Gemma** by default. Use `--no-listen` for typed input.
+The built app is at `my_voice_project/dist/Voice Assistant.app`. It starts the local web server, opens the chat in its own WebKit window, and stops the server and its workers when you close the window or quit the app. It leaves a server you started separately in Terminal alone. Gemma looks for `llama-server` on `PATH` and in Homebrew’s standard locations, so it can also start from Finder. This is an alias-mode app tied to the checkout: keep the actual `.app` in `dist` with the project and its Python environments. To launch it from Applications, create a Finder alias of `Voice Assistant.app` and move that alias into Applications; do not move the actual app bundle there. You can also double-click `Voice Assistant.command` after building. The command-line voice assistant is available with `.venv-app/bin/python assistant.py`; use `--no-listen` for typed input.
 
 If you also want the monthly browser filter schedule, create the Stagehand environment first, then build the app and write your personal LaunchAgent plist in one command:
 
@@ -162,6 +179,8 @@ Put files in `Gemma Files` or attach them in chat. Supported attachments include
 | `/browse URL question` | Open a specific page with Stagehand when internet access is enabled. |
 | `/work list` and `/work read name.md` | Read persistent notes in `Gemma Files/work`. `/work save` and `/work append` write notes there. |
 | `/todo list` or `/jobs` | See local tasks and installed schedules. |
+
+Open **About → My actions** to save a custom slash shortcut. For example, name it `anime` and use `/draw anime-style illustration of {input}` as its template. Then `/anime a fox` creates an anime-style image of a fox. Actions are stored locally in `web/data/actions.json`; built-in command names are reserved.
 
 For Excel edits, Gemma previews the exact cells and writes a new workbook under `Gemma Files/excel-output`; the original is preserved. The audit can find stored formula errors, broken references, duplicate transaction IDs, and some running-balance or simple SUM mismatches. A cached formula value is not proof that the formula is correct. Bookkeeping review is read-only and cites workbook cells; it does not post ledger entries.
 

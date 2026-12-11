@@ -7,7 +7,7 @@ import httpx
 from stagehand import LLMMessageGenerateResult, LLMStructuredGenerateResult
 
 
-from model_profiles import SMALL, active_profile
+from model_profiles import MEDIUM, SMALL, active_profile
 
 
 HOST = os.getenv("LLAMA_SERVER_URL", "http://127.0.0.1:18082").rstrip("/")
@@ -19,7 +19,7 @@ async def chat(messages, schema=None, temperature=0):
         "model": MODEL, "messages": messages, "stream": False,
         "temperature": temperature, "max_tokens": 768,
     }
-    if MODEL == SMALL.target.stem:
+    if MODEL in {SMALL.target.stem, MEDIUM.target.stem}:
         payload["chat_template_kwargs"] = {"enable_thinking": False}
     if schema is not None:
         payload["response_format"] = {"type": "json_schema", "schema": schema}

@@ -5,9 +5,10 @@ usage() {
   cat <<'EOF'
 Install Gemma from this checkout on an Apple Silicon Mac.
 
-Usage: bash install.sh [--profile small|full] [--core-only] [--with-launch-agent]
+Usage: bash install.sh [--profile small|medium|full] [--core-only] [--with-launch-agent]
 
-The full profile is the default. The small profile uses Gemma 4 E2B.
+The medium profile is the default. Full uses Gemma 4 26B and needs at least
+32 GB of unified memory; small uses E2B and runs on an 8 GB Mac.
 The installer sets up core chat, voice, image and browser dependencies, downloads
 the Gemma and Kokoro models, and builds the local app wrapper. FLUX downloads its
 model on first use. --core-only stops after the core chat setup. The monthly
@@ -15,15 +16,15 @@ browser hosts refresh is installed and activated only with --with-launch-agent.
 EOF
 }
 
-profile=full
+profile=medium
 core_only=0
 with_launch_agent=0
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
       case "${2-}" in
-        small|full) profile="$2"; shift ;;
-        *) printf '%s\n' '--profile requires small or full.' >&2; exit 2 ;;
+        small|medium|full) profile="$2"; shift ;;
+        *) printf '%s\n' '--profile requires small, medium, or full.' >&2; exit 2 ;;
       esac ;;
     --core-only) core_only=1 ;;
     --with-launch-agent) with_launch_agent=1 ;;
@@ -66,7 +67,7 @@ if ! command -v llama-server >/dev/null 2>&1; then
   exit 1
 fi
 llama_help="$(llama-server --help 2>&1)"
-if [[ "$profile" == full && "$llama_help" != *draft-mtp* ]]; then
+if [[ "$profile" != small && "$llama_help" != *draft-mtp* ]]; then
   printf '%s\n' 'This llama-server build does not support draft-mtp.' >&2
   exit 1
 fi

@@ -28,6 +28,11 @@ FULL = ModelProfile(
     ("gemma-4-26B-A4B-it-UD-Q4_K_M.gguf", "mtp-gemma-4-26B-A4B-it.gguf", "mmproj-BF16.gguf"),
     16_384, draft="mtp-gemma-4-26B-A4B-it.gguf", projector="mmproj-BF16.gguf",
 )
+MEDIUM = ModelProfile(
+    "unsloth/gemma-4-12b-it-GGUF", ROOT / "models/12b",
+    ("gemma-4-12b-it-Q5_K_M.gguf", "mtp-gemma-4-12b-it.gguf", "mmproj-BF16.gguf"),
+    16_384, draft="mtp-gemma-4-12b-it.gguf", projector="mmproj-BF16.gguf",
+)
 SMALL = ModelProfile(
     "unsloth/gemma-4-E2B-it-GGUF", ROOT / "models/e2b",
     ("gemma-4-E2B-it-Q4_K_M.gguf", "mmproj-BF16.gguf"),
@@ -38,7 +43,7 @@ SMALL = ModelProfile(
         "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
     ),
 )
-PROFILES = {"small": SMALL, "full": FULL}
+PROFILES = {"small": SMALL, "medium": MEDIUM, "full": FULL}
 
 
 def active_profile() -> ModelProfile:

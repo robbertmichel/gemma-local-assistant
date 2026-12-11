@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import assistant
 from browser_agent.bridge import browse
-from model_profiles import FULL, SMALL
+from model_profiles import FULL, MEDIUM, SMALL
 
 
 class BrowserBridgeTest(unittest.TestCase):
@@ -15,7 +15,7 @@ class BrowserBridgeTest(unittest.TestCase):
             browse("example.com", "What is on this page?")
 
     def test_browser_agent_uses_gemma_server(self):
-        for profile in (FULL, SMALL):
+        for profile in (FULL, MEDIUM, SMALL):
             with self.subTest(model=profile.target.stem), \
                  patch("browser_agent.bridge.STAGEHAND_PYTHON"), \
                  patch("browser_agent.bridge.local_gemma.TARGET", profile.target), \
