@@ -1,6 +1,6 @@
 # Voice Assistant Completion Plan
 
-Current status (10 December 2026): the working voice assistant and runtime fixes are complete. The original modularisation target is partly complete; `assistant.py` still contains CLI, document, and streaming orchestration.
+Current status (13 December 2026): the working voice assistant and runtime fixes are complete. The CLI conversation, document dispatch, and streaming orchestration live in `cli_runtime.py`; `assistant.py` remains the entry point and shared model configuration.
 
 ## Assumptions
 - Goal is a usable local voice assistant on macOS using Gemma + Kokoro. Ordinary text chat now uses llama.cpp; Ollama remains an optional vision path.
@@ -83,7 +83,7 @@ ears_engine.py          # EarsEngine
 6. Add minimal test.
 7. Final verification.
 
-Status: Partly complete. Speech capture and playback use dedicated modules. `assistant.py` still owns the CLI loop, streaming speech queue, and document dispatch, so the thin-entry-point criterion remains open. This is a maintainability task, not a known runtime failure.
+Status: Complete. Speech capture and playback use dedicated modules. `cli_runtime.py` owns the CLI loop, streaming speech queue, and document dispatch; `assistant.py` exposes compatibility wrappers and the command-line entry point.
 
 ## Step 4 - Implement Missing Runtime Fixes
 Acceptance criteria:
@@ -108,7 +108,7 @@ Acceptance criteria:
 - Run path identified and verified where practical.
 - Document remaining known limitations.
 
-Status: Complete for the implemented runtime. The last full recorded suite passed 121 tests with one environment-related GUI skip; limitations are documented in the README and checkpoints. Re-run the suite after future code changes.
+Status: Complete for the implemented runtime. On 13 December 2026, 21 focused CLI-adjacent tests passed, the typed CLI started and exited cleanly, and full discovery passed 175 tests with one skip after correcting a `KokoroVoice.stop()` test fixture; see `AGENT_CHECKPOINT.md`.
 
 ## Change Reach Checklist
 - assistant.py

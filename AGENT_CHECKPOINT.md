@@ -1,5 +1,20 @@
 # Gemma agent checkpoint
 
+## Kokoro stop test fixture (2026-12-13)
+
+- Scope: fix the full-suite error found after CLI modularisation. The test bypassed `KokoroVoice.__init__` and omitted its MLX/ONNX mode flag.
+- Edited: `test_chat_stop.py`, `plan.md`, and this checkpoint. The test now sets `voice.onnx = False` for its mocked MLX worker; production voice code is unchanged.
+- Checks: four `test_chat_stop` tests passed; full discovery passed 175 tests with one skip.
+
+
+## CLI modularisation (2026-12-13)
+
+- Scope: complete Step 3 of `plan.md` without changing CLI commands, model settings, or web imports.
+- Edited: `assistant.py`, new `cli_runtime.py`, `plan.md`, `TODO.md`, and this checkpoint. The existing untracked ARM benchmark was left alone.
+- Behavior: `assistant.py` keeps `MODEL_NAME`, `PERSONA_PROMPT`, the CLI arguments, and public wrappers. `cli_runtime.py` handles conversation flow, attachments, browsing, and streamed speech.
+- Checks: 21 focused tests passed; `assistant.py --help` and a typed `exit` run passed in `.venv-app`; `git diff --check` passed. Full discovery ran 175 tests with one skip and one unrelated error: `test_chat_stop` constructs `KokoroVoice` without `__init__`, then `stop()` accesses the missing `onnx` attribute. No CLI tests failed.
+
+
 ## Full-profile Kokoro off/on benchmark (2026-12-11)
 
 - Scope: four identical `/api/chat` requests through the running app with its full 26B server already loaded; order off, on, on, off. Same prompt and Bella voice; no browser preference was changed. Spoken requests synthesized audio but did not play it in a browser.

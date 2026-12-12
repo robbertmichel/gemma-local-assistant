@@ -50,6 +50,7 @@ class ChatStopTest(unittest.TestCase):
 
     def test_kokoro_stop_terminates_playback_process(self):
         voice = KokoroVoice.__new__(KokoroVoice)
+        voice.onnx = False
         voice.worker = Mock()
         voice.worker.poll.return_value = None
         voice.worker_log = Mock(closed=False)
