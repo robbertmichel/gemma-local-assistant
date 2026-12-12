@@ -176,7 +176,8 @@ def open_gemma_chat() -> None:
         if platform.machine() == "x86_64":
             environment["GEMMA_CPU_ONLY"] = "1"
             environment["KOKORO_RUNTIME"] = "onnx"
-            environment["PATH"] = "/opt/local/bin:/opt/local/sbin:" + environment.get("PATH", "")
+            native_bin = PROJECT_ROOT / ".native-runtime/llama.cpp/build-native/bin"
+            environment["PATH"] = str(native_bin) + ":/opt/local/bin:/opt/local/sbin:" + environment.get("PATH", "")
         with (PROJECT_ROOT / "gemma-web.log").open("a") as output:
             _server = subprocess.Popen([str(python), str(PROJECT_ROOT / "web_server.py")],
                                        cwd=PROJECT_ROOT, env=environment, stdout=output,

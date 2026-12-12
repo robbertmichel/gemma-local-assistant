@@ -1,6 +1,6 @@
 # Gemma — a local voice assistant for macOS
 
-<p><img src="web/static/gemma-avatar.png" alt="Gemma avatar" width="144" align="left" hspace="16">Gemma is a personal assistant that runs on an Apple Silicon Mac. It brings local chat, speech, document work, spreadsheet tools, and optional web browsing into one app window. The microphone stays off until you press <strong>Record</strong>. Your chats stay in the app, and files you give Gemma stay on your Mac.</p>
+<p><img src="web/static/gemma-avatar.png" alt="Gemma avatar" width="144" align="left" hspace="16">Gemma is a personal assistant that runs on Apple Silicon and Intel Macs. It brings local chat, speech, document work, spreadsheet tools, and optional web browsing into one app window. The microphone stays off until you press <strong>Record</strong>. Your chats stay in the app, and files you give Gemma stay on your Mac.</p>
 
 <br clear="all">
 
@@ -48,7 +48,7 @@ Press **Record** to dictate one message with local Whisper transcription.
 
 ## Install
 
-You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the installer from this checkout.
+Apple Silicon uses [Homebrew](https://brew.sh/) and `install_arm.sh`. Intel Macs use [MacPorts](https://www.macports.org/install.php) and `Install_intel.sh`; see the Intel instructions below. Run either installer from this checkout.
 
 | Profile | Model | Context | Model directory |
 | --- | --- | --- | --- |
@@ -81,6 +81,40 @@ bash install_arm.sh --profile full
 Use at least 32 GB of unified memory for this profile. It downloads the 26B weights, MTP draft model, and matching vision projector. MTP proposes tokens that the main model checks during text generation.
 
 Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
+
+### Intel Mac installation
+
+Tested on a 2019 iMac with an Intel Core i5-9600K (six cores), 32 GB RAM, and Radeon Pro 580X. Start with `small`: larger profiles require substantially more CPU time even when they fit in RAM. Intel runs Gemma on the CPU, Whisper through PyTorch, and Kokoro through ONNX Runtime. FLUX generation is unavailable in this version; online image search remains available.
+
+Install MacPorts and Apple's Command Line Tools first (`xcode-select --install`), and install Google Chrome for Stagehand browsing. Then run:
+
+```bash
+bash Install_intel.sh --profile small
+bash Run_intel.sh
+```
+
+Intel accepts `small` (default), `medium`, or `large`; `large` selects the existing `full` 26B profile. Rerunning the installer reuses downloaded model files and builds incrementally. It updates MacPorts and outdated ports, upgrades pip, and installs Stagehand in a separate Python 3.12 environment named `.venv-stagehand315` for compatibility with the browser bridge.
+
+#### Native llama.cpp rebuild on Intel
+
+The Intel installer builds `llama-server` and `llama-bench` from pinned llama.cpp revision `1579b0254` (the revision benchmarked below). It uses a Release build with `GGML_NATIVE=ON`, Apple Accelerate, and Metal disabled, targeting the local CPU's instruction set. Source and build outputs live in the Git-ignored `.native-runtime/llama.cpp/` directory. Both the Intel launcher and the macOS app prefer this build; the MacPorts installation remains untouched as a fallback if the native executable is absent. A build failure stops installation rather than reporting success.
+
+On the test iMac, this build substantially outperformed the MacPorts binary. This measures the combined build differences, not AVX enabled versus disabled; it does not establish which individual optimisation caused the gain. Native binaries should be rebuilt on their destination Mac rather than copied to a CPU with different capabilities.
+
+| Build | Prompt processing (tokens/s) | Answer generation (tokens/s) |
+| --- | ---: | ---: |
+| MacPorts llama.cpp | 153–165 | 7.88–7.95 |
+| Native CPU build + Accelerate | 259–265 | 14.89–15.48 |
+
+Benchmark conditions: same llama.cpp revision, E2B Q4_K_M model, six CPU threads, no GPU execution (`--device none --gpu-layers 0`), Flash Attention enabled, Q8 key/value cache, 128 prompt tokens, and 32 generated tokens. Each measurement used three repetitions; the table spans two benchmark sets run in opposite build order. Generation was approximately 1.9× faster with the native build. These short synthetic runs are not end-to-end chat or web-browsing latency guarantees.
+
+To build the Intel app wrapper after installation:
+
+```bash
+.venv-app/bin/python setup_local.py
+```
+
+Open `dist/Voice Assistant.app`. Keep the actual bundle in this checkout; use a Finder alias for Applications or the Dock. Intel app launches automatically select CPU inference, ONNX Kokoro, and the native runtime path. Quit the app to stop services it started; separately started Terminal services are left alone. No app rebuild is needed for ordinary Python changes because this is an alias-mode bundle.
 
 ### Start or switch profiles
 

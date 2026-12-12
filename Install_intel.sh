@@ -15,6 +15,7 @@ Usage: bash Install_intel.sh [--profile small|medium|large]
 
 This installs:
   - MacPorts Python, Tk, CMake, LLVM, llama.cpp, FFmpeg, and eSpeak NG
+  - a pinned native CPU llama.cpp build with Apple Accelerate (requires Apple Command Line Tools)
   - the core Python environment
   - the selected Gemma profile
   - Kokoro through ONNX Runtime on the CPU
@@ -78,6 +79,35 @@ sudo port selfupdate
 port_yes upgrade outdated
 port_yes install python312 py312-tkinter cmake llvm-22 llama.cpp ffmpeg espeak-ng
 export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+
+printf '%s\n' 'Building native Intel llama.cpp with Apple Accelerate...'
+# Pin the revision benchmarked on this Intel Mac; leave MacPorts untouched.
+native_revision="1579b0254"
+native_source="$project_root/.native-runtime/llama.cpp"
+developer_tools="${DEVELOPER_DIR:-/Library/Developer/CommandLineTools}"
+if [[ ! -x "$developer_tools/usr/bin/clang" ]]; then
+  printf '%s\n' 'Apple Command Line Tools are required. Run xcode-select --install, then rerun this installer.' >&2
+  exit 1
+fi
+export DEVELOPER_DIR="$developer_tools"
+native_sdk="$(xcrun --sdk macosx --show-sdk-path)"
+mkdir -p "$project_root/.native-runtime"
+if [[ ! -d "$native_source" ]]; then
+  git clone --filter=blob:none --no-checkout https://github.com/ggml-org/llama.cpp.git "$native_source"
+fi
+git -C "$native_source" checkout --detach "$native_revision"
+cmake -S "$native_source" -B "$native_source/build-native" \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_C_COMPILER="$developer_tools/usr/bin/clang" \
+  -DCMAKE_CXX_COMPILER="$developer_tools/usr/bin/clang++" \
+  -DCMAKE_MAKE_PROGRAM="$developer_tools/usr/bin/make" \
+  -DCMAKE_OSX_SYSROOT="$native_sdk" \
+  -DGGML_NATIVE=ON -DGGML_ACCELERATE=ON -DGGML_METAL=OFF \
+  -DGGML_OPENMP=OFF -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF \
+  -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON
+cmake --build "$native_source/build-native" --target llama-server llama-bench -j 4
+"$native_source/build-native/bin/llama-server" --version
+export PATH="$native_source/build-native/bin:$PATH"
 
 llvm_config="$(find /opt/local -type f -name LLVMConfig.cmake -print -quit 2>/dev/null || true)"
 if [[ -n "$llvm_config" ]]; then
@@ -154,6 +184,7 @@ PROFILE_FILE.write_text(sys.argv[1] + "\n")
 PY
 
 printf '%s\n' 'Intel installation complete.'
+printf '%s\n' 'Intel launches prefer the native CPU llama.cpp build; MacPorts remains installed as a fallback.'
 printf '%s\n' 'The original MLX/Metal installer remains unchanged.'
 printf '%s\n' 'Kokoro voice uses ONNX Runtime on the CPU.'
 printf '%s\n' 'Stagehand browser packages are installed in .venv-stagehand315 using Python 3.12.'
