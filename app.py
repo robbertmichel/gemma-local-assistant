@@ -1,5 +1,6 @@
 import subprocess
 import os
+import platform
 import signal
 import time
 import urllib.request
@@ -170,9 +171,15 @@ def open_gemma_chat() -> None:
         python = PROJECT_ROOT / ".venv-app" / "bin" / "python"
         if not python.exists():
             raise RuntimeError("Gemma's Python environment is missing")
+        environment = os.environ.copy()
+        environment["GEMMA_APP_PARENT_PID"] = str(os.getpid())
+        if platform.machine() == "x86_64":
+            environment["GEMMA_CPU_ONLY"] = "1"
+            environment["KOKORO_RUNTIME"] = "onnx"
+            environment["PATH"] = "/opt/local/bin:/opt/local/sbin:" + environment.get("PATH", "")
         with (PROJECT_ROOT / "gemma-web.log").open("a") as output:
             _server = subprocess.Popen([str(python), str(PROJECT_ROOT / "web_server.py")],
-                                       cwd=PROJECT_ROOT, stdout=output,
+                                       cwd=PROJECT_ROOT, env=environment, stdout=output,
                                        stderr=subprocess.STDOUT, start_new_session=True)
         deadline = time.monotonic() + 30
         while time.monotonic() < deadline:
