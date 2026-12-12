@@ -7,6 +7,7 @@
   <title>Gemma · Your local assistant</title>
   <link rel="icon" type="image/png" href="/assets/gemma-avatar.png?v=3">
   <link rel="stylesheet" href="/assets/styles.css?v=17">
+  {% if not flux_enabled %}<style>button[data-about-prompt="/draw "], .model-info p:has(a[href*="flux2-klein-4b-4bit"]) { display: none; }</style>{% endif %}
   <script src="/assets/visualizations.js?v=1" defer></script>
   <script src="/assets/app.js?v=37" defer></script>
 </head>
@@ -25,7 +26,9 @@
         <button class="nav-item" type="button" data-target="audio"><span>♫</span> Audio studio</button>
         <button class="nav-item" id="openTasks" type="button"><span>☑</span> To-do &amp; jobs</button>
         <button class="nav-item" id="openLibrary" type="button" title="Open Gemma Files in Finder"><span>▣</span> Open Gemma Files</button>
-        <button class="nav-item" id="openFluxFiles" type="button" title="Open flux files in Finder"><span>✧</span> Open flux files</button>
+         {% if flux_enabled %}
+         <button class="nav-item" id="openFluxFiles" type="button" title="Open flux files in Finder"><span>✧</span> Open flux files</button>
+         {% endif %}
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="local-card"><span class="live-dot"></span><div><strong>Runs on your Mac</strong><small>Gemma · Whisper · Kokoro</small></div></div>

@@ -1,0 +1,163 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Intel Mac add-on installer.
+#
+# This is an Intel add-on. It leaves install_arm.sh and the MLX/Metal setup intact;
+# voice_engine.py and local_gemma.py contain opt-in CPU backends used by
+# Run_intel.sh.
+
+usage() {
+  cat <<'EOF'
+Install the CPU chat profile on an Intel Mac.
+
+Usage: bash Install_intel.sh [--profile small|medium|large]
+
+This installs:
+  - MacPorts Python, Tk, CMake, LLVM, llama.cpp, FFmpeg, and eSpeak NG
+  - the core Python environment
+  - the selected Gemma profile
+  - Kokoro through ONNX Runtime on the CPU
+  - Stagehand browser tools in a separate Python environment
+
+Not installed on Intel:
+  - FLUX image generation: the current implementation requires MLX/Metal
+
+Start the app after installation with:
+  bash Run_intel.sh
+EOF
+}
+
+profile="small"
+while [[ "$#" -gt 0 ]]; do
+  case "$1" in
+    --profile)
+      case "${2-}" in
+        small|medium|large) profile="$2"; shift ;;
+        *) printf '%s\n' '--profile requires small, medium, or large.' >&2; exit 2 ;;
+      esac ;;
+    -h|--help) usage; exit 0 ;;
+    *) printf 'Unknown option: %s\n\n' "$1" >&2; usage >&2; exit 2 ;;
+  esac
+  shift
+done
+
+if [[ "${profile}" == "large" ]]; then
+  model_profile="full"
+else
+  model_profile="${profile}"
+fi
+
+if [[ "$(uname -s)" != "Darwin" || "$(uname -m)" != "x86_64" ]]; then
+  printf '%s\n' 'This add-on installer is for Intel (x86_64) macOS only.' >&2
+  exit 1
+fi
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+if ! command -v port >/dev/null 2>&1; then
+  printf '%s\n' 'Install MacPorts for Intel macOS from https://www.macports.org/install.php and run this script again.' >&2
+  exit 1
+fi
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$project_root"
+
+printf '%s\n' 'Installing Intel-compatible MacPorts packages...'
+# MacPorts has no general assume-yes flag for this confirmation, so feed it
+# affirmative answers. sudo may still ask for the administrator password once.
+port_yes() {
+  set +e
+  set +o pipefail
+  yes | sudo port "$@"
+  local port_status=${PIPESTATUS[1]}
+  set -o pipefail
+  set -e
+  return "$port_status"
+}
+
+sudo port selfupdate
+port_yes upgrade outdated
+port_yes install python312 py312-tkinter cmake llvm-22 llama.cpp ffmpeg espeak-ng
+export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
+
+llvm_config="$(find /opt/local -type f -name LLVMConfig.cmake -print -quit 2>/dev/null || true)"
+if [[ -n "$llvm_config" ]]; then
+  export LLVM_DIR="$(dirname "$llvm_config")"
+fi
+
+python_command="$(command -v python3.12 || true)"
+if [[ -z "$python_command" ]]; then
+  printf '%s\n' 'MacPorts Python 3.12 was not found on PATH.' >&2
+  exit 1
+fi
+if ! command -v llama-server >/dev/null 2>&1; then
+  printf '%s\n' 'llama-server was not found on PATH.' >&2
+  exit 1
+fi
+if [[ "${profile}" != "small" ]]; then
+  if [[ "$(llama-server --help 2>&1)" != *draft-mtp* ]]; then
+    printf '%s\n' 'This llama-server build does not support draft-mtp, required by medium and large.' >&2
+    exit 1
+  fi
+fi
+
+if [[ ! -x .venv-app/bin/python ]]; then
+  "$python_command" -m venv .venv-app
+fi
+printf '%s\n' 'Updating pip...'
+.venv-app/bin/python -m pip install --upgrade pip
+printf '%s\n' 'Installing core Python packages...'
+.venv-app/bin/python -m pip install -r requirements-app.txt
+# The current Intel macOS Torch wheel was built against NumPy 1.x.
+.venv-app/bin/python -m pip install 'numpy<2'
+
+printf '%s\n' 'Installing CPU Kokoro through ONNX Runtime...'
+.venv-app/bin/python -m pip install -r requirements-intel-kokoro.txt
+# kokoro-onnx currently allows pip to select NumPy 2; keep Intel Torch and
+# Whisper on the NumPy 1.x ABI instead.
+.venv-app/bin/python -m pip install 'numpy<2'
+site_packages="$project_root/.venv-app/lib/python3.12/site-packages"
+find "$site_packages" -maxdepth 1 -name '~umpy*' -exec rm -rf -- {} +
+
+printf '%s\n' 'Installing Stagehand browser packages...'
+# Keep the directory name expected by browser_agent/bridge.py. Intel uses
+# MacPorts Python 3.12 here; the suffix is a legacy name, not a version check.
+if [[ ! -x .venv-stagehand315/bin/python ]]; then
+  "$python_command" -m venv .venv-stagehand315
+fi
+.venv-stagehand315/bin/python -m pip install --upgrade pip
+.venv-stagehand315/bin/python -m pip install -r browser_agent/requirements.txt
+.venv-stagehand315/bin/python -c 'from stagehand import Stagehand, local_browser; import browser_agent.agent; print("Stagehand imports OK")'
+if [[ ! -d '/Applications/Google Chrome.app' && ! -d "$HOME/Applications/Google Chrome.app" ]]; then
+  printf '%s\n' 'Browser setup also needs Google Chrome. Install it from https://www.google.com/chrome/ before using web browsing.'
+fi
+
+mkdir -p models/kokoro-onnx
+if [[ ! -s models/kokoro-onnx/kokoro-v1.0.onnx ]]; then
+  curl --fail --location --retry 2 --output models/kokoro-onnx/kokoro-v1.0.onnx \
+    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
+fi
+if [[ ! -s models/kokoro-onnx/voices-v1.0.bin ]]; then
+  curl --fail --location --retry 2 --output models/kokoro-onnx/voices-v1.0.bin \
+    https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
+fi
+
+printf 'Downloading the %s Gemma profile (this can take a while)...\n' "$profile"
+.venv-app/bin/python - "$model_profile" <<'PY'
+import sys
+
+from model_profiles import PROFILE_FILE, PROFILES
+from model_updates import install_gemma
+
+install_gemma(PROFILES[sys.argv[1]])
+PROFILE_FILE.parent.mkdir(exist_ok=True)
+PROFILE_FILE.write_text(sys.argv[1] + "\n")
+PY
+
+printf '%s\n' 'Intel installation complete.'
+printf '%s\n' 'The original MLX/Metal installer remains unchanged.'
+printf '%s\n' 'Kokoro voice uses ONNX Runtime on the CPU.'
+printf '%s\n' 'Stagehand browser packages are installed in .venv-stagehand315 using Python 3.12.'
+printf '%s\n' 'FLUX image generation is unavailable in this Intel version.'
+printf '\n%s\n' 'Start Gemma with:'
+printf '  %s\n' 'bash Run_intel.sh'
+

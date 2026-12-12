@@ -622,7 +622,7 @@ function wireInterface() {
   $('prompt').addEventListener('keydown',event=>{ if (event.key==='Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); sendChat(event); } });
   $('attachButton').addEventListener('click',()=>$('fileInput').click());
   $('openLibrary').addEventListener('click',openLibrary);
-  $('openFluxFiles').addEventListener('click',openFluxFiles);
+  if ($('openFluxFiles')) $('openFluxFiles').addEventListener('click',openFluxFiles);
   $('openLibraryTool').addEventListener('click',openLibrary);
   $('refreshLibrary').addEventListener('click',loadLibrary);
   $('imageButton').addEventListener('click',()=>{ $('prompt').value='/image '; $('prompt').focus(); });

@@ -1,5 +1,7 @@
 """Loopback-only Flask app for the standalone Gemma assistant."""
 
+import os
+
 from flask import Flask, abort, request, render_template
 
 from attachments import MAX_BYTES
@@ -23,7 +25,8 @@ def same_origin() -> None:
 @app.get("/")
 def index():
     return render_template("index.html", model_name=PROFILE.target.stem,
-                           model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE)
+                           model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
+                           flux_enabled=os.getenv("GEMMA_CPU_ONLY") != "1")
 
 
 @app.get("/api/health")

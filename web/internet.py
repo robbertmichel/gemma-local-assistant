@@ -151,6 +151,8 @@ def browse_decision(question: str, history: list[dict] | None = None) -> tuple[s
             raise ValueError("What would you like me to look up online?")
         return None
     kind, query = match.group(1).upper(), match.group(2).strip()
+    if not re.search(r'"[^"\n]+"|“[^”\n]+”', question):
+        query = query.translate(str.maketrans('', '', '"“”'))
     if re.search(r"\b(release|releases|version|versions|weather|price|schedule)\b",
                  question, re.I):
         kind = "WEB"
@@ -398,6 +400,25 @@ def _search_bing(query: str, kind: str,
     return results[:10]
 
 
+def search_with_retries(query: str, kind: str, question: str, emit, cancelled=None):
+    """Try bounded query variants without weakening the original relevance checks."""
+    words = query.split()
+    compact = " ".join(word for word in words
+                       if word.lower() not in SEARCH_WORDS)
+    variants = list(dict.fromkeys([query, compact, compact + " reference"]))
+    for index, variant in enumerate(variants):
+        if cancelled is not None and cancelled.is_set():
+            return []
+        if index:
+            emit({"type": "status", "text": f"Trying another search: {variant}…"})
+        try:
+            results = search_pages(variant, kind, question)
+            return rank_sources(results, question, query)
+        except Exception:
+            continue
+    return []
+
+
 def rank_sources(results: list[dict[str, str]], question: str,
                  query: str) -> list[dict[str, str]]:
     """Return relevant, distinct sources in priority order."""
@@ -407,11 +428,18 @@ def rank_sources(results: list[dict[str, str]], question: str,
              if len(term) > 2 and term not in SEARCH_WORDS]
     release = bool(re.search(r"\b(release|version|update)\b", question, re.I))
     recent_conclave = _recent_conclave_runner_up(question)
+    # Quotes express an exact phrase; ordinary parentheses are not search operators.
+    phrases = [" ".join(re.findall(r"\w+", phrase.lower()))
+               for groups in re.findall(r'"([^"\n]+)"|“([^”\n]+)”', question)
+               for phrase in groups if phrase.strip()]
 
     def score(result: dict[str, str]) -> int:
         text = (result["title"] + " " + result["url"] + " " + result.get("snippet", "")).lower()
         parsed = urlparse(result["url"])
         if parsed.scheme != "https" or not parsed.hostname:
+            return -100
+        normalized = " " + " ".join(re.findall(r"\w+", unquote(text))) + " "
+        if any(" " + phrase + " " not in normalized for phrase in phrases):
             return -100
         if recent_conclave:
             words = set(re.findall(r"[\w]+", text))
@@ -432,8 +460,15 @@ def rank_sources(results: list[dict[str, str]], question: str,
             words = {"wife" if word == "wives" else word for word in words}
             candidate_terms = ["second" if term == "2nd" else term for term in terms]
         overlap = sum(term in words for term in candidate_terms)
-        minimum = (min(len(candidate_terms), max(2, len(candidate_terms) - 1))
-                   if discovery_fallback else len(candidate_terms))
+        if discovery_fallback:
+            minimum = min(len(candidate_terms), max(2, len(candidate_terms) - 1))
+        elif len(candidate_terms) <= 3:
+            # Keep short, specific searches strict to avoid accepting unrelated pages.
+            minimum = len(candidate_terms)
+        else:
+            # Search engines often paraphrase one or two terms in a longer query.
+            # Require most key terms, but do not discard an otherwise useful page.
+            minimum = max(2, (len(candidate_terms) * 2 + 2) // 3)
         if candidate_terms and overlap < minimum:
             return -100
         points = overlap * 5
@@ -472,6 +507,10 @@ def rank_sources(results: list[dict[str, str]], question: str,
         if release and parsed.hostname == "github.com" and len(parts) == 2:
             source = {**source, "url": source["url"].rstrip("/") + "/releases/latest"}
         if source["url"] not in seen:
+            words = set(re.findall(r"\w+", (source["title"] + " " + unquote(source["url"])
+                                          + " " + source.get("snippet", "")).lower()))
+            if not recent_conclave and any(term not in words for term in terms):
+                source = {**source, "loose_match": "true"}
             selected.append(source)
             seen.add(source["url"])
     return selected

@@ -58,6 +58,10 @@ fi
 brew install "${brew_packages[@]}"
 export PATH="$(brew --prefix)/bin:$PATH"
 
+printf '%s\n' 'Updating Homebrew and installed packages...'
+brew update
+brew upgrade
+
 if ! command -v python3.15 >/dev/null 2>&1; then
   printf '%s\n' 'Homebrew Python 3.15 was not found on PATH.' >&2
   exit 1
@@ -77,6 +81,7 @@ create_venv() {
   if [[ ! -x "$environment/bin/python" ]]; then
     python3.15 -m venv "$environment"
   fi
+  "$environment/bin/python" -m pip install --upgrade pip
 }
 
 printf '%s\n' 'Installing core Python packages...'

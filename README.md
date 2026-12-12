@@ -59,7 +59,7 @@ You need macOS on Apple Silicon and [Homebrew](https://brew.sh/). Run the instal
 ### Small profile on an 8 GB Mac
 
 ```bash
-bash install.sh --profile small
+bash install_arm.sh --profile small
 ```
 
 The installer verifies the pinned E2B weights and vision projector, about 4.1 GB total. Rerun the same command to resume an interrupted download.
@@ -67,15 +67,15 @@ The installer verifies the pinned E2B weights and vision projector, about 4.1 GB
 ### Medium profile on a 24 GB Mac
 
 ```bash
-bash install.sh --profile medium
+bash install_arm.sh --profile medium
 ```
 
-This installs the 12B Q5_K_M weights (about 8.4 GB), its MTP draft model, and its vision projector. The 12B profile has more memory headroom for Kokoro and other apps than `full`. Running `bash install.sh` also selects `medium`.
+This installs the 12B Q5_K_M weights (about 8.4 GB), its MTP draft model, and its vision projector. The 12B profile has more memory headroom for Kokoro and other apps than `full`. Running `bash install_arm.sh` also selects `medium`.
 
 ### Full profile
 
 ```bash
-bash install.sh --profile full
+bash install_arm.sh --profile full
 ```
 
 Use at least 32 GB of unified memory for this profile. It downloads the 26B weights, MTP draft model, and matching vision projector. MTP proposes tokens that the main model checks during text generation.

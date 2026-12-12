@@ -30,6 +30,7 @@ LOG_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.log"
 _lock = threading.RLock()
 _process = None
 _runtime_locked = False
+CPU_ONLY = os.getenv("GEMMA_CPU_ONLY") == "1"
 
 
 @contextmanager
@@ -98,10 +99,14 @@ def _server_command(*, vision=False):
     command = ["llama-server", "--model", str(TARGET)]
     if DRAFT and not vision:
         command += ["--spec-type", "draft-mtp", "--spec-draft-model", str(DRAFT),
-                    "--spec-draft-n-max", "2", "--spec-draft-ngl", "all"]
+                    "--spec-draft-n-max", "2", "--spec-draft-ngl",
+                    "0" if CPU_ONLY else "all"]
     command += ["--host", "127.0.0.1", "--port", "18082",
                 "--ctx-size", str(PROFILE.context), "--parallel", "1",
-                "--gpu-layers", "all", "--flash-attn", "on", "--jinja",
+                "--gpu-layers", "0" if CPU_ONLY else "all",
+                # Gemma's quantized KV cache requires Flash Attention even for
+                # CPU-only inference; gpu-layers=0 still keeps execution on CPU.
+                "--flash-attn", "on", "--jinja",
                 "--no-webui"]
     if vision:
         command += ["--mmproj", str(MMPROJ)]

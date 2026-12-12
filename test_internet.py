@@ -1,6 +1,7 @@
 """Checks for Gemma's optional web access and ad filtering."""
 
 from io import BytesIO
+from threading import Event
 import unittest
 from unittest.mock import patch
 
@@ -10,6 +11,19 @@ from web.internet import _search_duckduckgo, browse_decision, pick_source, rank_
 
 
 class InternetTests(unittest.TestCase):
+    def test_search_retries_accepts_cancellation_event(self):
+        from web.internet import search_with_retries
+
+        cancelled = Event()
+        source = {"title": "Aragorn", "url": "https://example.com/aragorn"}
+        with patch("web.internet.search_pages", return_value=[source]) as search:
+            self.assertEqual(search_with_retries("Aragorn", "WEB", "Aragorn",
+                                                 lambda event: None, cancelled), [source])
+            cancelled.set()
+            self.assertEqual(search_with_retries("Aragorn", "WEB", "Aragorn",
+                                                 lambda event: None, cancelled), [])
+            search.assert_called_once()
+
     def setUp(self):
         patcher = patch("web.internet._search_duckduckgo", return_value=[])
         patcher.start()
@@ -222,7 +236,7 @@ class InternetTests(unittest.TestCase):
               patch("web.internet._search_wikipedia", return_value=[article]) as wikipedia):
             found = search_pages(query, "WEB", "who was genghis khan 2nd wife")
             self.assertEqual(rank_sources(found, "who was genghis khan 2nd wife",
-                                          query), [article])
+                                          query), [{**article, "loose_match": "true"}])
         wikipedia.assert_called_once_with(query)
 
     def test_wikipedia_fallback_stops_after_verified_source(self):
@@ -237,9 +251,11 @@ class InternetTests(unittest.TestCase):
               patch("browser_agent.bridge.browse", return_value={
                   "url": sources[0]["url"], "answer": "Yesugen was second-ranking khatun.",
                   "evidence": ["second-ranking khatun"]}) as browse,
-              patch("web.chat._reply", return_value="Yesugen was second-ranking khatun.")):
-            run_chat("Who was Genghis Khan's second wife?", [], None, "bf_emma", False,
-                     lambda _event: None, allow_web=True)
+              patch("web.chat._reply") as rewrite):
+            answer = run_chat("Who was Genghis Khan's second wife?", [], None, "bf_emma", False,
+                              lambda _event: None, allow_web=True)
+            self.assertIn("Yesugen was second-ranking khatun.", answer)
+            rewrite.assert_not_called()
         browse.assert_called_once()
 
     def test_release_question_uses_github(self):
@@ -397,17 +413,18 @@ class InternetTests(unittest.TestCase):
                   {"title": "Vane", "url": "https://example.com/vane"}]),
               patch("browser_agent.bridge.browse", side_effect=RuntimeError(
                   "Unterminated string containing private page text"))):
-            with self.assertRaisesRegex(RuntimeError, "Web lookup failed while reading pages: example.com: the browser model returned an invalid response"):
-                run_chat("Find Vane online", [], None, "bf_emma", False,
-                         events.append, allow_web=True)
+            answer = run_chat("Find Vane online", [], None, "bf_emma", False,
+                              events.append, allow_web=True)
+            self.assertIn("couldn't read enough reliable information", answer)
         self.assertNotIn("private page text", str(events))
 
     def test_auto_browse_reports_search_stage_failure(self):
         with (patch("web.internet.browse_decision", return_value=("WEB", "Vane")),
-              patch("web.internet.search_pages", side_effect=RuntimeError("search service failed"))):
-            with self.assertRaisesRegex(RuntimeError, "Web search failed before pages could be opened"):
-                run_chat("Find Vane online", [], None, "bf_emma", False,
-                         lambda _event: None, allow_web=True)
+              patch("web.internet.search_pages", side_effect=RuntimeError("search service failed")) as search):
+            answer = run_chat("Find Vane online", [], None, "bf_emma", False,
+                              lambda _event: None, allow_web=True)
+            self.assertIn("can't verify this online", answer)
+            self.assertGreater(search.call_count, 1)
 
     def test_explicit_browse_reports_page_stage_failure(self):
         with patch("browser_agent.bridge.browse", side_effect=RuntimeError("RPC client is closed")):
