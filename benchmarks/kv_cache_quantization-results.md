@@ -55,3 +55,5 @@ At 8K depth, Q8/Q4 processed prompts 87.5% slower and generated tokens 65% slowe
 Code, ChatGPT and Codex remained open. Before F16, system swap use was 9,245 MiB and `memory_pressure -Q` reported 29% free. F16 completed with OpenMP warning #179 about setting a temporary file size. Swap use reached 10,496 MiB during short Q8/Q8 and fell below 7,500 MiB during short Q8/Q4. At 8K, swap use rose from 7,650 to 8,102 MiB for Q8/Q8 and from 8,102 to 8,464 MiB for Q8/Q4. The lowest sampled free percentages were 17% and 18%, respectively. These system-wide changes make small memory differences hard to interpret.
 
 This trial showed no practical capacity gain. The 8K test adds tokens beyond the small app's 8,192-token limit and does not measure maximum context or answer quality. Revisit Q8/Q4 only if real conversations hit a memory limit, then compare quality and latency under a stable workload. No app settings changed.
+
+See [the M1 scheduler investigation](kv_cache_lessons.md) for the CPU fallback trace, cache sizing and reproduction steps.
