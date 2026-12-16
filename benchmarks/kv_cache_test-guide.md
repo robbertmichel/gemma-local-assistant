@@ -44,21 +44,21 @@ On an Intel Mac, use `-ngl 0` in every command. Keep the same value throughout t
 
 ## Check long context if the short run succeeds
 
-The article concerns context capacity, so the short test alone cannot establish its benefit. These commands fill an 8K context and then generate 32 tokens. They may take several minutes. Use the same `-ngl` setting as above.
+The article concerns context capacity, so the short test alone cannot establish its benefit. These commands benchmark a 512-token prompt and 32-token generation at an existing depth of 8,192 tokens (`pp512 @ d8192` and `tg32 @ d8192`). The reported prompt rate is not the throughput of filling the initial 8K context. They may take several minutes. Use the same `-ngl` setting as above.
 
 ```bash
 llama-bench -m "$MODEL" -d 8192 -n 32 -r 2 -ngl 99 -fa on -ctk q8_0 -ctv q8_0
 llama-bench -m "$MODEL" -d 8192 -n 32 -r 2 -ngl 99 -fa on -ctk q8_0 -ctv q4_0
 ```
 
-For the small profile, 8,192 tokens is its configured maximum. For medium, it is half of the configured 16,384 tokens. If both 8K runs work and more context matters on that computer, repeat at `-d 16384` for medium. Record elapsed time and any memory pressure or swap use. `llama-bench` throughput is not a direct measurement of peak memory allocation or answer quality.
+For the small profile, 8,192 tokens is its configured app context limit; the benchmark's depth plus additional prompt/generation tokens exceeds that limit, so this is not an exact app-limit validation. For medium, 8K is half of the configured 16,384 tokens. If both 8K runs work and more context matters on that computer, repeat at `-d 16384` for medium, with the same caveat. Record elapsed time and any memory pressure or swap use. On macOS, prefix a command with `/usr/bin/time -l` to record elapsed time and maximum resident set size, and check `sysctl vm.swapusage` and `memory_pressure -Q` before and during the run. Resident memory is not a direct measurement of KV-cache allocation, and throughput does not establish answer quality.
 
 ## Results to fill in
 
-| Machine / RAM | Profile | Cache K/V | 128-token prompt tok/s | 32-token generation tok/s | 8K prompt tok/s | 8K generation tok/s | Errors / memory pressure |
+| Machine / RAM | Profile | Cache K/V | 128-token prompt tok/s | 32-token generation tok/s | 512-token prompt at 8K depth tok/s | Generation at 8K depth tok/s | Errors / memory pressure |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
 | | | F16/F16 | | | — | — | |
 | | | Q8/Q8 | | | | | |
 | | | Q8/Q4 | | | | | |
 
-Compare Q8/Q4 with the app's current setting for that profile. A smaller cache is useful only if it resolves a real memory or context limit without an unacceptable speed or answer-quality cost. See [the M5 trial](kv_cache_quantization-results.md) for a local baseline; compare *within* each machine because different builds and hardware affect absolute speeds.
+Compare Q8/Q4 with the app's current setting for that profile. A smaller cache is useful only if it resolves a real memory or context limit without an unacceptable speed or answer-quality cost. See [the recorded trials and advice](kv_cache_quantization-results.md) for local baselines; compare *within* each machine because different builds and hardware affect absolute speeds.
