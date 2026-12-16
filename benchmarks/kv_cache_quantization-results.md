@@ -28,11 +28,30 @@ Short tests used `-p 128 -n 32 -r 3`; long tests used `-d 8192 -n 32 -r 2`. All 
 
 The first Q8/Q8 short run overlapped with a runtime-help invocation that unexpectedly compiled Metal kernels. Its 133.93 prompt / 4.49 generation tok/s result was discarded; the table uses the clean sequential repeat. Long-run memory checks reported zero swap used and 88% system-wide memory free. Maximum RSS differs by only about 6.2 MiB between the quantized variants; this is whole-process memory, not isolated KV-cache size, and one run per variant does not establish a reliable memory saving.
 
-### Advice and final-machine follow-up
+### Advice for the Intel iMac
 
 - **Keep Q8/Q8 for small on this iMac.** Q8/Q4 was approximately 12% slower for short prompts and 4% slower for short generation; at 8K depth it was approximately 5% and 2% slower, respectively. No memory-pressure benefit was demonstrated.
 - F16/F16 had the highest short generation mean, but the small difference and prompt variability do not justify changing the app default without repeated app-level latency and memory checks. F16 long-context performance was not tested.
-- **Small on the final machine is still pending.** Select the E2B model above and repeat all three short variants, then both long variants, sequentially. Use `-ngl 99` for Apple Silicon or `-ngl 0` for Intel, and record the hardware, build, background workload, elapsed time, memory pressure, and swap use. Do not extrapolate these Intel results or the M5 medium-model results to that machine.
 - Before changing a cache setting, compare representative real prompts and multi-turn conversations for answer quality and end-to-end responsiveness at the app's actual context limit. Consider Q8/Q4 only if that machine demonstrates a useful memory/context benefit with acceptable quality and speed.
 
 No app configuration was changed by these tests.
+
+## Apple M1 MacBook Air small-model results — 16 December 2026
+
+**Keep Q8/Q8 for small on this 8 GiB MacBook Air.** In the short test, switching to Q8/Q4 cut prompt throughput by 60% and generation throughput by 87%. F16 had the highest short generation mean, but its spread overlaps Q8/Q8 and it was only tested at short context.
+
+The MacBookAir10,1 ran Homebrew `llama-bench` 1.1.1, build 12977 (`1579b0254`), with `models/e2b/gemma-4-E2B-it-Q4_K_M.gguf` (2.88 GiB), Metal, four threads, `-ngl 99` and `-fa on`. Runs followed the [guide](kv_cache_test-guide.md) sequentially. Short runs used three repetitions of pp128 and tg32. At 8K depth, two repetitions measured pp512 and tg32 after filling 8,192 tokens. Elapsed time covers the entire command.
+
+| Depth | Cache K/V | Prompt tok/s | Generation tok/s | Elapsed | Max RSS (GiB) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Short | F16/F16 | 795.39 ± 32.08 | 25.80 ± 2.09 | 10.84 s | 1.19 |
+| Short | Q8/Q8 | 822.40 ± 5.18 | 24.15 ± 0.96 | 8.16 s | 1.63 |
+| Short | Q8/Q4 | 330.14 ± 16.47 | 3.24 ± 0.75 | 39.27 s | 1.33 |
+| 8K | Q8/Q8 | 341.29 ± 1.89 | 16.23 ± 0.18 | 32.97 s | 1.11 |
+| 8K | Q8/Q4 | 42.68 ± 4.38 | 5.61 ± 0.09 | 219.69 s | 1.15 |
+
+At 8K depth, Q8/Q4 processed prompts 87.5% slower and generated tokens 65% slower than Q8/Q8. The command took 6.7 times as long. Both completed, and Q8/Q4's peak process RSS was about 43 MiB higher. RSS cannot isolate KV allocation.
+
+Code, ChatGPT and Codex remained open. Before F16, system swap use was 9,245 MiB and `memory_pressure -Q` reported 29% free. F16 completed with OpenMP warning #179 about setting a temporary file size. Swap use reached 10,496 MiB during short Q8/Q8 and fell below 7,500 MiB during short Q8/Q4. At 8K, swap use rose from 7,650 to 8,102 MiB for Q8/Q8 and from 8,102 to 8,464 MiB for Q8/Q4. The lowest sampled free percentages were 17% and 18%, respectively. These system-wide changes make small memory differences hard to interpret.
+
+This trial showed no practical capacity gain. The 8K test adds tokens beyond the small app's 8,192-token limit and does not measure maximum context or answer quality. Revisit Q8/Q4 only if real conversations hit a memory limit, then compare quality and latency under a stable workload. No app settings changed.
