@@ -1,5 +1,7 @@
 # Done
 
+- Assessed OpenAI's December18 Intelligent UI engineering article against Gemma's validated visualization events/canvas renderer. Recorded composable controls, stable state, useful partial display and concise voice fallback as design leads; suggested one document-diff or chart-selector prototype. Deferred a custom compiler/generated-code runtime and distinguished trained-model/product claims from local evidence. Source register updated; documentation diff check passed, no implementation or benchmark.
+
 - Assessed Google's December17 LiteRT accelerators article and linked NPU quickstart against current profiles/runtime. Recorded E2B Apple Neural Engine as a promising isolated comparison; retained llama.cpp pending correctness, latency, energy and whole-memory evidence. Separated upstream48GB/M4Pro/LiteRT-only results from8GB/llama.cpp claims, nightly/macOS27 prerequisites, format/context/first-use compilation and medium/full limitations. Source register updated; documentation diff check passed, no runtime changes or inference trials.
 
 - Hide composer Whisper comments and the empty review panel when transcripts agree, including case/punctuation-only differences. Keep edited drafts and the Apple restore choice; pending checks, failures and disagreements remain visible. App asset48 requires refresh. All five Node transcription/recording/voice harnesses and syntax/diff checks pass.

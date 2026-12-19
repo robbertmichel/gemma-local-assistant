@@ -10,6 +10,18 @@ The four main assessments use upstream documentation and the Archon paper (v6). 
 
 ## Useful ideas to investigate
 
+### OpenAI Intelligent UI — borrow interaction principles, extend current renderer
+
+Assessed 2026-12-19: [engineering article, published December18](https://openai.com/index/how-we-built-intelligent-ui/). Evidence: article plus local `web/visualizations.py`, `web/static/visualizations.js`, and chat event/render paths. Architectural assessment only; no implementation or performance experiment.
+
+Upstream describes composable components with strong defaults, progressive rendering, stable interaction state during streaming, and model-authored code isolated behind a limited API. It also describes model training for interface judgment. The article provides no reusable compiler/runtime package or evidence that our Gemma profiles can match its generated interfaces. Its performance claims concern OpenAI's stack, not our Macs.
+
+Project fit: we already validate JSON visualization specifications, emit typed events and draw local canvas figures. Build on that boundary. Suggested first scope is one document Original/Revised/Diff view or a chart selector with an accessible data table. Prefer reusable layout primitives with application-owned styles and controls, sized for short local-model outputs. Preserve a concise spoken/text answer alongside the visual. Let simple answers stay simple; use visual interaction when it helps compare, inspect or adjust information.
+
+Proposed implementation constraints: versioned bounded JSON schemas; stable answer/component IDs; UI state stored separately from incoming content and restored history. Validate complete blocks before rendering, without executing partial generated code. Keep keyboard/focus support and text/table fallbacks; existing canvas aria labels are a useful start. Controls manipulate local view state; document writes and other real actions continue through existing application tool contracts. Arbitrary generated JS/HTML in the privileged app page is outside this proposed scope.
+
+Decision: useful product/design reference; defer a custom JSX compiler, general generated-code runtime and platform-native renderer rewrite. Next check if implementation is requested: prototype one control with current E2B/12B, compare correctness and output tokens/time against current figures/text, and measure first useful display, event/update cost, history growth and many-message memory on an8GB target. Include malformed blocks, Stop, interrupted streams, history reload, edited state and keyboard use. No UI, dependencies, models or execution permissions changed by this assessment.
+
 ### LiteRT desktop accelerators — promising E2B Neural Engine experiment
 
 Assessed 2026-12-19: [Google announcement, published December 17](https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/), [NPU quickstart, updated December 17](https://developers.google.com/edge/litert/next/litert_lm_npu#apple-neural-engine-core-ai), and [repository README](https://github.com/google-ai-edge/LiteRT-LM). Documentation review only; no pinned implementation revision or local inference measurements. The raw README browser result was crawled four months ago, so its release summary is not current-release verification.
