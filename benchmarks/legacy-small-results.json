@@ -1,0 +1,1321 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "threads": 4,
+  "device": "cpu",
+  "runs": [
+    {
+      "requests": [
+        {
+          "request_ms": 2779.854000022169,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        },
+        {
+          "request_ms": 2572.386040992569,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        }
+      ],
+      "phases": {
+        "import_ms": 840.8698750426993,
+        "load_ms": 681.0403339914046
+      },
+      "work_ms": 6883.015625004191,
+      "process_peak_rss_mib": 1771.734375,
+      "largest_child_peak_rss_mib": 14.78125,
+      "backend": "python",
+      "case": "owner",
+      "trial": 0,
+      "full_process_ms": 7151.050874963403
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        }
+      ],
+      "phases": {
+        "normalize_ms": 59.12662495393306,
+        "two_requests_with_load_ms": 5073.6741670407355,
+        "timing_log": [
+          "whisper_print_timings:     load time =   108.99 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =    19.20 ms",
+          "whisper_print_timings:   sample time =    46.14 ms /     1 runs (    46.14 ms per run)",
+          "whisper_print_timings:   encode time =  3278.02 ms /     6 runs (   546.34 ms per run)",
+          "whisper_print_timings:   decode time =  1496.89 ms /   270 runs (     5.54 ms per run)",
+          "whisper_print_timings:   batchd time =    40.36 ms /    12 runs (     3.36 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  4998.12 ms"
+        ]
+      },
+      "work_ms": 5142.445457982831,
+      "process_peak_rss_mib": 22.40625,
+      "largest_child_peak_rss_mib": 655.25,
+      "backend": "native",
+      "case": "owner",
+      "trial": 0,
+      "full_process_ms": 5192.203000013251
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 3512.841874966398,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "request_ms": 3438.9014579937793,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "phases": {
+        "import_ms": 700.6989580113441,
+        "load_ms": 602.2315839654766
+      },
+      "work_ms": 8272.702166985255,
+      "process_peak_rss_mib": 1786.78125,
+      "largest_child_peak_rss_mib": 14.75,
+      "backend": "python",
+      "case": "kokoro",
+      "trial": 0,
+      "full_process_ms": 8459.114875004161
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "phases": {
+        "normalize_ms": 33.351208025123924,
+        "two_requests_with_load_ms": 6024.627333972603,
+        "timing_log": [
+          "whisper_print_timings:     load time =   105.11 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =    26.87 ms",
+          "whisper_print_timings:   sample time =    73.10 ms /     1 runs (    73.10 ms per run)",
+          "whisper_print_timings:   encode time =  3295.39 ms /     6 runs (   549.23 ms per run)",
+          "whisper_print_timings:   decode time =  2441.54 ms /   432 runs (     5.65 ms per run)",
+          "whisper_print_timings:   batchd time =    40.29 ms /    12 runs (     3.36 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  5990.82 ms"
+        ]
+      },
+      "work_ms": 6078.376458026469,
+      "process_peak_rss_mib": 22.34375,
+      "largest_child_peak_rss_mib": 659.515625,
+      "backend": "native",
+      "case": "kokoro",
+      "trial": 0,
+      "full_process_ms": 6127.50679202145
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 878.1480000470765,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+        },
+        {
+          "request_ms": 822.1738340216689,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+        }
+      ],
+      "phases": {
+        "import_ms": 720.4201669665053,
+        "load_ms": 607.526375039015
+      },
+      "work_ms": 3028.4131669905037,
+      "process_peak_rss_mib": 1760.5,
+      "largest_child_peak_rss_mib": 14.296875,
+      "backend": "python",
+      "case": "silence",
+      "trial": 0,
+      "full_process_ms": 3244.2517079762183
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd"
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd"
+        }
+      ],
+      "phases": {
+        "normalize_ms": 28.312165988609195,
+        "two_requests_with_load_ms": 2458.9349169982597,
+        "timing_log": [
+          "whisper_print_timings:     load time =   119.31 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =     2.18 ms",
+          "whisper_print_timings:   sample time =     2.53 ms /     1 runs (     2.53 ms per run)",
+          "whisper_print_timings:   encode time =  2200.95 ms /     4 runs (   550.24 ms per run)",
+          "whisper_print_timings:   decode time =    79.48 ms /    14 runs (     5.68 ms per run)",
+          "whisper_print_timings:   batchd time =    20.43 ms /     6 runs (     3.40 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  2431.52 ms"
+        ]
+      },
+      "work_ms": 2487.8090409911238,
+      "process_peak_rss_mib": 22.34375,
+      "largest_child_peak_rss_mib": 652.359375,
+      "backend": "native",
+      "case": "silence",
+      "trial": 0,
+      "full_process_ms": 2541.1577909835614
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 3256.1745840357617,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251"
+        },
+        {
+          "request_ms": 3199.142166005913,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251"
+        }
+      ],
+      "phases": {
+        "import_ms": 729.1453329962678,
+        "load_ms": 605.7556250016205
+      },
+      "work_ms": 7790.363415959291,
+      "process_peak_rss_mib": 1763.953125,
+      "largest_child_peak_rss_mib": 14.28125,
+      "backend": "python",
+      "case": "noise",
+      "trial": 0,
+      "full_process_ms": 7973.9370419993065
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "phases": {
+        "normalize_ms": 25.83395899273455,
+        "two_requests_with_load_ms": 4922.5906250067055,
+        "timing_log": [
+          "whisper_print_timings:     load time =   106.69 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =     2.56 ms",
+          "whisper_print_timings:   sample time =    76.44 ms /     1 runs (    76.44 ms per run)",
+          "whisper_print_timings:   encode time =  2192.25 ms /     4 runs (   548.06 ms per run)",
+          "whisper_print_timings:   decode time =  2492.19 ms /   440 runs (     5.66 ms per run)",
+          "whisper_print_timings:   batchd time =    20.15 ms /     6 runs (     3.36 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  4897.08 ms"
+        ]
+      },
+      "work_ms": 4948.992583958898,
+      "process_peak_rss_mib": 22.375,
+      "largest_child_peak_rss_mib": 652.28125,
+      "backend": "native",
+      "case": "noise",
+      "trial": 0,
+      "full_process_ms": 4996.220083034132
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        }
+      ],
+      "phases": {
+        "normalize_ms": 55.73874997207895,
+        "two_requests_with_load_ms": 5164.750750001986,
+        "timing_log": [
+          "whisper_print_timings:     load time =   108.57 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =    19.46 ms",
+          "whisper_print_timings:   sample time =    47.54 ms /     1 runs (    47.54 ms per run)",
+          "whisper_print_timings:   encode time =  3360.53 ms /     6 runs (   560.09 ms per run)",
+          "whisper_print_timings:   decode time =  1552.74 ms /   270 runs (     5.75 ms per run)",
+          "whisper_print_timings:   batchd time =    40.79 ms /    12 runs (     3.40 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  5138.18 ms"
+        ]
+      },
+      "work_ms": 5229.909707966726,
+      "process_peak_rss_mib": 22.390625,
+      "largest_child_peak_rss_mib": 655.21875,
+      "backend": "native",
+      "case": "owner",
+      "trial": 1,
+      "full_process_ms": 5272.940333001316
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 2668.731875019148,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        },
+        {
+          "request_ms": 2599.9877089634538,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        }
+      ],
+      "phases": {
+        "import_ms": 735.8296659658663,
+        "load_ms": 612.0419999933802
+      },
+      "work_ms": 6625.73358300142,
+      "process_peak_rss_mib": 1772.53125,
+      "largest_child_peak_rss_mib": 14.796875,
+      "backend": "python",
+      "case": "owner",
+      "trial": 1,
+      "full_process_ms": 6865.273916977458
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "phases": {
+        "normalize_ms": 33.86550000868738,
+        "two_requests_with_load_ms": 6138.984832970891,
+        "timing_log": [
+          "whisper_print_timings:     load time =   105.18 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =    29.11 ms",
+          "whisper_print_timings:   sample time =    74.43 ms /     1 runs (    74.43 ms per run)",
+          "whisper_print_timings:   encode time =  3409.98 ms /     6 runs (   568.33 ms per run)",
+          "whisper_print_timings:   decode time =  2446.24 ms /   432 runs (     5.66 ms per run)",
+          "whisper_print_timings:   batchd time =    40.50 ms /    12 runs (     3.37 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  6114.17 ms"
+        ]
+      },
+      "work_ms": 6197.894542012364,
+      "process_peak_rss_mib": 22.34375,
+      "largest_child_peak_rss_mib": 659.5625,
+      "backend": "native",
+      "case": "kokoro",
+      "trial": 1,
+      "full_process_ms": 6253.774917044211
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 3516.3441249751486,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "request_ms": 3411.7519999854267,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "phases": {
+        "import_ms": 772.3491250071675,
+        "load_ms": 638.7420839746483
+      },
+      "work_ms": 8357.090958976187,
+      "process_peak_rss_mib": 1785.234375,
+      "largest_child_peak_rss_mib": 14.75,
+      "backend": "python",
+      "case": "kokoro",
+      "trial": 1,
+      "full_process_ms": 8545.742292015348
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd"
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd"
+        }
+      ],
+      "phases": {
+        "normalize_ms": 25.00245801638812,
+        "two_requests_with_load_ms": 2446.716250036843,
+        "timing_log": [
+          "whisper_print_timings:     load time =   106.55 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =     2.46 ms",
+          "whisper_print_timings:   sample time =     2.55 ms /     1 runs (     2.55 ms per run)",
+          "whisper_print_timings:   encode time =  2205.54 ms /     4 runs (   551.38 ms per run)",
+          "whisper_print_timings:   decode time =    79.06 ms /    14 runs (     5.65 ms per run)",
+          "whisper_print_timings:   batchd time =    20.50 ms /     6 runs (     3.42 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  2423.71 ms"
+        ]
+      },
+      "work_ms": 2472.292250022292,
+      "process_peak_rss_mib": 22.078125,
+      "largest_child_peak_rss_mib": 652.28125,
+      "backend": "native",
+      "case": "silence",
+      "trial": 1,
+      "full_process_ms": 2521.729708008934
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 879.7116249916144,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+        },
+        {
+          "request_ms": 823.881457967218,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+        }
+      ],
+      "phases": {
+        "import_ms": 745.0528749614023,
+        "load_ms": 627.6263750041835
+      },
+      "work_ms": 3076.4427079702727,
+      "process_peak_rss_mib": 1760.671875,
+      "largest_child_peak_rss_mib": 14.3125,
+      "backend": "python",
+      "case": "silence",
+      "trial": 1,
+      "full_process_ms": 3288.5821670060977
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "phases": {
+        "normalize_ms": 28.285707987379283,
+        "two_requests_with_load_ms": 5069.758584024385,
+        "timing_log": [
+          "whisper_print_timings:     load time =   119.97 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =     2.38 ms",
+          "whisper_print_timings:   sample time =    77.68 ms /     1 runs (    77.68 ms per run)",
+          "whisper_print_timings:   encode time =  2249.21 ms /     4 runs (   562.30 ms per run)",
+          "whisper_print_timings:   decode time =  2567.37 ms /   440 runs (     5.83 ms per run)",
+          "whisper_print_timings:   batchd time =    20.16 ms /     6 runs (     3.36 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  5043.32 ms"
+        ]
+      },
+      "work_ms": 5098.707999975886,
+      "process_peak_rss_mib": 22.109375,
+      "largest_child_peak_rss_mib": 652.34375,
+      "backend": "native",
+      "case": "noise",
+      "trial": 1,
+      "full_process_ms": 5150.6663340260275
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 3247.9596250341274,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251"
+        },
+        {
+          "request_ms": 3210.2105829981156,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251"
+        }
+      ],
+      "phases": {
+        "import_ms": 716.2750409916043,
+        "load_ms": 633.216459013056
+      },
+      "work_ms": 7807.816207990982,
+      "process_peak_rss_mib": 1763.109375,
+      "largest_child_peak_rss_mib": 14.28125,
+      "backend": "python",
+      "case": "noise",
+      "trial": 1,
+      "full_process_ms": 7989.998375007417
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 2673.9627920323983,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        },
+        {
+          "request_ms": 2639.943582995329,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        }
+      ],
+      "phases": {
+        "import_ms": 723.8515000208281,
+        "load_ms": 605.9292079880834
+      },
+      "work_ms": 6652.8251669951715,
+      "process_peak_rss_mib": 1772.671875,
+      "largest_child_peak_rss_mib": 14.78125,
+      "backend": "python",
+      "case": "owner",
+      "trial": 2,
+      "full_process_ms": 6890.832790988497
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        }
+      ],
+      "phases": {
+        "normalize_ms": 56.19174998719245,
+        "two_requests_with_load_ms": 5159.889250004198,
+        "timing_log": [
+          "whisper_print_timings:     load time =   105.50 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =    19.06 ms",
+          "whisper_print_timings:   sample time =    47.32 ms /     1 runs (    47.32 ms per run)",
+          "whisper_print_timings:   encode time =  3408.73 ms /     6 runs (   568.12 ms per run)",
+          "whisper_print_timings:   decode time =  1505.67 ms /   270 runs (     5.58 ms per run)",
+          "whisper_print_timings:   batchd time =    40.58 ms /    12 runs (     3.38 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  5135.36 ms"
+        ]
+      },
+      "work_ms": 5226.134416996501,
+      "process_peak_rss_mib": 22.359375,
+      "largest_child_peak_rss_mib": 656.5,
+      "backend": "native",
+      "case": "owner",
+      "trial": 2,
+      "full_process_ms": 5273.267707962077
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 3495.341916976031,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "request_ms": 3411.9922499521635,
+          "wake_nonempty": true,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "phases": {
+        "import_ms": 738.4865420171991,
+        "load_ms": 614.4885420217179
+      },
+      "work_ms": 8278.325042047072,
+      "process_peak_rss_mib": 1786.375,
+      "largest_child_peak_rss_mib": 14.796875,
+      "backend": "python",
+      "case": "kokoro",
+      "trial": 2,
+      "full_process_ms": 8465.606041019782
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "phases": {
+        "normalize_ms": 33.07708294596523,
+        "two_requests_with_load_ms": 6150.41125001153,
+        "timing_log": [
+          "whisper_print_timings:     load time =   105.71 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =    31.00 ms",
+          "whisper_print_timings:   sample time =    75.17 ms /     1 runs (    75.17 ms per run)",
+          "whisper_print_timings:   encode time =  3443.40 ms /     6 runs (   573.90 ms per run)",
+          "whisper_print_timings:   decode time =  2420.39 ms /   432 runs (     5.60 ms per run)",
+          "whisper_print_timings:   batchd time =    40.81 ms /    12 runs (     3.40 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  6124.84 ms"
+        ]
+      },
+      "work_ms": 6207.003707997501,
+      "process_peak_rss_mib": 22.171875,
+      "largest_child_peak_rss_mib": 659.609375,
+      "backend": "native",
+      "case": "kokoro",
+      "trial": 2,
+      "full_process_ms": 6256.307083007414
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 876.6441670013592,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+        },
+        {
+          "request_ms": 835.2037500008009,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+        }
+      ],
+      "phases": {
+        "import_ms": 767.5831249798648,
+        "load_ms": 627.2160829976201
+      },
+      "work_ms": 3106.7952919984236,
+      "process_peak_rss_mib": 1760.65625,
+      "largest_child_peak_rss_mib": 14.296875,
+      "backend": "python",
+      "case": "silence",
+      "trial": 2,
+      "full_process_ms": 3308.4775409661233
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd"
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": true,
+          "signature": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd"
+        }
+      ],
+      "phases": {
+        "normalize_ms": 27.22954098135233,
+        "two_requests_with_load_ms": 2486.006584018469,
+        "timing_log": [
+          "whisper_print_timings:     load time =   114.62 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =     2.23 ms",
+          "whisper_print_timings:   sample time =     2.56 ms /     1 runs (     2.56 ms per run)",
+          "whisper_print_timings:   encode time =  2227.39 ms /     4 runs (   556.85 ms per run)",
+          "whisper_print_timings:   decode time =    78.75 ms /    14 runs (     5.63 ms per run)",
+          "whisper_print_timings:   batchd time =    20.43 ms /     6 runs (     3.40 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  2452.52 ms"
+        ]
+      },
+      "work_ms": 2513.8103329809383,
+      "process_peak_rss_mib": 22.328125,
+      "largest_child_peak_rss_mib": 652.296875,
+      "backend": "native",
+      "case": "silence",
+      "trial": 2,
+      "full_process_ms": 2565.8892919891514
+    },
+    {
+      "requests": [
+        {
+          "request_ms": 3253.0978330178186,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251"
+        },
+        {
+          "request_ms": 3261.243665998336,
+          "wake_nonempty": false,
+          "confidence_fields_available": true,
+          "nonempty": true,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251"
+        }
+      ],
+      "phases": {
+        "import_ms": 742.8822920192033,
+        "load_ms": 620.3239579917863
+      },
+      "work_ms": 7877.702499972656,
+      "process_peak_rss_mib": 1763.234375,
+      "largest_child_peak_rss_mib": 14.328125,
+      "backend": "python",
+      "case": "noise",
+      "trial": 2,
+      "full_process_ms": 8074.891292024404
+    },
+    {
+      "requests": [
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "wake_nonempty": false,
+          "confidence_fields_available": false,
+          "nonempty": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "phases": {
+        "normalize_ms": 25.69325000513345,
+        "two_requests_with_load_ms": 5278.1791249872185,
+        "timing_log": [
+          "whisper_print_timings:     load time =   105.91 ms",
+          "whisper_print_timings:     fallbacks =   0 p /   0 h",
+          "whisper_print_timings:      mel time =     2.42 ms",
+          "whisper_print_timings:   sample time =    80.73 ms /     1 runs (    80.73 ms per run)",
+          "whisper_print_timings:   encode time =  2361.44 ms /     4 runs (   590.36 ms per run)",
+          "whisper_print_timings:   decode time =  2676.08 ms /   440 runs (     6.08 ms per run)",
+          "whisper_print_timings:   batchd time =    21.52 ms /     6 runs (     3.59 ms per run)",
+          "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+          "whisper_print_timings:    total time =  5256.74 ms"
+        ]
+      },
+      "work_ms": 5304.956917010713,
+      "process_peak_rss_mib": 22.125,
+      "largest_child_peak_rss_mib": 655.546875,
+      "backend": "native",
+      "case": "noise",
+      "trial": 2,
+      "full_process_ms": 5356.5440000384115
+    }
+  ],
+  "status": "complete",
+  "assets": {
+    "small.pt": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794",
+    ".native-runtime/whisper.cpp/models/gemma-small/ggml-model.bin": "80345e749f165c908a4790f13191894c57bae4681872495cf0f4c302639c8076",
+    ".native-runtime/whisper.cpp/build-cpu/bin/whisper-cli": "ab766f9c892a03bd2bf115c09c57df64359deccf86f714c5982778561527e960"
+  },
+  "upstream_revision": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+  "limits": "Three fresh processes per backend/case, two same-audio requests per loaded process. Four CPU threads, greedy temperature0, auto language, wake vocabulary only, no previous context. Native converted F16 vs Python FP32; native CLI JSON lacks wake confidence and normalizes compressed input once; Python decodes WAV per request. Total wall includes startup/import/load/two requests; individual native warm request boundary unavailable. Component RSS peaks are not summed/whole-app memory. Script distance is not verified owner speech or independent TTS pronunciation. No microphone/playback/download or production change.",
+  "inputs": [
+    {
+      "case": "owner",
+      "audio_sha256": "7a5ea2014e0a420fbb3b0f76461ce6b6bf8d5f2769c1d4f102a9101ef425ebf9",
+      "reference_sha256": "fad93ab01a7cfec87c14441b0bcb0ad2286f098607a6501ec7932e8b2945545c"
+    },
+    {
+      "case": "kokoro",
+      "audio_sha256": "61b18c92cc264439f526eb8d81c4adf3f5045c6efa36ab21f1118c149cf46349",
+      "reference_sha256": "d7f943b0d632939630f04b5e4bf0ae25a0cb28b65d0e895cbfd03cad817723bf"
+    },
+    {
+      "case": "silence",
+      "audio_sha256": "d303811b8c84619667cd0501342f84ec6cbe69f7aa3856dcf52fabda374c92b8",
+      "reference_sha256": null
+    },
+    {
+      "case": "noise",
+      "audio_sha256": "2a100d122f9bb03c77d2238b5619bb474b6574325864626229f1cfacc3d69e5d",
+      "reference_sha256": null
+    }
+  ]
+}

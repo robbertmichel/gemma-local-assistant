@@ -1,0 +1,32 @@
+{
+  "browser": [
+    {
+      "status": 200,
+      "signature": "f6d450fe2ce096bcd3fa25b4c83c59b746cff2be6c0a742a3642b27b2f292196",
+      "timings": {
+        "cold_model": true,
+        "model_load_ms": 810.49,
+        "prepare_and_queue_ms": 1.0,
+        "total_ms": 1876.89,
+        "transcribe_ms": 1065.4
+      }
+    },
+    {
+      "status": 200,
+      "signature": "f6d450fe2ce096bcd3fa25b4c83c59b746cff2be6c0a742a3642b27b2f292196",
+      "timings": {
+        "cold_model": false,
+        "model_load_ms": 0.0,
+        "prepare_and_queue_ms": 1.13,
+        "total_ms": 972.19,
+        "transcribe_ms": 971.05
+      }
+    }
+  ],
+  "limits": "Functional checks, not timing samples. Existing Python small, one model reused across browser requests and CLI. Synthetic saved speech; only microphone InputStream and duplicate model construction are substituted. No hardware capture, native integration or backend/default change.",
+  "cli": {
+    "nonempty": true,
+    "signature": "f6d450fe2ce096bcd3fa25b4c83c59b746cff2be6c0a742a3642b27b2f292196",
+    "matches_browser": true
+  }
+}

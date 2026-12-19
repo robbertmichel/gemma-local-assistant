@@ -472,3 +472,23 @@ Every engine/case transcript repeated identically. Apple matches the names, nega
 The scorer equates only the four fixture number words/digits, euro/percent display and don't/do not; literal distances remain. Selected-token checks omit other words and cannot establish general semantic accuracy. Four scoring regressions distinguish swapped names, negation reversal/drop, changed amounts and shared recognizer mistakes. No reference prompts, contextual recognizer hints or production normalization changes.
 
 M5/24GiB/macOS27.2.1, installed native builds and model hashes recorded. OS/compiler caches may be warm; short fixtures are not directly comparable with earlier long-clip timing. Component high-water RSS is not concurrent sum or whole-app physical memory; Apple speech-service/GPU memory and energy excluded. One synthesis worker exited before recognition;466.23MiB child peak,1.42s readiness, first synthesis/file validation6.70s and later178–221ms. Six private local WAVs/manifest retained for replay. Reproduce with `python -m benchmarks.checker_scenarios`; existing fixtures use `--reuse-audio` after archiving the prior result. Human spoken-reference, real microphone,8GB/Intel and whole-app overlap acceptance remain pending. No new model, dependency or runtime/default change.
+
+## Legacy Whisper-small assessment — 2026-12-19
+
+Decision: **retain Python small for the legacy browser fallback and CLI**, with C++ migration deferred, not rejected for performance. Modern Apple-primary/base-checker paths remain unchanged.24 fresh workers, three per backend/input, two requests each; matched four CPU threads, greedy temperature0, auto language, wake vocabulary only, no previous context. Saved owner36.54s, Bella49.425s, seeded3s noise/silence. Native F16 weights versus Python FP32, same cached small family; source/binary/model/input hashes in [raw results](legacy-small-results.json).
+
+| Median cold process including two requests | **Retained Python** | Native whisper.cpp CLI |
+| --- | ---: | ---: |
+| Owner recording | **6,890.83 ms** | 5,272.94 ms |
+| Full Kokoro passage | **8,465.61 ms** | 6,253.77 ms |
+| Silence | **3,288.58 ms** | 2,541.16 ms |
+| Noise | **7,990.00 ms** | 5,150.67 ms |
+| Speech parent / largest child peak RSS | **1,772–1,786 /15 MiB** | 22 /655–660 MiB |
+| Owner95-word script distance, each repeat | **3** | 5 |
+| Kokoro142-word script distance, each repeat | **1** | 1 |
+
+Native is faster across this complete two-request boundary and uses much less component RSS. This supersedes the earlier incomparable aggregate timing, not a pure-language or warm-request speed claim. Both reuse a loaded model for two calls; native normalization is included once, Python invokes its WAV decoder per request, and native JSON serialization is included. Native individual warm timing is unavailable. Python first/warm request times and native aggregate logs remain in the artifact. High-water component RSS is not concurrent sum, residency or whole-app physical memory; OS caches may be warm.
+
+All within-process repeats match. Raw silence can hallucinate in both engines; Python confidence filtering rejects silence/noise. CLI JSON lacks no_speech_prob/avg_logprob/compression_ratio: applying the current fail-closed wake filter therefore rejects genuine speech too. The existing base confidence bridge intentionally refuses small weights. A small-specific confidence adapter and matched wake/non-speech qualification are required before migration; neither browser nor CLI may silently use unfiltered native output. Owner script differences are provisional because of possible stutters; synthetic pronunciation remains unverified.
+
+Separate [functional integration evidence](legacy-small-integration.json) exercises two real Python-small Flask uploads (cold then warm) and CLI capture replay with the same model; only InputStream/model duplication are substituted, no microphone. Existing wake-filter/route/CLI regressions cover missing confidence, noise and file cleanup. Reproduce with `python -m benchmarks.legacy_small` and `python -m benchmarks.legacy_small_integration`; existing local assets only, archive prior result before rerunning. No production/install/default change. Matched assessment complete; native integration and8GB/Intel/human acceptance stay explicitly deferred.
