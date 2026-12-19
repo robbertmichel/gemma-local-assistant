@@ -12,7 +12,7 @@ This project was developed on a 24 GB Apple Silicon Mac. For an 8 GB Mac, start 
 
 | Area | What is available |
 | --- | --- |
-| Chat and voice | Stream replies from Gemma 4, record with Whisper, and hear Kokoro replies. You can stop a reply or steer it while it runs. |
+| Chat and voice | Stream replies from Gemma 4, record with Apple speech and a Whisper base check on macOS 26+, and hear Kokoro replies. You can stop a reply or steer it while it runs. |
 | Documents | Attach text, PDF, DOCX, images, and other supported files. Review PDF table reading order, resume long PDF jobs, and export speech as MP3. |
 | Local search | Search text and PDFs in **Gemma Files** through a read-only MCP server, with file and page links beside the answer. |
 | Excel | Inspect, filter, and audit `.xlsx` workbooks through a local MCP server. Edits show a preview and save a new copy. |
@@ -26,6 +26,8 @@ The interface is served only at `127.0.0.1:8765`. Ordinary chat uses a private `
 
 See [Model architecture](MODEL_ARCHITECTURE.md) for what each model does, which profile to run, and how chat, voice, images, and diagrams fit together.
 
+Native project components compile on the destination Mac during installation. Full ARM and Intel installers build the selected C PCM audio converter with `python -m native_build --pcm-backend c`, plus the Swift speech helper with `--apple-speech` on macOS 26+. Intel also builds its pinned CPU llama.cpp locally. Native helper builds verify the local architecture and record source/compiler details in ignored `.native-runtime/builds.json`. App startup and requests do not compile these helpers. Apple Command Line Tools are required; missing builds should be repaired by rerunning installation. Package-manager dependencies and Apple's internal runtime/shader compilation retain their own behaviour. Rust joins the Homebrew installation requirements only when an adopted module needs it. Follow the [module benchmark table](benchmarks/checker-base-results.md), where the chosen implementation is **bold** and both latency and memory are recorded.
+
 ```mermaid
 ---
 config:
@@ -33,7 +35,7 @@ config:
 ---
 flowchart TD
     A["Gemma Local Assistant"] --> B["Gemma 4 · Chat and vision"]
-    A --> C["Whisper · Speech to text"]
+    A --> C["Apple speech + Whisper base check"]
     A --> D["Kokoro · Text to speech"]
     A --> E["FLUX.2 Klein · Images"]
     B --> F["Small: E2B · Medium: 12B · Full: 26B A4B"]
@@ -44,7 +46,15 @@ Ask Gemma to **show me a diagram of the models used by Gemma** to see this diagr
 
 ### Voice input
 
-Press **Record** to dictate one message with local Whisper transcription.
+Current speech testing and acceptance are **English only**. Dutch is kept as future reference; Slovak belongs to a separate project.
+
+Press **Record** to dictate one message. Recording ends after about 1½ seconds of quiet following speech; you can also press the microphone's **Stop**. The limit is two minutes, or 15 seconds without detected speech. If audio monitoring is unavailable, use Stop; the two-minute limit still applies. These are initial energy-detection settings, with real-microphone qualification still pending.
+
+For a repeatable transcription test, select **Keep next recording for ASR tests (saved locally)** before pressing Record. Use the microphone's **Stop** when finished: test recordings allow pauses and keep the two-minute cap. This saves the original audio under ignored `web/data/asr-tests/` before transcription, including when recognition fails. The option resets after recording starts; ordinary clips are deleted after processing. Saved test clips remain until you remove them. Restart Gemma and refresh the browser after updating to load this option. The [English reference script](benchmarks/owner-english-reference.txt) and [benchmark report](benchmarks/checker-base-results.md) describe accuracy, speed and memory comparisons on the same saved clip. Stutters/restarts need a checked spoken reference before script differences can be called recognition errors.
+
+On macOS 26+, Apple speech transcribes first and multilingual Whisper `base` checks the recording through the **C++ whisper.cpp checker**, compiled locally during installation. It exits after each check; production checking does not load PyTorch. Press Send whenever the Apple text is ready. Different wording appears as **🤬 Whisper heard:** in the composer and chat. Gemma favours a coherent Apple reading when the checker is garbled, and can clarify plausible differences in meaning. A draft you edit while recording/transcription runs is kept, with an explicit choice to use the Apple text. New Chat stops/discards the old recording. Automatic follow-ups revise the conversation without repeating tool actions; a failed/empty check does not restart a reply.
+
+See [Apple speech and transcription checking](docs/APPLE_SPEECH.md) for language setup, recording-cache settings and the explicit Whisper fallback. Older macOS versions retain Whisper `small` as their primary transcriber. See the [measured results](benchmarks/apple_speech-results.md) for speed and memory limits.
 
 ## Install
 
@@ -84,7 +94,7 @@ Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS a
 
 ### Intel Mac installation
 
-Tested on a 2019 iMac with an Intel Core i5-9600K (six cores), 32 GB RAM, and Radeon Pro 580X. Start with `small`: larger profiles require substantially more CPU time even when they fit in RAM. Intel runs Gemma on the CPU, Whisper through PyTorch, and Kokoro through ONNX Runtime. FLUX generation is unavailable in this version; online image search remains available.
+Tested on a 2019 iMac with an Intel Core i5-9600K (six cores), 32 GB RAM, and Radeon Pro 580X. Start with `small`: larger profiles require substantially more CPU time even when they fit in RAM. Intel runs Gemma on the CPU and Kokoro through ONNX Runtime. Recording selects Apple speech on macOS 26+, with Whisper base checking; older macOS uses PyTorch Whisper small. FLUX generation is unavailable in this version; online image search remains available.
 
 Install MacPorts and Apple's Command Line Tools first (`xcode-select --install`), and install Google Chrome for Stagehand browsing. Then run:
 
@@ -180,9 +190,10 @@ python3.15 -m venv .venv-mlx315
 .venv-mlx315/bin/python -m pip install --ignore-requires-python -r voice/requirements-mlx.txt
 .venv-mlx315/bin/python -m spacy download en_core_web_sm
 .venv-mlx315/bin/python -m voice.build_mlx_model
+.venv-app/bin/python -m native_build --pcm-backend c
 ```
 
-The `--ignore-requires-python` flag is needed because Misaki 0.9.4 declares an older Python range; this combination has been tested here on Python 3.15. Whisper transcription is installed with the main environment and downloads its model on first use. macOS will ask for microphone permission when you record.
+The `--ignore-requires-python` flag is needed because Misaki 0.9.4 declares an older Python range; this combination has been tested here on Python 3.15. Whisper is installed with the main environment. Full installers on macOS 26+ build Apple speech, prepare English assets and cache the base checker; the older-macOS small fallback downloads its model on first use. macOS will ask for microphone permission when you record.
 
 For all model profiles, Kokoro streams spoken replies to the Gemma window and clears its MLX cache to limit memory use. **Speak replies in this window** starts on by default; switch it off under **Her voice** if you prefer silent replies.
 
@@ -242,6 +253,8 @@ Before a long PDF read or MP3 export, use **Review PDF tables** to check pages w
 
 ## Project layout and checks
 
+For setup diagnostics, run `.venv-app/bin/python -m web.diagnostics`, or read `/api/diagnostics` from the local web app after restarting it. The summary checks the selected profile, native checker, speech/browser worker files and model assets, with repair actions for missing files. It does not start workers, load models, build or download anything. File readiness does not establish Apple locale-asset readiness, package/ABI compatibility or running-service health. Memory counters distinguish total RAM, free/inactive pages and this process's peak RSS; they are not a guaranteed model budget or whole-app physical footprint. The summary does not dump environment variables or credentials.
+
 | Path | Purpose |
 | --- | --- |
 | `web/` | Flask interface, local MCP servers, routes, and browser assets. |
@@ -261,6 +274,8 @@ Run the test suite and lint the MCP tool definitions with:
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 
 ## Upstream projects and model sources
+
+See the [source assessment register](docs/SOURCE_ASSESSMENTS.md) for what we learned from external projects and papers, sources we decided against adopting, and the Python/Rust comparison.
 
 This project connects existing open-source tools; it does not include their source or model weights. Thanks to the teams behind:
 

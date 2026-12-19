@@ -1,0 +1,1366 @@
+{
+  "modules": 96,
+  "groups": {
+    "root": 28,
+    "browser_agent": 8,
+    "native": 4,
+    "voice": 20,
+    "web": 36
+  },
+  "boundary_covered_files": 22,
+  "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
+  "rows": [
+    {
+      "module": "app.py",
+      "lines": 198,
+      "group": "root",
+      "imports": [
+        "AppKit",
+        "Foundation",
+        "os",
+        "pathlib",
+        "platform",
+        "signal",
+        "subprocess",
+        "time",
+        "urllib.request",
+        "webbrowser"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "assistant.py",
+      "lines": 61,
+      "group": "root",
+      "imports": [
+        "argparse",
+        "cli_runtime",
+        "local_gemma",
+        "model_profiles",
+        "voice.speaker"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "attachments.py",
+      "lines": 57,
+      "group": "root",
+      "imports": [
+        "model_profiles",
+        "model_runtime",
+        "pathlib",
+        "pymupdf",
+        "pypdf",
+        "xml.etree",
+        "zipfile"
+      ],
+      "coverage": "Plain-PDF extraction boundary measured; other formats pending"
+    },
+    {
+      "module": "benchmark_gemma.py",
+      "lines": 69,
+      "group": "root",
+      "imports": [
+        "json",
+        "model_runtime",
+        "ollama",
+        "statistics",
+        "time"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/agent.py",
+      "lines": 132,
+      "group": "browser_agent",
+      "imports": [
+        "argparse",
+        "asyncio",
+        "browser_agent.llama_model",
+        "browser_agent.page_compact",
+        "browser_agent.pihole_filter",
+        "json",
+        "pydantic",
+        "stagehand"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/bridge.py",
+      "lines": 84,
+      "group": "browser_agent",
+      "imports": [
+        "html.parser",
+        "json",
+        "local_gemma",
+        "os",
+        "pathlib",
+        "subprocess",
+        "urllib.parse",
+        "urllib.request"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/install_launchagent.py",
+      "lines": 37,
+      "group": "browser_agent",
+      "imports": [
+        "pathlib",
+        "plistlib"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/llama_model.py",
+      "lines": 59,
+      "group": "browser_agent",
+      "imports": [
+        "httpx",
+        "json",
+        "model_profiles",
+        "os",
+        "stagehand"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/page_compact.py",
+      "lines": 30,
+      "group": "browser_agent",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/pihole_filter.py",
+      "lines": 86,
+      "group": "browser_agent",
+      "imports": [
+        "json",
+        "pathlib",
+        "re",
+        "time",
+        "urllib.request"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/search_google.py",
+      "lines": 50,
+      "group": "browser_agent",
+      "imports": [
+        "argparse",
+        "asyncio",
+        "browser_agent.llama_model",
+        "json",
+        "stagehand",
+        "urllib.parse"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "browser_agent/search_qwant.py",
+      "lines": 54,
+      "group": "browser_agent",
+      "imports": [
+        "argparse",
+        "asyncio",
+        "browser_agent.llama_model",
+        "browser_agent.pihole_filter",
+        "json",
+        "stagehand",
+        "urllib.parse"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "chapter_reference_job.py",
+      "lines": 115,
+      "group": "root",
+      "imports": [
+        "assistant",
+        "json",
+        "pathlib",
+        "pdf_reference_lists",
+        "pdf_sections",
+        "re",
+        "sys",
+        "threading",
+        "time",
+        "web.task_store",
+        "web.work_area"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "cli_runtime.py",
+      "lines": 152,
+      "group": "root",
+      "imports": [
+        "attachments",
+        "browser_agent.bridge",
+        "collections",
+        "concurrent.futures",
+        "datetime",
+        "document_chat",
+        "json",
+        "os",
+        "pathlib",
+        "time",
+        "voice.listener",
+        "voice.speech_text",
+        "voice.wake_word",
+        "zoneinfo"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "document_chat.py",
+      "lines": 123,
+      "group": "root",
+      "imports": [
+        "collections.abc",
+        "local_gemma",
+        "model_profiles",
+        "model_runtime",
+        "pathlib",
+        "pdf_checkpoints",
+        "pdf_figures",
+        "pdf_sections",
+        "pdf_table_review",
+        "re"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "ears_engine.py",
+      "lines": 52,
+      "group": "root",
+      "imports": [
+        "collections",
+        "numpy",
+        "sounddevice",
+        "whisper"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "local_gemma.py",
+      "lines": 364,
+      "group": "root",
+      "imports": [
+        "atexit",
+        "base64",
+        "contextlib",
+        "json",
+        "model_profiles",
+        "model_transport",
+        "ollama",
+        "os",
+        "pathlib",
+        "shutil",
+        "signal",
+        "subprocess",
+        "threading",
+        "time",
+        "urllib.error",
+        "urllib.request"
+      ],
+      "coverage": "HTTP cancellation boundary and runtime-lock tests; model startup/headers still pending"
+    },
+    {
+      "module": "model_profiles.py",
+      "lines": 56,
+      "group": "root",
+      "imports": [
+        "dataclasses",
+        "pathlib"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "model_runtime.py",
+      "lines": 5,
+      "group": "root",
+      "imports": [
+        "model_profiles"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "model_transport.py",
+      "lines": 78,
+      "group": "root",
+      "imports": [
+        "contextlib",
+        "fcntl",
+        "socket",
+        "threading"
+      ],
+      "coverage": "Real loopback HTTP cancellation comparison; no model-memory claim"
+    },
+    {
+      "module": "model_updates.py",
+      "lines": 204,
+      "group": "root",
+      "imports": [
+        "dataclasses",
+        "fcntl",
+        "functools",
+        "hashlib",
+        "huggingface_hub",
+        "huggingface_hub.constants",
+        "json",
+        "local_gemma",
+        "model_profiles",
+        "os",
+        "pathlib",
+        "shutil",
+        "subprocess",
+        "typing"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "mp3_export.py",
+      "lines": 101,
+      "group": "root",
+      "imports": [
+        "attachments",
+        "json",
+        "pathlib",
+        "pdf_figures",
+        "pdf_sections",
+        "pdf_table_review",
+        "re",
+        "subprocess",
+        "typing",
+        "voice.speech_text",
+        "voice.speed"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "native/audio_pcm/pcm.c",
+      "lines": 14,
+      "group": "native",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "native/audio_pcm/src/bin/checker_launcher.rs",
+      "lines": 16,
+      "group": "native",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "native/audio_pcm/src/lib.rs",
+      "lines": 13,
+      "group": "native",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "native/whisper_check/main.cpp",
+      "lines": 109,
+      "group": "native",
+      "imports": [],
+      "coverage": "Confidence/silence/recording boundaries measured; multilingual limits recorded"
+    },
+    {
+      "module": "native_build.py",
+      "lines": 126,
+      "group": "root",
+      "imports": [
+        "argparse",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "shutil",
+        "subprocess",
+        "tempfile",
+        "voice.build_apple_speech",
+        "voice.build_native_checker"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "pdf_chapter_export.py",
+      "lines": 51,
+      "group": "root",
+      "imports": [
+        "pathlib",
+        "pdf_sections",
+        "pdf_table_review",
+        "re",
+        "typing",
+        "web.library"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "pdf_checkpoints.py",
+      "lines": 70,
+      "group": "root",
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "pathlib",
+        "threading"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "pdf_figures.py",
+      "lines": 165,
+      "group": "root",
+      "imports": [
+        "hashlib",
+        "json",
+        "local_gemma",
+        "model_profiles",
+        "model_runtime",
+        "pathlib",
+        "pymupdf",
+        "re"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "pdf_reference_lists.py",
+      "lines": 189,
+      "group": "root",
+      "imports": [
+        "collections.abc",
+        "json",
+        "local_gemma",
+        "model_runtime",
+        "pathlib",
+        "pdf_checkpoints",
+        "pdf_sections",
+        "pdf_table_review",
+        "re",
+        "urllib.parse",
+        "web.internet"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "pdf_review_window.py",
+      "lines": 100,
+      "group": "root",
+      "imports": [
+        "base64",
+        "pdf_table_review",
+        "tkinter",
+        "typing"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "pdf_sections.py",
+      "lines": 88,
+      "group": "root",
+      "imports": [
+        "attachments",
+        "dataclasses",
+        "pathlib",
+        "pypdf",
+        "re",
+        "typing"
+      ],
+      "coverage": "Plain-PDF backend comparison only; chapter path pending"
+    },
+    {
+      "module": "pdf_table_review.py",
+      "lines": 144,
+      "group": "root",
+      "imports": [
+        "hashlib",
+        "json",
+        "pathlib",
+        "pymupdf",
+        "pypdf",
+        "re"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "setup_app.py",
+      "lines": 21,
+      "group": "root",
+      "imports": [
+        "setuptools"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "setup_local.py",
+      "lines": 48,
+      "group": "root",
+      "imports": [
+        "argparse",
+        "browser_agent.install_launchagent",
+        "pathlib",
+        "plistlib",
+        "subprocess",
+        "sys"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "update_window.py",
+      "lines": 286,
+      "group": "root",
+      "imports": [
+        "json",
+        "model_updates",
+        "mp3_export",
+        "os",
+        "pathlib",
+        "pdf_review_window",
+        "pdf_table_review",
+        "queue",
+        "signal",
+        "subprocess",
+        "threading",
+        "tkinter",
+        "typing"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/__init__.py",
+      "lines": 3,
+      "group": "voice",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/apple_speech/Analysis.swift",
+      "lines": 59,
+      "group": "voice",
+      "imports": [],
+      "coverage": "Earlier Apple backend/retention measurements"
+    },
+    {
+      "module": "voice/apple_speech/Main.swift",
+      "lines": 96,
+      "group": "voice",
+      "imports": [],
+      "coverage": "Earlier Apple helper measurements"
+    },
+    {
+      "module": "voice/apple_transcription.py",
+      "lines": 77,
+      "group": "voice",
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "platform",
+        "re",
+        "shutil",
+        "subprocess",
+        "tempfile",
+        "time",
+        "voice.build_apple_speech"
+      ],
+      "coverage": "Earlier Apple backend/retention measurements"
+    },
+    {
+      "module": "voice/audio_pcm.py",
+      "lines": 55,
+      "group": "voice",
+      "imports": [
+        "ctypes",
+        "functools",
+        "io",
+        "numpy",
+        "pathlib",
+        "wave"
+      ],
+      "coverage": "PCM alternatives measured; C chosen"
+    },
+    {
+      "module": "voice/build_apple_speech.py",
+      "lines": 48,
+      "group": "voice",
+      "imports": [
+        "os",
+        "pathlib",
+        "platform",
+        "plistlib",
+        "subprocess",
+        "tempfile"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/build_mlx_model.py",
+      "lines": 44,
+      "group": "voice",
+      "imports": [
+        "huggingface_hub",
+        "json",
+        "mlx.core",
+        "pathlib",
+        "shutil"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/build_native_checker.py",
+      "lines": 77,
+      "group": "voice",
+      "imports": [
+        "importlib.util",
+        "native_build",
+        "os",
+        "pathlib",
+        "platform",
+        "subprocess",
+        "sys",
+        "tempfile"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/listener.py",
+      "lines": 8,
+      "group": "voice",
+      "imports": [
+        "ears_engine"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/mlx_worker.py",
+      "lines": 92,
+      "group": "voice",
+      "imports": [
+        "base64",
+        "contextlib",
+        "json",
+        "mlx.core",
+        "mlx_audio.tts.utils",
+        "numpy",
+        "os",
+        "pathlib",
+        "signal",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "voice",
+        "voice.audio_pcm",
+        "voice.speed"
+      ],
+      "coverage": "PCM and Kokoro startup/synthesis boundaries measured; not full playback qualification"
+    },
+    {
+      "module": "voice/mp3_worker.py",
+      "lines": 75,
+      "group": "voice",
+      "imports": [
+        "contextlib",
+        "json",
+        "mlx.core",
+        "mlx_audio.tts.utils",
+        "numpy",
+        "os",
+        "pathlib",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "voice.mlx_worker",
+        "voice.speed"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/native_checker.py",
+      "lines": 82,
+      "group": "voice",
+      "imports": [
+        "json",
+        "math",
+        "pathlib",
+        "re",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "time",
+        "voice.build_native_checker",
+        "zlib"
+      ],
+      "coverage": "C++ base checker selected after repeated recording/robustness trials"
+    },
+    {
+      "module": "voice/speaker.py",
+      "lines": 10,
+      "group": "voice",
+      "imports": [
+        "voice_engine"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/speech_text.py",
+      "lines": 47,
+      "group": "voice",
+      "imports": [
+        "re"
+      ],
+      "coverage": "Cleanup/sentence baselines measured"
+    },
+    {
+      "module": "voice/speed.py",
+      "lines": 14,
+      "group": "voice",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/transcription.py",
+      "lines": 23,
+      "group": "voice",
+      "imports": [
+        "math"
+      ],
+      "coverage": "Wake-filter baseline measured"
+    },
+    {
+      "module": "voice/transcription_check.py",
+      "lines": 63,
+      "group": "voice",
+      "imports": [
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "subprocess",
+        "sys",
+        "voice.native_checker"
+      ],
+      "coverage": "Comparison baseline measured; checker alternatives in report"
+    },
+    {
+      "module": "voice/wake_word.py",
+      "lines": 23,
+      "group": "voice",
+      "imports": [
+        "re",
+        "typing"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "voice/whisper_check_worker.py",
+      "lines": 42,
+      "group": "voice",
+      "imports": [
+        "json",
+        "pathlib",
+        "sys",
+        "time",
+        "torch",
+        "whisper"
+      ],
+      "coverage": "Python reference measured; C++ production default"
+    },
+    {
+      "module": "voice/worker_protocol.py",
+      "lines": 86,
+      "group": "voice",
+      "imports": [
+        "json",
+        "os",
+        "selectors",
+        "time"
+      ],
+      "coverage": "Readiness and response pipe alternatives measured; bounded framing and lifecycle tests"
+    },
+    {
+      "module": "voice_engine.py",
+      "lines": 152,
+      "group": "root",
+      "imports": [
+        "atexit",
+        "base64",
+        "json",
+        "kokoro_onnx",
+        "os",
+        "pathlib",
+        "subprocess",
+        "tempfile",
+        "threading",
+        "voice",
+        "voice.audio_pcm",
+        "voice.speed",
+        "voice.worker_protocol"
+      ],
+      "coverage": "PCM and Kokoro startup/response/codec boundaries measured; lifecycle tests"
+    },
+    {
+      "module": "web/__init__.py",
+      "lines": 1,
+      "group": "web",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/app.py",
+      "lines": 55,
+      "group": "web",
+      "imports": [
+        "attachments",
+        "flask",
+        "local_gemma",
+        "os",
+        "voice",
+        "voice.apple_transcription",
+        "web.diagnostics",
+        "web.routes_chat",
+        "web.routes_files",
+        "web.routes_speech",
+        "web.routes_tasks",
+        "web.routes_tools"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/asr_test_recordings.py",
+      "lines": 31,
+      "group": "web",
+      "imports": [
+        "hashlib",
+        "pathlib",
+        "shutil",
+        "tempfile"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/bookkeeping_skill.py",
+      "lines": 21,
+      "group": "web",
+      "imports": [
+        "pathlib",
+        "re"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/chat.py",
+      "lines": 687,
+      "group": "web",
+      "imports": [
+        "assistant",
+        "attachments",
+        "browser_agent.bridge",
+        "collections",
+        "collections.abc",
+        "concurrent.futures",
+        "datetime",
+        "document_chat",
+        "local_gemma",
+        "logging",
+        "model_runtime",
+        "pathlib",
+        "pdf_chapter_export",
+        "pdf_checkpoints",
+        "pdf_reference_lists",
+        "re",
+        "threading",
+        "urllib.parse",
+        "voice.speech_text",
+        "voice.speed",
+        "voice_engine",
+        "web.context_filter",
+        "web.document_search_mcp_client",
+        "web.excel_mcp_client",
+        "web.image_generation",
+        "web.image_search",
+        "web.internet",
+        "web.library",
+        "web.task_commands",
+        "web.visualizations",
+        "web.work_area",
+        "zoneinfo"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/context_filter.py",
+      "lines": 41,
+      "group": "web",
+      "imports": [
+        "re"
+      ],
+      "coverage": "History-filter baseline measured"
+    },
+    {
+      "module": "web/custom_actions.py",
+      "lines": 69,
+      "group": "web",
+      "imports": [
+        "json",
+        "pathlib",
+        "re",
+        "threading"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/diagnostics.py",
+      "lines": 139,
+      "group": "web",
+      "imports": [
+        "json",
+        "model_profiles",
+        "os",
+        "pathlib",
+        "platform",
+        "re",
+        "resource",
+        "shutil",
+        "subprocess",
+        "sys",
+        "voice.apple_transcription",
+        "voice.build_apple_speech",
+        "voice.build_native_checker",
+        "voice_engine"
+      ],
+      "coverage": "Read-only CLI startup/RSS measured; no model imports or worker starts"
+    },
+    {
+      "module": "web/document_search.py",
+      "lines": 153,
+      "group": "web",
+      "imports": [
+        "attachments",
+        "os",
+        "pathlib",
+        "pymupdf",
+        "re",
+        "sqlite3",
+        "threading",
+        "web.library"
+      ],
+      "coverage": "Chunk/full-index/search comparison measured; scandir selected"
+    },
+    {
+      "module": "web/document_search_mcp_client.py",
+      "lines": 87,
+      "group": "web",
+      "imports": [
+        "assistant",
+        "asyncio",
+        "json",
+        "mcp",
+        "mcp.client.stdio",
+        "pathlib",
+        "re",
+        "sys",
+        "urllib.parse",
+        "web.library"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/document_search_mcp_server.py",
+      "lines": 27,
+      "group": "web",
+      "imports": [
+        "mcp.server.fastmcp",
+        "pydantic",
+        "typing",
+        "web.document_search"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/excel_mcp_client.py",
+      "lines": 140,
+      "group": "web",
+      "imports": [
+        "assistant",
+        "asyncio",
+        "json",
+        "local_gemma",
+        "mcp",
+        "mcp.client.stdio",
+        "pathlib",
+        "re",
+        "sys",
+        "web.bookkeeping_skill",
+        "web.context_filter",
+        "web.tool_checks"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/excel_mcp_server.py",
+      "lines": 426,
+      "group": "web",
+      "imports": [
+        "decimal",
+        "hashlib",
+        "json",
+        "mcp.server.fastmcp",
+        "openpyxl",
+        "openpyxl.utils",
+        "openpyxl.utils.cell",
+        "pathlib",
+        "pydantic",
+        "re",
+        "typing",
+        "uuid",
+        "web.library",
+        "web.storage",
+        "web.workbook_audit"
+      ],
+      "coverage": "Streaming/eager values boundary measured; full tools pending"
+    },
+    {
+      "module": "web/image_generation.py",
+      "lines": 203,
+      "group": "web",
+      "imports": [
+        "assistant",
+        "attachments",
+        "local_gemma",
+        "os",
+        "pathlib",
+        "re",
+        "subprocess",
+        "threading",
+        "time",
+        "uuid",
+        "web.context_filter"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/image_search.py",
+      "lines": 55,
+      "group": "web",
+      "imports": [
+        "html",
+        "json",
+        "re",
+        "urllib.parse",
+        "urllib.request"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/internet.py",
+      "lines": 522,
+      "group": "web",
+      "imports": [
+        "assistant",
+        "browser_agent.bridge",
+        "browser_agent.pihole_filter",
+        "html",
+        "html.parser",
+        "json",
+        "local_gemma",
+        "re",
+        "subprocess",
+        "urllib.parse",
+        "urllib.request",
+        "web.context_filter",
+        "xml.etree.ElementTree"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/jobs.py",
+      "lines": 44,
+      "group": "web",
+      "imports": [
+        "collections.abc",
+        "threading",
+        "time",
+        "uuid"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/library.py",
+      "lines": 91,
+      "group": "web",
+      "imports": [
+        "attachments",
+        "pathlib",
+        "re",
+        "web.storage",
+        "werkzeug.datastructures"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/routes_chat.py",
+      "lines": 182,
+      "group": "web",
+      "imports": [
+        "flask",
+        "json",
+        "local_gemma",
+        "logging",
+        "pathlib",
+        "queue",
+        "re",
+        "threading",
+        "time",
+        "uuid",
+        "voice",
+        "web.chat",
+        "web.custom_actions",
+        "web.image_generation",
+        "web.storage",
+        "web.task_commands",
+        "web.task_store"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/routes_files.py",
+      "lines": 127,
+      "group": "web",
+      "imports": [
+        "base64",
+        "flask",
+        "pathlib",
+        "pdf_table_review",
+        "subprocess",
+        "web.image_generation",
+        "web.library",
+        "web.storage"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/routes_speech.py",
+      "lines": 128,
+      "group": "web",
+      "imports": [
+        "flask",
+        "os",
+        "pathlib",
+        "re",
+        "shutil",
+        "tempfile",
+        "threading",
+        "time",
+        "voice.apple_transcription",
+        "voice.transcription",
+        "web.asr_test_recordings",
+        "web.transcription_checks",
+        "whisper"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/routes_tasks.py",
+      "lines": 40,
+      "group": "web",
+      "imports": [
+        "flask",
+        "web.task_store"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/routes_tools.py",
+      "lines": 94,
+      "group": "web",
+      "imports": [
+        "flask",
+        "model_updates",
+        "mp3_export",
+        "subprocess",
+        "voice",
+        "voice.speed",
+        "web.jobs",
+        "web.storage"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/static/app.js",
+      "lines": 843,
+      "group": "web",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/static/recording_pause.js",
+      "lines": 59,
+      "group": "web",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/static/transcription_review.js",
+      "lines": 63,
+      "group": "web",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/static/visualizations.js",
+      "lines": 217,
+      "group": "web",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/static/voice_metrics.js",
+      "lines": 21,
+      "group": "web",
+      "imports": [],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/storage.py",
+      "lines": 67,
+      "group": "web",
+      "imports": [
+        "attachments",
+        "pathlib",
+        "pymupdf",
+        "re",
+        "uuid",
+        "werkzeug.utils"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/task_commands.py",
+      "lines": 134,
+      "group": "web",
+      "imports": [
+        "datetime",
+        "re",
+        "web.task_store"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/task_store.py",
+      "lines": 107,
+      "group": "web",
+      "imports": [
+        "datetime",
+        "json",
+        "pathlib",
+        "plistlib",
+        "subprocess",
+        "threading",
+        "uuid"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/tool_checks.py",
+      "lines": 79,
+      "group": "web",
+      "imports": [
+        "asyncio",
+        "json",
+        "jsonschema",
+        "sys",
+        "web.document_search_mcp_server",
+        "web.excel_mcp_server"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/transcription_checks.py",
+      "lines": 42,
+      "group": "web",
+      "imports": [
+        "os",
+        "pathlib",
+        "shutil",
+        "tempfile",
+        "threading",
+        "voice.transcription_check",
+        "web.jobs"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/visualizations.py",
+      "lines": 206,
+      "group": "web",
+      "imports": [
+        "assistant",
+        "json",
+        "local_gemma",
+        "math",
+        "re",
+        "web.context_filter"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/work_area.py",
+      "lines": 52,
+      "group": "web",
+      "imports": [
+        "pathlib",
+        "re",
+        "web.library"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "web/workbook_audit.py",
+      "lines": 170,
+      "group": "web",
+      "imports": [
+        "collections",
+        "datetime",
+        "decimal",
+        "functools",
+        "openpyxl",
+        "openpyxl.utils",
+        "openpyxl.utils.cell",
+        "pathlib",
+        "re"
+      ],
+      "coverage": "Repeated-range audit comparison measured; bounded totals cache selected"
+    },
+    {
+      "module": "web_server.py",
+      "lines": 29,
+      "group": "root",
+      "imports": [
+        "os",
+        "signal",
+        "threading",
+        "web.app"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    },
+    {
+      "module": "webui_window.py",
+      "lines": 16,
+      "group": "root",
+      "imports": [
+        "sys",
+        "webview"
+      ],
+      "coverage": "Inventoried; individual benchmark/review pending"
+    }
+  ]
+}

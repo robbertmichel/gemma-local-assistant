@@ -6,6 +6,14 @@
 - Make changes in small, reviewable blocks. 4096 characters or less per edit.
 - Read files before editing them.
 - Prefer existing code over new abstractions.
+- After completing each TODO item, run its checks and commit the reviewed changes before starting the next item. Keep each commit scoped to that item and preserve unrelated user changes. Record the commit and validation in the project checkpoint. Commit locally; publishing still follows the owner's explicit instructions.
+- Current speech acceptance and automatic test scope is English only. Keep Dutch as future reference, without running it by default. Slovak belongs to a separate project and is not a requirement here. Cross-project examples do not expand this project's scope. Preserve the wording of recorded English reference fixtures even when they mention other language names.
+- For runtime choices, prioritise measured total memory use on smaller Macs and speed. Compare Python, Rust, compiled C/C++ and Apple system frameworks where relevant; include native helper/process overhead and OS service memory. Keep the implementation that meets the resource goals rather than favouring a language by default.
+- Treat performance savings as accuracy headroom: prefer lossless reductions in copies, parsing, imports and idle residency, then evaluate spending the saved budget on useful context, verification or better inference where task evidence supports it. Do not trade away transcription/answer correctness just to improve timing or memory figures, or silently change an explicitly selected model. Compare end-to-end quality within each Mac's resource budget.
+- Compile project-owned native components on the destination Mac during installation. Register new C/C++/Rust/Swift builds in `native_build.py` and the appropriate installer, target the local architecture, pin external source revisions, and keep artifacts in ignored `.native-runtime/`. Record source/compiler/architecture provenance. Never add automatic compilation or compiler downloads to app startup or request handling; missing/incompatible builds need an actionable reinstall error. Preserve vendor framework/runtime behaviour rather than claim control over their internal JIT compilation.
+- If a measured, qualified Rust implementation is selected for an installed module, add `rust` to the ARM installer's Homebrew package list in the same change, build with `cargo build --release --locked` during installation, and provide the corresponding Intel toolchain/build path. Keep Rust out of required installation dependencies while no selected module needs it. The owner is installing Rust for development; do not start a competing toolchain installation.
+- Maintain the existing `benchmarks/checker-base-results.md` as the living module benchmark report while moving through modules sequentially. Use a comparison table and bold the chosen option. Include latency and memory as user-visible performance, distinguish allocation/RSS/whole-app footprint, and label provisional choices and unmeasured alternatives. “C” includes C++; name the concrete implementation. Choose the fastest correct option within memory constraints, preserving failure/cancellation behaviour and evidence links.
+- Prefer updating and consolidating existing documentation over creating new documents. Extend the relevant report/checkpoint rather than split one subject across new Markdown files. Keep separate raw measurement artifacts when needed for reproducibility.
 - Keep functions small and focused.
 - Place reusable functionality in dedicated modules/subfolders.
 - After each change, verify diagnostics before continuing.
@@ -168,3 +176,13 @@ When a file grows beyond roughly 150-200 lines:
 5. Verify diagnostics before continuing.
 
 Keep the smallest change that fully solves the problem.
+
+## Source Assessment Maintenance Skill
+
+When assessing an external project, paper, model, article or technical approach for Gemma, read and update [the source register](docs/SOURCE_ASSESSMENTS.md) in the same session. This is a project-specific owner requirement.
+
+- Record the assessment date, direct source URL, relevant version/revision, evidence inspected, usefulness for our actual architecture, decision, limitations and a next check where useful.
+- Keep useful sources and approaches that are not useful now in separate categories. Retain rejected sources with reasons; revise the decision when new evidence warrants it.
+- Distinguish upstream claims, locally measured results and proposed work. Mark inaccessible sources unverified. Recover older references from project records without inventing history.
+- Deduplicate existing entries. When README source citations change, keep their assessment coverage current.
+- Do not turn an assessment into an implementation, installation, recording session or scheduled task without task scope supporting it.

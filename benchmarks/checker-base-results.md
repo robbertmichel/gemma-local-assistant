@@ -1,0 +1,274 @@
+# Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
+
+Living report: update this document as modules are assessed. **Bold identifies the chosen option.** Provisional choices preserve current behaviour while alternatives remain unqualified. User-visible performance includes latency, peak/idle memory and memory pressure; a faster microbenchmark alone does not establish a better whole-app result. All module assessments are not yet complete.
+
+Current speech scope: **English only**. Dutch is future reference and requires an explicit future probe; Slovak belongs to another project. Earlier supplemental locale measurements are retained as historical provenance, not active requirements. The English script's mention of other language names remains an English vocabulary test.
+
+## Current Whisper checker decision
+
+**C++ whisper.cpp is now the default base checker**, selected by the owner after matched real-voice and robustness tests. It uses native base weights without importing PyTorch or requiring `base.pt` at runtime. Both full voice installers build it locally by default; ARM includes Homebrew CMake. Python remains an explicit comparison/rollback override, never an automatic fallback. Historical defaults below are superseded by this decision. Apple stays primary; Intel/smaller-Mac and verified English spoken-reference qualification remain open.
+
+A fresh real Flask upload of the saved owner clip returned HTTP 200 and completed the default background check with backend `whisper.cpp` in 1,053.02 ms, without importing `torch` or `whisper`. This is a functional integration check, not a new repeated timing baseline. Existing running apps need restart to load the new default.
+
+## Owner's scripted English recording — screenshot review
+
+2026-12-18: the owner recited the supplied approximately one-minute English passage and supplied a screenshot of both app transcripts. Owner describes a Dutch background and fluent English with an American Midwest accent. This is a comparison with the intended script, not independently verified spoken ground truth: the recording itself was not available for listening or timing in this review. The screenshot identifies Apple and Whisper but does not establish their exact engine, locale or runtime configuration.
+
+| Script / issue | Apple text shown | Whisper text shown | Assessment |
+| --- | --- | --- | --- |
+| Thirty percent chance of rain | 40% | **30%** | Whisper matches the intended number; this is a material disagreement worth clarification |
+| Shopping list | shipping list | ship in the list | Both differ from the script; agreement checking alone cannot establish the intended words |
+| Nine fifteen | 915 | **9.15** | Time formatting is clearer in Whisper; do not score digit formatting alone as a recognition error |
+| Seventeen euros and fifty cents; thirteen, not thirty | €17.50; 13, not 30 | €17.50; 13, not 30 | Both preserve these intended numeric meanings |
+
+**Keep Apple primary provisionally, with independent Whisper checking.** Whisper better preserves the consequential weather number in this example; that limits any claim that Apple is more accurate for this speaker. Both have errors. A material numeric difference should steer clarification rather than silently overwrite the primary. The screenshot also confirms the requested `🤬 Whisper heard:` label is now visible.
+
+No WER, timing, memory or native-versus-Python checker conclusion is derived from this screenshot. A saved recording and verification of what was actually spoken are needed for a reproducible accuracy comparison; do not count punctuation, equivalent number formats or spelling conventions as meaning errors.
+
+The original full-length upload/checker temporary copies were removed by the existing cleanup path. A subsequent owner-authorised recording was successfully saved: see the replay results below. The one-shot, unchecked-by-default “Keep next recording for ASR tests” option copies selected clips before ASR into ignored `web/data/asr-tests/`, with private directory/file permissions and a SHA-256 receipt; ordinary and wake recordings remain temporary. Selected files survive recognition failure and stay until explicitly removed. Copying is streamed in 64 KiB blocks rather than retaining another full clip in memory. Saved test recordings now use manual Stop, with the independent two-minute cap, to avoid cutting off paragraph pauses; ordinary dictation retains its 1.5-second quiet cutoff. Restart the backend and refresh the browser to load updated code.
+
+The exact [142-word script](owner-english-reference.txt) is now the reference fixture. `benchmarks.asr_live_sample` accepts `--reference benchmarks/owner-english-reference.txt --script-formats --locale en-US --runs 3` with an existing saved `--audio` and a JSON `--output`. It compares Apple, Python Whisper base and the C++ base bridge sequentially in rotating order. The reference never enters recognition prompts. Reports contain reference/audio hashes, per-run edit counts/WER, timings and component RSS, without full transcripts. Optional script-specific rules equate currency, percentage and time formats; literal scores remain available, including the ambiguity of `915`. Wrong percentages and shopping/shipping substitutions still count. Intended-script WER is provisional until the audio confirms the actual spoken words. Five Python scoring/retention regressions and the updated browser one-shot-selection test pass; no owner-audio measurements have been fabricated.
+
+## Saved owner clip: repeatability and robustness
+
+The saved `owner-1x_lvguh.webm` contains 36.54 seconds of decoded 16 kHz mono audio; a separate 4.02-second saved clip was not used. The owner reports capture stopping halfway through. Both displayed transcripts end after the first three paragraphs (95 intended words), so only that prefix is scored. This is enough for an initial backend test, not broad accent/language qualification. **The owner reports possible stutters: scores below measure distance from the intended script, not verified recognition errors.** No independent listening transcript is available: the session rejected audio input and Video Understanding could not decode either the original or a blank-picture MP4 wrapper. No recognizer output is mislabelled as the agent's own hearing.
+
+| Backend | Median wall, three fresh processes | Process / largest child peak RSS | Script differences, format-normalized | Literal script differences |
+| --- | ---: | ---: | ---: | ---: |
+| **Apple en-US, primary retained** | **556.34 ms** | **22.72 / 18.44 MiB** | **4 / 95 (4.21%)** | **10 / 95** |
+| Python Whisper base, explicit reference override | 2,135.94 ms | 821.69 / 14.78 MiB | 9 / 95 (9.47%) | 13 / 95 |
+| **C++ Whisper base bridge, selected checker** | **1,047.06 ms** | **22.44 / 246.38 MiB** | **9 / 95 (9.47%)** | **13 / 95** |
+
+Sequential, rotating backend order, English hint, independent recognition with no script prompt. Each backend produced identical normalized text across its three runs; Python and C++ outputs also matched each other. Apple was faster on this clip; native Whisper roughly halved checker latency and had a much smaller measured process high-water mark than Python. Component RSS excludes Apple OS services and is not additive or total physical footprint. This supports continued native-checker qualification, not an automatic global default change. Apple output shown by the owner turns the ticket amount into mixed euros/dollars; both engines show charge/change confusion. Material amount/currency disagreements remain clarification cases. Numeric-format rules preserve wrong currency, rather than equating dollars with cents.
+
+| Synthetic copy, one trial per backend | **Apple** script differences / 95 | Python base | C++ base |
+| --- | ---: | ---: | ---: |
+| Mono PCM control | **4** | 9 | 9 |
+| Gain 0.25 (about -12 dB) | **4** | 11 | 11 |
+| Added seeded noise, target 20 dB whole-clip SNR | **5** | 12 | 12 |
+
+These are deterministic perturbations of the same speaker, not independent samples or real room/background speech. Whisper marked every trial reliable despite script differences; that flag is a heuristic, not verified correctness. Original audio is unchanged; generated variants were temporary and cleaned up. Timings across compressed/control variants are not a controlled speed comparison. No performance settings, selected models or installed assets were changed/downloaded.
+
+Raw [original recording](owner-english-asr.json) and [robustness](owner-english-robustness.json) reports contain hashes/counts, not full transcripts. Reproduce the reference by joining the first three blank-line-separated paragraphs of `owner-english-reference.txt` with two newlines and appending one final newline. Pass that file as `--reference` to `benchmarks.asr_live_sample --runs 3 --locale en-US --script-formats`, with the saved `--audio` and JSON `--output`. `benchmarks.asr_robustness` accepts the same audio/reference/locale/format options and `--output`; default one run per variant, noise seed 42. A faithful spoken reference must be checked before interpreting these edit distances as WER accuracy.
+
+## Full Kokoro passage as secondary ASR control
+
+At the owner's request, Kokoro generated the complete 142-word reference to a file using the existing local FP16 model, Bella, speed 1.2. The 49.425-second mono 24 kHz PCM16 WAV is retained locally under ignored `web/data/asr-tests/kokoro-full-reference.wav`; no playback, microphone or model download occurred. One synthesis took 1,510 ms startup plus 8,114 ms generation/IPC; worker peak RSS was 478 MiB, excluding complete GPU/physical footprint. This removes the owner's spontaneous stutters as an input variable. It does not independently establish perfect TTS pronunciation or real-speaker accent performance. [Synthesis metadata](kokoro-reference-synthesis.json).
+
+| Engine | Median wall, three fresh processes | Format-normalized script differences | Difference review |
+| --- | ---: | ---: | --- |
+| **Apple en-US primary** | **745.39 ms** | **1 / 142** | Only neighbour → neighbor: spelling, not a recognition mistake |
+| **C++ Whisper base checker** | **1,367.29 ms** | **3 / 142** | Same spelling variant; Would → Do and Slovak → slowvoc |
+
+Both engines repeated exactly across their three runs. A separate differing-span check reproduced each report hash. The two substantive substitutions are in the C++ transcript relative to the supplied synthesis text; direct hearing remains unavailable, so TTS pronunciation is not independently adjudicated. Apple helper process peak was about 23 MiB and native checker child about 248 MiB; Apple service memory is excluded. No Python Whisper was loaded in these trials. [Raw results](kokoro-full-asr.json). The comparison harness now defaults to Apple/C++; use `--backends apple python cpp` explicitly for historical three-engine comparisons, including `benchmarks.asr_robustness`.
+
+## Kokoro startup, lifecycle and audio transport
+
+The selected Bella voice still uses **Python orchestration with native MLX/Metal inference and C-backed standard-library codecs (provisional orchestration choice)**. Three fresh worker/parent trials, two same-text short utterances each: median readiness 269.36 ms, first synthesis/IPC 1,311.55 ms, second 251.96 ms; parent peak 21.52 MiB and largest worker peak 465.03 MiB. Processes are fresh, OS/compiler caches may be warm after prior synthesis. These are first/warm requests, not a controlled before/after speedup from lifecycle changes. Every worker exited and produced valid mono PCM16 WAV. [Raw boundary results](tts-boundary-results.json); reproduce with `python -m benchmarks.tts_boundary` using cached assets.
+
+Codec-only roundtrips (C-backed JSON/base64, no pipe/SSE/browser/model) took 0.087 / 0.849 / 5.823 ms for 1 / 10 / 60 seconds of PCM, with 0.192 / 1.920 / 11.520 MB peak traced allocation. Bytes matched exactly. No Rust/C++ orchestration implementation was compared; these low codec timings do not establish an IPC bottleneck or a language winner. Keep the existing transport while prioritising model startup and cancellation. Retain release after each reply rather than infer a cross-reply residency policy from within-worker warm requests.
+
+Readiness now uses a bounded, cancellable 45-second/4 KiB handshake; synthesis responses use a 120-second/16 MiB bounded reader. Both handle partial lines without indefinite waits and poll cancellation at most every 100 ms. The response reader preserves ignored-log handling and buffered following frames. Failed/expired/cancelled reads stop and reap the worker, releasing pipes/logs; shutdown has bounded terminate/kill waits. Twelve protocol/lifecycle tests cover real lightweight processes, partial/invalid/oversized frames, cancellation, repeated close, forced shutdown and a stalled synthesis. An additional regression suppresses audio that finishes after Stop. The JSON protocol and selected model/voice remain unchanged. A real post-change worker returned valid WAV twice and exited: [validation](tts-response-validation.json). Whole-app memory and real playback cancellation still require qualification.
+
+## Bounded worker framing and chat cancellation — 2026-12-19
+
+| PCM-sized response | Original text readline | **Selected bounded reader** | Process peak RSS, original → selected | Traced peak, original → selected |
+| --- | ---: | ---: | ---: | ---: |
+| 1 second | 0.103 ms | **0.099 ms** | 19.98 → **19.73 MiB** | 0.271 → **0.329 MB** |
+| 10 seconds | 0.561 ms | **0.529 ms** | 23.42 → **22.47 MiB** | 1.419 → **1.489 MB** |
+| 60 seconds | 3.055 ms | **2.804 ms** | 42.19 → **36.47 MiB** | 7.838 → **8.217 MB** |
+
+Three fresh processes per option/size, alternating first backend; five warm batches per process, actual local pipes/writer thread, identical synthetic base64 payloads. RSS includes fixture/interpreter and is measured before tracemalloc. The bounded reader was slightly faster in these medians and had lower measured process peaks, with somewhat higher traced allocation. Small timing differences are not universal speed guarantees. This is a Python framing change around C-backed JSON and OS I/O, not a Rust/C++ comparison or a model/browser/whole-app memory result. [Raw results](worker-ipc-results.json); reproduce with `python -m benchmarks.worker_ipc`.
+
+| Stalled HTTP-body cancellation | Original reader control | **Selected socket-interruption guard** |
+| --- | ---: | ---: |
+| Median time from cancellation to return | 476.354 ms | **31.008 ms** |
+| Process peak RSS including fixture server/client | 30.17 MiB | **30.31 MiB** |
+
+Three fresh processes per mode, alternating order, actual loopback urllib HTTP. The old control waits for the fixture's 500 ms peer timeout; that is not the application's network timeout. All new-guard peers observed disconnect, and no cancellation watcher remained alive. The guard interrupts the body's socket read, preserves earlier streamed tokens and leaves model weights loaded for reuse. It does not establish native inference abort latency or memory savings. [Raw results](chat-transport-results.json); reproduce with `python -m benchmarks.chat_transport`.
+
+The request's cancellation event now reaches native chat transport and both shared-runtime locks. Thread/process lock waiters can exit before starting a model; nested ownership and normal JSON responses remain intact. Nine tests cover socket cancellation, partial JSON, preserved first token, event forwarding, normal/error paths, pre-cancelled launches and both lock types. Request connection/headers, a model already loading and the separate vision fallback are not fully cancellation-qualified. Full Python suite: 271 tests, one skip, no failures; four Node recording/review/voice harnesses pass. No running user app was restarted.
+
+## Earlier British-speaker live-system-audio trial
+
+Source: [owner-provided YouTube video](https://www.youtube.com/watch?v=WkFM5k7GzEY), described by the owner as a British speaker. A consented 20.053-second system-audio clip was captured without microphone audio; owner-reported playback position 18:57 was not seek-aligned. Title, captions and a reference transcript were unavailable. Three fresh processes per backend, rotating order, same clip; [raw results](youtube-british-asr.json).
+
+| Backend | Median process wall | Process peak RSS | Largest child peak RSS |
+| --- | ---: | ---: | ---: |
+| **Apple SpeechTranscriber en-US, primary retained** | **509.39 ms** | **22.73 MiB** | **18.34 MiB** |
+| Python Whisper base, English | 2,028.21 ms | 810.59 MiB | 14.31 MiB |
+| C++ Whisper base bridge, English | 736.44 ms | 22.14 MiB | 243.27 MiB |
+
+Apple en-GB transcription failed the exact-module installed-assets check despite en-GB appearing in installed locale lists; en-US was an explicit tested fallback. No asset downloads occurred. Component high-water marks must not be summed; Apple's OS speech services are excluded, so total physical-memory superiority is unproven. Word-sequence agreement was 0.9012 with Python and 0.9080 with C++; agreement is not accuracy. This supports Apple latency and continued checker evaluation, not an accuracy winner or qualification of the owner's voice.
+
+## Module decisions
+
+| Module / boundary | Options; chosen option in bold | Timing evidence | Memory evidence | Status / next check |
+| --- | --- | --- | --- | --- |
+| Apple primary transcription | **Swift + SpeechAnalyzer**, PyTorch Whisper | Existing Apple upload primary ready 301 ms; different-model comparison | Helper excludes OS model services | Current choice; real multilingual/smaller-Mac tests pending. [Evidence](apple_speech-results.md) |
+| Recording model retention | **Release after use**, lingering | Fresh helper 184.94 vs 184.36 ms | Total OS service footprint unverified | No useful latency gain; keep release policy. [Evidence](apple_speech-results.md) |
+| Whisper base checker | **C++ confidence bridge default**; Python explicit comparison override; Rust boundary assessed below | Owner clip Python / C++: 2,136 / 1,047 ms | Largest measured process: 822 / 246 MiB | Owner selected C++; repeated outputs matched, integration uses no PyTorch; multilingual/Intel/whole-app qualification remains |
+| Legacy Whisper small | **Existing Python path (provisional)**, C/C++ | Python median decode 1.17 s; native approx. 1.32 s/file, boundaries differ | 1,766 vs 655 MiB peak process RSS | Tradeoff unresolved. [Evidence](voice_transcription-results.md) |
+| PCM/WAV encoding | **C + Python wave**, NumPy, Rust | 60-second WAV: 0.422 / 1.007 / 0.432 ms respectively | Isolated peak RSS: C 49.94 / NumPy 61.05 / Rust 49.80 MiB (medians) | C/Rust close; C selected for complete-WAV timing; byte-compatible tests passed |
+| Kokoro startup / response / transport | **Python bounded framing + native MLX/Metal + C codecs** | Readiness 269 ms; first / warm request 1,312 / 252 ms; 60-second pipe read 2.80 vs 3.06 ms | Worker peak 465 MiB; pipe-reader process peak 36.47 vs 42.19 MiB on the large fixture | Startup, response and shutdown bounded/cancellable; traced pipe allocation increased slightly; no Rust/C++ orchestration or whole-app claim |
+| Speech cleanup / sentence boundaries | **Python + native regex engine (provisional)** | Synthetic 3,850-character batch: 0.155 / 0.056 ms | 26,412 / 10,932 traced bytes | Baselines only; no native port justified by these timings |
+| Transcript comparison / wake filtering | **Python (provisional)** | 0.002 ms per comparison / 0.0074 ms per 20 segments | 1,836 / 872 traced bytes | Baselines only; retain uncertainty/no-speech policy |
+| Context filtering | **Python (provisional)** | 0.0207 ms for 100 synthetic messages | 1,630 traced bytes | Baseline only; no alternative-language ranking |
+| Setup/resource diagnostics | **Python + read-only OS counters** | Three fresh CLI processes: median 45.72 ms including launch | Median process peak 19.81 MiB | No workers/frameworks/models loaded; per-feature file readiness, not running-service or whole-memory qualification. [Raw](diagnostics-results.json) |
+| Plain PDF text extraction | **pypdf**, PyMuPDF candidate | 30 simple pages: 14.12 vs 17.25 ms | Isolated peak RSS: 38.64 vs 60.02 MiB | Keep existing attachment/section reader; normalized text matched this fixture |
+| Document chunks | **Python (provisional)** | 1.167 ms to chunk 108,000 synthetic characters | 999,106 traced bytes | Baseline only; no native port selected |
+| Full document index/search | **Python + os.scandir + SQLite FTS5**, original pathlib traversal | Query with refresh: 33.295 → 16.678 ms | 79.06 → 78.98 MiB process peak; scan traced bytes 695,891 → 488,023 | Same results; hidden/symlink/size/deletion/failure checks passed; no new native orchestration needed |
+| Excel range reading | **openpyxl read-only streaming**, eager reader | 2,000 rows: 9.50 vs 14.71 ms | Isolated peak RSS: 42.86 vs 50.86 MiB | Keep existing streaming reader; values matched, inputs unchanged |
+| Excel audit | **Streaming Python with bounded per-sheet SUM cache**, original repeated parsing | 2,000 numeric rows, 40 repeated ranges: 207.140 → 18.727 ms | Process peak 43.83 → 44.30 MiB; small bounded cache tradeoff | Identical full reports and unchanged files; Decimal/sheet/audit isolation tests passed |
+| Gemma runtime boundary | **External llama-server**, Python bindings | Existing 4K run: server 1.76/1.73 s; binding 1.99/1.50 s with unequal cache reuse | Server lower measured RSS/footprint; unified memory incomplete | Existing server retained; not a controlled speed winner. [Evidence](bindings_vs_server-results.md) |
+| Chat HTTP body / shared-runtime waits | **Python + socket interruption and cancellable locks**, blocking waits | Stalled-body cancellation 31 ms; control waited for fixture's 500 ms peer timeout | 30.31 vs 30.17 MiB including fixture; not model memory | Real HTTP disconnect confirmed; no model unload; headers/connect and in-progress model startup remain separate |
+| ARM inference build | **Homebrew llama.cpp**, local native build | Existing short Metal ranges overlap | No matched memory result | No reliable speed advantage from rebuild. [Evidence](arm_native_vs_homebrew-results.md) |
+| KV cache representation | **Existing profile-specific F16 or Q8/Q8**, Q8/Q4 candidate | Existing 12B: 13.82 / 13.51 / 11.97 generation tokens/s | No whole-app comparison | Retain profile choices. [Evidence](kv_cache_quantization-results.md) |
+| Installation builds | **Destination-Mac compilation**, transferred custom binaries | Build/setup only; not a runtime speed benchmark | No runtime compilation or compiler process for requests | Swift rebuilt/architecture verified locally; C and Rust candidates built locally; Intel execution untested |
+| Remaining routes, storage, orchestration, browser and packaging | **Existing implementation (provisional)** | Individual-module coverage pending | Not measured | Do not infer a winner from language; assess each boundary |
+
+## Original base-checker comparison
+
+Historical status at the first trial: the raw native CLI was unqualified and the default stayed Python. The confidence bridge and later owner-selected C++ default above supersede that initial decision; raw CLI output is still not a substitute for the bridge.
+
+## Measured result
+
+macOS 27.2.1, arm64, Python 3.15.3. Three fresh processes per backend per input, alternating backend order, sequential execution. Local hardware model/RAM were unavailable through sandboxed sysctl; this is not an 8 GB Mac qualification. OS caches may already be warm; no cold-cache or retained-model warm claim.
+
+| Input / metric | Python + PyTorch | C/C++ whisper.cpp |
+| --- | ---: | ---: |
+| Public 11-second speech: median wall | 1,479.21 ms | 379.31 ms |
+| Speech: median peak child RSS | 802.02 MiB | 245.42 MiB |
+| Speech: normalized output | Same in all three runs | Same as Python in all three |
+| Three-second digital silence: median wall | 1,388.23 ms | 331.00 ms |
+| Silence: median peak child RSS | 800.91 MiB | 244.22 MiB |
+| Silence: nonempty raw output | 0/3 | 3/3 |
+
+The native speech run used about 69% less peak child RSS and completed about 3.9 times faster. This is a configuration/backend result, not a general C-versus-Python result. Python already delegates inference to compiled PyTorch kernels. RSS is a high-water process measurement, not steady memory, total app footprint or physical memory saved.
+
+Multilingual base weights: existing cached `base.pt`, converted using upstream's unchanged converter and installed Whisper assets to default F16 native format. PyTorch executes FP32. Both use two CPU threads, English locale hint, greedy temperature-zero decoding without fallback or an initial prompt. Python disables previous-text conditioning; native uses zero previous-text context. Different numerical kernels and decoding implementations can still differ.
+
+Sources: [pinned whisper.cpp](https://github.com/ggml-org/whisper.cpp/tree/c331e9ca30b539cb5104150cabd654b6d6cd011c), built CPU Release previously; no source changes or downloads. Public audio: its `samples/jfk.wav`. Confidence/filter equivalence, long recordings, real microphones, Dutch/Slovak, Metal and Intel remain untested.
+
+## Code assessment and first refactor
+
+The Python worker now exposes a small testable transcription function while keeping its subprocess interface and confidence policy. Added import/load/decode stage timings; Flask still does not import PyTorch. Median speech stages: imports 712.69 ms, load 265.01 ms, decode including audio loading 366.44 ms. Import/model setup is substantial for each short-lived check. A persistent worker could amortize it but would retain model memory, conflicting with the smaller-Mac goal.
+
+The separate [cProfile diagnostic](checker-base-profile.txt) confirms substantial import work; its overhead makes it unsuitable as the latency baseline. Nested cumulative times must not be summed.
+
+| Area | Decision |
+| --- | --- |
+| Whisper checker | Best measured native replacement candidate so far. Confidence and silence behaviour must be fixed/qualified first. |
+| Python web/jobs/transcript comparison | Keep Python now; these trials provide no evidence that rewriting them improves user-visible performance. |
+| Apple speech | Already a compiled Swift/OS boundary; no Python-to-Rust rewrite proposed. |
+| Kokoro and chat inference | Already use MLX/ONNX/native servers. Profile their startup, transport and inference before choosing another language. |
+| Rust | Initially unavailable; the owner subsequently installed Homebrew Rust 1.100.1. The repeated comparison below includes a Rust application boundary over the same C/C++ inference engine. |
+
+The original native CLI JSON omits required confidence fields and emitted text for digital silence. That CLI remains unsuitable as a trusted checker. The later confidence bridge below now implements the planned adapter, explicit no-speech handling and failure/cleanup checks; it is available opt-in, pending real-recording qualification.
+
+## Reproduce
+
+Run `.venv-app/bin/python -m benchmarks.checker_comparison --help`. Existing local binary, base weights and converted native weights are required. No installation, model download, microphone or playback occurs. Reports retain hashes/counts, not transcripts. Each measurement uses a fresh supervisor to avoid cumulative child-RSS contamination.
+
+Raw results: [speech](checker-base-speech.json), [silence](checker-base-silence.json). Three-second silence was a mono, 16 kHz, PCM16 WAV containing zeros. Whole-app memory and real multilingual quality remain acceptance gates.
+
+## Homebrew Rust follow-up
+
+Homebrew Rust/Cargo 1.100.1 are now installed. The assessment-only Rust executable replaces itself with the identical pinned whisper.cpp CLI using Unix exec. It introduces no supervising Python process or second model. This evaluates a Rust boundary, **not Rust inference kernels** or a different Whisper implementation. It inherits the native CLI's confidence/silence limitations.
+
+| Option | Median wall time | Median peak child RSS | Decision |
+| --- | ---: | ---: | --- |
+| Python/PyTorch reference checker | 1,522.30 ms | 801.95 MiB | Retained at this historical stage; later replaced by the selected C++ confidence bridge |
+| Direct C/C++ whisper.cpp | 380.74 ms | 245.44 MiB | Faster/lower-memory candidate; confidence adapter still needed |
+| Rust exec boundary + same C/C++ engine | 382.87 ms | 245.44 MiB | No demonstrated gain over direct native execution; do not adopt wrapper |
+
+Three fresh-process runs per option, rotating first backend each round, same 11-second public audio and previous controls. All normalized speech outputs matched. The roughly 2 ms difference between native routes is not a robust language ranking. [Raw follow-up](checker-base-with-rust.json). Homebrew also reports CMake 4.5.1 and llama.cpp 1.2.0; this trial uses the previously pinned local whisper.cpp build, not a newly installed inference engine.
+
+Installation policy: project-owned C/C++/Rust/Swift compilation happens on the destination Mac during installation, through `native_build.py` for new helpers; there is no request-time compiler invocation. If Rust wins and is selected for an installed module, add `rust` to the Homebrew package list and provide the Intel build path in the same change. A development-only Rust assessment does not require adding it to every installation.
+
+## PCM/WAV module: Python/NumPy versus C versus Rust
+
+Project-owned C and Rust implement the same float32 clamp, multiply by 32767 and truncate-to-int16 operation. Both are loaded through the same ctypes boundary; Python's wave module writes the WAV container. One million random samples plus clipping/nonfinite boundaries produced identical PCM bytes, and generated WAV bytes matched. Non-float32 and noncontiguous inputs retain the existing NumPy semantics without mutating input. Empty chunks retain empty output. This is native arithmetic, unlike the assessment-only Rust Whisper launcher above.
+
+| Audio length at 24 kHz | Python/NumPy PCM / WAV | **C PCM / WAV** | Rust PCM / WAV |
+| --- | ---: | ---: | ---: |
+| 1 second | 14.335 / 17.344 µs | **4.581 / 7.443 µs** | 4.444 / 7.582 µs |
+| 10 seconds | 134.152 / 148.369 µs | **33.138 / 47.093 µs** | 33.109 / 47.671 µs |
+| 60 seconds | 782.004 / 1,007.324 µs | **194.054 / 421.511 µs** | 194.446 / 431.500 µs |
+
+Seven repeated batches, warm libraries, allocation and FFI calls included. C/Rust differences are small and ranges overlap; C won complete-WAV medians in this run, rather than a universal language ranking. A prior pass was mixed. The native-versus-NumPy gap is substantially larger. Fixed backend order can bias small differences. This does not measure model synthesis or audible reply latency.
+
+| Memory for a 60-second WAV | NumPy | **C** | Rust |
+| --- | ---: | ---: | ---: |
+| Median peak RSS, three fresh isolated processes | 61.05 MiB | **49.94 MiB** | 49.80 MiB |
+| Median baseline process peak before encoding | 41.70 MiB | **41.59 MiB** | 41.45 MiB |
+| Peak traced allocations, PCM conversion | 11,520,412 bytes | **2,880,504 bytes** | 2,880,456 bytes |
+| Peak traced allocations, full WAV | 11,520,420 bytes | **8,640,615 bytes** | 8,640,615 bytes |
+
+Native RSS values vary slightly; this does not establish a C/Rust memory winner. Traced allocations exclude native code mappings and allocator RSS. Isolated process peaks include Python/NumPy and synthetic input; they are not whole-app physical footprint. The strong result is reduced temporary allocation versus NumPy. Both installed libraries are about 17 KB on this build. No retained worker/model was added.
+
+Decision: **C PCM conversion plus Python WAV container**, shared by MLX and ONNX speech paths through `voice/audio_pcm.py`. The helper never compiles at runtime; missing/incompatible native files produce an installation error. Both installers compile C locally, including pre-macOS-26 installs with voice. Rust was assessed with Homebrew 1.100.1 but is not a required installation dependency for this selected module. Apple compiler uses the local SDK and host CPU target. Intel execution still requires qualification; no Intel performance claim is made.
+
+Reproduce: `python -m native_build --pcm-backend c`, optionally `--pcm-backend rust`, then `python -m benchmarks.pcm_comparison`. Cargo uses release, locked, offline builds, with no third-party crate dependencies. [Raw timing, allocation and process-memory samples](pcm-comparison.json). Conversion and WAV byte/ownership/failure tests passed locally; full multilingual synthesis and whole-app memory remain separate tests.
+
+## Text, PDF and Excel follow-up
+
+Run `python -m benchmarks.module_boundaries` for the [raw baselines/comparisons](module-boundaries.json). Each module uses a fresh process with five warm timing batches. Fixtures contain 30 simple single-column PDF pages and 2,000 transaction rows in a workbook. PDF normalized words matched; streaming and eager Excel values matched; input file hashes were unchanged. This does not qualify complex PDF layout, encrypted files, formulas/styles or multilingual text by itself. Retain the existing pypdf attachment/section reader and openpyxl streaming mode for these tasks. Existing PyMuPDF graphics/image/search uses remain unchanged.
+
+Text helpers are baselines, not C/Rust comparisons: 3,850 characters for Markdown/sentence processing, 100 history messages, 20 wake segments and a short conflicting transcript pair. Chunking uses 108,000 synthetic characters. Low measured latency supports retaining current code while prioritising larger costs; it does not prove a port could never improve it. Traced bytes omit native allocations. Fresh-process RSS includes interpreter/imports and allocator retention and must not be summed across module rows as whole-app memory.
+
+## Sweep coverage and remaining work
+
+[Per-file inventory](module-inventory.json), generated by `python -m benchmarks.module_inventory`, currently lists 96 first-party source modules/tooling files. Twenty-two have at least one measured boundary, not full module qualification. AST inventory does not execute modules or constitute runtime review. Pending rows remain explicit rather than receive invented winners.
+
+| Source group | Files inventoried | Remaining assessment scope |
+| --- | ---: | --- |
+| Root Python modules/tooling | 28 | Body cancellation/runtime-lock waits assessed; remaining headers/model startup, attachments beyond simple PDF, chapter jobs/exports and orchestration |
+| Voice, including Swift | 20 | Base checker and bounded Kokoro startup/response/codec boundaries measured; remaining playback and real English/smaller-Mac tests |
+| Web Python/JavaScript | 36 | Full FTS/audit comparisons and recording regressions done; remaining tool/chat transport, jobs/storage, images and real UI/cancellation |
+| Browser agent | 8 | Browser startup/transport, page compaction, search/filtering and cancellation |
+| Project-owned C/C++/Rust assessment code | 4 | C PCM and C++ checker selected/locally built; Rust launcher remains an assessment; Intel execution pending |
+
+Whole-app idle/peak physical memory, pressure/swap, first audible reply and 8 GB/Intel qualification remain open. No live app or model service was restarted for this package. The full Python suite ran 217 tests with one skip and no failures after PCM integration; subsequent installation staging/failure checks also passed. Installer syntax passed; neither full installer was executed. Native artifacts compile locally and stay ignored; failed/wrong-architecture PCM rebuilds preserve the prior binary and clean staging files.
+
+## Native checker confidence bridge follow-up
+
+The host was subsequently verified outside the tool sandbox as **Apple M5, 24 GiB RAM**. The project-owned C++ helper now calls the same pinned whisper.cpp library directly, using two CPU threads, greedy decoding, no previous context, the locale hint and no Apple transcript prompt. It emits segment no-speech probabilities and mean text-token log probabilities; the Python adapter applies conservative checks and repetition filtering. The mean text-token score is not calibrated as equivalent to Python's full decoder score.
+
+| Workload / metric | Python reference | **C++ confidence bridge, now selected** |
+| --- | ---: | ---: |
+| Public 11-second speech, median wall time | 1,603.77 ms | **474.93 ms** |
+| Speech, median largest child peak RSS | 802.81 MiB | **244.91 MiB** |
+| Speech output | Same normalized text, reliable 3/3 | **Same normalized text, reliable 3/3** |
+| Three-second digital-zero input, median wall | 1,470.10 ms | **74.51 ms** |
+| Digital-zero input, median largest child peak RSS | 801.17 MiB | **18.08 MiB** |
+| Digital-zero result | Empty, uncertain 3/3 | **Empty, uncertain 3/3** |
+| Quiet noise / 440 Hz tone, one trial each | Empty, uncertain | **Nonempty, uncertain** |
+
+Three fresh processes per option for timed speech/zero input, rotating first backend. The bridge includes an adapter interpreter, FFmpeg and the native helper; RSS is the largest child high-water mark, not their concurrent sum or whole-app physical memory. The helper also reports its own peak. The digital-zero improvement includes an explicit zero-signal fast path before model loading; it must not be attributed to language alone or generalized to real room silence. Label-only `[BLANK_AUDIO]`/`[SILENCE]`/`[MUSIC]` output is rejected. Quiet-noise/tone probes show why uncertainty remains necessary; no speech-VAD qualification is claimed.
+
+Raw [speech](checker-confidence-speech.json), [digital silence](checker-confidence-silence.json), [deterministic non-speech probes](checker-confidence-nonspeech.json). Reproduce with `benchmarks.checker_comparison`, including `--probe-nonspeech`. Confidence-schema, timeout, invalid PCM, missing binary, no silent Python fallback and temporary-file ownership tests pass. No request compiles code or downloads models.
+
+Both full voice installers now prepare the pinned CPU library, convert cached base weights and build the selected C++ checker locally by default. ARM includes Homebrew CMake for full voice installation; `--with-native-whisper` remains a compatibility flag. The existing-source build/conversion path was executed successfully here; the fresh-clone branch and Intel execution were not exercised. Omitting `GEMMA_WHISPER_CHECK_BACKEND` selects `cpp`; explicit `python` is a comparison/rollback override. Native inference has no runtime dependency on the Python checkpoint. No missing-native failure silently starts Python. Real multilingual/Intel/smaller-Mac and verified spoken-reference tests remain deferred qualification work.
+
+## Full document search and formula-heavy Excel
+
+| Module / metric | Original implementation | **Chosen implementation** |
+| --- | ---: | ---: |
+| Library scan, 500 visible + 500 hidden files | pathlib traversal: 29.744 ms | **Python + os.scandir: 13.356 ms** |
+| Unchanged index refresh | 32.110 ms | **16.064 ms** |
+| Query including index refresh | 33.295 ms | **16.678 ms** |
+| Initial index, noisy IO measurement | 184.027 ms | **143.765 ms** |
+| Scanner traced allocation peak | 695,891 bytes | **488,023 bytes** |
+| Full search process peak RSS | 79.06 MiB | **78.98 MiB** |
+| Audit: 2,000 rows, 40 repeated SUM ranges | Reparse each range: 207.140 ms | **Bounded per-sheet totals cache: 18.727 ms** |
+| Audit process peak RSS | 43.83 MiB | **44.30 MiB** |
+| Audit traced allocation peak | 1,580,286 bytes | **1,614,539 bytes** |
+
+Search now resolves the library root once, prunes hidden/symlink directories before descending, and uses native directory-entry metadata through Python's os.scandir. The private scanner's returned path mapping and SQLite FTS5/search API remain intact. Three fresh processes per backend in alternating order, five warm batches each. Result file sets matched. Security/regression tests cover hidden paths, linked files/directories, unsupported/empty/oversized files, Unicode names, deletion, incremental updates and scan failure preserving an existing index. Native Rust/C orchestration was not implemented for this comparison. Process RSS is effectively unchanged; the clearer memory benefit is scanner allocation, not total system footprint. Initial-index IO is noisy; an earlier single-pass result was rejected as a causal speed estimate.
+
+The audit still performs Decimal arithmetic and reads stored formulas/cached values without recalculating or writing the workbook. It memoizes at most 128 scalar range totals per worksheet and per audit, avoiding repeated XML parsing for identical ranges. It does not retain a cell matrix or add a resident worker. The small memory increase is an explicit tradeoff for roughly 11x lower latency on this repeated-range workload, not a memory reduction or a general guarantee for unique ranges.
+
+The original auditor is reproduced from local revision `7bfdd8a99cafb5c80d32bb4350d4942440f12234`, with a checked source fingerprint. Three fresh processes per backend, five warm batches. Full report digests matched, including the deliberately wrong cached total, and input hashes stayed unchanged. Additional tests cover repeated reads, separate worksheets, Decimal 0.1+0.2, and a later audit seeing changed data. No arithmetic implementation in Rust/C was compared or selected here.
+
+Reproduce: `python -m benchmarks.document_search_comparison` and `python -m benchmarks.workbook_audit_comparison`. Raw [search](document-search-comparison.json) and [audit](workbook-audit-comparison.json). RSS includes interpreter/imports and is sampled before tracemalloc; traced values exclude native allocation. These are isolated synthetic tests, not whole-app physical-footprint or arbitrary customer-workbook qualification.
