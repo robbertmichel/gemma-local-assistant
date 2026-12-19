@@ -1,0 +1,2210 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "cases_sha256": "e0fdfc5a06a7f036a3a236c95fcdf4df7803430208912efa4e410888c0bd9b63",
+  "checker_model_sha256": "46efeef38ca82aca008ed8edf3cc8e0865b4c793b38ae69d69d11b3aaf00f1b8",
+  "native_builds": {
+    "apple-speech": {
+      "architecture": "arm64",
+      "macos": "27.2.1",
+      "artifact": ".native-runtime/Gemma Speech.app/Contents/MacOS/GemmaSpeech",
+      "artifact_sha256": "2aab3ddb9cc15fa25b02e4129154ad8e21802f58241ee82013e993bcb1449480",
+      "source_sha256": "91c78ff79de3a8465c0cbbe882e1978f60fffeb4812a741b2fa596585b5fa60e",
+      "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0"
+    },
+    "whisper-checker": {
+      "architecture": "arm64",
+      "macos": "27.2.1",
+      "artifact": ".native-runtime/whisper-checker/GemmaWhisperCheck",
+      "artifact_sha256": "71ab2885337f7f948cc6f9087ff05ab5c427cd944fa4b03e2f9e608470960c19",
+      "source_sha256": "667989da630f901a7b910d01b590a108f51c1241e3a50ad60777e32ea65abc71",
+      "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+      "upstream_revision": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+      "threads": 2,
+      "device": "cpu"
+    }
+  },
+  "status": "complete",
+  "runs": [
+    {
+      "case": "name_nora",
+      "category": "name",
+      "repetition": 1,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 214.46,
+            "helper_ms": 581.65,
+            "total_ms": 796.11
+          },
+          "analysis_timings": {
+            "analysis_ms": 324.333666,
+            "setup_ms": 222.47425,
+            "total_ms": 546.807916
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 799.68,
+          "process_peak_rss_mib": 22.75,
+          "largest_child_peak_rss_mib": 17.67,
+          "process_wall_ms": 848.8360419869423,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "nora",
+              "bennett",
+              "not",
+              "laura",
+              "bennett"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255590400,
+          "total_ms": 395.1,
+          "timings": {
+            "normalize_ms": 28.16,
+            "helper_ms": 366.94
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 396.51,
+          "process_peak_rss_mib": 22.19,
+          "largest_child_peak_rss_mib": 243.75,
+          "process_wall_ms": 432.86133400397375,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "nora",
+              "bennett",
+              "not",
+              "laura",
+              "bennett"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 395.1,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "name_laura",
+      "category": "name",
+      "repetition": 1,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255574016,
+          "total_ms": 388.94,
+          "timings": {
+            "normalize_ms": 28.14,
+            "helper_ms": 360.8
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 389.6,
+          "process_peak_rss_mib": 22.42,
+          "largest_child_peak_rss_mib": 243.73,
+          "process_wall_ms": 425.49212503945455,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "laura",
+              "bennett",
+              "not",
+              "nora",
+              "bennett"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.53,
+            "helper_ms": 149.4,
+            "total_ms": 176.92
+          },
+          "analysis_timings": {
+            "analysis_ms": 94.563083,
+            "setup_ms": 48.102792,
+            "total_ms": 142.665875
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 179.72,
+          "process_peak_rss_mib": 22.73,
+          "largest_child_peak_rss_mib": 17.78,
+          "process_wall_ms": 217.66208298504353,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "laura",
+              "bennett",
+              "not",
+              "nora",
+              "bennett"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 388.94,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "negation_keep",
+      "category": "negation",
+      "repetition": 1,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Do not cancel the appointment on Monday.  Keep the reservation.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 28.97,
+            "helper_ms": 141.69,
+            "total_ms": 170.66
+          },
+          "analysis_timings": {
+            "analysis_ms": 87.04725,
+            "setup_ms": 47.9205,
+            "total_ms": 134.96775
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 173.18,
+          "process_peak_rss_mib": 22.72,
+          "largest_child_peak_rss_mib": 17.84,
+          "process_wall_ms": 213.1797500187531,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "not",
+              "cancel",
+              "monday",
+              "keep",
+              "reservation"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Do not cancel the appointment on Monday. Keep the reservation.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255688704,
+          "total_ms": 387.86,
+          "timings": {
+            "normalize_ms": 28.4,
+            "helper_ms": 359.46
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 388.6,
+          "process_peak_rss_mib": 22.41,
+          "largest_child_peak_rss_mib": 243.84,
+          "process_wall_ms": 426.5887920046225,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "not",
+              "cancel",
+              "monday",
+              "keep",
+              "reservation"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Do not cancel the appointment on Monday. Keep the reservation.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 387.86,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "negation_cancel",
+      "category": "negation",
+      "repetition": 1,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Cancel the appointment on Monday. Do not keep the reservation.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255639552,
+          "total_ms": 378.88,
+          "timings": {
+            "normalize_ms": 29.25,
+            "helper_ms": 349.64
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 379.62,
+          "process_peak_rss_mib": 22.33,
+          "largest_child_peak_rss_mib": 243.8,
+          "process_wall_ms": 416.91383300349116,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "cancel",
+              "monday",
+              "not",
+              "keep",
+              "reservation"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Cancel the appointment on Monday.  Do not keep the reservation.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.97,
+            "helper_ms": 131.26,
+            "total_ms": 159.23
+          },
+          "analysis_timings": {
+            "analysis_ms": 78.126542,
+            "setup_ms": 46.628583,
+            "total_ms": 124.755125
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 161.44,
+          "process_peak_rss_mib": 22.81,
+          "largest_child_peak_rss_mib": 17.77,
+          "process_wall_ms": 197.97879201360047,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "cancel",
+              "monday",
+              "not",
+              "keep",
+              "reservation"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Cancel the appointment on Monday. Do not keep the reservation.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 378.88,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "amount_thirteen",
+      "category": "amount",
+      "repetition": 1,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Pay \u20ac13, not \u20ac30.  The discount is 15%.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 28.0,
+            "helper_ms": 141.21,
+            "total_ms": 169.22
+          },
+          "analysis_timings": {
+            "analysis_ms": 87.91475,
+            "setup_ms": 46.94825,
+            "total_ms": 134.863
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 171.44,
+          "process_peak_rss_mib": 22.77,
+          "largest_child_peak_rss_mib": 17.86,
+          "process_wall_ms": 207.9847499844618,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 8,
+              "substitutions": 3,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 6,
+              "wer": 0.545455
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "13",
+              "euros",
+              "not",
+              "30",
+              "euros",
+              "15",
+              "percent"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Hey 13 euros, not 30 euros. The discount is 15%.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255737856,
+          "total_ms": 385.07,
+          "timings": {
+            "normalize_ms": 27.94,
+            "helper_ms": 357.13
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 385.75,
+          "process_peak_rss_mib": 22.41,
+          "largest_child_peak_rss_mib": 243.89,
+          "process_wall_ms": 421.871833037585,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 10,
+              "substitutions": 4,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.454545
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "13",
+              "euros",
+              "not",
+              "30",
+              "euros",
+              "15",
+              "percent"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Hey 13 euros, not 30 euros. The discount is 15%.",
+        "backend": "whisper.cpp",
+        "needs_clarification": true,
+        "worker_ms": 385.07,
+        "state": "wording",
+        "meaning": "unassessed"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "amount_thirty",
+      "category": "amount",
+      "repetition": 1,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Hey 30 euros, not 13 euros. The discount is 50%.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255754240,
+          "total_ms": 407.5,
+          "timings": {
+            "normalize_ms": 28.09,
+            "helper_ms": 379.41
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 408.17,
+          "process_peak_rss_mib": 22.39,
+          "largest_child_peak_rss_mib": 243.91,
+          "process_wall_ms": 444.94924996979535,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 10,
+              "substitutions": 4,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.454545
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "30",
+              "euros",
+              "not",
+              "13",
+              "euros",
+              "50",
+              "percent"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Hey, \u20ac30, not \u20ac13.  The discount is 50%.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.95,
+            "helper_ms": 136.31,
+            "total_ms": 164.26
+          },
+          "analysis_timings": {
+            "analysis_ms": 82.277208,
+            "setup_ms": 47.6215,
+            "total_ms": 129.898708
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 166.5,
+          "process_peak_rss_mib": 22.78,
+          "largest_child_peak_rss_mib": 17.91,
+          "process_wall_ms": 203.2544159446843,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 8,
+              "substitutions": 4,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.636364
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "30",
+              "euros",
+              "not",
+              "13",
+              "euros",
+              "50",
+              "percent"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Hey 30 euros, not 13 euros. The discount is 50%.",
+        "backend": "whisper.cpp",
+        "needs_clarification": true,
+        "worker_ms": 407.5,
+        "state": "wording",
+        "meaning": "unassessed"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "name_nora",
+      "category": "name",
+      "repetition": 2,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255639552,
+          "total_ms": 382.38,
+          "timings": {
+            "normalize_ms": 27.64,
+            "helper_ms": 354.74
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 383.08,
+          "process_peak_rss_mib": 22.33,
+          "largest_child_peak_rss_mib": 243.8,
+          "process_wall_ms": 419.74499996285886,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "nora",
+              "bennett",
+              "not",
+              "laura",
+              "bennett"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.88,
+            "helper_ms": 143.35,
+            "total_ms": 171.23
+          },
+          "analysis_timings": {
+            "analysis_ms": 91.074875,
+            "setup_ms": 45.914792,
+            "total_ms": 136.989667
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 173.47,
+          "process_peak_rss_mib": 22.56,
+          "largest_child_peak_rss_mib": 17.7,
+          "process_wall_ms": 210.1141669554636,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "nora",
+              "bennett",
+              "not",
+              "laura",
+              "bennett"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 382.38,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "name_laura",
+      "category": "name",
+      "repetition": 2,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 28.33,
+            "helper_ms": 148.86,
+            "total_ms": 177.19
+          },
+          "analysis_timings": {
+            "analysis_ms": 89.836708,
+            "setup_ms": 52.401584,
+            "total_ms": 142.238292
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 179.55,
+          "process_peak_rss_mib": 22.73,
+          "largest_child_peak_rss_mib": 17.7,
+          "process_wall_ms": 215.40495799854398,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "laura",
+              "bennett",
+              "not",
+              "nora",
+              "bennett"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255557632,
+          "total_ms": 393.52,
+          "timings": {
+            "normalize_ms": 27.39,
+            "helper_ms": 366.13
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 394.19,
+          "process_peak_rss_mib": 22.19,
+          "largest_child_peak_rss_mib": 243.72,
+          "process_wall_ms": 430.3949580062181,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "laura",
+              "bennett",
+              "not",
+              "nora",
+              "bennett"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 393.52,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "negation_keep",
+      "category": "negation",
+      "repetition": 2,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Do not cancel the appointment on Monday. Keep the reservation.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255655936,
+          "total_ms": 403.49,
+          "timings": {
+            "normalize_ms": 29.98,
+            "helper_ms": 373.51
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 404.25,
+          "process_peak_rss_mib": 22.19,
+          "largest_child_peak_rss_mib": 243.81,
+          "process_wall_ms": 442.9227910004556,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "not",
+              "cancel",
+              "monday",
+              "keep",
+              "reservation"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Do not cancel the appointment on Monday.  Keep the reservation.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 29.03,
+            "helper_ms": 129.95,
+            "total_ms": 158.98
+          },
+          "analysis_timings": {
+            "analysis_ms": 75.976791,
+            "setup_ms": 47.12275,
+            "total_ms": 123.099541
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 161.36,
+          "process_peak_rss_mib": 22.78,
+          "largest_child_peak_rss_mib": 17.91,
+          "process_wall_ms": 200.45066700549796,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "not",
+              "cancel",
+              "monday",
+              "keep",
+              "reservation"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Do not cancel the appointment on Monday. Keep the reservation.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 403.49,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "negation_cancel",
+      "category": "negation",
+      "repetition": 2,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Cancel the appointment on Monday.  Do not keep the reservation.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.75,
+            "helper_ms": 126.71,
+            "total_ms": 154.46
+          },
+          "analysis_timings": {
+            "analysis_ms": 75.127541,
+            "setup_ms": 45.367584,
+            "total_ms": 120.495125
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 156.65,
+          "process_peak_rss_mib": 22.59,
+          "largest_child_peak_rss_mib": 17.77,
+          "process_wall_ms": 192.72091699531302,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "cancel",
+              "monday",
+              "not",
+              "keep",
+              "reservation"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Cancel the appointment on Monday. Do not keep the reservation.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255606784,
+          "total_ms": 374.53,
+          "timings": {
+            "normalize_ms": 27.4,
+            "helper_ms": 347.14
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 375.22,
+          "process_peak_rss_mib": 22.17,
+          "largest_child_peak_rss_mib": 243.77,
+          "process_wall_ms": 411.7703330121003,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "cancel",
+              "monday",
+              "not",
+              "keep",
+              "reservation"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Cancel the appointment on Monday. Do not keep the reservation.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 374.53,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "amount_thirteen",
+      "category": "amount",
+      "repetition": 2,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Hey 13 euros, not 30 euros. The discount is 15%.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255721472,
+          "total_ms": 391.15,
+          "timings": {
+            "normalize_ms": 28.18,
+            "helper_ms": 362.97
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 391.81,
+          "process_peak_rss_mib": 22.34,
+          "largest_child_peak_rss_mib": 243.88,
+          "process_wall_ms": 428.0945420032367,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 10,
+              "substitutions": 4,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.454545
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "13",
+              "euros",
+              "not",
+              "30",
+              "euros",
+              "15",
+              "percent"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Pay \u20ac13, not \u20ac30.  The discount is 15%.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 28.21,
+            "helper_ms": 129.8,
+            "total_ms": 158.0
+          },
+          "analysis_timings": {
+            "analysis_ms": 77.16975,
+            "setup_ms": 46.377167,
+            "total_ms": 123.546917
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 160.24,
+          "process_peak_rss_mib": 22.75,
+          "largest_child_peak_rss_mib": 17.75,
+          "process_wall_ms": 196.38825004221871,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 8,
+              "substitutions": 3,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 6,
+              "wer": 0.545455
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "13",
+              "euros",
+              "not",
+              "30",
+              "euros",
+              "15",
+              "percent"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Hey 13 euros, not 30 euros. The discount is 15%.",
+        "backend": "whisper.cpp",
+        "needs_clarification": true,
+        "worker_ms": 391.15,
+        "state": "wording",
+        "meaning": "unassessed"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "amount_thirty",
+      "category": "amount",
+      "repetition": 2,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Hey, \u20ac30, not \u20ac13.  The discount is 50%.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.8,
+            "helper_ms": 137.02,
+            "total_ms": 164.82
+          },
+          "analysis_timings": {
+            "analysis_ms": 84.367542,
+            "setup_ms": 46.1865,
+            "total_ms": 130.554042
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 167.12,
+          "process_peak_rss_mib": 22.62,
+          "largest_child_peak_rss_mib": 17.88,
+          "process_wall_ms": 203.95225001266226,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 8,
+              "substitutions": 4,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.636364
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "30",
+              "euros",
+              "not",
+              "13",
+              "euros",
+              "50",
+              "percent"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Hey 30 euros, not 13 euros. The discount is 50%.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255754240,
+          "total_ms": 399.16,
+          "timings": {
+            "normalize_ms": 28.23,
+            "helper_ms": 370.93
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 399.85,
+          "process_peak_rss_mib": 22.45,
+          "largest_child_peak_rss_mib": 243.91,
+          "process_wall_ms": 436.88070797361434,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 10,
+              "substitutions": 4,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.454545
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "30",
+              "euros",
+              "not",
+              "13",
+              "euros",
+              "50",
+              "percent"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Hey 30 euros, not 13 euros. The discount is 50%.",
+        "backend": "whisper.cpp",
+        "needs_clarification": true,
+        "worker_ms": 399.16,
+        "state": "wording",
+        "meaning": "unassessed"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "name_nora",
+      "category": "name",
+      "repetition": 3,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.6,
+            "helper_ms": 141.38,
+            "total_ms": 168.98
+          },
+          "analysis_timings": {
+            "analysis_ms": 89.353625,
+            "setup_ms": 45.691458,
+            "total_ms": 135.045083
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 171.14,
+          "process_peak_rss_mib": 22.8,
+          "largest_child_peak_rss_mib": 17.77,
+          "process_wall_ms": 207.5751250376925,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "nora",
+              "bennett",
+              "not",
+              "laura",
+              "bennett"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255639552,
+          "total_ms": 372.95,
+          "timings": {
+            "normalize_ms": 27.92,
+            "helper_ms": 345.04
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 373.61,
+          "process_peak_rss_mib": 22.2,
+          "largest_child_peak_rss_mib": 243.8,
+          "process_wall_ms": 409.82208400964737,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "nora",
+              "bennett",
+              "not",
+              "laura",
+              "bennett"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 372.95,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "name_laura",
+      "category": "name",
+      "repetition": 3,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255557632,
+          "total_ms": 383.74,
+          "timings": {
+            "normalize_ms": 28.05,
+            "helper_ms": 355.68
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 384.43,
+          "process_peak_rss_mib": 22.19,
+          "largest_child_peak_rss_mib": 243.72,
+          "process_wall_ms": 421.84804199496284,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "laura",
+              "bennett",
+              "not",
+              "nora",
+              "bennett"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.57,
+            "helper_ms": 141.64,
+            "total_ms": 169.21
+          },
+          "analysis_timings": {
+            "analysis_ms": 88.837041,
+            "setup_ms": 46.445834,
+            "total_ms": 135.282875
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 171.4,
+          "process_peak_rss_mib": 22.56,
+          "largest_child_peak_rss_mib": 17.73,
+          "process_wall_ms": 207.8553750179708,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "laura",
+              "bennett",
+              "not",
+              "nora",
+              "bennett"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 383.74,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "negation_keep",
+      "category": "negation",
+      "repetition": 3,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Do not cancel the appointment on Monday.  Keep the reservation.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 27.94,
+            "helper_ms": 130.27,
+            "total_ms": 158.21
+          },
+          "analysis_timings": {
+            "analysis_ms": 77.96,
+            "setup_ms": 46.112625,
+            "total_ms": 124.072625
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 160.46,
+          "process_peak_rss_mib": 22.69,
+          "largest_child_peak_rss_mib": 17.77,
+          "process_wall_ms": 197.14150001527742,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "not",
+              "cancel",
+              "monday",
+              "keep",
+              "reservation"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Do not cancel the appointment on Monday. Keep the reservation.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255606784,
+          "total_ms": 402.14,
+          "timings": {
+            "normalize_ms": 27.65,
+            "helper_ms": 374.49
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 402.83,
+          "process_peak_rss_mib": 22.27,
+          "largest_child_peak_rss_mib": 243.77,
+          "process_wall_ms": 439.0256250044331,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "not",
+              "cancel",
+              "monday",
+              "keep",
+              "reservation"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Do not cancel the appointment on Monday. Keep the reservation.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 402.14,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "negation_cancel",
+      "category": "negation",
+      "repetition": 3,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Cancel the appointment on Monday. Do not keep the reservation.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255655936,
+          "total_ms": 388.34,
+          "timings": {
+            "normalize_ms": 27.82,
+            "helper_ms": 360.52
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 389.03,
+          "process_peak_rss_mib": 22.38,
+          "largest_child_peak_rss_mib": 243.81,
+          "process_wall_ms": 425.7871250156313,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "cancel",
+              "monday",
+              "not",
+              "keep",
+              "reservation"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Cancel the appointment on Monday.  Do not keep the reservation.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 28.0,
+            "helper_ms": 133.11,
+            "total_ms": 161.11
+          },
+          "analysis_timings": {
+            "analysis_ms": 79.170875,
+            "setup_ms": 47.185291,
+            "total_ms": 126.356166
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 163.44,
+          "process_peak_rss_mib": 22.78,
+          "largest_child_peak_rss_mib": 17.83,
+          "process_wall_ms": 200.98995900480077,
+          "score": {
+            "literal": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "format_normalized": {
+              "reference_words": 10,
+              "hypothesis_words": 10,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "cancel",
+              "monday",
+              "not",
+              "keep",
+              "reservation"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Cancel the appointment on Monday. Do not keep the reservation.",
+        "backend": "whisper.cpp",
+        "needs_clarification": false,
+        "worker_ms": 388.34,
+        "state": "agree"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "amount_thirteen",
+      "category": "amount",
+      "repetition": 3,
+      "order": [
+        "apple",
+        "cpp"
+      ],
+      "engines": {
+        "apple": {
+          "text": "Pay \u20ac13, not \u20ac30.  The discount is 15%.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 28.1,
+            "helper_ms": 131.02,
+            "total_ms": 159.12
+          },
+          "analysis_timings": {
+            "analysis_ms": 79.143458,
+            "setup_ms": 45.135583,
+            "total_ms": 124.279041
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 161.38,
+          "process_peak_rss_mib": 22.55,
+          "largest_child_peak_rss_mib": 17.75,
+          "process_wall_ms": 197.99504097318277,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 8,
+              "substitutions": 3,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 6,
+              "wer": 0.545455
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 0,
+              "wer": 0.0
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "13",
+              "euros",
+              "not",
+              "30",
+              "euros",
+              "15",
+              "percent"
+            ]
+          }
+        },
+        "cpp": {
+          "text": "Hey 13 euros, not 30 euros. The discount is 15%.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255770624,
+          "total_ms": 395.9,
+          "timings": {
+            "normalize_ms": 28.33,
+            "helper_ms": 367.57
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 396.57,
+          "process_peak_rss_mib": 22.42,
+          "largest_child_peak_rss_mib": 243.92,
+          "process_wall_ms": 433.014334004838,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 10,
+              "substitutions": 4,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.454545
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "13",
+              "euros",
+              "not",
+              "30",
+              "euros",
+              "15",
+              "percent"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Hey 13 euros, not 30 euros. The discount is 15%.",
+        "backend": "whisper.cpp",
+        "needs_clarification": true,
+        "worker_ms": 395.9,
+        "state": "wording",
+        "meaning": "unassessed"
+      },
+      "shared_selected_token_error_unflagged": false
+    },
+    {
+      "case": "amount_thirty",
+      "category": "amount",
+      "repetition": 3,
+      "order": [
+        "cpp",
+        "apple"
+      ],
+      "engines": {
+        "cpp": {
+          "text": "Hey 30 euros, not 13 euros. The discount is 50%.",
+          "reliable": true,
+          "model": "base",
+          "backend": "whisper.cpp",
+          "confidence_policy": "native-text-logprob-v1",
+          "helper_peak_rss_bytes": 255754240,
+          "total_ms": 392.92,
+          "timings": {
+            "normalize_ms": 27.84,
+            "helper_ms": 365.08
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 393.64,
+          "process_peak_rss_mib": 22.19,
+          "largest_child_peak_rss_mib": 243.91,
+          "process_wall_ms": 430.1420410047285,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 10,
+              "substitutions": 4,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.454545
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "30",
+              "euros",
+              "not",
+              "13",
+              "euros",
+              "50",
+              "percent"
+            ]
+          }
+        },
+        "apple": {
+          "text": "Hey, \u20ac30, not \u20ac13.  The discount is 50%.",
+          "backend": "apple-transcriber",
+          "retention": "while-in-use",
+          "locale": "en-US",
+          "timings": {
+            "normalize_ms": 29.47,
+            "helper_ms": 139.65,
+            "total_ms": 169.12
+          },
+          "analysis_timings": {
+            "analysis_ms": 84.129,
+            "setup_ms": 48.441959,
+            "total_ms": 132.570959
+          },
+          "requested_locale": "en-US",
+          "total_wall_ms": 171.48,
+          "process_peak_rss_mib": 22.8,
+          "largest_child_peak_rss_mib": 17.81,
+          "process_wall_ms": 208.66708300309256,
+          "score": {
+            "literal": {
+              "reference_words": 11,
+              "hypothesis_words": 8,
+              "substitutions": 4,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.636364
+            },
+            "format_normalized": {
+              "reference_words": 11,
+              "hypothesis_words": 11,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.090909
+            },
+            "selected_tokens_preserved": true,
+            "selected_tokens_heard": [
+              "30",
+              "euros",
+              "not",
+              "13",
+              "euros",
+              "50",
+              "percent"
+            ]
+          }
+        }
+      },
+      "comparison": {
+        "model": "base",
+        "alternative": "Hey 30 euros, not 13 euros. The discount is 50%.",
+        "backend": "whisper.cpp",
+        "needs_clarification": true,
+        "worker_ms": 392.92,
+        "state": "wording",
+        "meaning": "unassessed"
+      },
+      "shared_selected_token_error_unflagged": false
+    }
+  ],
+  "limits": "Synthetic Bella speech only; reference is synthesis text, not independently heard speech. Finite formatting rules and selected-token sequence checks are not general semantic accuracy. Same audio repeated, not independent voices. No recognition prompts. Sequential fresh recognizer processes; OS caches may be warm. Component RSS peaks are not concurrent totals or Apple service/GPU memory. No downloads, microphone, playback, production/default changes or8GB/Intel qualification.",
+  "fixtures": {
+    "cases_sha256": "e0fdfc5a06a7f036a3a236c95fcdf4df7803430208912efa4e410888c0bd9b63",
+    "voice": "af_bella",
+    "speed": 1.2,
+    "startup_ms": 1419.6397089981474,
+    "audio": [
+      {
+        "id": "name_nora",
+        "path": ".native-runtime/checker-scenarios/name_nora.wav",
+        "sha256": "075d48400078d74a5828a5dad9660ed1b604d68124fde7f3ae4627d949eea2f4",
+        "seconds": 3.725,
+        "sample_rate": 24000,
+        "synthesize_and_ipc_ms": 6704.675916000269
+      },
+      {
+        "id": "name_laura",
+        "path": ".native-runtime/checker-scenarios/name_laura.wav",
+        "sha256": "7cb4ae871201fe057e01b7462951dfae21680d166a99338174c306fd819de385",
+        "seconds": 3.725,
+        "sample_rate": 24000,
+        "synthesize_and_ipc_ms": 177.6889999746345
+      },
+      {
+        "id": "negation_keep",
+        "path": ".native-runtime/checker-scenarios/negation_keep.wav",
+        "sha256": "62d1afaa5a1731a3333d15c6924fe67adc0724e4cb63299ee95f40ff1812dc77",
+        "seconds": 3.975,
+        "sample_rate": 24000,
+        "synthesize_and_ipc_ms": 190.02237502718344
+      },
+      {
+        "id": "negation_cancel",
+        "path": ".native-runtime/checker-scenarios/negation_cancel.wav",
+        "sha256": "a23751895bd12e0723e695e3026cb760dd02a6b4354d81263d4eedafcc41dd33",
+        "seconds": 3.875,
+        "sample_rate": 24000,
+        "synthesize_and_ipc_ms": 185.72191603016108
+      },
+      {
+        "id": "amount_thirteen",
+        "path": ".native-runtime/checker-scenarios/amount_thirteen.wav",
+        "sha256": "122e61555104360b76f1555723dbebb7706f83e56e0b0660d617ba61bf1eb770",
+        "seconds": 4.65,
+        "sample_rate": 24000,
+        "synthesize_and_ipc_ms": 220.57450003921986
+      },
+      {
+        "id": "amount_thirty",
+        "path": ".native-runtime/checker-scenarios/amount_thirty.wav",
+        "sha256": "cdd7968a74c3ec1ac24cc3e6f2f4624b413cf4d4f0f531b82fd24b65d3df62e7",
+        "seconds": 4.575,
+        "sample_rate": 24000,
+        "synthesize_and_ipc_ms": 214.76433298084885
+      }
+    ],
+    "worker_exited": true,
+    "parent_peak_rss_mib": 24.046875,
+    "largest_child_peak_rss_mib": 466.234375
+  },
+  "summary": {
+    "apple": {
+      "samples": 18,
+      "selected_tokens_preserved": 18,
+      "exact_format_normalized": 15,
+      "median_process_wall_ms": 205.76368752517737,
+      "median_process_peak_rss_mib": 22.740000000000002,
+      "median_largest_child_peak_rss_mib": 17.77
+    },
+    "cpp": {
+      "samples": 18,
+      "selected_tokens_preserved": 18,
+      "exact_format_normalized": 12,
+      "median_process_wall_ms": 427.3416670039296,
+      "median_process_peak_rss_mib": 22.33,
+      "median_largest_child_peak_rss_mib": 243.805
+    },
+    "clarifications": 6,
+    "shared_selected_token_errors_unflagged": 0
+  }
+}

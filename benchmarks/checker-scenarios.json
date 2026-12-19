@@ -1,0 +1,38 @@
+[
+  {
+    "id": "name_nora",
+    "category": "name",
+    "text": "Send the revised invoice to Nora Bennett, not Laura Bennett.",
+    "critical": "nora bennett not laura bennett"
+  },
+  {
+    "id": "name_laura",
+    "category": "name",
+    "text": "Send the revised invoice to Laura Bennett, not Nora Bennett.",
+    "critical": "laura bennett not nora bennett"
+  },
+  {
+    "id": "negation_keep",
+    "category": "negation",
+    "text": "Do not cancel the appointment on Monday. Keep the reservation.",
+    "critical": "not cancel monday keep reservation"
+  },
+  {
+    "id": "negation_cancel",
+    "category": "negation",
+    "text": "Cancel the appointment on Monday. Do not keep the reservation.",
+    "critical": "cancel monday not keep reservation"
+  },
+  {
+    "id": "amount_thirteen",
+    "category": "amount",
+    "text": "Pay thirteen euros, not thirty euros. The discount is fifteen percent.",
+    "critical": "13 euros not 30 euros 15 percent"
+  },
+  {
+    "id": "amount_thirty",
+    "category": "amount",
+    "text": "Pay thirty euros, not thirteen euros. The discount is fifty percent.",
+    "critical": "30 euros not 13 euros 50 percent"
+  }
+]
