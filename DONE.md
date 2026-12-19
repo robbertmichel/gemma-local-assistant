@@ -1,5 +1,7 @@
 # Done
 
+- Assessed Google's December17 LiteRT accelerators article and linked NPU quickstart against current profiles/runtime. Recorded E2B Apple Neural Engine as a promising isolated comparison; retained llama.cpp pending correctness, latency, energy and whole-memory evidence. Separated upstream48GB/M4Pro/LiteRT-only results from8GB/llama.cpp claims, nightly/macOS27 prerequisites, format/context/first-use compilation and medium/full limitations. Source register updated; documentation diff check passed, no runtime changes or inference trials.
+
 - Hide composer Whisper comments and the empty review panel when transcripts agree, including case/punctuation-only differences. Keep edited drafts and the Apple restore choice; pending checks, failures and disagreements remain visible. App asset48 requires refresh. All five Node transcription/recording/voice harnesses and syntax/diff checks pass.
 
 - Clarified benchmark status labels: implementation selected/retained, alternative comparison pending, and hardware/accuracy qualification pending are separate. Legacy Whisper small is an unfinished native-migration assessment, distinct from the selected C++ base checker; moved its matched English comparison/integration to the front of the module queue. Removed blanket provisional implementation labels and stale opt-in/multilingual requirements; numerical evidence unchanged. Documentation-only; diff check passed.

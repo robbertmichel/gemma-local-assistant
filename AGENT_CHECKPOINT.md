@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## LiteRT desktop accelerator assessment — 2026-12-19
+
+- Owner requested assessment of December17 Google article. Read article/NPU quickstart/repository overview and current architecture/profiles/transport; host OS27.2.1 meets documented OS minimum, package/chip execution untested. Updated source register and DONE. Decision: promising bounded E2B ANE comparison, retain llama.cpp meanwhile; no local speed/memory/energy claims, installation, downloads or model/runtime changes. Documented nightly requirements, alternate model format, context, specialization, MTP/vision/cancellation and8GB qualification needs. Existing performance queue remains; implementation requires its own scope.
+- Documentation-only diff check passed. Local commit message: **Assess LiteRT desktop accelerators for Gemma**. Prior UI commit is15c0ba5; its push to GitHub origin/main was rejected by automatic approval review pending explicit destination/default-branch authorization. Owner subsequently requested this assessment, not that specific push approval; no push retried.
+
 ## Silent Whisper agreement — 2026-12-19
 
 - Owner requested no Whisper comments when wording matches. Implemented in `web/static/app.js`: hide agreement panel, using the existing changed-word formatter for case/punctuation equivalence. Preserve Apple restore for edited drafts without Whisper comments; pending/error/disagreement UI stays available. `web/static/index.html` now loads app48; refresh required, no app restart performed.

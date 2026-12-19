@@ -10,6 +10,18 @@ The four main assessments use upstream documentation and the Archon paper (v6). 
 
 ## Useful ideas to investigate
 
+### LiteRT desktop accelerators — promising E2B Neural Engine experiment
+
+Assessed 2026-12-19: [Google announcement, published December 17](https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/), [NPU quickstart, updated December 17](https://developers.google.com/edge/litert/next/litert_lm_npu#apple-neural-engine-core-ai), and [repository README](https://github.com/google-ai-edge/LiteRT-LM). Documentation review only; no pinned implementation revision or local inference measurements. The raw README browser result was crawled four months ago, so its release summary is not current-release verification.
+
+Google reports E2B summarization finishing 1.5x faster with 13.2x less above-idle SoC energy on Core AI/ANE versus LiteRT Metal: M4 Pro,48GB,macOS27.2.1,16K input/128 output,INT4 QAT,MTP disabled. These are upstream results, not llama.cpp comparisons, whole-device battery figures, memory measurements or interactive voice results. NVIDIA's 26B gains use RTX hardware and different quantized artifacts; Intel's NPU figures concern Core Ultra Windows systems, not Intel Macs.
+
+The quickstart requires Apple silicon/macOS27+/Python3.11+ and nightly runtime/dispatch packages. It lists E2B ANE files around3.2GB with4K or up-to32K context; decoder/MTP drafter use ANE, vision GPU, audio CPU. File size does not establish runtime footprint. First-use chip specialization is documented at about27s/149s on M4 for4K/32K variants. This Mac reports27.2.1; compatibility of its chip, packages and installation remains untested. No documented Apple ANE12B/26B path was established by this review.
+
+Decision: retain llama.cpp and prioritise a bounded E2B ANE comparison as a candidate for the small profile and battery-sensitive document tasks. Existing GGUF files cannot simply be substituted for the documented `.litertlm` assets. Current small context is8K: the4K asset would reduce it; compare the32K-capable asset at an8K workload. Medium/full retain their current models/MTP. E2B MTP is an additional experiment, separate from the article's no-MTP results. Offloading may relieve GPU contention with Kokoro/FLUX but does not demonstrate lower shared-memory use.
+
+Next check, if implementation is requested: pin runtime/model revisions and review component licences/build provenance; isolate an adapter and compare identical English tasks/context/output budgets against current E2B. Measure answer/tool/image correctness, first token, decode, cancellation/unload, cold specialization versus warm startup, total physical memory/swap and energy, then speech overlap and8GB hardware. Preserve application-owned tool execution and validate HTTP streaming/cancellation rather than assume API equivalence. Vendor on-device specialization remains vendor behaviour; project-owned native code still builds during installation. No installation, model download, runtime change or benchmark performed.
+
 ### OpenJarvis — high relevance, borrow selectively
 
 Sources: [repository](https://github.com/open-jarvis/OpenJarvis), [README](https://raw.githubusercontent.com/open-jarvis/OpenJarvis/main/README.md), [Python package configuration](https://github.com/open-jarvis/OpenJarvis/blob/main/pyproject.toml).
