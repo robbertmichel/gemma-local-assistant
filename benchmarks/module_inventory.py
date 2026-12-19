@@ -27,6 +27,7 @@ MEASURED = {
     "web/document_search.py": "Chunk/full-index/search comparison measured; scandir selected",
     "web/workbook_audit.py": "Repeated-range audit comparison measured; bounded totals cache selected",
     "web/diagnostics.py": "Read-only CLI startup/RSS measured; no model imports or worker starts",
+    "web/static/transcription_review.js": "Bounded visible word alignment measured; full transcript evidence/choices preserved",
     "web/excel_mcp_server.py": "Streaming/eager values boundary measured; full tools pending",
     "attachments.py": "Plain-PDF extraction boundary measured; other formats pending",
     "pdf_sections.py": "Plain-PDF backend comparison only; chapter path pending",

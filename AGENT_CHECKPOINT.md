@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Compact Whisper marker ready to commit — 2026-12-19
+
+- Latest requested display change is implemented: `🤬 Whisper heard:` shows changed words only in composer/chat/restored history. Whole alternatives remain in evidence, history and choice actions. Static `TranscriptionReview.changedWords` uses bounded word alignment, ignores case/punctuation-only changes and marks omissions explicitly. Huge disagreements get a bounded fallback. Current assets app47/review5 require reload; no user app was restarted.
+- Tests: new `test_transcription_diff.js` covers amounts, negation, repeats, order and limits; all five Node harnesses pass. Expanded actual Chrome regression confirms compact `2T`, full-alternative selection and restored chat. First run timed out during recording setup, before new assertions; failure diagnostics added, rerun passed. Cause of initial timeout remains unconfirmed. No microphone/model was used. Node benchmark full-script three edits: 0.050 ms and 4,761 typed-array bytes (not total browser memory).
+- All earlier work is committed through `872bbbc` (consolidated evidence/workflow), following six feature commits listed below. Current package commits as **Show only changed words in Whisper alternatives**. Keep the owner's rule: commit each completed TODO item using a short descriptive message before starting the next. No push requested.
+- After committing this item, resume the automated TODO queue (HTTP header/connect/model-startup checks, remaining module assessments and answer-quality trials). Speech acceptance stays English-only, Dutch future reference, Slovak another project. Current inventory 96 files, 23 with measured boundaries; not a completed sweep. Human reference/real microphone/hardware acceptance stays deferred while automatic work remains.
+
 ## Resume point and per-item commits — 2026-12-19
 
 - Owner now requires a local commit after each completed TODO item, with short, descriptive messages. Added the rule to SKILLS. Never publish without instructions. Already-completed backlog split into: `43a2c6e` search scanning; `587a503` worksheet totals cache; `0d5d4f2` native speech helpers/local builds/bounded Kokoro; `eae9c58` browser Apple-first recording/review; `5ff2d48` read-only setup diagnostics; `9194afd` HTTP-body/runtime-lock cancellation. All original code changes were reviewed; generated audio/models/runtime binaries remain ignored.

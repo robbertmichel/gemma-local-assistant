@@ -14,7 +14,8 @@ function speechEvidenceText(item) {
         'Use both versions as context; minor wording differences alone need no clarification.');
 }
 function speechShown(text, alternative) {
-  return alternative ? text+'\n\n🤬 Whisper heard: '+alternative : text;
+  const difference=alternative ? GemmaTranscriptionReview.changedWords(text,alternative) : '';
+  return difference ? text+'\n\n🤬 Whisper heard: '+difference : text;
 }
 function markSpeechLine(turn, alternative, evidence) {
   turn.speechAlternative=alternative;
@@ -68,8 +69,9 @@ function renderTranscriptionReview(item) {
     button.addEventListener('click',()=>{$('prompt').value=item.primary;transcriptionReview.confirm(item.primary);}); panel.append(button);
   }
   if (item.confirmed!==null || item.pending) return;
-  if (item.alternative) {
-    const alternative=document.createElement('p'); alternative.textContent=`🤬 Whisper heard: ${item.alternative}`; panel.append(alternative);
+  const difference=item.alternative ? GemmaTranscriptionReview.changedWords(item.primary,item.alternative) : '';
+  if (difference) {
+    const alternative=document.createElement('p'); alternative.textContent=`🤬 Whisper heard: ${difference}`; panel.append(alternative);
   }
   if (item.needs_clarification) {
     const primary=document.createElement('p'); primary.textContent=`Apple heard: ${item.primary}`; panel.append(primary);

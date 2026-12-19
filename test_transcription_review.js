@@ -32,7 +32,7 @@ async function main() {
   let posted,stops=0;
   const pendingReview=new Review({fetchJob:()=>new Promise(()=>{}),onUpdate:()=>{}});
   pendingReview.start({text:primary.value,check:{job:'running'}});
-  const sandbox={state,transcriptionReview:pendingReview,$:()=>primary,stopSpeech(){},unlockAudio(){},formatText:text=>text,
+  const sandbox={GemmaTranscriptionReview:Review,state,transcriptionReview:pendingReview,$:()=>primary,stopSpeech(){},unlockAudio(){},formatText:text=>text,
     addMessage:()=>({timestamp:'now',body:element(),content:{}}),document:{createElement:element},
     showWorking(){},GemmaVoiceMetrics:{start:()=>({mark(){},finish(){}})},crypto:require('node:crypto'),AbortController,
     setBusy:value=>{state.busy=value;},fetch:(_url,options)=>{posted=JSON.parse(options.body);return new Promise(()=>{});},
@@ -55,7 +55,7 @@ async function main() {
   const completed={speech:{id:99},prompt:'Original',shown:'Original',previous:[],historyCommitted:true,
     userMessage:{timestamp:'u',content:{}},reply:{timestamp:'a'}};
   const history=[{role:'user',timestamp:'u'},{role:'assistant',timestamp:'a'}];
-  const idle={state:{busy:false,lastSpeechTurn:completed,history},queueMicrotask:fn=>queued.push(fn),
+  const idle={GemmaTranscriptionReview:Review,state:{busy:false,lastSpeechTurn:completed,history},queueMicrotask:fn=>queued.push(fn),
     formatText:text=>text,localStorage:{setItem(){}},addMessage:()=>({timestamp:'followup'}),sendChat:(_event,next)=>{idle.next=next;}};
   vm.createContext(idle);
   vm.runInContext(app.slice(app.indexOf('function speechEvidenceText('),app.indexOf('function renderTranscriptionReview(')),idle);
@@ -98,7 +98,7 @@ async function main() {
   const panel={children:[],replaceChildren(){this.children=[];},append(child){this.children.push(child);},classList:{toggle(){}}};
   const input={value:'Hey Gemma, what can you tell me about city builder games?'};
   let confirmed;
-  const ui={applySpeechEvidence(){},$:id=>id==='prompt'?input:panel,
+  const ui={GemmaTranscriptionReview:Review,applySpeechEvidence(){},$:id=>id==='prompt'?input:panel,
     transcriptionReview:{confirm:text=>{confirmed=text;}},
     document:{createElement:tag=>({tag,handlers:{},addEventListener(name,fn){this.handlers[name]=fn;}})}};
   vm.createContext(ui);
@@ -106,12 +106,16 @@ async function main() {
   const item={primary:input.value,alternative:'Hey Gemma, what can you tell me about 2T Builder games?',
     needs_clarification:true,pending:false,confirmed:null,sent:false,message:'Whisper heard different wording.'};
   ui.renderTranscriptionReview(item);
-  assert.ok(panel.children.some(child=>child.textContent==='🤬 Whisper heard: '+item.alternative));
+  assert.ok(panel.children.some(child=>child.textContent==='🤬 Whisper heard: 2T'));
+  assert.equal(sandbox.speechShown(item.primary,item.alternative),item.primary+'\n\n🤬 Whisper heard: 2T');
   assert.ok(panel.children.some(child=>child.textContent==='Apple heard: '+item.primary));
   assert.deepEqual(panel.children.filter(child=>child.tag==='button').map(child=>child.textContent),
     ['Keep Apple text','Use Whisper text','Use my edited text']);
   assert.equal(input.value,item.primary); // An inferior checker reading never replaces Apple automatically.
   assert.match(sandbox.speechEvidenceText(item),/Prefer a coherent Apple reading/);
+  assert.ok(sandbox.speechEvidenceText(item).includes(JSON.stringify(item.alternative)));
+  panel.children.find(child=>child.textContent==='Use Whisper text').handlers.click();
+  assert.equal(input.value,item.alternative);assert.equal(confirmed,item.alternative);
   input.value='Typed draft';ui.renderTranscriptionReview({...item,pending:true});
   assert.equal(input.value,'Typed draft');
   panel.children.find(child=>child.textContent==='Use Apple text').handlers.click();

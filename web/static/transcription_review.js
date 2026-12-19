@@ -1,5 +1,48 @@
 /* An independent check may ask for confirmation, but never changes the transcript. */
 (function(root) {
+  function changedWords(primary, alternative) {
+    const pattern=/[€$£]?[+-]?\d+(?:[.,:]\d+)*%?(?![\p{L}\p{N}])|[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu;
+    const tokenize=text=>(String(text || '').match(pattern) || []);
+    const key=word=>word.normalize('NFKC').toLowerCase().replace(/’/g,"'");
+    const p=tokenize(primary), q=tokenize(alternative), pk=p.map(key), qk=q.map(key);
+    let start=0, pe=p.length, qe=q.length;
+    while (start<pe && start<qe && pk[start]===qk[start]) start++;
+    while (pe>start && qe>start && pk[pe-1]===qk[qe-1]) { pe--; qe--; }
+    const n=pe-start, m=qe-start;
+    if (!n && !m) return '';
+    if (n>2048 || m>2048 || n*m>1000000) return '[large disagreement]';
+    const directions=new Uint8Array(n*m);
+    let below=Uint16Array.from({length:m+1},(_,j)=>m-j), row=new Uint16Array(m+1);
+    for (let i=n-1;i>=0;i--) {
+      row[m]=n-i;
+      for (let j=m-1;j>=0;j--) {
+        if (pk[start+i]===qk[start+j]) row[j]=below[j+1];
+        else if (below[j+1]<=below[j] && below[j+1]<=row[j+1]) {
+          row[j]=below[j+1]+1; directions[i*m+j]=1;
+        } else if (below[j]<=row[j+1]) {
+          row[j]=below[j]+1; directions[i*m+j]=2;
+        } else { row[j]=row[j+1]+1; directions[i*m+j]=3; }
+      }
+      [below,row]=[row,below];
+    }
+    const fragments=[];
+    let i=0,j=0,heard=[],omitted=[];
+    const flush=()=>{
+      if (heard.length) fragments.push(heard.join(' '));
+      else if (omitted.length) fragments.push('[omitted: '+omitted.join(' ')+']');
+      heard=[]; omitted=[];
+    };
+    while (i<n || j<m) {
+      const direction=i===n ? 3 : j===m ? 2 : directions[i*m+j];
+      if (direction===0) { flush(); i++; j++; }
+      else if (direction===1) { heard.push(q[start+j++]); i++; }
+      else if (direction===2) omitted.push(p[start+i++]);
+      else heard.push(q[start+j++]);
+    }
+    flush();
+    return fragments.join(' … ');
+  }
+
   class TranscriptionReview {
     constructor({fetchJob,onUpdate,pause=ms=>new Promise(resolve=>setTimeout(resolve,ms))}) {
       this.fetchJob=fetchJob; this.onUpdate=onUpdate; this.pause=pause; this.current=null; this.sequence=0;
@@ -58,6 +101,7 @@
       }
     }
   }
+  TranscriptionReview.changedWords=changedWords;
   if (typeof module!=='undefined') module.exports=TranscriptionReview;
   else root.GemmaTranscriptionReview=TranscriptionReview;
 })(typeof window==='undefined' ? globalThis : window);

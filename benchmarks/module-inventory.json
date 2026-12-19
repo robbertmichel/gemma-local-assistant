@@ -7,7 +7,7 @@
     "voice": 20,
     "web": 36
   },
-  "boundary_covered_files": 22,
+  "boundary_covered_files": 23,
   "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
   "rows": [
     {
@@ -1196,7 +1196,7 @@
     },
     {
       "module": "web/static/app.js",
-      "lines": 843,
+      "lines": 845,
       "group": "web",
       "imports": [],
       "coverage": "Inventoried; individual benchmark/review pending"
@@ -1210,10 +1210,10 @@
     },
     {
       "module": "web/static/transcription_review.js",
-      "lines": 63,
+      "lines": 107,
       "group": "web",
       "imports": [],
-      "coverage": "Inventoried; individual benchmark/review pending"
+      "coverage": "Bounded visible word alignment measured; full transcript evidence/choices preserved"
     },
     {
       "module": "web/static/visualizations.js",

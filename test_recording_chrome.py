@@ -89,7 +89,19 @@ async def probe(url: str) -> None:
             await page.add_init_script(SYNTHETIC_MEDIA)
             await page.goto(url)
             await page.evaluate("document.getElementById('micButton').click()")
-            await page.wait_for_function("document.getElementById('prompt').value.includes('city builder')", timeout=12000)
+            try:
+                await page.wait_for_function("document.getElementById('prompt').value.includes('city builder')", timeout=12000)
+            except Exception:
+                diagnostic = await page.evaluate("""({
+                    prompt:document.getElementById('prompt').value,
+                    button:document.getElementById('micButton').textContent,
+                    toast:document.getElementById('toast').textContent,
+                    diff:typeof window.GemmaTranscriptionReview?.changedWords,
+                    probe:window.__recordProbe ? {state:window.__recordProbe.context.state,
+                        time:window.__recordProbe.context.currentTime} : null
+                })""")
+                print(json.dumps({"failure_context":diagnostic}))
+                raise
             await page.wait_for_function("document.getElementById('transcriptionCheck').textContent.includes('🤬 Whisper heard:')", timeout=5000)
             result = await page.evaluate("""({
                 prompt:document.getElementById('prompt').value,
@@ -99,8 +111,15 @@ async def probe(url: str) -> None:
             })""")
             assert result["prompt"] == PRIMARY, result
             assert not result["recording"] and result["track"] == "ended", result
-            assert "🤬 Whisper heard: "+ALTERNATIVE in result["review"], result
+            assert "🤬 Whisper heard: 2T" in result["review"], result
+            assert "🤬 Whisper heard: "+ALTERNATIVE not in result["review"], result
             assert "Second pass:" not in result["review"] and "First pass:" not in result["review"], result
+            await page.evaluate("[...document.querySelectorAll('#transcriptionCheck button')].find(button=>button.textContent==='Use Whisper text').click()")
+            assert await page.evaluate("document.getElementById('prompt').value") == ALTERNATIVE
+            saved = [{"role":"user", "content":PRIMARY, "speechAlternative":ALTERNATIVE}]
+            await page.evaluate("state.history="+json.dumps(saved)+";restoreChat()")
+            restored = await page.evaluate("document.querySelector('#messages .message-content').textContent")
+            assert restored == PRIMARY+"\n\n🤬 Whisper heard: 2T", restored
             await page.evaluate("window.__recordProbe.oscillator.stop();window.__recordProbe.context.close()")
             print(json.dumps({"passed":True,"scope":"Real Chrome MediaRecorder/WebAudio with synthetic stream and fake ASR API; no microphone/model", "result":result}))
         finally:

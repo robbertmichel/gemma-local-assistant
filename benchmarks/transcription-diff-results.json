@@ -1,0 +1,21 @@
+{
+  "node": "v26.15.1",
+  "rows": [
+    {
+      "fixture": "one_word",
+      "median_ms": 0.0383,
+      "typed_alignment_bytes": 9
+    },
+    {
+      "fixture": "three_changes",
+      "median_ms": 0.05,
+      "typed_alignment_bytes": 4761
+    },
+    {
+      "fixture": "large_unrelated",
+      "median_ms": 0.8137,
+      "typed_alignment_bytes": 252004
+    }
+  ],
+  "limits": "Five warm batches of25, one Node process. Instrumented typed-array allocations per call only, excluding tokens/strings/DOM/native heap. Not browser latency, total memory or a C/Rust comparison. Large inputs have alignment-work limits."
+}
