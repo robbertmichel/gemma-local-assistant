@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Runtime status clarification — 2026-12-19
+
+- Parent `9ec5d7d` committed task-persistence comparison. Owner questioned remaining provisional labels. They conflated retained implementation, missing alternative-language comparison and pending real-world qualification. Updated existing benchmark legend/table/text to separate them, keep bold current choices and preserve all numeric evidence. Apple primary and C++ base checker are selected; pending tests do not undo that decision. Legacy small still uses Python in older-macOS/explicit browser fallback and Ears CLI, with small-model native migration genuinely unfinished. Earlier small CLI trial had unmatched timing boundaries, no verified accuracy/equivalent confidence; native peak RSS655vsPython1766MiB warrants follow-up.
+- TODO4 now prioritises matched legacy-small startup/decode/memory and saved-English/non-speech/confidence/browser/CLI integration before other modules. No production/backend/model/default change. Removed stale checker opt-in wording and active multilingual qualification from current rows. DONE updated; docs-only diff check passed, no code tests rerun. Commit message: **Clarify runtime choices and pending qualification**. Continue existing automatic queue after this question; preserve English-only/local-build/per-item-commit rules.
+
 ## Task-persistence assessment ready to commit — 2026-12-19
 
 - Parent `e1bd15e` committed upload buffer. Current assessment message: **Keep faster task persistence after JSON comparison**. New benchmark/raw JSON compares current JSON-string vs incremental stream,500 synthetic tasks/fixed clock/atomic replacement. Three fresh processes per option/five batches/five actions. Bytes match; current update3.9003ms vs8.4225ms, write0.5364vs1.7592ms; traced1,386,555vs845,995bytes. Keep existing writer for speed within bounded task-list workload; no production task-store change. No native serializer available/tested, no language ranking. Ten task tests pass; final full286tests, one skip, no failures (`/private/tmp/gemma-persistence-suite.log`). Diff/syntax clean.

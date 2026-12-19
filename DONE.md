@@ -1,5 +1,7 @@
 # Done
 
+- Clarified benchmark status labels: implementation selected/retained, alternative comparison pending, and hardware/accuracy qualification pending are separate. Legacy Whisper small is an unfinished native-migration assessment, distinct from the selected C++ base checker; moved its matched English comparison/integration to the front of the module queue. Removed blanket provisional implementation labels and stale opt-in/multilingual requirements; numerical evidence unchanged. Documentation-only; diff check passed.
+
 - Assessed task persistence at500 retained tasks and kept the current JSON-string writer. Incremental JSON produced identical bytes and reduced traced allocation1.39→0.85MB but slowed update3.9003→8.4225ms (write0.5364→1.7592ms). Ten task-store tests pass; no production persistence change. Existing table/inventory updated (29 of96 boundaries). Synthetic isolated files/fixed clock only; app tasks/schedules untouched, no native serializer ranking.
 
 - Compared upload buffers through the validated storage API and chose256KiB.24MiB disk-stream median4.4447→3.3524ms, with491,520 more temporary bytes per save and effectively unchanged process RSS; small source faster than original but64KiB trial faster still. Existing validation/byte hashes/short reads/source ownership/size cleanup pass (13 focused tests). Updated existing comparison table and inventory (28 of96 boundaries). No adaptive policy, model, app uploads or user files changed; no C++/Rust ranking.
