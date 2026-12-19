@@ -492,3 +492,28 @@ Native is faster across this complete two-request boundary and uses much less co
 All within-process repeats match. Raw silence can hallucinate in both engines; Python confidence filtering rejects silence/noise. CLI JSON lacks no_speech_prob/avg_logprob/compression_ratio: applying the current fail-closed wake filter therefore rejects genuine speech too. The existing base confidence bridge intentionally refuses small weights. A small-specific confidence adapter and matched wake/non-speech qualification are required before migration; neither browser nor CLI may silently use unfiltered native output. Owner script differences are provisional because of possible stutters; synthetic pronunciation remains unverified.
 
 Separate [functional integration evidence](legacy-small-integration.json) exercises two real Python-small Flask uploads (cold then warm) and CLI capture replay with the same model; only InputStream/model duplication are substituted, no microphone. Existing wake-filter/route/CLI regressions cover missing confidence, noise and file cleanup. Reproduce with `python -m benchmarks.legacy_small` and `python -m benchmarks.legacy_small_integration`; existing local assets only, archive prior result before rerunning. No production/install/default change. Matched assessment complete; native integration and8GB/Intel/human acceptance stay explicitly deferred.
+
+
+## DOCX and image extraction — 2026-12-19
+
+**Select size-aware DOCX parsing; retain current MuPDF image rendering.** Existing ElementTree full parsing remains for XML members at most256KiB. Larger document.xml streams through the existing C-backed XML parser, retaining the requested prefix while still validating the complete XML. Paragraph/table/run/Unicode ordering and nested-paragraph duplication match the original preorder; truncation and empty/malformed errors remain. No extra dependency or native build.
+
+| DOCX metric | Original full tree | **Selected small/full, large/stream dispatcher** |
+| --- | ---: | ---: |
+| Small20-paragraph median | 0.132 ms | **0.162 ms** |
+| Large12,000-paragraph median | 59.364 ms | **107.302 ms** |
+| Large process peak RSS | 135.94 MiB | **67.83 MiB** |
+| Large traced peak | 43,166,084 bytes | **535,653 bytes** |
+
+Large-file selection trades about48ms for68MiB less process peak and much less retained Python allocation; this is a memory-driven choice for constrained Macs, not a latency win. Small files keep the fast original path; tiny timing differences include dispatcher/run noise. Streaming still assembles individual paragraphs and nested pending text, so this is not a universal constant-memory guarantee. Limits use uncompressed XML size, not zipped file size.
+
+Three fresh processes per option/fixture, five timing calls before separate tracemalloc. [Initial full/stream/image results](document-images-results.json) and [six final dispatcher trials](document-images-selected.json). Every final DOCX output hash matches the original. Three regression methods cover exact nested/table/Unicode text, whitespace/zero/negative/unbounded limits, input preservation, empty input, actual large-file dispatch and invalid XML after a retained prefix. Process RSS includes imports/native allocations, excludes fixture generation/whole-app memory; tracemalloc excludes native allocations. Warm filesystem, synthetic fixtures only. Reproduce with `python -m benchmarks.document_images` (now also includes dispatcher).
+
+| Image fixture | **Retained page renderer ms / peak RSS MiB** | Direct Pixmap ms / peak RSS MiB | Pixel/dimension equivalent? |
+| --- | ---: | ---: | --- |
+| 512×384 opaque | **2.842 /70.48** | 2.132 /69.23 | Yes, PNG encoding differs |
+| 3,200×2,100 opaque | **42.886 /122.08** | 41.604 /140.42 | Yes |
+| Transparency | **3.231 /71.08** | 2.684 /69.31 | No |
+| 144-DPI image | **1.997 /69.31** | 2.101 /69.28 | No |
+
+The shortcut fails transparency/high-DPI fidelity and raises large-image RSS; it is retained only as benchmark code. No image-path production change, model calls, user-file edits, or new downloads. No C++/Rust alternative was built: this compares Python strategies around existing native XML/MuPDF kernels, not languages.8GB/Intel/whole-app qualification remains separate.

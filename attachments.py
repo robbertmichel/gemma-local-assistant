@@ -73,6 +73,9 @@ def read_attachment(path: str, max_chars: int | None = MAX_CHARS) -> str:
         content = "\n".join(page.extract_text() or "" for page in PdfReader(file).pages)
     elif suffix == ".docx":
         with ZipFile(file) as archive:
+            if archive.getinfo("word/document.xml").file_size > 256 * 1024:
+                from docx_text import read_docx
+                return read_docx(file, max_chars)
             document = ElementTree.fromstring(archive.read("word/document.xml"))
         paragraphs = document.findall(".//{http://schemas.openxmlformats.org/wordprocessingml/2006/main}p")
         content = "\n".join("".join(node.text or "" for node in paragraph.iter(
