@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "mode": "legacy",
+      "durable_jobs": 500,
+      "median_poll_ms": 0.030515,
+      "process_peak_rss_mib": 27.36,
+      "poll_traced_peak_bytes": 4128
+    },
+    {
+      "mode": "current",
+      "durable_jobs": 500,
+      "median_poll_ms": 0.009129,
+      "process_peak_rss_mib": 27.28,
+      "poll_traced_peak_bytes": 184
+    },
+    {
+      "mode": "current",
+      "durable_jobs": 500,
+      "median_poll_ms": 0.00934,
+      "process_peak_rss_mib": 27.5,
+      "poll_traced_peak_bytes": 184
+    },
+    {
+      "mode": "legacy",
+      "durable_jobs": 500,
+      "median_poll_ms": 0.030753,
+      "process_peak_rss_mib": 27.5,
+      "poll_traced_peak_bytes": 4128
+    },
+    {
+      "mode": "legacy",
+      "durable_jobs": 500,
+      "median_poll_ms": 0.030411,
+      "process_peak_rss_mib": 27.25,
+      "poll_traced_peak_bytes": 4128
+    },
+    {
+      "mode": "current",
+      "durable_jobs": 500,
+      "median_poll_ms": 0.009748,
+      "process_peak_rss_mib": 27.53,
+      "poll_traced_peak_bytes": 184
+    },
+    {
+      "mode": "legacy",
+      "durable_jobs": 10000,
+      "median_poll_ms": 0.784379,
+      "process_peak_rss_mib": 30.45,
+      "poll_traced_peak_bytes": 592198
+    },
+    {
+      "mode": "current",
+      "durable_jobs": 10000,
+      "median_poll_ms": 0.182346,
+      "process_peak_rss_mib": 29.91,
+      "poll_traced_peak_bytes": 184
+    },
+    {
+      "mode": "current",
+      "durable_jobs": 10000,
+      "median_poll_ms": 0.187299,
+      "process_peak_rss_mib": 29.83,
+      "poll_traced_peak_bytes": 184
+    },
+    {
+      "mode": "legacy",
+      "durable_jobs": 10000,
+      "median_poll_ms": 0.796051,
+      "process_peak_rss_mib": 30.47,
+      "poll_traced_peak_bytes": 592198
+    },
+    {
+      "mode": "legacy",
+      "durable_jobs": 10000,
+      "median_poll_ms": 0.78047,
+      "process_peak_rss_mib": 30.44,
+      "poll_traced_peak_bytes": 592198
+    },
+    {
+      "mode": "current",
+      "durable_jobs": 10000,
+      "median_poll_ms": 0.185071,
+      "process_peak_rss_mib": 29.81,
+      "poll_traced_peak_bytes": 184
+    }
+  ],
+  "summary": [
+    {
+      "durable_jobs": 500,
+      "legacy": {
+        "median_poll_ms": 0.030515,
+        "process_peak_rss_mib": 27.36,
+        "poll_traced_peak_bytes": 4128
+      },
+      "current": {
+        "median_poll_ms": 0.00934,
+        "process_peak_rss_mib": 27.5,
+        "poll_traced_peak_bytes": 184
+      }
+    },
+    {
+      "durable_jobs": 10000,
+      "legacy": {
+        "median_poll_ms": 0.784379,
+        "process_peak_rss_mib": 30.45,
+        "poll_traced_peak_bytes": 592198
+      },
+      "current": {
+        "median_poll_ms": 0.185071,
+        "process_peak_rss_mib": 29.83,
+        "poll_traced_peak_bytes": 184
+      }
+    }
+  ],
+  "limits": "Synthetic in-memory job registry, 500/10,000 durable jobs plus one future expiring result. Three fresh processes per mode/size, alternating order; five batches of100 polls. RSS includes fixture/interpreter, before separate tracemalloc poll. No app, file I/O, workers or model. Retained registry memory unchanged; no C++/Rust alternative tested."
+}

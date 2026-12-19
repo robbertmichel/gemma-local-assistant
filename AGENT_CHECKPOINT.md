@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Job expiry polling ready to commit — 2026-12-19
+
+- Parent `17dc980` committed bounded browser compaction. Current package message: **Avoid copying retained jobs during expiry checks**. `web/jobs.py` scans at one monotonic instant, collects only expired IDs then deletes; no durable retention/storage/interface change. New benchmark/job-polling JSON: three processes/option/size, five batches100 polls.10,000 jobs0.784379→0.185071ms, temporary traced592,198→184bytes with no expired entries.500 jobs0.030515→0.009340ms. RSS differences small/no whole-app claim; no C++/Rust port compared. Real app jobs untouched.
+- New expiry tests plus checker13pass; full280tests, one skip, no failures (`/private/tmp/gemma-module-sweep-suite.log`). Diff/syntax clean. Report/DONE/inventory updated (96 files,26 boundaries). Next: inspect resource/runtime state for bounded native inference cancellation trial; storage/document export/browser transport and quality trials remain. Keep local per-item commits and English-only speech scope, final hardware/human checks deferred.
+
 ## Browser compaction ready to commit — 2026-12-19
 
 - Parent `2ae0b81` committed streaming hosts parsing. Current package message: **Stop collecting browser links after eight matches**. Production change only in `browser_agent/page_compact.py`, preserving text and first-eight valid links. New `benchmarks/browser_compaction.py` runs actual Chrome with synthetic DOM/no network/model; old source pinned to parent and hashed. Raw JSON saved. Six isolated launches alternate old/new, one warmup/five measured calls per fixture.10,000-link median11.0→3.4ms; sampled transient JS heap1,725,295→187,540bytes, excluding native DOM/browser/GPU memory.20-link timing below useful resolution; no speed ratio claimed. All output digests match; small-page no-op and main/article/body, invalid/empty/aria-label links pass. Browsers/clients/temp profiles closed. Log `/private/tmp/gemma-compaction.log`.

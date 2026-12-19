@@ -11,9 +11,11 @@ _lock = threading.Lock()
 
 
 def _expire_jobs() -> None:
-    for identifier, item in list(_jobs.items()):
-        if item.get("expires_at", float("inf")) <= time.monotonic():
-            del _jobs[identifier]
+    now = time.monotonic()
+    expired = [identifier for identifier, item in _jobs.items()
+               if (deadline := item.get("expires_at")) is not None and deadline <= now]
+    for identifier in expired:
+        del _jobs[identifier]
 
 
 def start_job(kind: str, action: Callable[[str], object], *, ttl: float | None = None) -> str:

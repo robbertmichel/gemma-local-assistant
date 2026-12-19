@@ -1,5 +1,7 @@
 # Done
 
+- Reduced job-poll expiry allocation by collecting only expired IDs and reading the clock once. Synthetic10,000-job poll0.784→0.185ms, traced temporary peak592,198→184bytes with no expired entries; retained registry unchanged. Durable/running/future jobs, exact deadlines, error expiry and status copies pass. Full Python suite280tests, one skip, no failures. Existing table/inventory updated (26 of96 boundaries). No C++/Rust ranking or whole-app RSS reduction claimed; real jobs untouched.
+
 - Bounded browser link collection to the first eight valid links before DOM compaction. Six isolated real-Chrome launches produced matching text/link digests and passed small-page/root/link checks. Synthetic10,000-link median11.0→3.4ms; sampled transient JS heap1,725,295→187,540bytes, excluding native DOM/browser memory. Existing report and inventory updated (25 of96 files have a measured boundary). No model, network page or microphone; no new native dependency.
 
 - Streamed the browser hosts snapshot instead of retaining the full file/line list; lowercase each alias once. The existing 80,618-domain snapshot produced identical full-set digests. Three fresh processes per option: median34.873→31.139ms, process peak54.38→42.67MiB, traced allocation17.64→11.22MB. No Chrome/whole-app memory or C++/Rust ranking claimed. Thirty-eight parser/internet tests pass, including Unicode/malformed input and offline fallback. Updated the existing report/inventory (24 of96 files have a measured boundary).

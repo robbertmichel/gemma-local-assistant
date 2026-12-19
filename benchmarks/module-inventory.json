@@ -7,7 +7,7 @@
     "voice": 20,
     "web": 36
   },
-  "boundary_covered_files": 25,
+  "boundary_covered_files": 26,
   "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
   "rows": [
     {
@@ -1086,7 +1086,7 @@
     },
     {
       "module": "web/jobs.py",
-      "lines": 44,
+      "lines": 46,
       "group": "web",
       "imports": [
         "collections.abc",
@@ -1094,7 +1094,7 @@
         "time",
         "uuid"
       ],
-      "coverage": "Inventoried; individual benchmark/review pending"
+      "coverage": "Status polling/expiry comparison measured; expired-ID-only scan selected"
     },
     {
       "module": "web/library.py",
