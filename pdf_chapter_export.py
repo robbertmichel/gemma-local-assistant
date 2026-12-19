@@ -30,10 +30,15 @@ def export_chapters(path: str, progress: Callable[[str], None] | None = None) ->
             return
         number = len(written) + 1
         target = output / f"{number:02d} - {_safe_title(title)}.md"
-        content = (f"# {title}\n\nSource: {source.name}\n"
-                   f"PDF pages: {first_page}–{last_page}\n\n" + "\n\n".join(parts) + "\n")
         temporary = target.with_suffix(".tmp")
-        temporary.write_text(content, encoding="utf-8")
+        with temporary.open("w", encoding="utf-8") as stream:
+            stream.write(f"# {title}\n\nSource: {source.name}\n"
+                         f"PDF pages: {first_page}–{last_page}\n\n")
+            for index, part in enumerate(parts):
+                if index:
+                    stream.write("\n\n")
+                stream.write(part)
+            stream.write("\n")
         temporary.replace(target)
         written.append(target)
         if progress:

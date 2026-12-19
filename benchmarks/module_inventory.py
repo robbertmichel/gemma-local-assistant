@@ -34,6 +34,7 @@ MEASURED = {
     "web/excel_mcp_server.py": "Streaming/eager values boundary measured; full tools pending",
     "attachments.py": "Bounded UTF-8 retention and plain-PDF extraction measured; DOCX/image boundaries pending",
     "pdf_sections.py": "Plain-PDF backend comparison only; chapter path pending",
+    "pdf_chapter_export.py": "Chapter assembly/write comparison measured; section writes selected; parsing excluded",
 }
 
 

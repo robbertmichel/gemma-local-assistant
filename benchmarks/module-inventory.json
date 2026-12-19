@@ -7,7 +7,7 @@
     "voice": 20,
     "web": 36
   },
-  "boundary_covered_files": 26,
+  "boundary_covered_files": 27,
   "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
   "rows": [
     {
@@ -392,7 +392,7 @@
     },
     {
       "module": "pdf_chapter_export.py",
-      "lines": 51,
+      "lines": 56,
       "group": "root",
       "imports": [
         "pathlib",
@@ -402,7 +402,7 @@
         "typing",
         "web.library"
       ],
-      "coverage": "Inventoried; individual benchmark/review pending"
+      "coverage": "Chapter assembly/write comparison measured; section writes selected; parsing excluded"
     },
     {
       "module": "pdf_checkpoints.py",

@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Chapter assembly ready to commit — 2026-12-19
+
+- Parent `929b6c6` committed bounded text attachments. Current message: **Write chapter exports without whole-chapter copies**. `pdf_chapter_export.py` writes header/sections/separators to its temporary stream, preserving atomic replace and progress. Parts list still retained. New benchmark/raw JSON compares checked original source at parent with synthetic extracted sections (no PDF/model/user files). Complete output bytes match, no normal leftover temp.1,000sections13.151→11.796ms,RSS258.98→96.39MiB,traced102,392,446→17,267,429bytes.10sections0.513→0.598ms, allocation1,160,302→342,803bytes: explicit small-case tradeoff. No native port/whole-app memory claim.
+- Updated existing chapter tests with exact Unicode/page/newline bytes and failed-encoding preservation of prior output/no progress;3methods pass. Full284tests, one skip, no failures (`/private/tmp/gemma-export-suite.log`). Report/DONE/inventory updated (96 files,27 boundaries); diff/syntax clean. Need commit before next TODO item.
+- Automatic queue remains: DOCX/images, storage/task persistence/browser transport, controlled quality trials. Heavy native12B abort/memory trial held for controlled desktop headroom, not proof of capacity failure. Existing model/profile unchanged, app not restarted. Keep short local per-item commits and English-only speech scope; final microphone/reference/8GB/Intel acceptance deferred.
+
 ## Bounded text attachments ready to commit — 2026-12-19
 
 - Parent `347ba7a` committed expiry polling. Current package message: **Bound memory while reading text attachments**. `attachments.py` retains bounded prefixes for text above64KiB, fully decodes to EOF and tracks stripped length; output/late decode errors preserved. Small/unlimited/negative paths preserved. New text benchmark/raw JSON:13,631,493bytes,3 processes/option,five reads,4.471→3.505ms,RSS157.39→67.56MiB,traced54,659,176→631,772bytes.53,253byte control0.055→0.064ms (no speed benefit claimed). Reran final timing without suite overlap; raw reflects final code. No C++/Rust port compared. Report/DONE/inventory updated.
