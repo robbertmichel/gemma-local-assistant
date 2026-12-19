@@ -1,0 +1,68 @@
+{
+  "runs": [
+    {
+      "snapshot_including_imports_ms": 32.636,
+      "process_peak_rss_mib": 19.90625,
+      "configured": {
+        "profile": "medium",
+        "context_tokens": 16384,
+        "transcription": "apple",
+        "checker": "cpp",
+        "speech": "mlx",
+        "voice": "af_bella"
+      },
+      "files_ready": {
+        "chat": true,
+        "transcription": true,
+        "checker": true,
+        "speech": true,
+        "browser": true
+      },
+      "errors": [],
+      "process_wall_ms": 58.672
+    },
+    {
+      "snapshot_including_imports_ms": 22.758,
+      "process_peak_rss_mib": 19.8125,
+      "configured": {
+        "profile": "medium",
+        "context_tokens": 16384,
+        "transcription": "apple",
+        "checker": "cpp",
+        "speech": "mlx",
+        "voice": "af_bella"
+      },
+      "files_ready": {
+        "chat": true,
+        "transcription": true,
+        "checker": true,
+        "speech": true,
+        "browser": true
+      },
+      "errors": [],
+      "process_wall_ms": 45.717
+    },
+    {
+      "snapshot_including_imports_ms": 21.936,
+      "process_peak_rss_mib": 19.796875,
+      "configured": {
+        "profile": "medium",
+        "context_tokens": 16384,
+        "transcription": "apple",
+        "checker": "cpp",
+        "speech": "mlx",
+        "voice": "af_bella"
+      },
+      "files_ready": {
+        "chat": true,
+        "transcription": true,
+        "checker": true,
+        "speech": true,
+        "browser": true
+      },
+      "errors": [],
+      "process_wall_ms": 45.57
+    }
+  ],
+  "limits": "Three sequential fresh processes, current machine file checks and sysctl/vm_stat. No model or worker started. No comparison-language winner; RSS excludes app/models, not total physical memory."
+}

@@ -36,6 +36,12 @@ def health():
     return {"ready": True, "name": "Gemma"}
 
 
+@app.get("/api/diagnostics")
+def diagnostics():
+    from web.diagnostics import snapshot
+    return snapshot()
+
+
 from web.routes_chat import chat_api  # noqa: E402
 from web.routes_files import file_api  # noqa: E402
 from web.routes_tools import tool_api  # noqa: E402
