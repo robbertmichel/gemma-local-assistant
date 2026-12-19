@@ -1,0 +1,338 @@
+{
+  "backend": "litert-npu",
+  "model": "/Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it_coreai_4k_32k.litertlm",
+  "mtp": false,
+  "context": 8192,
+  "max_output": 160,
+  "runs": [
+    {
+      "case": "amount",
+      "iteration": 0,
+      "wall_s": 0.19331116596003994,
+      "ttft_s": 0.1742549579939805,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.12042286049999999,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 500.42723720055983,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 44.43155402781442,
+        "init_to_first_token_time_in_second": 4.623238625
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 0,
+      "wall_s": 0.33860487496713176,
+      "ttft_s": 0.09345037495950237,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.06026385299999999,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1073.2547073439307,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 51.90205154173366,
+        "init_to_first_token_time_in_second": 4.745771917
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 0,
+      "wall_s": 0.5376566659542732,
+      "ttft_s": 0.09554691595258191,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.05843626,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1157.0548672525415,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 48.99876635397627,
+        "init_to_first_token_time_in_second": 5.11068075
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 0,
+      "wall_s": 1.1975758749758825,
+      "ttft_s": 0.32113287498941645,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.29472979525000004,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 5573.995790399862,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 40.44325258300534,
+        "init_to_first_token_time_in_second": 5.896243208
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 0,
+      "wall_s": 3.711406124988571,
+      "ttft_s": 0.11175933299819008,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.075551459,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 964.9708450841259,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 35.86591527574164,
+        "init_to_first_token_time_in_second": 6.884562625
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 1,
+      "wall_s": 0.10844116698717698,
+      "ttft_s": 0.08634650002932176,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.050089694500000004,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 1865.5917304791049,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 41.973475869287824,
+        "init_to_first_token_time_in_second": 10.589765542
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 1,
+      "wall_s": 0.4064050419838168,
+      "ttft_s": 0.08114458300406113,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.051075077499999996,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1662.510390689942,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 40.63541148661115,
+        "init_to_first_token_time_in_second": 10.719177458
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 1,
+      "wall_s": 0.6955959580373019,
+      "ttft_s": 0.09023079200414941,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.05454595225,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1607.7660361324954,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 36.79340141006878,
+        "init_to_first_token_time_in_second": 11.166279875
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 1,
+      "wall_s": 1.1767208750243299,
+      "ttft_s": 0.3085984589997679,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.274246867,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 6026.225090518506,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 40.807803349330904,
+        "init_to_first_token_time_in_second": 12.110977875
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 1,
+      "wall_s": 3.5949029159964994,
+      "ttft_s": 0.07941833301447332,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.05305383575,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 1776.7963681664219,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 36.812692454332414,
+        "init_to_first_token_time_in_second": 13.067059208
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 2,
+      "wall_s": 0.11753083299845457,
+      "ttft_s": 0.09352695802226663,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.052534861,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 1721.518097898167,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 41.542711869180664,
+        "init_to_first_token_time_in_second": 16.6969285
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 2,
+      "wall_s": 0.4298282089876011,
+      "ttft_s": 0.08488583395956084,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.051799042249999996,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1718.7107919100597,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 38.17018495045033,
+        "init_to_first_token_time_in_second": 16.830920333
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 2,
+      "wall_s": 0.7132668330450542,
+      "ttft_s": 0.09217645804164931,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.05511630475,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1618.7828254206004,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 35.79688847270432,
+        "init_to_first_token_time_in_second": 17.301056292
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 2,
+      "wall_s": 0.9717436250066385,
+      "ttft_s": 0.3087127920007333,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.2699896475,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 5994.800854607656,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 52.801732492771805,
+        "init_to_first_token_time_in_second": 18.263962125
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 2,
+      "wall_s": 3.512009958969429,
+      "ttft_s": 0.08024679200025275,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.050250463499999995,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 1941.481223555232,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 37.65455253600537,
+        "init_to_first_token_time_in_second": 19.026196375
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 3,
+      "wall_s": 0.11066529201343656,
+      "ttft_s": 0.08672437502536923,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.0524105135,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 1629.8314774209468,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 44.75062690780314,
+        "init_to_first_token_time_in_second": 22.566106333
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 3,
+      "wall_s": 0.4353339159861207,
+      "ttft_s": 0.08695245801936835,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.05237815025,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1695.1002395600415,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 37.84870484886066,
+        "init_to_first_token_time_in_second": 22.699962292
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 3,
+      "wall_s": 0.6747142089880072,
+      "ttft_s": 0.09286899998551235,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.05496609875,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1528.8992359847284,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 38.18656004130513,
+        "init_to_first_token_time_in_second": 23.17979875
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 3,
+      "wall_s": 0.9801616669865325,
+      "ttft_s": 0.3030818330007605,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.2653894615,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 6116.947500942437,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 51.67501531472876,
+        "init_to_first_token_time_in_second": 24.096264
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 3,
+      "wall_s": 3.4990904579753987,
+      "ttft_s": 0.07112233299994841,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 4.043958375,
+        "time_to_first_token_in_second": 0.048946966499999994,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 2045.3270257819254,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 37.797643821838065,
+        "init_to_first_token_time_in_second": 24.867573667
+      }
+    }
+  ],
+  "load_s": 4.063401999999769,
+  "memory": {
+    "peak_physical_bytes": 1086526480,
+    "peak_rss_bytes": 3825795072,
+    "host_swap_before": 2570387456,
+    "host_swap_peak": 2570387456,
+    "host_swap_after": 2570387456
+  },
+  "total_s": 28.442338958964683
+}

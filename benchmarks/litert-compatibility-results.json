@@ -1,0 +1,57 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "packages": {
+    "litert-lm-nightly": "0.21.0.dev20261217",
+    "litert-lm-api-nightly": "0.21.0.dev20261217",
+    "ai-edge-litert-sdk-apple-coreai-nightly": "2.6.0.dev20261218",
+    "coreai-core": "1.0.0"
+  },
+  "scope": "Current installed GGUF files only; format/load probe, not a speed benchmark",
+  "runs": [
+    {
+      "model": "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+      "backend": "npu",
+      "exists": true,
+      "file_bytes": 8413576000,
+      "magic_hex": "4747554603000000",
+      "returncode": 0,
+      "stdout": "{\"model\": \"/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf\", \"backend\": \"npu\", \"loaded\": false, \"error_type\": \"LiteRtLmError\", \"error\": \"litert_lm_engine_create failed with status INVALID_ARGUMENT (3): INVALID_ARGUMENT: Unsupported or unknown file format.\", \"elapsed_s\": 0.005595792026724666, \"peak_process_rss_bytes\": 31899648}\n",
+      "stderr": "",
+      "wall_s": 0.07440700003644451
+    },
+    {
+      "model": "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+      "backend": "gpu",
+      "exists": true,
+      "file_bytes": 8413576000,
+      "magic_hex": "4747554603000000",
+      "returncode": 0,
+      "stdout": "{\"model\": \"/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf\", \"backend\": \"gpu\", \"loaded\": false, \"error_type\": \"LiteRtLmError\", \"error\": \"litert_lm_engine_create failed with status INVALID_ARGUMENT (3): INVALID_ARGUMENT: Unsupported or unknown file format.\", \"elapsed_s\": 0.05391120899002999, \"peak_process_rss_bytes\": 31932416}\n",
+      "stderr": "",
+      "wall_s": 0.10820666700601578
+    },
+    {
+      "model": "benchmarks/gemma_mtp/models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+      "backend": "npu",
+      "exists": true,
+      "file_bytes": 16947541728,
+      "magic_hex": "4747554603000000",
+      "returncode": 0,
+      "stdout": "{\"model\": \"/Users/robbertmichel/my_voice_project/benchmarks/gemma_mtp/models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf\", \"backend\": \"npu\", \"loaded\": false, \"error_type\": \"LiteRtLmError\", \"error\": \"litert_lm_engine_create failed with status INVALID_ARGUMENT (3): INVALID_ARGUMENT: Unsupported or unknown file format.\", \"elapsed_s\": 0.0037044999771751463, \"peak_process_rss_bytes\": 31834112}\n",
+      "stderr": "",
+      "wall_s": 0.061069083982147276
+    },
+    {
+      "model": "benchmarks/gemma_mtp/models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+      "backend": "gpu",
+      "exists": true,
+      "file_bytes": 16947541728,
+      "magic_hex": "4747554603000000",
+      "returncode": 0,
+      "stdout": "{\"model\": \"/Users/robbertmichel/my_voice_project/benchmarks/gemma_mtp/models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf\", \"backend\": \"gpu\", \"loaded\": false, \"error_type\": \"LiteRtLmError\", \"error\": \"litert_lm_engine_create failed with status INVALID_ARGUMENT (3): INVALID_ARGUMENT: Unsupported or unknown file format.\", \"elapsed_s\": 0.0036367090069688857, \"peak_process_rss_bytes\": 31899648}\n",
+      "stderr": "",
+      "wall_s": 0.0570116660092026
+    }
+  ]
+}

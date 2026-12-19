@@ -1,0 +1,18 @@
+{
+  "backend": "litert-gpu",
+  "model": ".native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm",
+  "mtp": true,
+  "context": 16384,
+  "max_output": 160,
+  "runs": [],
+  "load_s": 1.0952005829894915,
+  "error": "LiteRtLmError('FAILED_PRECONDITION: MTP drafter was not loaded at executor creation; enable SpeculativeDecodingMode::kOn or kAdaptive in EngineSettings on a model with MTP drafter weights.')",
+  "memory": {
+    "peak_physical_bytes": 6848384000,
+    "peak_rss_bytes": 755712000,
+    "host_swap_before": 2561998848,
+    "host_swap_peak": 2561998848,
+    "host_swap_after": 2561998848
+  },
+  "total_s": 2.922984750010073
+}

@@ -1,0 +1,1551 @@
+{
+  "results": {
+    "litert-12b-gpu-memory.json": {
+      "backend": "litert-gpu",
+      "context": 16384,
+      "mtp": true,
+      "int8_kv": false,
+      "status": "complete",
+      "load_s": 1.4163379590027034,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 6997233792,
+        "peak_rss_bytes": 783613952,
+        "host_swap_before": 4008902656,
+        "host_swap_peak": 4008902656,
+        "host_swap_after": 4008902656,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 15404187648,
+          "percent": 40.2,
+          "used": 7299842048,
+          "free": 2697510912,
+          "active": 4635590656,
+          "inactive": 12688474112,
+          "wired": 2664251392
+        },
+        "whole_host_peak_used": 18346622976,
+        "whole_host_min_available": 3167453184,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 3319676928,
+          "percent": 87.1,
+          "used": 18284003328,
+          "free": 197214208,
+          "active": 3136946176,
+          "inactive": 3104358400,
+          "wired": 15147057152
+        }
+      },
+      "cancel_s": 0.06539312499808148,
+      "after_cancel_answer": "OK",
+      "completed_runs": 5,
+      "cases": {}
+    },
+    "litert-12b-gpu-mtp-initial.json": {
+      "backend": "litert-gpu",
+      "context": 16384,
+      "mtp": true,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 1.0952005829894915,
+      "error": "LiteRtLmError('FAILED_PRECONDITION: MTP drafter was not loaded at executor creation; enable SpeculativeDecodingMode::kOn or kAdaptive in EngineSettings on a model with MTP drafter weights.')",
+      "memory": {
+        "peak_physical_bytes": 6848384000,
+        "peak_rss_bytes": 755712000,
+        "host_swap_before": 2561998848,
+        "host_swap_peak": 2561998848,
+        "host_swap_after": 2561998848
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 0,
+      "cases": {}
+    },
+    "litert-12b-gpu-mtp.json": {
+      "backend": "litert-gpu",
+      "context": 16384,
+      "mtp": true,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 1.8398236660286784,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 7004442008,
+        "peak_rss_bytes": 790593536,
+        "host_swap_before": 2561998848,
+        "host_swap_peak": 2561998848,
+        "host_swap_after": 2561998848
+      },
+      "cancel_s": 0.0637924579787068,
+      "after_cancel_answer": "OK",
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.3038798330235295,
+          "median_ttft_s": 0.2391845830134116,
+          "median_end_to_end_s": 0.3043496249592863,
+          "median_decode_tps": 31.257000347101176,
+          "unique_answers": [
+            "96 euros"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 4.105780542013235,
+          "median_ttft_s": 3.634441959031392,
+          "median_end_to_end_s": 4.106225290975999,
+          "median_decode_tps": 68.27321954159562,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 3.371511292003561,
+          "median_ttft_s": 0.2459448750014417,
+          "median_end_to_end_s": 3.3719494590186514,
+          "median_decode_tps": 39.18628324795783,
+          "unique_answers": [
+            "To organize a small project effectively, follow a three-stage framework: planning, implementation, and verification.\n\nFirst, **plan** by defining clear objectives, identifying necessary resources, and breaking the project into manageable tasks. Create a simple timeline with specific deadlines to maintain momentum.\n\nNext, move to **implementation**. Execute the tasks sequentially, focusing on one milestone at a time. Communicate regularly with stakeholders and adjust your approach if obstacles arise.\n\nFinally, perform **verification**. Compare the final output against your initial goals. Test for quality, gather feedback, and conduct a brief review to identify lessons learned for future projects."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.7215621669893153,
+          "median_ttft_s": 0.46625345799839124,
+          "median_end_to_end_s": 0.722078374994453,
+          "median_decode_tps": 74.89449425358262,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.5876440840074793,
+          "median_ttft_s": 0.46086833399022,
+          "median_end_to_end_s": 0.5880621669930406,
+          "median_decode_tps": 56.528519290629575,
+          "unique_answers": [
+            "Retain invoice A and delete only invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-12b-gpu.json": {
+      "backend": "litert-gpu",
+      "context": 16384,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 5.293154457991477,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 6979882968,
+        "peak_rss_bytes": 838172672,
+        "host_swap_before": 2570387456,
+        "host_swap_peak": 2570387456,
+        "host_swap_after": 2570387456
+      },
+      "cancel_s": 0.052817166026216,
+      "after_cancel_answer": "OK",
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.38686024997150525,
+          "median_ttft_s": 0.2818913329974748,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 25.3496669687502,
+          "unique_answers": [
+            "96 euros"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 5.39971341699129,
+          "median_ttft_s": 3.50608616694808,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 18.867863999116565,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 6.830956874997355,
+          "median_ttft_s": 0.28092975000618026,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 18.929545318577283,
+          "unique_answers": [
+            "To organize a small project effectively, follow a three-stage framework: planning, implementation, and verification.\n\nFirst, **plan** by defining clear objectives, identifying necessary resources, and breaking the project into manageable tasks. Create a simple timeline with specific deadlines to maintain momentum.\n\nNext, move to **implementation**. Execute the tasks sequentially, focusing on one milestone at a time. Communicate regularly with stakeholders and adjust your approach if obstacles arise.\n\nFinally, perform **verification**. Compare the final output against your initial goals. Test for quality, gather feedback, and conduct a brief review to identify lessons learned for future projects."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 1.67220199998701,
+          "median_ttft_s": 0.49059220898197964,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 19.500445310950344,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.9740610409644432,
+          "median_ttft_s": 0.4932035829988308,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 20.60809493500369,
+          "unique_answers": [
+            "Retain invoice A and delete only invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-12b-llama-mtp.json": {
+      "backend": "llama-metal",
+      "context": 16384,
+      "mtp": true,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 1.4542539580143057,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 2301797280,
+        "peak_rss_bytes": 11249205248,
+        "host_swap_before": 2561998848,
+        "host_swap_peak": 2561998848,
+        "host_swap_after": 2561998848
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.7317770420340821,
+          "median_ttft_s": 0.616566332988441,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 26.216442953020135,
+          "unique_answers": [
+            "96 euros"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 7.268128791009076,
+          "median_ttft_s": 5.6916997079970315,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 24.73398937949978,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 8.480222790967673,
+          "median_ttft_s": 0.6173830829793587,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 15.770720182655465,
+          "unique_answers": [
+            "To organize a small project effectively, begin with a clear **planning** phase. Define your specific goals, identify necessary resources, and break the project into manageable tasks with realistic deadlines. Creating a simple timeline or checklist ensures you stay on track.\n\nDuring **implementation**, execute the tasks sequentially. Focus on completing one milestone at a time, maintaining open communication if working in a team. Document progress to identify any roadblocks early.\n\nFinally, conduct **verification**. Compare the finished output against your initial goals to ensure all requirements were met. Review the quality, gather feedback, and perform a final check before officially closing the project."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 1.5127320000319742,
+          "median_ttft_s": 0.6043616250390187,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 25.321193839243445,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 1.0614536670036614,
+          "median_ttft_s": 0.6000652919756249,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 21.67330953603946,
+          "unique_answers": [
+            "Retain invoice A and delete only invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-12b-llama.json": {
+      "backend": "llama-metal",
+      "context": 16384,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 2.2706941250362433,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 2185847280,
+        "peak_rss_bytes": 10547888128,
+        "host_swap_before": 2570387456,
+        "host_swap_peak": 2570387456,
+        "host_swap_after": 2561998848
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.8429777079727501,
+          "median_ttft_s": 0.6246612499817275,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 13.508584705580397,
+          "unique_answers": [
+            "96 euros"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 8.586643541988451,
+          "median_ttft_s": 5.791369749989826,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 12.96357846619981,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 10.54260649997741,
+          "median_ttft_s": 0.636129374965094,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 12.517171995331095,
+          "unique_answers": [
+            "To organize a small project effectively, begin with a clear **planning** phase. Define your specific goals, identify necessary resources, and break the project into manageable tasks with realistic deadlines. Creating a simple timeline or checklist ensures you stay on track.\n\nDuring **implementation**, execute the tasks sequentially. Focus on completing one milestone at a time, maintaining open communication if working in a team. Document progress to identify any roadblocks early.\n\nFinally, conduct **verification**. Compare the finished output against your initial goals to ensure all requirements were met. Review the quality, gather feedback, and perform a final check before officially closing the project."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 2.3179774999734946,
+          "median_ttft_s": 0.6150326659553684,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 13.507021889597127,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 1.3432734590023756,
+          "median_ttft_s": 0.5994614580413327,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 13.090170329296324,
+          "unique_answers": [
+            "Retain invoice A and delete only invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-12b-native-memory.json": {
+      "backend": "llama-metal",
+      "context": 16384,
+      "mtp": true,
+      "int8_kv": null,
+      "status": "complete",
+      "load_s": 2.7190902089932933,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 2240996232,
+        "peak_rss_bytes": 11085414400,
+        "host_swap_before": 4017291264,
+        "host_swap_peak": 4017291264,
+        "host_swap_after": 4008902656,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 10350854144,
+          "percent": 59.8,
+          "used": 12306251776,
+          "free": 737345536,
+          "active": 9624600576,
+          "inactive": 9598091264,
+          "wired": 2681651200
+        },
+        "whole_host_peak_used": 16244178944,
+        "whole_host_min_available": 6458245120,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 6458245120,
+          "percent": 74.9,
+          "used": 16244178944,
+          "free": 174997504,
+          "active": 3732471808,
+          "inactive": 6268813312,
+          "wired": 12511707136
+        }
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 5,
+      "cases": {}
+    },
+    "litert-26b-gpu-initial.json": {
+      "backend": "litert-gpu",
+      "context": 16384,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 6.9902864579926245,
+      "error": "LiteRtLmError('litert_lm_conversation_create failed with status NOT_FOUND (5): NOT_FOUND: tf_lite_audio_encoder_hw not found in the model.')",
+      "memory": {
+        "peak_physical_bytes": 2022101960,
+        "peak_rss_bytes": 2054504448,
+        "host_swap_before": 2561998848,
+        "host_swap_peak": 2561998848,
+        "host_swap_after": 2561998848
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 0,
+      "cases": {}
+    },
+    "litert-26b-gpu-int8.json": {
+      "backend": "litert-gpu",
+      "context": 16384,
+      "mtp": false,
+      "int8_kv": true,
+      "status": "aborted",
+      "load_s": 5.322661207988858,
+      "error": "host swap grew by more than 256 MiB",
+      "memory": null,
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 0,
+      "cases": {}
+    },
+    "litert-26b-llama-mtp.json": {
+      "backend": "llama-metal",
+      "context": 16384,
+      "mtp": true,
+      "int8_kv": null,
+      "status": "aborted",
+      "load_s": null,
+      "error": "host swap grew by more than 256 MiB",
+      "memory": null,
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 0,
+      "cases": {}
+    },
+    "litert-e2b-ane-cold.json": {
+      "backend": "litert-ane",
+      "context": 8192,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 142.32913312502205,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 1308054808,
+        "peak_rss_bytes": 3975479296,
+        "host_swap_before": 2595553280,
+        "host_swap_peak": 2595553280,
+        "host_swap_after": 2570387456
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.08785858302144334,
+          "median_ttft_s": 0.06891933298902586,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 51.716187013110414,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 0.9646341250045225,
+          "median_ttft_s": 0.3019584169960581,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 52.53315401070221,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 2.916886708990205,
+          "median_ttft_s": 0.07412062503863126,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 45.370070853504544,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.6849644999601878,
+          "median_ttft_s": 0.08142858295468614,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 36.8473579833274,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.32757125003263354,
+          "median_ttft_s": 0.07219483400695026,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 50.29668758589731,
+          "unique_answers": [
+            "Keep invoice A and do not delete it, but delete invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-e2b-ane-final.json": {
+      "backend": "litert-npu",
+      "context": 8192,
+      "mtp": false,
+      "int8_kv": false,
+      "status": "complete",
+      "load_s": 3.4057394999545068,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 1088754608,
+        "peak_rss_bytes": 3902423040,
+        "host_swap_before": 4076011520,
+        "host_swap_peak": 4076011520,
+        "host_swap_after": 4076011520,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 15945908224,
+          "percent": 38.1,
+          "used": 6251642880,
+          "free": 2560229376,
+          "active": 3651977216,
+          "inactive": 13174276096,
+          "wired": 2599665664
+        },
+        "whole_host_peak_used": 12816252928,
+        "whole_host_min_available": 9455534080,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 10803396608,
+          "percent": 58.1,
+          "used": 11572281344,
+          "free": 1739145216,
+          "active": 8724905984,
+          "inactive": 9046556672,
+          "wired": 2847375360
+        }
+      },
+      "cancel_s": 0.021516416978556663,
+      "after_cancel_answer": "OK",
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.0855402079760097,
+          "median_ttft_s": 0.06662137497914955,
+          "median_end_to_end_s": 0.08595416700700298,
+          "median_decode_tps": 53.11536393239809,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 0.9390388340107165,
+          "median_ttft_s": 0.28115854202769697,
+          "median_end_to_end_s": 0.9400226660072803,
+          "median_decode_tps": 53.06992162836213,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 2.5322449170053005,
+          "median_ttft_s": 0.07156816602218896,
+          "median_end_to_end_s": 2.5327242499915883,
+          "median_decode_tps": 52.35319536381107,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.49142054200638086,
+          "median_ttft_s": 0.06994320795638487,
+          "median_end_to_end_s": 0.4919118750258349,
+          "median_decode_tps": 52.36543106977393,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.313688958005514,
+          "median_ttft_s": 0.06872725003631786,
+          "median_end_to_end_s": 0.31408708298113197,
+          "median_decode_tps": 52.591066849129156,
+          "unique_answers": [
+            "Keep invoice A and do not delete it, but delete invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-e2b-ane-first.json": {
+      "backend": "litert-ane",
+      "context": 8192,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": null,
+      "error": "LiteRtLmError('litert_lm_engine_create failed with status INVALID_ARGUMENT (3): INVALID_ARGUMENT: Cache directory does not exist or is not writable: /Users/robbertmichel/my_voice_project/.native-runtime/litert-test/cache')",
+      "memory": {
+        "peak_physical_bytes": 25133896,
+        "peak_rss_bytes": 48578560,
+        "host_swap_before": 2595553280,
+        "host_swap_peak": 2595553280,
+        "host_swap_after": 2595553280
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 0,
+      "cases": {}
+    },
+    "litert-e2b-ane-mtp-final.json": {
+      "backend": "litert-npu",
+      "context": 8192,
+      "mtp": true,
+      "int8_kv": false,
+      "status": "complete",
+      "load_s": 5.132174625003245,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 1013470224,
+        "peak_rss_bytes": 3900948480,
+        "host_swap_before": 4076011520,
+        "host_swap_peak": 4076011520,
+        "host_swap_after": 4076011520,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 11581898752,
+          "percent": 55.1,
+          "used": 10938400768,
+          "free": 2460614656,
+          "active": 8340668416,
+          "inactive": 9084518400,
+          "wired": 2597732352
+        },
+        "whole_host_peak_used": 12951175168,
+        "whole_host_min_available": 9596518400,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 10757603328,
+          "percent": 58.3,
+          "used": 11836882944,
+          "free": 1886470144,
+          "active": 8882323456,
+          "inactive": 8848932864,
+          "wired": 2954559488
+        }
+      },
+      "cancel_s": 0.025616874976549298,
+      "after_cancel_answer": "OK",
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.09929962496971712,
+          "median_ttft_s": 0.07395562494639307,
+          "median_end_to_end_s": 0.09969829098554328,
+          "median_decode_tps": 42.52622322853757,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 0.522446458984632,
+          "median_ttft_s": 0.2906561670242809,
+          "median_end_to_end_s": 0.5228778750170022,
+          "median_decode_tps": 132.58680606905568,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 1.9555807920405641,
+          "median_ttft_s": 0.07325358304660767,
+          "median_end_to_end_s": 1.9559870000230148,
+          "median_decode_tps": 68.52643696077205,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the completed work against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.2615254170377739,
+          "median_ttft_s": 0.07709404203342274,
+          "median_end_to_end_s": 0.26199266698677093,
+          "median_decode_tps": 103.65504578575101,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.2313751659821719,
+          "median_ttft_s": 0.07637612498365343,
+          "median_end_to_end_s": 0.23177470901282504,
+          "median_decode_tps": 73.85315285263957,
+          "unique_answers": [
+            "Keep invoice A and do not delete it, but delete invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-e2b-ane-mtp-initial.json": {
+      "backend": "litert-npu",
+      "context": 8192,
+      "mtp": true,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 2.8892567079747096,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 1087001568,
+        "peak_rss_bytes": 3843375104,
+        "host_swap_before": 2570387456,
+        "host_swap_peak": 2570387456,
+        "host_swap_after": 2570387456
+      },
+      "cancel_s": 0.026153957995120436,
+      "after_cancel_answer": "OK",
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.11511108296690509,
+          "median_ttft_s": 0.09204783296445385,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 41.79143616019616,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 0.9913574159727432,
+          "median_ttft_s": 0.31377337500452995,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 51.5072810929208,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 3.5193295829812996,
+          "median_ttft_s": 0.07985279097920284,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 37.550764297793904,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.6535971669945866,
+          "median_ttft_s": 0.08348016702802852,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 38.84476478786813,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.3274324160302058,
+          "median_ttft_s": 0.07799183303723112,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 51.226373555549884,
+          "unique_answers": [
+            "Keep invoice A and do not delete it, but delete invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-e2b-ane-warm.json": {
+      "backend": "litert-npu",
+      "context": 8192,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 4.063401999999769,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 1086526480,
+        "peak_rss_bytes": 3825795072,
+        "host_swap_before": 2570387456,
+        "host_swap_peak": 2570387456,
+        "host_swap_after": 2570387456
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.11066529201343656,
+          "median_ttft_s": 0.08672437502536923,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 41.973475869287824,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 0.9801616669865325,
+          "median_ttft_s": 0.3085984589997679,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 51.67501531472876,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 3.512009958969429,
+          "median_ttft_s": 0.07941833301447332,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 37.65455253600537,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.6955959580373019,
+          "median_ttft_s": 0.09217645804164931,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 36.79340141006878,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.4298282089876011,
+          "median_ttft_s": 0.08488583395956084,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 38.17018495045033,
+          "unique_answers": [
+            "Keep invoice A and do not delete it, but delete invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-e2b-llama-final.json": {
+      "backend": "llama-metal",
+      "context": 8192,
+      "mtp": false,
+      "int8_kv": null,
+      "status": "complete",
+      "load_s": 1.0595290409983136,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 285232608,
+        "peak_rss_bytes": 3431628800,
+        "host_swap_before": 4017291264,
+        "host_swap_peak": 4017291264,
+        "host_swap_after": 4017291264,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 11155390464,
+          "percent": 56.7,
+          "used": 11464523776,
+          "free": 2161573888,
+          "active": 8844443648,
+          "inactive": 8784003072,
+          "wired": 2620080128
+        },
+        "whole_host_peak_used": 13087916032,
+        "whole_host_min_available": 9546661888,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 9619554304,
+          "percent": 62.7,
+          "used": 13019136000,
+          "free": 259817472,
+          "active": 8630566912,
+          "inactive": 9350938624,
+          "wired": 4388569088
+        }
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.08988070802297443,
+          "median_ttft_s": 0.05572999996365979,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 58.37030119075414,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 0.9461704170098528,
+          "median_ttft_s": 0.3193788750213571,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 60.55690037911806,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support signs off\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 2.0790765829733573,
+          "median_ttft_s": 0.05821920797461644,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 61.81988849670351,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning:** Start by clearly defining the project's scope, objectives, deliverables, and timeline. Identify necessary resources (people, tools) and break the project down into manageable tasks with assigned responsibilities.\n\n**Implementation:** Execute the plan by carrying out the defined tasks. Communicate regularly with team members to ensure everyone is aligned and working efficiently.\n\n**Verification:** Once the work is complete, review the final output against the initial objectives and requirements. Test the results to ensure quality and successful completion. Document lessons learned for future projects."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.4304712080047466,
+          "median_ttft_s": 0.05471620900789276,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 61.475135980327956,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.20119237498147413,
+          "median_ttft_s": 0.05504066596040502,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 61.559507523939814,
+          "unique_answers": [
+            "Keep invoice A and delete only invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-e2b-llama.json": {
+      "backend": "llama-metal",
+      "context": 8192,
+      "mtp": false,
+      "int8_kv": null,
+      "status": null,
+      "load_s": 2.0908033329760656,
+      "error": null,
+      "memory": {
+        "peak_physical_bytes": 285838744,
+        "peak_rss_bytes": 3427663872,
+        "host_swap_before": 2570387456,
+        "host_swap_peak": 2570387456,
+        "host_swap_after": 2570387456
+      },
+      "cancel_s": null,
+      "after_cancel_answer": null,
+      "completed_runs": 20,
+      "cases": {
+        "amount": {
+          "samples": 3,
+          "median_wall_s": 0.11157370801083744,
+          "median_ttft_s": 0.07210412505082786,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 50.083890516615334,
+          "unique_answers": [
+            "96"
+          ],
+          "reference_fact_passes": 3
+        },
+        "document": {
+          "samples": 3,
+          "median_wall_s": 1.0261235409998335,
+          "median_ttft_s": 0.34324249997735023,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 55.68214288330927,
+          "unique_answers": [
+            "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support signs off\",\n  \"budget_euros\": 240\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "generation": {
+          "samples": 3,
+          "median_wall_s": 2.356450457999017,
+          "median_ttft_s": 0.07305145805003121,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 54.725359687899086,
+          "unique_answers": [
+            "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning:** Start by clearly defining the project's scope, objectives, deliverables, and timeline. Identify necessary resources (people, tools) and break the project down into manageable tasks with assigned responsibilities.\n\n**Implementation:** Execute the plan by carrying out the defined tasks. Communicate regularly with team members to ensure everyone is aligned and working efficiently.\n\n**Verification:** Once the work is complete, review the final output against the initial objectives and requirements. Test the results to ensure quality and successful completion. Document lessons learned for future projects."
+          ]
+        },
+        "json": {
+          "samples": 3,
+          "median_wall_s": 0.4811253750231117,
+          "median_ttft_s": 0.06565262499498203,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 55.3943232860876,
+          "unique_answers": [
+            "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```"
+          ],
+          "reference_fact_passes": 3,
+          "strict_json_passes": 0
+        },
+        "negation": {
+          "samples": 3,
+          "median_wall_s": 0.22828949999529868,
+          "median_ttft_s": 0.06657466705655679,
+          "median_end_to_end_s": null,
+          "median_decode_tps": 55.040148730713014,
+          "unique_answers": [
+            "Keep invoice A and delete only invoice B."
+          ],
+          "reference_fact_passes": 3
+        }
+      }
+    },
+    "litert-26b-gpu.json": {
+      "completed_runs": 0,
+      "cases": {},
+      "memory": null,
+      "load_s": null,
+      "status": "aborted",
+      "error": "host swap grew by more than 256 MiB"
+    }
+  },
+  "guards": {
+    "12b-memory-native-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_llama",
+        "--model",
+        "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+        "--context",
+        "16384",
+        "--draft",
+        "models/12b/mtp-gemma-4-12b-it.gguf",
+        "--iterations",
+        "1",
+        "--output",
+        "benchmarks/litert-12b-native-memory.json"
+      ],
+      "elapsed_s": 19.588983041991014,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 11115806720,
+      "sampled_process_tree_peak_physical_bytes": 2259609032,
+      "whole_host_before": {
+        "total": 25769803776,
+        "available": 10373136384,
+        "percent": 59.7,
+        "used": 12292292608,
+        "free": 763904000,
+        "active": 9611034624,
+        "inactive": 9594011648,
+        "wired": 2681257984
+      },
+      "whole_host_min_available": 6458245120,
+      "whole_host_after": {
+        "total": 25769803776,
+        "available": 15414362112,
+        "percent": 40.2,
+        "used": 7289339904,
+        "free": 2700083200,
+        "active": 4625055744,
+        "inactive": 12698599424,
+        "wired": 2664284160
+      },
+      "host_swap_start_bytes": 4017291264,
+      "host_swap_end_bytes": 4008902656
+    },
+    "12b-gpu-mtp-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--mtp",
+        "--output",
+        "benchmarks/litert-12b-gpu-mtp.json"
+      ],
+      "elapsed_s": 3.0451198749942705,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 755712000,
+      "host_swap_start_bytes": 2561998848,
+      "host_swap_end_bytes": 2561998848
+    },
+    "26b-gpu-fixed-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-26B-A4B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--output",
+        "benchmarks/litert-26b-gpu.json"
+      ],
+      "elapsed_s": 8.619450957980007,
+      "exitcode": -15,
+      "stop_reason": "host swap grew by more than 256 MiB",
+      "sampled_process_tree_peak_rss_bytes": 2922954752,
+      "host_swap_start_bytes": 2561998848,
+      "host_swap_end_bytes": 3102801920
+    },
+    "12b-memory-litert-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--mtp",
+        "--iterations",
+        "1",
+        "--output",
+        "benchmarks/litert-12b-gpu-memory.json"
+      ],
+      "elapsed_s": 13.440777667041402,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 783613952,
+      "sampled_process_tree_peak_physical_bytes": 6997233792,
+      "whole_host_before": {
+        "total": 25769803776,
+        "available": 15404187648,
+        "percent": 40.2,
+        "used": 7299842048,
+        "free": 2697510912,
+        "active": 4635590656,
+        "inactive": 12688474112,
+        "wired": 2664251392
+      },
+      "whole_host_min_available": 3167453184,
+      "whole_host_after": {
+        "total": 25769803776,
+        "available": 3319676928,
+        "percent": 87.1,
+        "used": 18284003328,
+        "free": 197214208,
+        "active": 3136946176,
+        "inactive": 3104358400,
+        "wired": 15147057152
+      },
+      "host_swap_start_bytes": 4008902656,
+      "host_swap_end_bytes": 4008902656
+    },
+    "12b-llama-mtp-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_llama",
+        "--model",
+        "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+        "--context",
+        "16384",
+        "--draft",
+        "models/12b/mtp-gemma-4-12b-it.gguf",
+        "--output",
+        "benchmarks/litert-12b-llama-mtp.json"
+      ],
+      "elapsed_s": 75.84010520903394,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 11279974400,
+      "host_swap_start_bytes": 2561998848,
+      "host_swap_end_bytes": 2561998848
+    },
+    "ane-mtp-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--mtp",
+        "--output",
+        "benchmarks/litert-e2b-ane-mtp.json"
+      ],
+      "elapsed_s": 27.11324095801683,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 3843375104,
+      "host_swap_start_bytes": 2570387456,
+      "host_swap_end_bytes": 2570387456
+    },
+    "12b-gpu-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--output",
+        "benchmarks/litert-12b-gpu.json"
+      ],
+      "elapsed_s": 69.91353754198644,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 838172672,
+      "host_swap_start_bytes": 2570387456,
+      "host_swap_end_bytes": 2570387456
+    },
+    "e2b-final-mtp-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--mtp",
+        "--output",
+        "benchmarks/litert-e2b-ane-mtp-final.json"
+      ],
+      "elapsed_s": 18.59540070896037,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 3901243392,
+      "sampled_process_tree_peak_physical_bytes": 1013290024,
+      "whole_host_before": {
+        "total": 25769803776,
+        "available": 11608899584,
+        "percent": 55.0,
+        "used": 10898063360,
+        "free": 2492530688,
+        "active": 8264417280,
+        "inactive": 9080094720,
+        "wired": 2633646080
+      },
+      "whole_host_min_available": 9596518400,
+      "whole_host_after": {
+        "total": 25769803776,
+        "available": 10757603328,
+        "percent": 58.3,
+        "used": 11836882944,
+        "free": 1886470144,
+        "active": 8882323456,
+        "inactive": 8848932864,
+        "wired": 2954559488
+      },
+      "host_swap_start_bytes": 4076011520,
+      "host_swap_end_bytes": 4076011520
+    },
+    "12b-llama-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_llama",
+        "--model",
+        "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+        "--context",
+        "16384",
+        "--output",
+        "benchmarks/litert-12b-llama.json"
+      ],
+      "elapsed_s": 95.01282066700514,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 10578804736,
+      "host_swap_start_bytes": 2570387456,
+      "host_swap_end_bytes": 2561998848
+    },
+    "e2b-final-off-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--output",
+        "benchmarks/litert-e2b-ane-final.json"
+      ],
+      "elapsed_s": 22.39226462499937,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 3902423040,
+      "sampled_process_tree_peak_physical_bytes": 1089082288,
+      "whole_host_before": {
+        "total": 25769803776,
+        "available": 15964995584,
+        "percent": 38.0,
+        "used": 6232408064,
+        "free": 2580037632,
+        "active": 3633086464,
+        "inactive": 13173817344,
+        "wired": 2599321600
+      },
+      "whole_host_min_available": 9455534080,
+      "whole_host_after": {
+        "total": 25769803776,
+        "available": 11408375808,
+        "percent": 55.7,
+        "used": 10967351296,
+        "free": 2343976960,
+        "active": 8121778176,
+        "inactive": 9046605824,
+        "wired": 2845573120
+      },
+      "host_swap_start_bytes": 4076011520,
+      "host_swap_end_bytes": 4076011520
+    },
+    "e2b-final-llama-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_llama",
+        "--output",
+        "benchmarks/litert-e2b-llama-final.json"
+      ],
+      "elapsed_s": 16.43761712498963,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 3462070272,
+      "sampled_process_tree_peak_physical_bytes": 303878176,
+      "whole_host_before": {
+        "total": 25769803776,
+        "available": 11155390464,
+        "percent": 56.7,
+        "used": 11464523776,
+        "free": 2161573888,
+        "active": 8844443648,
+        "inactive": 8784003072,
+        "wired": 2620080128
+      },
+      "whole_host_min_available": 9561604096,
+      "whole_host_after": {
+        "total": 25769803776,
+        "available": 10393731072,
+        "percent": 59.7,
+        "used": 12245024768,
+        "free": 792199168,
+        "active": 9609314304,
+        "inactive": 9592520704,
+        "wired": 2635710464
+      },
+      "host_swap_start_bytes": 4017291264,
+      "host_swap_end_bytes": 4017291264
+    },
+    "26b-gpu-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-26B-A4B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--output",
+        "benchmarks/litert-26b-gpu.json"
+      ],
+      "elapsed_s": 7.158448499976657,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 2055749632,
+      "host_swap_start_bytes": 2561998848,
+      "host_swap_end_bytes": 2561998848
+    },
+    "26b-gpu-int8-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-26B-A4B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--int8-kv",
+        "--output",
+        "benchmarks/litert-26b-gpu-int8.json"
+      ],
+      "elapsed_s": 9.484713042038493,
+      "exitcode": -15,
+      "stop_reason": "host swap grew by more than 256 MiB",
+      "sampled_process_tree_peak_rss_bytes": 2289008640,
+      "sampled_process_tree_peak_physical_bytes": 6071768512,
+      "whole_host_before": {
+        "total": 25769803776,
+        "available": 15689498624,
+        "percent": 39.1,
+        "used": 5656756224,
+        "free": 165150720,
+        "active": 3051208704,
+        "inactive": 15480619008,
+        "wired": 2605547520
+      },
+      "whole_host_min_available": 3532439552,
+      "whole_host_after": {
+        "total": 25769803776,
+        "available": 3532439552,
+        "percent": 86.3,
+        "used": 15957295104,
+        "free": 139968512,
+        "active": 1073020928,
+        "inactive": 3358441472,
+        "wired": 14884274176
+      },
+      "host_swap_start_bytes": 3541368832,
+      "host_swap_end_bytes": 4076011520
+    },
+    "26b-llama-mtp-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_llama",
+        "--model",
+        "benchmarks/gemma_mtp/models/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+        "--context",
+        "16384",
+        "--draft",
+        "benchmarks/gemma_mtp/models/mtp-gemma-4-26B-A4B-it.gguf",
+        "--output",
+        "benchmarks/litert-26b-llama-mtp.json"
+      ],
+      "elapsed_s": 7.281603957992047,
+      "exitcode": -15,
+      "stop_reason": "host swap grew by more than 256 MiB",
+      "sampled_process_tree_peak_rss_bytes": 14193197056,
+      "host_swap_start_bytes": 3102801920,
+      "host_swap_end_bytes": 3378905088
+    },
+    "12b-gpu-mtp-fixed-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--model",
+        ".native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm",
+        "--backend",
+        "gpu",
+        "--context",
+        "16384",
+        "--mtp",
+        "--output",
+        "benchmarks/litert-12b-gpu-mtp.json"
+      ],
+      "elapsed_s": 39.495385582966264,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 790593536,
+      "host_swap_start_bytes": 2561998848,
+      "host_swap_end_bytes": 2561998848
+    },
+    "ane-warm-guard.json": {
+      "command": [
+        ".venv-litert/bin/python",
+        "-m",
+        "benchmarks.litert_e2b",
+        "--output",
+        "benchmarks/litert-e2b-ane-warm.json"
+      ],
+      "elapsed_s": 28.588426458998583,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 3826089984,
+      "host_swap_start_bytes": 2570387456,
+      "host_swap_end_bytes": 2570387456
+    }
+  },
+  "limitations": [
+    "Three warm repetitions per task in one loaded process; not independent hardware trials.",
+    "Different quantizations and output lengths; compare correctness and wall time as well as native rates.",
+    "Process RSS and charged physical footprint differ; external ANE/compiler services excluded.",
+    "Host swap is shared and not causal attribution. Energy and 8GB hardware not measured."
+  ]
+}

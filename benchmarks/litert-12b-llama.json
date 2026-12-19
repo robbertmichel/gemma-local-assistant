@@ -1,0 +1,442 @@
+{
+  "backend": "llama-metal",
+  "model": "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+  "context": 16384,
+  "max_output": 160,
+  "mtp": false,
+  "runs": [
+    {
+      "case": "amount",
+      "iteration": 0,
+      "wall_s": 0.7966272499761544,
+      "ttft_s": 0.5674167909892276,
+      "answer": "96 euros",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 561.582,
+          "prompt_per_token_ms": 10.59588679245283,
+          "prompt_per_second": 94.37624425284287,
+          "predicted_n": 4,
+          "predicted_ms": 226.332,
+          "predicted_per_token_ms": 75.444,
+          "predicted_per_second": 13.254864535284451
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 0,
+      "wall_s": 1.3091937080025673,
+      "ttft_s": 0.5594117080327123,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 557.19,
+          "prompt_per_token_ms": 11.608125000000001,
+          "prompt_per_second": 86.1465568298067,
+          "predicted_n": 11,
+          "predicted_ms": 749.688,
+          "predicted_per_token_ms": 74.9688,
+          "predicted_per_second": 13.338882308373616
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 0,
+      "wall_s": 2.2900747500243597,
+      "ttft_s": 0.5646452090004459,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 560.723,
+          "prompt_per_token_ms": 11.681729166666665,
+          "prompt_per_second": 85.6037651389367,
+          "predicted_n": 24,
+          "predicted_ms": 1725.433,
+          "predicted_per_token_ms": 75.01882608695652,
+          "predicted_per_second": 13.329987313329466
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 0,
+      "wall_s": 7.7277359159779735,
+      "ttft_s": 4.942705833003856,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1509,
+          "prompt_ms": 4938.371,
+          "prompt_per_token_ms": 3.272611663353214,
+          "prompt_per_second": 305.5663497132961,
+          "predicted_n": 37,
+          "predicted_ms": 2785.021,
+          "predicted_per_token_ms": 77.36169444444445,
+          "predicted_per_second": 12.926293913044102
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 0,
+      "wall_s": 9.726426291977987,
+      "ttft_s": 0.5807367920060642,
+      "answer": "To organize a small project effectively, begin with a clear **planning** phase. Define your specific goals, identify necessary resources, and break the project into manageable tasks with realistic deadlines. Creating a simple timeline or checklist ensures you stay on track.\n\nDuring **implementation**, execute the tasks sequentially. Focus on completing one milestone at a time, maintaining open communication if working in a team. Document progress to identify any roadblocks early.\n\nFinally, conduct **verification**. Compare the finished output against your initial goals to ensure all requirements were met. Review the quality, gather feedback, and perform a final check before officially closing the project.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 558.415,
+          "prompt_per_token_ms": 11.168299999999999,
+          "prompt_per_second": 89.53914203594103,
+          "predicted_n": 125,
+          "predicted_ms": 9145.606,
+          "predicted_per_token_ms": 73.7548870967742,
+          "predicted_per_second": 13.558423575211966
+        }
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 1,
+      "wall_s": 0.8202313329675235,
+      "ttft_s": 0.5950991659774445,
+      "answer": "96 euros",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 589.031,
+          "prompt_per_token_ms": 11.113792452830188,
+          "prompt_per_second": 89.97828637202457,
+          "predicted_n": 4,
+          "predicted_ms": 225.131,
+          "predicted_per_token_ms": 75.04366666666667,
+          "predicted_per_second": 13.32557488750994
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 1,
+      "wall_s": 1.3432734590023756,
+      "ttft_s": 0.5793229999835603,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 576.512,
+          "prompt_per_token_ms": 12.010666666666665,
+          "prompt_per_second": 83.25932504440499,
+          "predicted_n": 11,
+          "predicted_ms": 763.932,
+          "predicted_per_token_ms": 76.39320000000001,
+          "predicted_per_second": 13.090170329296324
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 1,
+      "wall_s": 2.2852471249643713,
+      "ttft_s": 0.5897188339731656,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 585.963,
+          "prompt_per_token_ms": 12.2075625,
+          "prompt_per_second": 81.91643499674895,
+          "predicted_n": 24,
+          "predicted_ms": 1695.483,
+          "predicted_per_token_ms": 73.71665217391305,
+          "predicted_per_second": 13.565455979210645
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 1,
+      "wall_s": 8.201825958036352,
+      "ttft_s": 5.424798374995589,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1509,
+          "prompt_ms": 5406.373,
+          "prompt_per_token_ms": 3.582752153744201,
+          "prompt_per_second": 279.1150370127995,
+          "predicted_n": 37,
+          "predicted_ms": 2777.011,
+          "predicted_per_token_ms": 77.13919444444444,
+          "predicted_per_second": 12.96357846619981
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 1,
+      "wall_s": 9.877905916015152,
+      "ttft_s": 0.6155032910173759,
+      "answer": "To organize a small project effectively, begin with a clear **planning** phase. Define your specific goals, identify necessary resources, and break the project into manageable tasks with realistic deadlines. Creating a simple timeline or checklist ensures you stay on track.\n\nDuring **implementation**, execute the tasks sequentially. Focus on completing one milestone at a time, maintaining open communication if working in a team. Document progress to identify any roadblocks early.\n\nFinally, conduct **verification**. Compare the finished output against your initial goals to ensure all requirements were met. Review the quality, gather feedback, and perform a final check before officially closing the project.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 589.272,
+          "prompt_per_token_ms": 11.785440000000001,
+          "prompt_per_second": 84.85045955008891,
+          "predicted_n": 125,
+          "predicted_ms": 9262.347,
+          "predicted_per_token_ms": 74.69634677419354,
+          "predicted_per_second": 13.38753557818553
+        }
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 2,
+      "wall_s": 0.8429777079727501,
+      "ttft_s": 0.6246612499817275,
+      "answer": "96 euros",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 617.978,
+          "prompt_per_token_ms": 11.659962264150943,
+          "prompt_per_second": 85.76357087145497,
+          "predicted_n": 4,
+          "predicted_ms": 218.317,
+          "predicted_per_token_ms": 72.77233333333334,
+          "predicted_per_second": 13.741486004296505
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 2,
+      "wall_s": 1.3274238330195658,
+      "ttft_s": 0.5994614580413327,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 596.129,
+          "prompt_per_token_ms": 12.419354166666666,
+          "prompt_per_second": 80.5194848765955,
+          "predicted_n": 11,
+          "predicted_ms": 727.957,
+          "predicted_per_token_ms": 72.7957,
+          "predicted_per_second": 13.73707512943759
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 2,
+      "wall_s": 2.3179774999734946,
+      "ttft_s": 0.6150326659553684,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 610.525,
+          "prompt_per_token_ms": 12.719270833333333,
+          "prompt_per_second": 78.62085909667908,
+          "predicted_n": 24,
+          "predicted_ms": 1702.818,
+          "predicted_per_token_ms": 74.03556521739131,
+          "predicted_per_second": 13.507021889597127
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 2,
+      "wall_s": 8.586643541988451,
+      "ttft_s": 5.814428624988068,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1509,
+          "prompt_ms": 5791.842,
+          "prompt_per_token_ms": 3.8381988071570574,
+          "prompt_per_second": 260.53887519721707,
+          "predicted_n": 37,
+          "predicted_ms": 2772.219,
+          "predicted_per_token_ms": 77.00608333333334,
+          "predicted_per_second": 12.985987037820603
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 2,
+      "wall_s": 10.54260649997741,
+      "ttft_s": 0.636129374965094,
+      "answer": "To organize a small project effectively, begin with a clear **planning** phase. Define your specific goals, identify necessary resources, and break the project into manageable tasks with realistic deadlines. Creating a simple timeline or checklist ensures you stay on track.\n\nDuring **implementation**, execute the tasks sequentially. Focus on completing one milestone at a time, maintaining open communication if working in a team. Document progress to identify any roadblocks early.\n\nFinally, conduct **verification**. Compare the finished output against your initial goals to ensure all requirements were met. Review the quality, gather feedback, and perform a final check before officially closing the project.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 607.835,
+          "prompt_per_token_ms": 12.1567,
+          "prompt_per_second": 82.25916572754119,
+          "predicted_n": 125,
+          "predicted_ms": 9906.391,
+          "predicted_per_token_ms": 79.89025,
+          "predicted_per_second": 12.517171995331095
+        }
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 3,
+      "wall_s": 0.9117008750326931,
+      "ttft_s": 0.6896202500211075,
+      "answer": "96 euros",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 53,
+          "prompt_ms": 683.171,
+          "prompt_per_token_ms": 12.89001886792453,
+          "prompt_per_second": 77.57940544900178,
+          "predicted_n": 4,
+          "predicted_ms": 222.081,
+          "predicted_per_token_ms": 74.027,
+          "predicted_per_second": 13.508584705580397
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 3,
+      "wall_s": 1.4714255419676192,
+      "ttft_s": 0.6594361250172369,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 655.396,
+          "prompt_per_token_ms": 13.654083333333332,
+          "prompt_per_second": 73.23816440747274,
+          "predicted_n": 11,
+          "predicted_ms": 812.027,
+          "predicted_per_token_ms": 81.20270000000001,
+          "predicted_per_second": 12.314861451651238
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 3,
+      "wall_s": 2.4526263340376318,
+      "ttft_s": 0.6385957500315271,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 48,
+          "prompt_ms": 634.668,
+          "prompt_per_token_ms": 13.22225,
+          "prompt_per_second": 75.6300932140899,
+          "predicted_n": 24,
+          "predicted_ms": 1814.01,
+          "predicted_per_token_ms": 78.87,
+          "predicted_per_second": 12.679092177000125
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 3,
+      "wall_s": 8.715328583028167,
+      "ttft_s": 5.791369749989826,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1509,
+          "prompt_ms": 5772.531,
+          "prompt_per_token_ms": 3.8254015904572563,
+          "prompt_per_second": 261.4104627588834,
+          "predicted_n": 37,
+          "predicted_ms": 2923.834,
+          "predicted_per_token_ms": 81.21761111111111,
+          "predicted_per_second": 12.312600510152082
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 3,
+      "wall_s": 10.903523208980914,
+      "ttft_s": 0.8160169589682482,
+      "answer": "To organize a small project effectively, begin with a clear **planning** phase. Define your specific goals, identify necessary resources, and break the project into manageable tasks with realistic deadlines. Creating a simple timeline or checklist ensures you stay on track.\n\nDuring **implementation**, execute the tasks sequentially. Focus on completing one milestone at a time, maintaining open communication if working in a team. Document progress to identify any roadblocks early.\n\nFinally, conduct **verification**. Compare the finished output against your initial goals to ensure all requirements were met. Review the quality, gather feedback, and perform a final check before officially closing the project.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 50,
+          "prompt_ms": 786.952,
+          "prompt_per_token_ms": 15.73904,
+          "prompt_per_second": 63.53627667252895,
+          "predicted_n": 125,
+          "predicted_ms": 10087.484,
+          "predicted_per_token_ms": 81.35067741935484,
+          "predicted_per_second": 12.292460637360117
+        }
+      }
+    }
+  ],
+  "command": [
+    "llama-server",
+    "--model",
+    "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+    "--ctx-size",
+    "16384",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18089",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "all",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--no-webui",
+    "--no-mmproj",
+    "--cache-reuse",
+    "0",
+    "--slot-prompt-similarity",
+    "1.0"
+  ],
+  "load_s": 2.2706941250362433,
+  "memory": {
+    "peak_physical_bytes": 2185847280,
+    "peak_rss_bytes": 10547888128,
+    "host_swap_before": 2570387456,
+    "host_swap_peak": 2570387456,
+    "host_swap_after": 2561998848
+  },
+  "exitcode": 0
+}

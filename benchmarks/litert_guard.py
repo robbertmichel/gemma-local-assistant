@@ -1,0 +1,79 @@
+"""Bound isolated benchmark time and stop before substantial new swapping."""
+
+import argparse
+import ctypes
+import json
+import os
+from pathlib import Path
+import signal
+import struct
+import subprocess
+import time
+
+import psutil
+
+
+def run(command, prefix):
+    started=time.monotonic()
+    swap_start=psutil.swap_memory().used
+    peak_rss=0
+    peak_physical=0
+    lib=ctypes.CDLL('/usr/lib/libproc.dylib')
+    host_before=psutil.virtual_memory()._asdict()
+    min_available=host_before['available']
+    reason=None
+    log=prefix.with_suffix('.log')
+    with log.open('w') as stream:
+        process=subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT,
+                                 start_new_session=True)
+    try:
+        while process.poll() is None:
+            try:
+                parent=psutil.Process(process.pid)
+                rss=sum(p.memory_info().rss for p in [parent]+parent.children(recursive=True)
+                        if p.is_running())
+                peak_rss=max(peak_rss,rss)
+                footprint=0
+                for member in [parent]+parent.children(recursive=True):
+                    buffer=ctypes.create_string_buffer(96)
+                    if lib.proc_pid_rusage(member.pid,0,buffer)==0:
+                        footprint+=struct.unpack_from('Q',buffer,72)[0]
+                peak_physical=max(peak_physical,footprint)
+            except psutil.Error: pass
+            min_available=min(min_available,psutil.virtual_memory().available)
+            if time.monotonic()-started>600: reason='600-second deadline'
+            if psutil.swap_memory().used-swap_start>256*1024**2:
+                reason='host swap grew by more than 256 MiB'
+            if reason:
+                os.killpg(process.pid,signal.SIGTERM)
+                break
+            time.sleep(.1)
+        try: process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            os.killpg(process.pid,signal.SIGKILL)
+            process.wait()
+    finally:
+        if process.poll() is None:
+            os.killpg(process.pid,signal.SIGKILL)
+            process.wait()
+        result=dict(command=command, elapsed_s=time.monotonic()-started,
+                    exitcode=process.returncode, stop_reason=reason,
+                    sampled_process_tree_peak_rss_bytes=peak_rss,
+                    sampled_process_tree_peak_physical_bytes=peak_physical,
+                    whole_host_before=host_before,whole_host_min_available=min_available,
+                    whole_host_after=psutil.virtual_memory()._asdict(),
+                    host_swap_start_bytes=swap_start,
+                    host_swap_end_bytes=psutil.swap_memory().used)
+        prefix.with_suffix('.json').write_text(json.dumps(result,indent=2)+'\n')
+        print(json.dumps(result),flush=True)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--prefix',type=Path,required=True)
+    parser.add_argument('command',nargs=argparse.REMAINDER)
+    args=parser.parse_args()
+    command=args.command
+    if command[:1]==['--']:command=command[1:]
+    if not command:parser.error('a benchmark command is required')
+    run(command,args.prefix)

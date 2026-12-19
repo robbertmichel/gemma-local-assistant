@@ -1,0 +1,11 @@
+{
+  "backend": "litert-gpu",
+  "model": ".native-runtime/litert-test/gemma-4-26B-A4B-it-gpu.litertlm",
+  "mtp": false,
+  "context": 16384,
+  "max_output": 160,
+  "runs": [],
+  "status": "running",
+  "int8_kv": true,
+  "load_s": 5.322661207988858
+}

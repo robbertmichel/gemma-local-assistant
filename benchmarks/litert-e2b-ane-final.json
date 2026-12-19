@@ -1,0 +1,404 @@
+{
+  "backend": "litert-npu",
+  "model": "/Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it_coreai_4k_32k.litertlm",
+  "mtp": false,
+  "context": 8192,
+  "max_output": 160,
+  "runs": [
+    {
+      "case": "amount",
+      "iteration": 0,
+      "wall_s": 0.1561492919572629,
+      "end_to_end_s": 0.517012334021274,
+      "setup_s": 0.36086291703395545,
+      "ttft_s": 0.13742479198845103,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.106376862,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 566.5209212592109,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 50.29162099349287,
+        "init_to_first_token_time_in_second": 3.856749
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 0,
+      "wall_s": 0.3404762090067379,
+      "end_to_end_s": 0.340875583991874,
+      "setup_s": 0.0003992500132881105,
+      "ttft_s": 0.09060479199979454,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.0572021695,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1171.0523731349726,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 50.94469879585344,
+        "init_to_first_token_time_in_second": 3.984907208
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 0,
+      "wall_s": 0.525137500022538,
+      "end_to_end_s": 0.525534583022818,
+      "setup_s": 0.0003969160025008023,
+      "ttft_s": 0.07957808399805799,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.0524252495,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1364.4909465715584,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 49.55698123648798,
+        "init_to_first_token_time_in_second": 4.339654541
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 0,
+      "wall_s": 1.0004524160176516,
+      "end_to_end_s": 1.0008967920439318,
+      "setup_s": 0.0004443340003490448,
+      "ttft_s": 0.3171237910282798,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.28605438575,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 5645.956340933801,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 51.303288425841,
+        "init_to_first_token_time_in_second": 5.127209625
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 0,
+      "wall_s": 2.6815364999929443,
+      "end_to_end_s": 2.6819693750003353,
+      "setup_s": 0.0004326659836806357,
+      "ttft_s": 0.09086820902302861,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.05887213475,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 1186.4639831963684,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 49.74761077529482,
+        "init_to_first_token_time_in_second": 5.923158833
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 1,
+      "wall_s": 0.08549583301646635,
+      "end_to_end_s": 0.08590708300471306,
+      "setup_s": 0.0004111669841222465,
+      "ttft_s": 0.06614916602848098,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.038842013999999994,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 2433.2561560760023,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 53.46338765730332,
+        "init_to_first_token_time_in_second": 8.593326333
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 1,
+      "wall_s": 0.3325085840187967,
+      "end_to_end_s": 0.3329357079928741,
+      "setup_s": 0.00042704096995294094,
+      "ttft_s": 0.07517816702602431,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.0424419305,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1958.2862769751155,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 50.06682536003396,
+        "init_to_first_token_time_in_second": 8.7108175
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 1,
+      "wall_s": 0.49142054200638086,
+      "end_to_end_s": 0.4919118750258349,
+      "setup_s": 0.000491167011205107,
+      "ttft_s": 0.0764179999823682,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.0431735675,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 1827.4701997757195,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 52.36543106977393,
+        "init_to_first_token_time_in_second": 9.071257958
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 1,
+      "wall_s": 0.9345977500197478,
+      "end_to_end_s": 0.9349882919923402,
+      "setup_s": 0.0003904170007444918,
+      "ttft_s": 0.28115854202769697,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.24944533475,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 6522.438688599605,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 53.466160616681584,
+        "init_to_first_token_time_in_second": 9.791811625
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 1,
+      "wall_s": 2.52012029098114,
+      "end_to_end_s": 2.520560959004797,
+      "setup_s": 0.00044045899994671345,
+      "ttft_s": 0.06753029098035768,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.03848589925,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 2362.8366881761854,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 52.58238815493834,
+        "init_to_first_token_time_in_second": 10.534466791
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 2,
+      "wall_s": 0.08913974999450147,
+      "end_to_end_s": 0.08958883304148912,
+      "setup_s": 0.00044904102105647326,
+      "ttft_s": 0.06956033402821049,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.04087718,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 2311.175434110676,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 50.823733280707046,
+        "init_to_first_token_time_in_second": 13.064225
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 2,
+      "wall_s": 0.313688958005514,
+      "end_to_end_s": 0.31408708298113197,
+      "setup_s": 0.00039787497371435165,
+      "ttft_s": 0.06872725003631786,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.039141594,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 2186.122711638788,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 52.591066849129156,
+        "init_to_first_token_time_in_second": 13.177730375
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 2,
+      "wall_s": 0.4926886250032112,
+      "end_to_end_s": 0.49311966699315235,
+      "setup_s": 0.0004309169598855078,
+      "ttft_s": 0.06738891603890806,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.03994298125,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 2131.4171763740933,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 51.81497695587192,
+        "init_to_first_token_time_in_second": 13.516625875
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 2,
+      "wall_s": 0.9390388340107165,
+      "end_to_end_s": 0.9400226660072803,
+      "setup_s": 0.0009836659883148968,
+      "ttft_s": 0.2802672919933684,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.24796889825,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 6568.443113963496,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 53.06992162836213,
+        "init_to_first_token_time_in_second": 14.24512425
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 2,
+      "wall_s": 2.592962249997072,
+      "end_to_end_s": 2.5934045829926617,
+      "setup_s": 0.0004422499914653599,
+      "ttft_s": 0.07156816602218896,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.04011838375,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 2238.034421942468,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 51.11263541562155,
+        "init_to_first_token_time_in_second": 14.996293375
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 3,
+      "wall_s": 0.0855402079760097,
+      "end_to_end_s": 0.08595416700700298,
+      "setup_s": 0.00041391700506210327,
+      "ttft_s": 0.06662137497914955,
+      "answer": "96",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.03925806925,
+        "last_prefill_token_count": 49,
+        "last_prefill_tokens_per_second": 2398.301610900036,
+        "last_decode_token_count": 3,
+        "last_decode_tokens_per_second": 53.11536393239809,
+        "init_to_first_token_time_in_second": 17.595962041
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 3,
+      "wall_s": 0.3127387919812463,
+      "end_to_end_s": 0.31318204099079594,
+      "setup_s": 0.00044308300130069256,
+      "ttft_s": 0.06762937497114763,
+      "answer": "Keep invoice A and do not delete it, but delete invoice B.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.03840791375,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 2265.9825802589144,
+        "last_decode_token_count": 15,
+        "last_decode_tokens_per_second": 52.65849335000286,
+        "init_to_first_token_time_in_second": 17.706493041
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 3,
+      "wall_s": 0.4817479579942301,
+      "end_to_end_s": 0.4821967090247199,
+      "setup_s": 0.0004485840327106416,
+      "ttft_s": 0.06994320795638487,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.040560177,
+        "last_prefill_token_count": 44,
+        "last_prefill_tokens_per_second": 2024.0237822794418,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 53.13128685637119,
+        "init_to_first_token_time_in_second": 18.048464875
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 3,
+      "wall_s": 0.9546381249674596,
+      "end_to_end_s": 0.9550390829681419,
+      "setup_s": 0.000400707998778671,
+      "ttft_s": 0.28367433295352384,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.2499892385,
+        "last_prefill_token_count": 1505,
+        "last_prefill_tokens_per_second": 6522.29144783494,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 51.96934256006218,
+        "init_to_first_token_time_in_second": 18.767891958
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 3,
+      "wall_s": 2.5322449170053005,
+      "end_to_end_s": 2.5327242499915883,
+      "setup_s": 0.00047929101856425405,
+      "ttft_s": 0.07202399999368936,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning** is crucial: define clear goals, scope, and deliverables. Identify resources (people, budget, tools) and create a timeline with milestones. This phase minimizes scope creep and sets expectations.\n\n**Implementation** is where you execute the plan. Break down tasks into manageable steps, assign responsibilities clearly, and focus on consistent execution. Regular check-ins help address immediate roadblocks.\n\n**Verification** ensures success. Test the deliverables against the initial goals and requirements. Gather feedback, make necessary adjustments, and formally close the project when objectives are met.",
+      "native": {
+        "init_time_in_second": 3.379050333,
+        "time_to_first_token_in_second": 0.03976857175,
+        "last_prefill_token_count": 46,
+        "last_prefill_tokens_per_second": 2225.712289623618,
+        "last_decode_token_count": 131,
+        "last_decode_tokens_per_second": 52.35319536381107,
+        "init_to_first_token_time_in_second": 19.533818375
+      }
+    }
+  ],
+  "status": "complete",
+  "int8_kv": false,
+  "load_s": 3.4057394999545068,
+  "cancel_s": 0.021516416978556663,
+  "after_cancel_answer": "OK",
+  "memory": {
+    "peak_physical_bytes": 1088754608,
+    "peak_rss_bytes": 3902423040,
+    "host_swap_before": 4076011520,
+    "host_swap_peak": 4076011520,
+    "host_swap_after": 4076011520,
+    "whole_host_before": {
+      "total": 25769803776,
+      "available": 15945908224,
+      "percent": 38.1,
+      "used": 6251642880,
+      "free": 2560229376,
+      "active": 3651977216,
+      "inactive": 13174276096,
+      "wired": 2599665664
+    },
+    "whole_host_peak_used": 12816252928,
+    "whole_host_min_available": 9455534080,
+    "whole_host_after": {
+      "total": 25769803776,
+      "available": 10803396608,
+      "percent": 58.1,
+      "used": 11572281344,
+      "free": 1739145216,
+      "active": 8724905984,
+      "inactive": 9046556672,
+      "wired": 2847375360
+    }
+  },
+  "total_s": 22.279164708976168
+}

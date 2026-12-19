@@ -1,0 +1,203 @@
+{
+  "python": "3.12.16",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "packages": [
+    {
+      "name": "litert-lm-nightly",
+      "version": "0.21.0.dev20261217",
+      "url": "https://files.pythonhosted.org/packages/d2/85/9eb8455922e1ab2a1055f6cf8d3702857bdbb6c165ff466d1cc5bdec9443/litert_lm_nightly-0.21.0.dev20261217-py3-none-any.whl",
+      "hashes": {
+        "sha256": "e8b3653621d99c73f08e2afd273cba7740931c6d725157b085399ba24736def8"
+      }
+    },
+    {
+      "name": "ai-edge-litert-sdk-apple-coreai-nightly",
+      "version": "2.6.0.dev20261218",
+      "url": "https://files.pythonhosted.org/packages/00/41/a359c65b54422aa1dd8917dbffbaeae41da2846b107b231952a52cf3944a/ai_edge_litert_sdk_apple_coreai_nightly-2.6.0.dev20261218.tar.gz",
+      "hashes": {
+        "sha256": "2130a637ea3b364733e4ef4869299630224252bf8416718d9286ae196c836df1"
+      }
+    },
+    {
+      "name": "coreai-core",
+      "version": "1.0.0",
+      "url": "https://files.pythonhosted.org/packages/f3/a2/3a8962811144e937d74310bcb6319384b88f62dfb465141a50e2729ba6c0/coreai_core-1.0.0-cp312-cp312-macosx_26_0_arm64.whl",
+      "hashes": {
+        "sha256": "e27e94316b8dcdf846e6fdf98707b6c455b274043e0e681dff896ae0662437eb"
+      }
+    },
+    {
+      "name": "litert-lm-api-nightly",
+      "version": "0.21.0.dev20261217",
+      "url": "https://files.pythonhosted.org/packages/52/6d/2341e0fb16e79f9e7cd694ed283cd36585b295746e27b3a6275e50ee41cd/litert_lm_api_nightly-0.21.0.dev20261217-py3-none-macosx_12_0_arm64.whl",
+      "hashes": {
+        "sha256": "7f857609007c86bdaa64dbf00c51f046297a26746ef905ed0e8e3cde076ac575"
+      }
+    },
+    {
+      "name": "litert-lm-builder-nightly",
+      "version": "0.21.0.dev20261217",
+      "url": "https://files.pythonhosted.org/packages/08/a5/037cdab47dd372c37d125011003b5b84cc8b1044a6e9f73ec8cb26937cae/litert_lm_builder_nightly-0.21.0.dev20261217-py3-none-any.whl",
+      "hashes": {
+        "sha256": "f7c8695db5a0638fceb21193b00a6505c8cc5695c33213de4f297a542e018a6a"
+      }
+    },
+    {
+      "name": "ml_dtypes",
+      "version": "0.6.0",
+      "url": "https://files.pythonhosted.org/packages/84/6a/441eb053b078954f7fea284dfb288701884d0a1404d39babb858e1649023/ml_dtypes-0.6.0-cp312-cp312-macosx_10_13_universal2.whl",
+      "hashes": {
+        "sha256": "5359c588cc62de6f78d7430f06b65853d884955494d86d6ad90b6dd64a3f3a08"
+      }
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "url": "https://files.pythonhosted.org/packages/8a/92/6de34324a266b73c04ba977db5864b9016500076b26f09078a565f527d34/numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
+      "hashes": {
+        "sha256": "a3856a97e48ed8371c680fb04120b99fbcc29f2076ebe6dc3deb34f77947c5ca"
+      }
+    },
+    {
+      "name": "absl-py",
+      "version": "2.5.1",
+      "url": "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl",
+      "hashes": {
+        "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+      }
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "hashes": {
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+      }
+    },
+    {
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "url": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+      "hashes": {
+        "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"
+      }
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "url": "https://files.pythonhosted.org/packages/39/4b/f2ed53d83aa44ac19599ac0a54897f867fafb95f406980d1e24083f8cbe3/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "hashes": {
+        "sha256": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+      }
+    },
+    {
+      "name": "prompt_toolkit",
+      "version": "3.0.53",
+      "url": "https://files.pythonhosted.org/packages/54/6f/84908cad2d6aa5144abcf7b42709fe4fdb459bc640ec7ac5786e7693dabc/prompt_toolkit-3.0.53-py3-none-any.whl",
+      "hashes": {
+        "sha256": "01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2"
+      }
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "url": "https://files.pythonhosted.org/packages/68/30/899d780b74db3c81ab3ccf0d9b33e9c0ece66d44ef339d57522a27e73d97/wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+      "hashes": {
+        "sha256": "588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349"
+      }
+    },
+    {
+      "name": "protobuf",
+      "version": "7.37.1",
+      "url": "https://files.pythonhosted.org/packages/ec/5e/92e4f253cdc5a3c5ff1ddddef8342294480e75d7fd36cf3b0329ee21fa67/protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+      "hashes": {
+        "sha256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713"
+      }
+    },
+    {
+      "name": "questionary",
+      "version": "2.1.1",
+      "url": "https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl",
+      "hashes": {
+        "sha256": "a51af13f345f1cdea62347589fbb6df3b290306ab8930713bfae4d475a7d4a59"
+      }
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "hashes": {
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      }
+    },
+    {
+      "name": "yuvio",
+      "version": "1.6",
+      "url": "https://files.pythonhosted.org/packages/65/20/4738e1bae06f61833499b6119a0d779acd50131b847ab6dd98a5e324d282/yuvio-1.6-py3-none-any.whl",
+      "hashes": {
+        "sha256": "ed31718a24ef3f4510fd0721262ccd7154d9e075302a001bc671ab64edb7bf55"
+      }
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "url": "https://files.pythonhosted.org/packages/80/c4/f5af4c1ca8c1eeb2e92ccca14ce8effdeec651d5ab6053c589b074eda6e1/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl",
+      "hashes": {
+        "sha256": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+      }
+    }
+  ],
+  "models": [
+    {
+      "repo": "litert-community/gemma-4-E2B-it-litert-lm",
+      "revision": "c6a1202a829ddd234650c1adaebfa7215c935c8b",
+      "file": "gemma-4-E2B-it_coreai_4k_32k.litertlm",
+      "bytes": 3199664784,
+      "sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+      "download_s": 35.093
+    },
+    {
+      "repo": "unsloth/gemma-4-E2B-it-GGUF",
+      "revision": "e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a",
+      "file": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "bytes": 3106731392,
+      "sha256": "f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3",
+      "download_s": 37.051
+    }
+  ],
+  "llama_version": "",
+  "larger_models": [
+    {
+      "repo": "litert-community/gemma-4-12B-it-litert-lm",
+      "revision": "605165c0f60f56592983fdf2a4a46af608ff37a0",
+      "file": "gemma-4-12B-it-gpu.litertlm",
+      "bytes": 6410108448,
+      "sha256": "c5906aebced63602be5e2681b7df34a44eee222c9143fd7d296a6aa75967cf7d",
+      "download_s": 70.757
+    },
+    {
+      "repo": "litert-community/gemma-4-26B-A4B-it-litert-lm",
+      "revision": "788bd329d7d49457da2750fc83897fb99abce641",
+      "file": "gemma-4-26B-A4B-it-gpu.litertlm",
+      "bytes": 16655429236,
+      "sha256": "c0d6500d13c161da70fb6c2e3e98219172ef7d19a90577a7a33fb6d4579f9ba8",
+      "download_s": 178.893
+    }
+  ],
+  "hardware": {
+    "hw.memsize": "25769803776",
+    "hw.model": "Mac17,4",
+    "machdep.cpu.brand_string": "Apple M5"
+  },
+  "notes": [
+    "Runtime uses vendor prebuilt libraries in an isolated venv, not project-owned native code.",
+    "All listed model files were size/SHA-256 verified before loading.",
+    "Production profile remains medium; services started only on private benchmark port18089."
+  ],
+  "dispatch_sha256": "cbc11f6b32e828cf7664760e52b01db5e51fd0e012e2a0dfea034b26bb388f91",
+  "model_capabilities": {
+    "gemma-4-E2B-it_coreai_4k_32k.litertlm": "========================================\n LiteRT-LM Model Info Report\n========================================\nFile: /Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it_coreai_4k_32k.litertlm\n\n[LLM Capabilities]\n  Supports Function Call: YES\n  Supports Thinking:      YES\n  Speculative Decoding:   YES\n  Max Vision Token Budget: 280\n  Min Runtime Version:    NOT SET\n  Vision Signature Selection: [70, 140, 280]\n  Sampler Temp:           1.00\n  Sampler Top K:          64\n  Sampler Top P:          0.95\n  Max Context Tokens:     32768\n  Is Dynamic Context:     NO\n  Input Modalities:       Text Vision Audio\n  Text Backends:          CPU GPU NPU\n  Text Default Backend:   CPU\n  Vision Backends:        CPU GPU\n  Vision Default Backend: CPU\n  Audio Backends:         CPU\n  Audio Default Backend:  CPU\n========================================\n",
+    "gemma-4-12B-it-gpu.litertlm": "========================================\n LiteRT-LM Model Info Report\n========================================\nFile: /Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm\n\n[LLM Capabilities]\n  Supports Function Call: YES\n  Supports Thinking:      YES\n  Speculative Decoding:   YES\n  Max Vision Token Budget: 280\n  Min Runtime Version:    0.21.0\n  Vision Signature Selection: [70, 140, 280, 560, 1120]\n  Sampler Temp:           1.00\n  Sampler Top K:          64\n  Sampler Top P:          0.95\n  Max Context Tokens:     8192\n  Is Dynamic Context:     YES\n  Input Modalities:       Text Vision Audio\n  Text Backends:          GPU\n  Text Default Backend:   GPU\n  Vision Backends:        GPU CPU\n  Vision Default Backend: GPU\n  Audio Backends:         CPU GPU\n  Audio Default Backend:  CPU\n========================================\n",
+    "gemma-4-26B-A4B-it-gpu.litertlm": "========================================\n LiteRT-LM Model Info Report\n========================================\nFile: /Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-26B-A4B-it-gpu.litertlm\n\n[LLM Capabilities]\n  Supports Function Call: YES\n  Supports Thinking:      YES\n  Speculative Decoding:   YES\n  Max Vision Token Budget: 280\n  Min Runtime Version:    0.21.0\n  Vision Signature Selection: [70, 140, 280, 560]\n  Sampler Temp:           1.00\n  Sampler Top K:          64\n  Sampler Top P:          0.95\n  Max Context Tokens:     8192\n  Is Dynamic Context:     YES\n  Input Modalities:       Text Vision\n  Text Backends:          GPU\n  Text Default Backend:   GPU\n  Vision Backends:        GPU CPU\n  Vision Default Backend: GPU\n========================================\n"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "backend": "litert-gpu",
+  "model": ".native-runtime/litert-test/gemma-4-26B-A4B-it-gpu.litertlm",
+  "mtp": false,
+  "context": 16384,
+  "max_output": 160,
+  "runs": [],
+  "load_s": 6.9902864579926245,
+  "error": "LiteRtLmError('litert_lm_conversation_create failed with status NOT_FOUND (5): NOT_FOUND: tf_lite_audio_encoder_hw not found in the model.')",
+  "memory": {
+    "peak_physical_bytes": 2022101960,
+    "peak_rss_bytes": 2054504448,
+    "host_swap_before": 2561998848,
+    "host_swap_peak": 2561998848,
+    "host_swap_after": 2561998848
+  },
+  "total_s": 7.034393290989101
+}

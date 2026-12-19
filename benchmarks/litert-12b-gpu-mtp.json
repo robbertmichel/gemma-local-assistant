@@ -1,0 +1,380 @@
+{
+  "backend": "litert-gpu",
+  "model": ".native-runtime/litert-test/gemma-4-12B-it-gpu.litertlm",
+  "mtp": true,
+  "context": 16384,
+  "max_output": 160,
+  "runs": [
+    {
+      "case": "amount",
+      "iteration": 0,
+      "wall_s": 0.5044168339809403,
+      "end_to_end_s": 0.6142692089779302,
+      "setup_s": 0.10985225002514198,
+      "ttft_s": 0.4407754589919932,
+      "answer": "96 euros",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.36696319875,
+        "last_prefill_token_count": 53,
+        "last_prefill_tokens_per_second": 164.7582383152626,
+        "last_decode_token_count": 4,
+        "last_decode_tokens_per_second": 22.084932588421072,
+        "init_to_first_token_time_in_second": 2.362881
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 0,
+      "wall_s": 0.5834640830289572,
+      "end_to_end_s": 0.5843333749799058,
+      "setup_s": 0.0008689999813213944,
+      "ttft_s": 0.45582020800793543,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.40689422350000004,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 123.2438157440765,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 57.39754301155328,
+        "init_to_first_token_time_in_second": 2.88478675
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 0,
+      "wall_s": 0.7108355420059524,
+      "end_to_end_s": 0.7114000000292435,
+      "setup_s": 0.0005643750191666186,
+      "ttft_s": 0.45565337501466274,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.402371295,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 123.38098602613941,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 75.00513714872152,
+        "init_to_first_token_time_in_second": 3.480675958
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 0,
+      "wall_s": 3.893710749980528,
+      "end_to_end_s": 3.8941497919731773,
+      "setup_s": 0.0004389589885249734,
+      "ttft_s": 3.4322207079967484,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 3.373701715,
+        "last_prefill_token_count": 1509,
+        "last_prefill_tokens_per_second": 449.1948428026424,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 69.64896533694856,
+        "init_to_first_token_time_in_second": 7.180546
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 0,
+      "wall_s": 3.3584583749761805,
+      "end_to_end_s": 3.3589288750081323,
+      "setup_s": 0.00047037500189617276,
+      "ttft_s": 0.23649558296892792,
+      "answer": "To organize a small project effectively, follow a three-stage framework: planning, implementation, and verification.\n\nFirst, **plan** by defining clear objectives, identifying necessary resources, and breaking the project into manageable tasks. Create a simple timeline with specific deadlines to maintain momentum.\n\nNext, move to **implementation**. Execute the tasks sequentially, focusing on one milestone at a time. Communicate regularly with stakeholders and adjust your approach if obstacles arise.\n\nFinally, perform **verification**. Compare the final output against your initial goals. Test for quality, gather feedback, and conduct a brief review to identify lessons learned for future projects.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.19717834950000002,
+        "last_prefill_token_count": 50,
+        "last_prefill_tokens_per_second": 291.2168972151243,
+        "last_decode_token_count": 125,
+        "last_decode_tokens_per_second": 39.238743772823526,
+        "init_to_first_token_time_in_second": 7.879846416
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 1,
+      "wall_s": 0.29973999998765066,
+      "end_to_end_s": 0.3002149589592591,
+      "setup_s": 0.000474874977953732,
+      "ttft_s": 0.23666004202095792,
+      "answer": "96 euros",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.204327062,
+        "last_prefill_token_count": 53,
+        "last_prefill_tokens_per_second": 306.762153197355,
+        "last_decode_token_count": 4,
+        "last_decode_tokens_per_second": 31.690928766366262,
+        "init_to_first_token_time_in_second": 11.239786708
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 1,
+      "wall_s": 0.5820185409975238,
+      "end_to_end_s": 0.5824732079636306,
+      "setup_s": 0.0004545419942587614,
+      "ttft_s": 0.45011291600530967,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.403564576,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 124.42081398263504,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 56.25235317017168,
+        "init_to_first_token_time_in_second": 11.765328333
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 1,
+      "wall_s": 0.7355550409993157,
+      "end_to_end_s": 0.7363868749816902,
+      "setup_s": 0.0008317090105265379,
+      "ttft_s": 0.47579195798607543,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.423140769,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 117.18753576279778,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 73.85036718002539,
+        "init_to_first_token_time_in_second": 12.382015875
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 1,
+      "wall_s": 3.9971244590124115,
+      "end_to_end_s": 3.9976073750294745,
+      "setup_s": 0.00048275000881403685,
+      "ttft_s": 3.517918583995197,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 3.4591148392499997,
+        "last_prefill_token_count": 1509,
+        "last_prefill_tokens_per_second": 438.12388672709494,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 67.18827869172117,
+        "init_to_first_token_time_in_second": 16.17296525
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 1,
+      "wall_s": 3.3582745830062777,
+      "end_to_end_s": 3.3587362919934094,
+      "setup_s": 0.0004616669612005353,
+      "ttft_s": 0.24006766703678295,
+      "answer": "To organize a small project effectively, follow a three-stage framework: planning, implementation, and verification.\n\nFirst, **plan** by defining clear objectives, identifying necessary resources, and breaking the project into manageable tasks. Create a simple timeline with specific deadlines to maintain momentum.\n\nNext, move to **implementation**. Execute the tasks sequentially, focusing on one milestone at a time. Communicate regularly with stakeholders and adjust your approach if obstacles arise.\n\nFinally, perform **verification**. Compare the final output against your initial goals. Test for quality, gather feedback, and conduct a brief review to identify lessons learned for future projects.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.201172303,
+        "last_prefill_token_count": 50,
+        "last_prefill_tokens_per_second": 284.5472355524698,
+        "last_decode_token_count": 125,
+        "last_decode_tokens_per_second": 39.28570264030957,
+        "init_to_first_token_time_in_second": 16.893321583
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 2,
+      "wall_s": 0.3038798330235295,
+      "end_to_end_s": 0.3043496249592863,
+      "setup_s": 0.00046974996803328395,
+      "ttft_s": 0.2391845830134116,
+      "answer": "96 euros",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.20728141725,
+        "last_prefill_token_count": 53,
+        "last_prefill_tokens_per_second": 302.3585380779846,
+        "last_decode_token_count": 4,
+        "last_decode_tokens_per_second": 31.257000347101176,
+        "init_to_first_token_time_in_second": 20.252004791
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 2,
+      "wall_s": 0.5876440840074793,
+      "end_to_end_s": 0.5880621669930406,
+      "setup_s": 0.00041808298556134105,
+      "ttft_s": 0.46086833399022,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.41004110250000003,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 122.33946174261139,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 56.528519290629575,
+        "init_to_first_token_time_in_second": 20.789981833
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 2,
+      "wall_s": 0.7050927090458572,
+      "end_to_end_s": 0.7055266669485718,
+      "setup_s": 0.0004338749567978084,
+      "ttft_s": 0.453242959047202,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.4019608865,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 123.45245087141562,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 76.0617044492408,
+        "init_to_first_token_time_in_second": 21.378566375
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 2,
+      "wall_s": 4.105780542013235,
+      "end_to_end_s": 4.106225290975999,
+      "setup_s": 0.0004446659586392343,
+      "ttft_s": 3.634441959031392,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 3.57656527425,
+        "last_prefill_token_count": 1509,
+        "last_prefill_tokens_per_second": 423.64744934747216,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 68.29987468302075,
+        "init_to_first_token_time_in_second": 25.277499916
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 2,
+      "wall_s": 3.371511292003561,
+      "end_to_end_s": 3.3719494590186514,
+      "setup_s": 0.0004380419850349426,
+      "ttft_s": 0.2459448750014417,
+      "answer": "To organize a small project effectively, follow a three-stage framework: planning, implementation, and verification.\n\nFirst, **plan** by defining clear objectives, identifying necessary resources, and breaking the project into manageable tasks. Create a simple timeline with specific deadlines to maintain momentum.\n\nNext, move to **implementation**. Execute the tasks sequentially, focusing on one milestone at a time. Communicate regularly with stakeholders and adjust your approach if obstacles arise.\n\nFinally, perform **verification**. Compare the final output against your initial goals. Test for quality, gather feedback, and conduct a brief review to identify lessons learned for future projects.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.2063425915,
+        "last_prefill_token_count": 50,
+        "last_prefill_tokens_per_second": 276.5127962545656,
+        "last_decode_token_count": 125,
+        "last_decode_tokens_per_second": 39.18628324795783,
+        "init_to_first_token_time_in_second": 25.9981005
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 3,
+      "wall_s": 0.31577225000364706,
+      "end_to_end_s": 0.3162169589777477,
+      "setup_s": 0.00044458400225266814,
+      "ttft_s": 0.25077854096889496,
+      "answer": "96 euros",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.2184359375,
+        "last_prefill_token_count": 53,
+        "last_prefill_tokens_per_second": 284.5947009003664,
+        "last_decode_token_count": 4,
+        "last_decode_tokens_per_second": 31.04993411592105,
+        "init_to_first_token_time_in_second": 29.377899291
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 3,
+      "wall_s": 0.5992627079831436,
+      "end_to_end_s": 0.5996880829916336,
+      "setup_s": 0.000425292004365474,
+      "ttft_s": 0.47045050002634525,
+      "answer": "Retain invoice A and delete only invoice B.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.42092508749999996,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 119.01612080546867,
+        "last_decode_token_count": 11,
+        "last_decode_tokens_per_second": 56.75891155932695,
+        "init_to_first_token_time_in_second": 29.922247333
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 3,
+      "wall_s": 0.7215621669893153,
+      "end_to_end_s": 0.722078374994453,
+      "setup_s": 0.0005161669687367976,
+      "ttft_s": 0.46625345799839124,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.41370265725,
+        "last_prefill_token_count": 48,
+        "last_prefill_tokens_per_second": 119.89492977855124,
+        "last_decode_token_count": 24,
+        "last_decode_tokens_per_second": 74.89449425358262,
+        "init_to_first_token_time_in_second": 30.531194375
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 3,
+      "wall_s": 4.172005000000354,
+      "end_to_end_s": 4.172449791978579,
+      "setup_s": 0.00044458400225266814,
+      "ttft_s": 3.7003893749788404,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 3.6423678225,
+        "last_prefill_token_count": 1509,
+        "last_prefill_tokens_per_second": 415.9636551257398,
+        "last_decode_token_count": 37,
+        "last_decode_tokens_per_second": 68.27321954159562,
+        "init_to_first_token_time_in_second": 34.501062208
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 3,
+      "wall_s": 3.4326970410184003,
+      "end_to_end_s": 3.4331527079921216,
+      "setup_s": 0.0004556250059977174,
+      "ttft_s": 0.24781841598451138,
+      "answer": "To organize a small project effectively, follow a three-stage framework: planning, implementation, and verification.\n\nFirst, **plan** by defining clear objectives, identifying necessary resources, and breaking the project into manageable tasks. Create a simple timeline with specific deadlines to maintain momentum.\n\nNext, move to **implementation**. Execute the tasks sequentially, focusing on one milestone at a time. Communicate regularly with stakeholders and adjust your approach if obstacles arise.\n\nFinally, perform **verification**. Compare the final output against your initial goals. Test for quality, gather feedback, and conduct a brief review to identify lessons learned for future projects.",
+      "native": {
+        "init_time_in_second": 1.813007041,
+        "time_to_first_token_in_second": 0.208814862,
+        "last_prefill_token_count": 50,
+        "last_prefill_tokens_per_second": 273.4913703216737,
+        "last_decode_token_count": 125,
+        "last_decode_tokens_per_second": 38.470805486721666,
+        "init_to_first_token_time_in_second": 35.221858041
+      }
+    }
+  ],
+  "load_s": 1.8398236660286784,
+  "cancel_s": 0.0637924579787068,
+  "after_cancel_answer": "OK",
+  "memory": {
+    "peak_physical_bytes": 7004442008,
+    "peak_rss_bytes": 790593536,
+    "host_swap_before": 2561998848,
+    "host_swap_peak": 2561998848,
+    "host_swap_after": 2561998848
+  },
+  "total_s": 39.290813208033796
+}

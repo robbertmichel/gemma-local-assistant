@@ -1,0 +1,469 @@
+{
+  "backend": "llama-metal",
+  "model": "/Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it-Q4_K_M.gguf",
+  "context": 8192,
+  "max_output": 160,
+  "mtp": false,
+  "runs": [
+    {
+      "case": "amount",
+      "iteration": 0,
+      "wall_s": 0.10122058301931247,
+      "ttft_s": 0.06368833302985877,
+      "answer": "96",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 61.533,
+          "prompt_per_token_ms": 1.2557755102040817,
+          "prompt_per_second": 796.3206734597695,
+          "predicted_n": 3,
+          "predicted_ms": 37.279,
+          "predicted_per_token_ms": 18.6395,
+          "predicted_per_second": 53.649507765766245
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 0,
+      "wall_s": 0.20491612498881295,
+      "ttft_s": 0.05529966700123623,
+      "answer": "Keep invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 54.126,
+          "prompt_per_token_ms": 1.2301363636363636,
+          "prompt_per_second": 812.9180061338359,
+          "predicted_n": 10,
+          "predicted_ms": 149.585,
+          "predicted_per_token_ms": 16.620555555555555,
+          "predicted_per_second": 60.166460540829625
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 0,
+      "wall_s": 0.4334394999896176,
+      "ttft_s": 0.061732999980449677,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 59.903,
+          "prompt_per_token_ms": 1.3614318181818181,
+          "prompt_per_second": 734.5208086406358,
+          "predicted_n": 24,
+          "predicted_ms": 371.692,
+          "predicted_per_token_ms": 16.160521739130434,
+          "predicted_per_second": 61.87919029734296
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 0,
+      "wall_s": 0.957476791983936,
+      "ttft_s": 0.3224806669750251,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support signs off\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1505,
+          "prompt_ms": 319.361,
+          "prompt_per_token_ms": 0.2122,
+          "prompt_per_second": 4712.53534401508,
+          "predicted_n": 39,
+          "predicted_ms": 635.136,
+          "predicted_per_token_ms": 16.714105263157894,
+          "predicted_per_second": 59.829705763804924
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 0,
+      "wall_s": 2.0644669590401463,
+      "ttft_s": 0.05650479200994596,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning:** Start by clearly defining the project's scope, objectives, deliverables, and timeline. Identify necessary resources (people, tools) and break the project down into manageable tasks with assigned responsibilities.\n\n**Implementation:** Execute the plan by carrying out the defined tasks. Communicate regularly with team members to ensure everyone is aligned and working efficiently.\n\n**Verification:** Once the work is complete, review the final output against the initial objectives and requirements. Test the results to ensure quality and successful completion. Document lessons learned for future projects.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 54.695,
+          "prompt_per_token_ms": 1.1890217391304347,
+          "prompt_per_second": 841.027516226346,
+          "predicted_n": 126,
+          "predicted_ms": 2007.899,
+          "predicted_per_token_ms": 16.063192,
+          "predicted_per_second": 62.254127324133336
+        }
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 1,
+      "wall_s": 0.08979304099921137,
+      "ttft_s": 0.05572999996365979,
+      "answer": "96",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 54.598,
+          "prompt_per_token_ms": 1.1142448979591837,
+          "prompt_per_second": 897.4687717498811,
+          "predicted_n": 3,
+          "predicted_ms": 34.076,
+          "predicted_per_token_ms": 17.038,
+          "predicted_per_second": 58.69233478107759
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 1,
+      "wall_s": 0.20101762498961762,
+      "ttft_s": 0.05570862500462681,
+      "answer": "Keep invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 54.667,
+          "prompt_per_token_ms": 1.2424318181818181,
+          "prompt_per_second": 804.8731410174328,
+          "predicted_n": 10,
+          "predicted_ms": 145.291,
+          "predicted_per_token_ms": 16.143444444444444,
+          "predicted_per_second": 61.944649014735944
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 1,
+      "wall_s": 0.42175524996127933,
+      "ttft_s": 0.05471620900789276,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 53.754,
+          "prompt_per_token_ms": 1.221681818181818,
+          "prompt_per_second": 818.5437362800908,
+          "predicted_n": 24,
+          "predicted_ms": 367.032,
+          "predicted_per_token_ms": 15.95791304347826,
+          "predicted_per_second": 62.66483576363915
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 1,
+      "wall_s": 0.9460110410000198,
+      "ttft_s": 0.31855958298547193,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support signs off\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1505,
+          "prompt_ms": 315.561,
+          "prompt_per_token_ms": 0.2096750830564784,
+          "prompt_per_second": 4769.283910242394,
+          "predicted_n": 39,
+          "predicted_ms": 627.509,
+          "predicted_per_token_ms": 16.513394736842105,
+          "predicted_per_second": 60.55690037911806
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 1,
+      "wall_s": 2.0717473329859786,
+      "ttft_s": 0.06190599995898083,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning:** Start by clearly defining the project's scope, objectives, deliverables, and timeline. Identify necessary resources (people, tools) and break the project down into manageable tasks with assigned responsibilities.\n\n**Implementation:** Execute the plan by carrying out the defined tasks. Communicate regularly with team members to ensure everyone is aligned and working efficiently.\n\n**Verification:** Once the work is complete, review the final output against the initial objectives and requirements. Test the results to ensure quality and successful completion. Document lessons learned for future projects.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 59.835,
+          "prompt_per_token_ms": 1.3007608695652173,
+          "prompt_per_second": 768.7808139049052,
+          "predicted_n": 126,
+          "predicted_ms": 2010.037,
+          "predicted_per_token_ms": 16.080296,
+          "predicted_per_second": 62.1879099737965
+        }
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 2,
+      "wall_s": 0.08988070802297443,
+      "ttft_s": 0.05554341699462384,
+      "answer": "96",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 54.463,
+          "prompt_per_token_ms": 1.1114897959183674,
+          "prompt_per_second": 899.6933698106972,
+          "predicted_n": 3,
+          "predicted_ms": 34.264,
+          "predicted_per_token_ms": 17.132,
+          "predicted_per_second": 58.37030119075414
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 2,
+      "wall_s": 0.20119237498147413,
+      "ttft_s": 0.05495620798319578,
+      "answer": "Keep invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 54.033,
+          "prompt_per_token_ms": 1.2280227272727273,
+          "prompt_per_second": 814.3171765402624,
+          "predicted_n": 10,
+          "predicted_ms": 146.2,
+          "predicted_per_token_ms": 16.244444444444444,
+          "predicted_per_second": 61.559507523939814
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 2,
+      "wall_s": 0.4318973330082372,
+      "ttft_s": 0.05469429097138345,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 53.681,
+          "prompt_per_token_ms": 1.2200227272727273,
+          "prompt_per_second": 819.6568618319332,
+          "predicted_n": 24,
+          "predicted_ms": 377.174,
+          "predicted_per_token_ms": 16.39886956521739,
+          "predicted_per_second": 60.979813030590655
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 2,
+      "wall_s": 0.9461704170098528,
+      "ttft_s": 0.3193788750213571,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support signs off\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1505,
+          "prompt_ms": 316.104,
+          "prompt_per_token_ms": 0.21003588039867108,
+          "prompt_per_second": 4761.091286412067,
+          "predicted_n": 39,
+          "predicted_ms": 626.9,
+          "predicted_per_token_ms": 16.49736842105263,
+          "predicted_per_second": 60.61572818631361
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 2,
+      "wall_s": 2.0790765829733573,
+      "ttft_s": 0.0570283749839291,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning:** Start by clearly defining the project's scope, objectives, deliverables, and timeline. Identify necessary resources (people, tools) and break the project down into manageable tasks with assigned responsibilities.\n\n**Implementation:** Execute the plan by carrying out the defined tasks. Communicate regularly with team members to ensure everyone is aligned and working efficiently.\n\n**Verification:** Once the work is complete, review the final output against the initial objectives and requirements. Test the results to ensure quality and successful completion. Document lessons learned for future projects.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 55.07,
+          "prompt_per_token_ms": 1.1971739130434782,
+          "prompt_per_second": 835.3005266025058,
+          "predicted_n": 126,
+          "predicted_ms": 2022.003,
+          "predicted_per_token_ms": 16.176023999999998,
+          "predicted_per_second": 61.81988849670351
+        }
+      }
+    },
+    {
+      "case": "amount",
+      "iteration": 3,
+      "wall_s": 0.09154329198645428,
+      "ttft_s": 0.056448041985277086,
+      "answer": "96",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 49,
+          "prompt_ms": 55.406,
+          "prompt_per_token_ms": 1.130734693877551,
+          "prompt_per_second": 884.3807529870411,
+          "predicted_n": 3,
+          "predicted_ms": 35.061,
+          "predicted_per_token_ms": 17.5305,
+          "predicted_per_second": 57.04343857847751
+        }
+      }
+    },
+    {
+      "case": "negation",
+      "iteration": 3,
+      "wall_s": 0.20223629096290097,
+      "ttft_s": 0.05504066596040502,
+      "answer": "Keep invoice A and delete only invoice B.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 54.133,
+          "prompt_per_token_ms": 1.2302954545454545,
+          "prompt_per_second": 812.8128867788594,
+          "predicted_n": 10,
+          "predicted_ms": 147.171,
+          "predicted_per_token_ms": 16.352333333333334,
+          "predicted_per_second": 61.153352222924354
+        }
+      }
+    },
+    {
+      "case": "json",
+      "iteration": 3,
+      "wall_s": 0.4304712080047466,
+      "ttft_s": 0.05628675001207739,
+      "answer": "```json\n{\n  \"name\": \"apples\",\n  \"quantity\": 3\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 44,
+          "prompt_ms": 55.267,
+          "prompt_per_token_ms": 1.2560681818181818,
+          "prompt_per_second": 796.1351258436318,
+          "predicted_n": 24,
+          "predicted_ms": 374.135,
+          "predicted_per_token_ms": 16.266739130434782,
+          "predicted_per_second": 61.475135980327956
+        }
+      }
+    },
+    {
+      "case": "document",
+      "iteration": 3,
+      "wall_s": 0.9700639999937266,
+      "ttft_s": 0.3299318749923259,
+      "answer": "```json\n{\n  \"launch\": \"Thursday\",\n  \"approver\": \"Support signs off\",\n  \"budget_euros\": 240\n}\n```",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 1505,
+          "prompt_ms": 326.797,
+          "prompt_per_token_ms": 0.21714086378737543,
+          "prompt_per_second": 4605.305434260412,
+          "predicted_n": 39,
+          "predicted_ms": 640.293,
+          "predicted_per_token_ms": 16.849815789473684,
+          "predicted_per_second": 59.34782982165977
+        }
+      }
+    },
+    {
+      "case": "generation",
+      "iteration": 3,
+      "wall_s": 2.084447791974526,
+      "ttft_s": 0.05821920797461644,
+      "answer": "Organizing a small project involves three key phases: planning, implementation, and verification.\n\n**Planning:** Start by clearly defining the project's scope, objectives, deliverables, and timeline. Identify necessary resources (people, tools) and break the project down into manageable tasks with assigned responsibilities.\n\n**Implementation:** Execute the plan by carrying out the defined tasks. Communicate regularly with team members to ensure everyone is aligned and working efficiently.\n\n**Verification:** Once the work is complete, review the final output against the initial objectives and requirements. Test the results to ensure quality and successful completion. Document lessons learned for future projects.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 46,
+          "prompt_ms": 56.431,
+          "prompt_per_token_ms": 1.2267608695652172,
+          "prompt_per_second": 815.1547908064716,
+          "predicted_n": 126,
+          "predicted_ms": 2026.187,
+          "predicted_per_token_ms": 16.209495999999998,
+          "predicted_per_second": 61.69223275048157
+        }
+      }
+    }
+  ],
+  "command": [
+    "llama-server",
+    "--model",
+    "/Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it-Q4_K_M.gguf",
+    "--ctx-size",
+    "8192",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18089",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "all",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--no-webui",
+    "--no-mmproj",
+    "--cache-reuse",
+    "0",
+    "--slot-prompt-similarity",
+    "1.0",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "status": "complete",
+  "load_s": 1.0595290409983136,
+  "memory": {
+    "peak_physical_bytes": 285232608,
+    "peak_rss_bytes": 3431628800,
+    "host_swap_before": 4017291264,
+    "host_swap_peak": 4017291264,
+    "host_swap_after": 4017291264,
+    "whole_host_before": {
+      "total": 25769803776,
+      "available": 11155390464,
+      "percent": 56.7,
+      "used": 11464523776,
+      "free": 2161573888,
+      "active": 8844443648,
+      "inactive": 8784003072,
+      "wired": 2620080128
+    },
+    "whole_host_peak_used": 13087916032,
+    "whole_host_min_available": 9546661888,
+    "whole_host_after": {
+      "total": 25769803776,
+      "available": 9619554304,
+      "percent": 62.7,
+      "used": 13019136000,
+      "free": 259817472,
+      "active": 8630566912,
+      "inactive": 9350938624,
+      "wired": 4388569088
+    }
+  },
+  "exitcode": 0
+}
