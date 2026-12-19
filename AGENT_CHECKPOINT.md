@@ -1,5 +1,9 @@
 # Gemma agent checkpoint
 
+## Swift platform-fit explanation — 2026-12-19
+
+- Owner asked advantages/drawbacks on Apple systems. Read official Swift overview, C++ interop and ARC chapter source; updated existing source register. Recommendation is Swift for Apple-native integration, retained C/C++ inference/PCM and justified Python libraries/orchestration. No automatic speed/memory claim, full rewrite, new implementation or runtime change. Documentation diff check passed; no code tests rerun. Local commit message **Record Swift integration tradeoffs**. Cleanup and retained compatibility code remain as recorded below.
+
 ## Local cleanup verified — 2026-12-19
 
 - Owner requested cleanup, then explicitly said keep code for other/small/Intel laptops, remove unused Python, test afterwards/recover Git if needed, and resume. Kept all tracked code, model profiles, Intel installers/fallbacks, benchmark runners/prototype/evidence. Deleted only ignored experimental `.native-runtime/litert-test` models/cache/logs, `.venv-litert`, unused older `.venv-mlx`/`.venv-stagehand`, original Python3.9 `venv`, and `.native-runtime/litert-install.json`.32.046GiB allocated removed;81 inspected production asset files unchanged by size/mtime. Removed-environment package versions/configs saved in ignored `.native-runtime/cleanup-2026-12-19.json`. Current `.venv-app`, `.venv-image`, `.venv-mlx315`, `.venv-stagehand315` retained. Base Python3.12 retained for FLUX;3.15 retained for app/speech/browser; no system Python uninstall.
