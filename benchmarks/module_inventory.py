@@ -8,7 +8,8 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 MEASURED = {
-    "local_gemma.py": "HTTP cancellation boundary and runtime-lock tests; model startup/headers still pending",
+    "local_gemma.py": "Body/header cancellation measured; runtime/readiness waits tested; native abort pending",
+    "browser_agent/pihole_filter.py": "Hosts parsing comparison measured; streaming selected; DOM filtering pending",
     "model_transport.py": "Real loopback HTTP cancellation comparison; no model-memory claim",
     "voice/audio_pcm.py": "PCM alternatives measured; C chosen",
     "voice_engine.py": "PCM and Kokoro startup/response/codec boundaries measured; lifecycle tests",

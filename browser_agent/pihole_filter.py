@@ -38,11 +38,18 @@ def load_domains() -> set[str]:
         if not LIST_FILE.exists():
             raise RuntimeError("Pi-hole filter list is unavailable")
     domains = set()
-    for line in LIST_FILE.read_text(errors="replace").splitlines():
-        parts = line.split("#", 1)[0].split()
-        if len(parts) < 2 or parts[0] not in {"0.0.0.0", "127.0.0.1"}:
-            continue
-        domains.update(domain.lower() for domain in parts[1:] if DOMAIN.fullmatch(domain.lower()))
+    with LIST_FILE.open(errors="replace") as source:
+        for physical_line in source:
+            # Preserve splitlines' handling of Unicode separators without
+            # retaining the full file and its complete list of lines.
+            for line in physical_line.splitlines():
+                parts = line.split("#", 1)[0].split()
+                if len(parts) < 2 or parts[0] not in {"0.0.0.0", "127.0.0.1"}:
+                    continue
+                for alias in parts[1:]:
+                    domain = alias.lower()
+                    if DOMAIN.fullmatch(domain):
+                        domains.add(domain)
     domains.discard("localhost")
     return domains
 

@@ -1,0 +1,110 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "file_bytes": 2460385,
+  "file_sha256": "e81e4f7c7bdbca3038eddefb35e32059929a8386be0a317f9f5d86a5bf68e35a",
+  "rows": [
+    {
+      "backend": "legacy",
+      "median_ms": 34.934,
+      "samples_ms": [
+        36.742,
+        35.436,
+        34.934,
+        34.88,
+        34.32
+      ],
+      "domains": 80618,
+      "result_sha256": "52d6d9296ddf4968246fbf641922214ae88a71338698a844eebed319914d7329",
+      "process_peak_rss_mib": 54.38,
+      "traced_peak_bytes": 17640434
+    },
+    {
+      "backend": "current",
+      "median_ms": 31.139,
+      "samples_ms": [
+        30.747,
+        33.881,
+        35.199,
+        31.139,
+        30.649
+      ],
+      "domains": 80618,
+      "result_sha256": "52d6d9296ddf4968246fbf641922214ae88a71338698a844eebed319914d7329",
+      "process_peak_rss_mib": 42.67,
+      "traced_peak_bytes": 11216843
+    },
+    {
+      "backend": "current",
+      "median_ms": 30.237,
+      "samples_ms": [
+        31.257,
+        30.064,
+        30.416,
+        29.893,
+        30.237
+      ],
+      "domains": 80618,
+      "result_sha256": "52d6d9296ddf4968246fbf641922214ae88a71338698a844eebed319914d7329",
+      "process_peak_rss_mib": 42.78,
+      "traced_peak_bytes": 11216843
+    },
+    {
+      "backend": "legacy",
+      "median_ms": 34.873,
+      "samples_ms": [
+        35.483,
+        34.946,
+        34.505,
+        34.873,
+        34.815
+      ],
+      "domains": 80618,
+      "result_sha256": "52d6d9296ddf4968246fbf641922214ae88a71338698a844eebed319914d7329",
+      "process_peak_rss_mib": 54.53,
+      "traced_peak_bytes": 17640434
+    },
+    {
+      "backend": "legacy",
+      "median_ms": 34.806,
+      "samples_ms": [
+        35.529,
+        34.806,
+        34.688,
+        34.834,
+        34.469
+      ],
+      "domains": 80618,
+      "result_sha256": "52d6d9296ddf4968246fbf641922214ae88a71338698a844eebed319914d7329",
+      "process_peak_rss_mib": 54.34,
+      "traced_peak_bytes": 17640434
+    },
+    {
+      "backend": "current",
+      "median_ms": 31.171,
+      "samples_ms": [
+        32.079,
+        31.13,
+        30.953,
+        31.171,
+        31.248
+      ],
+      "domains": 80618,
+      "result_sha256": "52d6d9296ddf4968246fbf641922214ae88a71338698a844eebed319914d7329",
+      "process_peak_rss_mib": 42.62,
+      "traced_peak_bytes": 11216843
+    }
+  ],
+  "summary": {
+    "legacy": {
+      "median_ms": 34.873,
+      "process_peak_rss_mib": 54.38,
+      "traced_peak_bytes": 17640434
+    },
+    "current": {
+      "median_ms": 31.139,
+      "process_peak_rss_mib": 42.67,
+      "traced_peak_bytes": 11216843
+    }
+  },
+  "limits": "Existing local hosts snapshot, unchanged SHA-256; no refresh/network/browser/model. Three fresh processes per parser, alternating order, five parses each. Process high-water RSS measured before a separate tracemalloc run; includes interpreter/imports and allocator retention, not Chrome or whole-app physical memory. No Rust/C++ parser compared."
+}

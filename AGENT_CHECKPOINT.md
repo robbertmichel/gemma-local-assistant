@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Browser hosts parser ready to commit — 2026-12-19
+
+- Parent `f45b8d9` committed header/readiness cancellation. Current package message: **Stream browser hosts parsing to reduce memory**. Keep separate local commits for completed TODO points; no push.
+- `browser_agent/pihole_filter.py` streams physical lines with Unicode splitlines semantics and normalizes aliases once. No refresh/cache/protocol changes. New `benchmarks/browser_domains.py` and raw JSON compare unchanged local snapshot, no network/browser/model. All80,618 domains match by sorted digest; input SHA preserved. Three fresh processes per option/five parses:34.873→31.139ms,54.38→42.67MiB process peak,17,640,434→11,216,843 traced bytes. No native parser compared; no Chrome/whole-app memory claim.
+- `test_browser_domains.py` plus internet tests:38 pass; syntax/diff checks pass. Existing report/DONE and module inventory updated (96 files,24 boundary-covered). TODO sweep remains active. Next: page compaction/browser DOM boundary, then jobs/storage/document-export assessments. User app unchanged. English-only speech, final human/hardware checks deferred.
+
 ## Header and readiness cancellation ready to commit — 2026-12-19
 
 - Parent `444b606` committed compact Whisper words. Current package message: **Cancel model requests during headers and startup waits**. Keep short descriptive local commits per completed TODO; no push requested.

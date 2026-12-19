@@ -7,7 +7,7 @@
     "voice": 20,
     "web": 36
   },
-  "boundary_covered_files": 23,
+  "boundary_covered_files": 24,
   "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
   "rows": [
     {
@@ -133,7 +133,7 @@
     },
     {
       "module": "browser_agent/pihole_filter.py",
-      "lines": 86,
+      "lines": 93,
       "group": "browser_agent",
       "imports": [
         "json",
@@ -142,7 +142,7 @@
         "time",
         "urllib.request"
       ],
-      "coverage": "Inventoried; individual benchmark/review pending"
+      "coverage": "Hosts parsing comparison measured; streaming selected; DOM filtering pending"
     },
     {
       "module": "browser_agent/search_google.py",
@@ -246,7 +246,7 @@
     },
     {
       "module": "local_gemma.py",
-      "lines": 364,
+      "lines": 375,
       "group": "root",
       "imports": [
         "atexit",
@@ -266,7 +266,7 @@
         "urllib.error",
         "urllib.request"
       ],
-      "coverage": "HTTP cancellation boundary and runtime-lock tests; model startup/headers still pending"
+      "coverage": "Body/header cancellation measured; runtime/readiness waits tested; native abort pending"
     },
     {
       "module": "model_profiles.py",
@@ -289,13 +289,16 @@
     },
     {
       "module": "model_transport.py",
-      "lines": 78,
+      "lines": 126,
       "group": "root",
       "imports": [
         "contextlib",
         "fcntl",
+        "http.client",
         "socket",
-        "threading"
+        "threading",
+        "urllib.error",
+        "urllib.request"
       ],
       "coverage": "Real loopback HTTP cancellation comparison; no model-memory claim"
     },
