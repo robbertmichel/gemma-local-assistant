@@ -1,5 +1,9 @@
 # Gemma agent checkpoint
 
+## Proposed Swift tests — 2026-12-19
+
+- Owner asked what to test. Recommended native Apple TTS versus Kokoro first (backend/voice tradeoff), then AVAudioEngine playback with the same Kokoro audio (transport/control isolation). Read official Apple Markdown documentation and updated the existing source register with measurement criteria and limitations. Recommendation only: no implementation, microphone, downloads, playback or production/voice/queue change. Existing saved English fixtures suffice for initial controls; total OS-service memory matters, not just helper RSS. Documentation diff check passed; no code tests rerun. Local commit message **Record focused Swift audio test proposals**.
+
 ## Swift platform-fit explanation — 2026-12-19
 
 - Owner asked advantages/drawbacks on Apple systems. Read official Swift overview, C++ interop and ARC chapter source; updated existing source register. Recommendation is Swift for Apple-native integration, retained C/C++ inference/PCM and justified Python libraries/orchestration. No automatic speed/memory claim, full rewrite, new implementation or runtime change. Documentation diff check passed; no code tests rerun. Local commit message **Record Swift integration tradeoffs**. Cleanup and retained compatibility code remain as recorded below.
