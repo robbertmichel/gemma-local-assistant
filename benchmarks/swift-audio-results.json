@@ -1,0 +1,1758 @@
+{
+  "source": {
+    "audio_sha256": "61b18c92cc264439f526eb8d81c4adf3f5045c6efa36ab21f1118c149cf46349",
+    "expected_float32_sha256": "a6d0e345116efd15852c1d58d622d5793800785d37bb2713dda46234bcd34a12",
+    "frames": 1186200,
+    "sample_rate": 24000,
+    "voice": "af_bella",
+    "speed": 1.2
+  },
+  "startup": [
+    {
+      "trial": 0,
+      "browser": {
+        "startup_ms": 11.400000035762787,
+        "sample_rate": 48000,
+        "base_latency": 0.005333333333333333,
+        "output_latency": 0
+      },
+      "swift_ready_ms": 184.49104100000113
+    },
+    {
+      "trial": 1,
+      "browser": {
+        "startup_ms": 40.10000002384186,
+        "sample_rate": 48000,
+        "base_latency": 0.005333333333333333,
+        "output_latency": 0
+      },
+      "swift_ready_ms": 7.272250019013882
+    },
+    {
+      "trial": 2,
+      "browser": {
+        "startup_ms": 39.40000003576279,
+        "sample_rate": 48000,
+        "base_latency": 0.005333333333333333,
+        "output_latency": 0
+      },
+      "swift_ready_ms": 10.138374986127019
+    }
+  ],
+  "runs": [
+    {
+      "schedule_ms": 26.100000023841858,
+      "decode_ms": 19,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 1,
+      "render_observed_ms": 46.39999997615814,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1160167424,
+          "charged_bytes": 452049944
+        },
+        "swift_helper": {
+          "rss_bytes": 8798208,
+          "charged_bytes": 2327056
+        },
+        "scenario_total": {
+          "rss_bytes": 1160167424,
+          "charged_bytes": 452049944
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 2.399999976158142,
+        "pending": 0,
+        "source_released": true,
+        "generation": 2
+      },
+      "mode": "browser",
+      "trial": 0,
+      "iteration": 0
+    },
+    {
+      "channels": 1,
+      "cold_engine": true,
+      "decode_ms": 3.716125011444092,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 0,
+      "handled_ms": 89.18212497234344,
+      "id": "t0i0swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 1,
+      "sample_rate": 24000,
+      "schedule_ms": 89.17308396100998,
+      "roundtrip_ms": 89.36962496954948,
+      "render_observed_ms": 121.70933395624161,
+      "client_render_observed_ms": 121.89316697185859,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1146077184,
+          "charged_bytes": 437763072
+        },
+        "swift_helper": {
+          "rss_bytes": 22593536,
+          "charged_bytes": 11125384
+        },
+        "scenario_total": {
+          "rss_bytes": 1168670720,
+          "charged_bytes": 448888456
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i0swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 1,
+        "handled_ms": 0.7073749899864197,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 2,
+        "roundtrip_ms": 0.8463329868391156
+      },
+      "mode": "swift_file",
+      "trial": 0,
+      "iteration": 0
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 8.869458019733429,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 1,
+      "handled_ms": 19.029083967208862,
+      "id": "t0i0swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 3,
+      "sample_rate": 24000,
+      "schedule_ms": 19.012084007263184,
+      "roundtrip_ms": 36.97950002970174,
+      "render_observed_ms": 51.499041974544525,
+      "client_render_observed_ms": 69.40824998309836,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1144635392,
+          "charged_bytes": 436304896
+        },
+        "swift_helper": {
+          "rss_bytes": 36372480,
+          "charged_bytes": 24838792
+        },
+        "scenario_total": {
+          "rss_bytes": 1181007872,
+          "charged_bytes": 461143688
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i0swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 2,
+        "handled_ms": 0.6239169836044312,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 4,
+        "roundtrip_ms": 0.75179198756814
+      },
+      "mode": "swift_base64",
+      "trial": 0,
+      "iteration": 0
+    },
+    {
+      "schedule_ms": 21.5,
+      "decode_ms": 16.100000023841858,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 2,
+      "render_observed_ms": 45.80000001192093,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1160560640,
+          "charged_bytes": 451656728
+        },
+        "swift_helper": {
+          "rss_bytes": 31637504,
+          "charged_bytes": 20103816
+        },
+        "scenario_total": {
+          "rss_bytes": 1160560640,
+          "charged_bytes": 451656728
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 1,
+        "pending": 0,
+        "source_released": true,
+        "generation": 3
+      },
+      "mode": "browser",
+      "trial": 0,
+      "iteration": 1
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.7876669764518738,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 2,
+      "handled_ms": 11.361333012580872,
+      "id": "t0i1swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 5,
+      "sample_rate": 24000,
+      "schedule_ms": 11.358375012874603,
+      "roundtrip_ms": 11.48095796816051,
+      "render_observed_ms": 43.790708005428314,
+      "client_render_observed_ms": 43.9407909871079,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1146568704,
+          "charged_bytes": 437468160
+        },
+        "swift_helper": {
+          "rss_bytes": 36454400,
+          "charged_bytes": 24920712
+        },
+        "scenario_total": {
+          "rss_bytes": 1183023104,
+          "charged_bytes": 462388872
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i1swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 3,
+        "handled_ms": 0.7009170055389404,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 6,
+        "roundtrip_ms": 0.8316669845953584
+      },
+      "mode": "swift_file",
+      "trial": 0,
+      "iteration": 1
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 9.182750046253204,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 3,
+      "handled_ms": 16.57479202747345,
+      "id": "t0i1swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 7,
+      "sample_rate": 24000,
+      "schedule_ms": 16.57216703891754,
+      "roundtrip_ms": 34.53208296559751,
+      "render_observed_ms": 48.990167021751404,
+      "client_render_observed_ms": 66.90566701581702,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1149960192,
+          "charged_bytes": 440859648
+        },
+        "swift_helper": {
+          "rss_bytes": 40550400,
+          "charged_bytes": 29016712
+        },
+        "scenario_total": {
+          "rss_bytes": 1190510592,
+          "charged_bytes": 469876360
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i1swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 4,
+        "handled_ms": 0.6696670055389404,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 8,
+        "roundtrip_ms": 0.7832080009393394
+      },
+      "mode": "swift_base64",
+      "trial": 0,
+      "iteration": 1
+    },
+    {
+      "schedule_ms": 21.69999998807907,
+      "decode_ms": 16.19999998807907,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 3,
+      "render_observed_ms": 41.5,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1164460032,
+          "charged_bytes": 455539736
+        },
+        "swift_helper": {
+          "rss_bytes": 35815424,
+          "charged_bytes": 24281736
+        },
+        "scenario_total": {
+          "rss_bytes": 1164460032,
+          "charged_bytes": 455539736
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 3,
+        "pending": 0,
+        "source_released": true,
+        "generation": 4
+      },
+      "mode": "browser",
+      "trial": 0,
+      "iteration": 2
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.7705420255661011,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 4,
+      "handled_ms": 6.078499972820282,
+      "id": "t0i2swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 9,
+      "sample_rate": 24000,
+      "schedule_ms": 6.064832985401154,
+      "roundtrip_ms": 6.214916007593274,
+      "render_observed_ms": 38.50004196166992,
+      "client_render_observed_ms": 38.61099999630824,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1150140416,
+          "charged_bytes": 441187328
+        },
+        "swift_helper": {
+          "rss_bytes": 40615936,
+          "charged_bytes": 29082248
+        },
+        "scenario_total": {
+          "rss_bytes": 1190756352,
+          "charged_bytes": 470269576
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i2swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 5,
+        "handled_ms": 0.7099999785423279,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 10,
+        "roundtrip_ms": 0.8409169968217611
+      },
+      "mode": "swift_file",
+      "trial": 0,
+      "iteration": 2
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 8.730458974838257,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 5,
+      "handled_ms": 14.549083054065704,
+      "id": "t0i2swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 11,
+      "sample_rate": 24000,
+      "schedule_ms": 14.540875017642975,
+      "roundtrip_ms": 32.79612498590723,
+      "render_observed_ms": 46.977292001247406,
+      "client_render_observed_ms": 65.18462504027411,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1154809856,
+          "charged_bytes": 444840960
+        },
+        "swift_helper": {
+          "rss_bytes": 44089344,
+          "charged_bytes": 32555656
+        },
+        "scenario_total": {
+          "rss_bytes": 1198899200,
+          "charged_bytes": 477396616
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i2swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 6,
+        "handled_ms": 0.7035840153694153,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 12,
+        "roundtrip_ms": 0.8366250549443066
+      },
+      "mode": "swift_base64",
+      "trial": 0,
+      "iteration": 2
+    },
+    {
+      "schedule_ms": 21.600000023841858,
+      "decode_ms": 16.19999998807907,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 4,
+      "render_observed_ms": 41.40000003576279,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1169391616,
+          "charged_bytes": 460012568
+        },
+        "swift_helper": {
+          "rss_bytes": 39354368,
+          "charged_bytes": 27820680
+        },
+        "scenario_total": {
+          "rss_bytes": 1169391616,
+          "charged_bytes": 460012568
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 4,
+        "pending": 0,
+        "source_released": true,
+        "generation": 5
+      },
+      "mode": "browser",
+      "trial": 0,
+      "iteration": 3
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.8343339562416077,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 6,
+      "handled_ms": 11.066166043281555,
+      "id": "t0i3swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 13,
+      "sample_rate": 24000,
+      "schedule_ms": 11.057666003704071,
+      "roundtrip_ms": 11.2163340090774,
+      "render_observed_ms": 43.30187505483627,
+      "client_render_observed_ms": 43.404666997957975,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1155121152,
+          "charged_bytes": 445709312
+        },
+        "swift_helper": {
+          "rss_bytes": 44154880,
+          "charged_bytes": 32621192
+        },
+        "scenario_total": {
+          "rss_bytes": 1199276032,
+          "charged_bytes": 478330504
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i3swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 7,
+        "handled_ms": 0.8197090029716492,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 14,
+        "roundtrip_ms": 0.9617499890737236
+      },
+      "mode": "swift_file",
+      "trial": 0,
+      "iteration": 3
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 5.882749974727631,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 7,
+      "handled_ms": 20.53658300638199,
+      "id": "t0i3swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 15,
+      "sample_rate": 24000,
+      "schedule_ms": 20.52854198217392,
+      "roundtrip_ms": 39.05370901338756,
+      "render_observed_ms": 53.00204199552536,
+      "client_render_observed_ms": 71.46129198372364,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1158381568,
+          "charged_bytes": 370555904
+        },
+        "swift_helper": {
+          "rss_bytes": 47366144,
+          "charged_bytes": 35832456
+        },
+        "scenario_total": {
+          "rss_bytes": 1205747712,
+          "charged_bytes": 406388360
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t0i3swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 8,
+        "handled_ms": 0.6304159760475159,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 16,
+        "roundtrip_ms": 0.7558749639429152
+      },
+      "mode": "swift_base64",
+      "trial": 0,
+      "iteration": 3
+    },
+    {
+      "channels": 1,
+      "cold_engine": true,
+      "decode_ms": 2.585833966732025,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 0,
+      "handled_ms": 96.78379195928574,
+      "id": "t1i0swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 1,
+      "sample_rate": 24000,
+      "schedule_ms": 96.77645897865295,
+      "roundtrip_ms": 96.9647919991985,
+      "render_observed_ms": 129.05333399772644,
+      "client_render_observed_ms": 129.20616701012477,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1162461184,
+          "charged_bytes": 352812032
+        },
+        "swift_helper": {
+          "rss_bytes": 22511616,
+          "charged_bytes": 11027056
+        },
+        "scenario_total": {
+          "rss_bytes": 1184972800,
+          "charged_bytes": 363839088
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i0swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 1,
+        "handled_ms": 0.75,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 2,
+        "roundtrip_ms": 0.8903330308385193
+      },
+      "mode": "swift_file",
+      "trial": 1,
+      "iteration": 0
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 9.789790987968445,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 1,
+      "handled_ms": 15.336250007152557,
+      "id": "t1i0swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 3,
+      "sample_rate": 24000,
+      "schedule_ms": 15.333667039871216,
+      "roundtrip_ms": 33.293999964371324,
+      "render_observed_ms": 47.77529203891754,
+      "client_render_observed_ms": 65.78433304093778,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1166622720,
+          "charged_bytes": 357039104
+        },
+        "swift_helper": {
+          "rss_bytes": 36323328,
+          "charged_bytes": 24773232
+        },
+        "scenario_total": {
+          "rss_bytes": 1202946048,
+          "charged_bytes": 381812336
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i0swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 2,
+        "handled_ms": 0.630541980266571,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 4,
+        "roundtrip_ms": 0.751374987885356
+      },
+      "mode": "swift_base64",
+      "trial": 1,
+      "iteration": 0
+    },
+    {
+      "schedule_ms": 20.900000035762787,
+      "decode_ms": 15.599999964237213,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 7,
+      "render_observed_ms": 40.700000047683716,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1181515776,
+          "charged_bytes": 372620312
+        },
+        "swift_helper": {
+          "rss_bytes": 31588352,
+          "charged_bytes": 20038256
+        },
+        "scenario_total": {
+          "rss_bytes": 1181515776,
+          "charged_bytes": 372620312
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 3.900000035762787,
+        "pending": 0,
+        "source_released": true,
+        "generation": 8
+      },
+      "mode": "browser",
+      "trial": 1,
+      "iteration": 0
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.7456249594688416,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 2,
+      "handled_ms": 3.437375009059906,
+      "id": "t1i1swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 5,
+      "sample_rate": 24000,
+      "schedule_ms": 3.4299590587615967,
+      "roundtrip_ms": 3.585374972317368,
+      "render_observed_ms": 35.93379205465317,
+      "client_render_observed_ms": 36.049916001502424,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1167228928,
+          "charged_bytes": 358317056
+        },
+        "swift_helper": {
+          "rss_bytes": 36388864,
+          "charged_bytes": 24838768
+        },
+        "scenario_total": {
+          "rss_bytes": 1203617792,
+          "charged_bytes": 383155824
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i1swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 3,
+        "handled_ms": 0.6028329730033875,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 6,
+        "roundtrip_ms": 0.7281249854713678
+      },
+      "mode": "swift_file",
+      "trial": 1,
+      "iteration": 1
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 8.246917009353638,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 3,
+      "handled_ms": 13.461915969848633,
+      "id": "t1i1swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 7,
+      "sample_rate": 24000,
+      "schedule_ms": 13.459707975387573,
+      "roundtrip_ms": 32.81595796579495,
+      "render_observed_ms": 45.50133299827576,
+      "client_render_observed_ms": 64.88550000358373,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1170538496,
+          "charged_bytes": 361626624
+        },
+        "swift_helper": {
+          "rss_bytes": 40501248,
+          "charged_bytes": 28951152
+        },
+        "scenario_total": {
+          "rss_bytes": 1211039744,
+          "charged_bytes": 390577776
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i1swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 4,
+        "handled_ms": 0.6441670060157776,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 8,
+        "roundtrip_ms": 0.7691250066272914
+      },
+      "mode": "swift_base64",
+      "trial": 1,
+      "iteration": 1
+    },
+    {
+      "schedule_ms": 21.600000023841858,
+      "decode_ms": 16.099999964237213,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 8,
+      "render_observed_ms": 45.90000003576279,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1185087488,
+          "charged_bytes": 374963224
+        },
+        "swift_helper": {
+          "rss_bytes": 35766272,
+          "charged_bytes": 24216176
+        },
+        "scenario_total": {
+          "rss_bytes": 1185087488,
+          "charged_bytes": 374963224
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 0.09999996423721313,
+        "pending": 0,
+        "source_released": true,
+        "generation": 9
+      },
+      "mode": "browser",
+      "trial": 1,
+      "iteration": 1
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.7861660122871399,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 4,
+      "handled_ms": 11.422749996185303,
+      "id": "t1i2swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 9,
+      "sample_rate": 24000,
+      "schedule_ms": 11.408125042915344,
+      "roundtrip_ms": 11.55516697326675,
+      "render_observed_ms": 43.87608301639557,
+      "client_render_observed_ms": 43.97450003307313,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1170767872,
+          "charged_bytes": 360627200
+        },
+        "swift_helper": {
+          "rss_bytes": 40566784,
+          "charged_bytes": 29016688
+        },
+        "scenario_total": {
+          "rss_bytes": 1211334656,
+          "charged_bytes": 389643888
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i2swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 5,
+        "handled_ms": 0.6457909941673279,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 10,
+        "roundtrip_ms": 0.7771249511279166
+      },
+      "mode": "swift_file",
+      "trial": 1,
+      "iteration": 2
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 7.182208001613617,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 5,
+      "handled_ms": 14.06375002861023,
+      "id": "t1i2swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 11,
+      "sample_rate": 24000,
+      "schedule_ms": 14.06137502193451,
+      "roundtrip_ms": 33.03483396302909,
+      "render_observed_ms": 46.56716704368591,
+      "client_render_observed_ms": 65.56529202498496,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1174011904,
+          "charged_bytes": 363871232
+        },
+        "swift_helper": {
+          "rss_bytes": 44040192,
+          "charged_bytes": 32490096
+        },
+        "scenario_total": {
+          "rss_bytes": 1218052096,
+          "charged_bytes": 396361328
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i2swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 6,
+        "handled_ms": 0.6395840048789978,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 12,
+        "roundtrip_ms": 0.7760419975966215
+      },
+      "mode": "swift_base64",
+      "trial": 1,
+      "iteration": 2
+    },
+    {
+      "schedule_ms": 21.19999998807907,
+      "decode_ms": 16.099999964237213,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 9,
+      "render_observed_ms": 41,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1188855808,
+          "charged_bytes": 379681816
+        },
+        "swift_helper": {
+          "rss_bytes": 39305216,
+          "charged_bytes": 27755120
+        },
+        "scenario_total": {
+          "rss_bytes": 1188855808,
+          "charged_bytes": 379681816
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 1.800000011920929,
+        "pending": 0,
+        "source_released": true,
+        "generation": 10
+      },
+      "mode": "browser",
+      "trial": 1,
+      "iteration": 2
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.8292080163955688,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 6,
+      "handled_ms": 5.975290954113007,
+      "id": "t1i3swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 13,
+      "sample_rate": 24000,
+      "schedule_ms": 5.972332954406738,
+      "roundtrip_ms": 6.105292006395757,
+      "render_observed_ms": 38.443332970142365,
+      "client_render_observed_ms": 38.54191704886034,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1174519808,
+          "charged_bytes": 365280256
+        },
+        "swift_helper": {
+          "rss_bytes": 44105728,
+          "charged_bytes": 32555632
+        },
+        "scenario_total": {
+          "rss_bytes": 1218625536,
+          "charged_bytes": 397835888
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i3swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 7,
+        "handled_ms": 0.6367080211639404,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 14,
+        "roundtrip_ms": 0.7643750286661088
+      },
+      "mode": "swift_file",
+      "trial": 1,
+      "iteration": 3
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 8.714040994644165,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 7,
+      "handled_ms": 20.284792006015778,
+      "id": "t1i3swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 15,
+      "sample_rate": 24000,
+      "schedule_ms": 20.276417016983032,
+      "roundtrip_ms": 45.136792003177106,
+      "render_observed_ms": 52.77658301591873,
+      "client_render_observed_ms": 77.59483298286796,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1177714688,
+          "charged_bytes": 368475136
+        },
+        "swift_helper": {
+          "rss_bytes": 47316992,
+          "charged_bytes": 35783304
+        },
+        "scenario_total": {
+          "rss_bytes": 1225031680,
+          "charged_bytes": 404258440
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t1i3swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 8,
+        "handled_ms": 0.625,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 16,
+        "roundtrip_ms": 0.7417920278385282
+      },
+      "mode": "swift_base64",
+      "trial": 1,
+      "iteration": 3
+    },
+    {
+      "schedule_ms": 21.399999976158142,
+      "decode_ms": 15.799999952316284,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 10,
+      "render_observed_ms": 45.19999998807907,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1192181760,
+          "charged_bytes": 382958616
+        },
+        "swift_helper": {
+          "rss_bytes": 42582016,
+          "charged_bytes": 31048328
+        },
+        "scenario_total": {
+          "rss_bytes": 1192181760,
+          "charged_bytes": 382958616
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 2,
+        "pending": 0,
+        "source_released": true,
+        "generation": 11
+      },
+      "mode": "browser",
+      "trial": 1,
+      "iteration": 3
+    },
+    {
+      "channels": 1,
+      "cold_engine": true,
+      "decode_ms": 9.599207997322083,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 0,
+      "handled_ms": 98.44624996185303,
+      "id": "t2i0swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 1,
+      "sample_rate": 24000,
+      "schedule_ms": 98.43900001049042,
+      "roundtrip_ms": 118.15137497615069,
+      "render_observed_ms": 130.84766697883606,
+      "client_render_observed_ms": 150.5295000388287,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1185644544,
+          "charged_bytes": 374668312
+        },
+        "swift_helper": {
+          "rss_bytes": 36093952,
+          "charged_bytes": 24625776
+        },
+        "scenario_total": {
+          "rss_bytes": 1221738496,
+          "charged_bytes": 399294088
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i0swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 1,
+        "handled_ms": 0.7201669812202454,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 2,
+        "roundtrip_ms": 0.8501249831169844
+      },
+      "mode": "swift_base64",
+      "trial": 2,
+      "iteration": 0
+    },
+    {
+      "schedule_ms": 21.099999964237213,
+      "decode_ms": 15.800000011920929,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 13,
+      "render_observed_ms": 45.5,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1200078848,
+          "charged_bytes": 389708848
+        },
+        "swift_helper": {
+          "rss_bytes": 31358976,
+          "charged_bytes": 19890800
+        },
+        "scenario_total": {
+          "rss_bytes": 1200078848,
+          "charged_bytes": 389708848
+        }
+      },
+      "stop": {
+        "api_ms": 0.09999996423721313,
+        "settled_ms": 1.5,
+        "pending": 0,
+        "source_released": true,
+        "generation": 14
+      },
+      "mode": "browser",
+      "trial": 2,
+      "iteration": 0
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 1.206957995891571,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 1,
+      "handled_ms": 11.005958020687103,
+      "id": "t2i0swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 3,
+      "sample_rate": 24000,
+      "schedule_ms": 10.998000025749207,
+      "roundtrip_ms": 11.166291951667517,
+      "render_observed_ms": 43.419125020504,
+      "client_render_observed_ms": 43.54445799253881,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1185873920,
+          "charged_bytes": 371489816
+        },
+        "swift_helper": {
+          "rss_bytes": 36356096,
+          "charged_bytes": 24806000
+        },
+        "scenario_total": {
+          "rss_bytes": 1222230016,
+          "charged_bytes": 396295816
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i0swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 2,
+        "handled_ms": 0.6205829977989197,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 4,
+        "roundtrip_ms": 0.7444579969160259
+      },
+      "mode": "swift_file",
+      "trial": 2,
+      "iteration": 0
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 7.734833002090454,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 2,
+      "handled_ms": 13.854542016983032,
+      "id": "t2i1swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 5,
+      "sample_rate": 24000,
+      "schedule_ms": 13.850666999816895,
+      "roundtrip_ms": 32.58958295919001,
+      "render_observed_ms": 46.268958032131195,
+      "client_render_observed_ms": 64.99541603261605,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1189068800,
+          "charged_bytes": 373701656
+        },
+        "swift_helper": {
+          "rss_bytes": 40452096,
+          "charged_bytes": 28902000
+        },
+        "scenario_total": {
+          "rss_bytes": 1229520896,
+          "charged_bytes": 402603656
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i1swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 3,
+        "handled_ms": 0.6640830039978027,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 6,
+        "roundtrip_ms": 0.7962080417200923
+      },
+      "mode": "swift_base64",
+      "trial": 2,
+      "iteration": 1
+    },
+    {
+      "schedule_ms": 22.099999964237213,
+      "decode_ms": 16.19999998807907,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 14,
+      "render_observed_ms": 41.80000001192093,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1203322880,
+          "charged_bytes": 389151792
+        },
+        "swift_helper": {
+          "rss_bytes": 35717120,
+          "charged_bytes": 24167024
+        },
+        "scenario_total": {
+          "rss_bytes": 1203322880,
+          "charged_bytes": 389151792
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 4.399999976158142,
+        "pending": 0,
+        "source_released": true,
+        "generation": 15
+      },
+      "mode": "browser",
+      "trial": 2,
+      "iteration": 1
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.7966670393943787,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 3,
+      "handled_ms": 1.16587495803833,
+      "id": "t2i1swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 7,
+      "sample_rate": 24000,
+      "schedule_ms": 1.1632080078125,
+      "roundtrip_ms": 1.2762079713866115,
+      "render_observed_ms": 33.60887497663498,
+      "client_render_observed_ms": 33.731540956068784,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1189003264,
+          "charged_bytes": 374815768
+        },
+        "swift_helper": {
+          "rss_bytes": 40517632,
+          "charged_bytes": 28967536
+        },
+        "scenario_total": {
+          "rss_bytes": 1229520896,
+          "charged_bytes": 403783304
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i1swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 4,
+        "handled_ms": 0.6790000200271606,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 8,
+        "roundtrip_ms": 0.7841250044293702
+      },
+      "mode": "swift_file",
+      "trial": 2,
+      "iteration": 1
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 8.761624991893768,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 4,
+      "handled_ms": 15.081416964530945,
+      "id": "t2i2swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 9,
+      "sample_rate": 24000,
+      "schedule_ms": 15.068374991416931,
+      "roundtrip_ms": 34.29891698760912,
+      "render_observed_ms": 47.5077919960022,
+      "client_render_observed_ms": 66.7024579597637,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1192198144,
+          "charged_bytes": 378010648
+        },
+        "swift_helper": {
+          "rss_bytes": 44023808,
+          "charged_bytes": 32473712
+        },
+        "scenario_total": {
+          "rss_bytes": 1236221952,
+          "charged_bytes": 410484360
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i2swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 5,
+        "handled_ms": 0.5831670165061951,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 10,
+        "roundtrip_ms": 0.6927080103196204
+      },
+      "mode": "swift_base64",
+      "trial": 2,
+      "iteration": 2
+    },
+    {
+      "schedule_ms": 22,
+      "decode_ms": 16.30000001192093,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 15,
+      "render_observed_ms": 46.30000001192093,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1206632448,
+          "charged_bytes": 392461360
+        },
+        "swift_helper": {
+          "rss_bytes": 39288832,
+          "charged_bytes": 27738736
+        },
+        "scenario_total": {
+          "rss_bytes": 1206632448,
+          "charged_bytes": 392461360
+        }
+      },
+      "stop": {
+        "api_ms": 0,
+        "settled_ms": 4.5,
+        "pending": 0,
+        "source_released": true,
+        "generation": 16
+      },
+      "mode": "browser",
+      "trial": 2,
+      "iteration": 2
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.7329999804496765,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 5,
+      "handled_ms": 3.927291989326477,
+      "id": "t2i2swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 11,
+      "sample_rate": 24000,
+      "schedule_ms": 3.920207977294922,
+      "roundtrip_ms": 4.065458022523671,
+      "render_observed_ms": 36.352541983127594,
+      "client_render_observed_ms": 36.49733302881941,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1192280064,
+          "charged_bytes": 378092568
+        },
+        "swift_helper": {
+          "rss_bytes": 44056576,
+          "charged_bytes": 32506480
+        },
+        "scenario_total": {
+          "rss_bytes": 1236336640,
+          "charged_bytes": 410599048
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i2swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 6,
+        "handled_ms": 0.6668750047683716,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 12,
+        "roundtrip_ms": 0.794833991676569
+      },
+      "mode": "swift_file",
+      "trial": 2,
+      "iteration": 2
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 7.16100001335144,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 6,
+      "handled_ms": 18.05808401107788,
+      "id": "t2i3swift_base64",
+      "ok": true,
+      "pending": 1,
+      "request": 13,
+      "sample_rate": 24000,
+      "schedule_ms": 18.050709009170532,
+      "roundtrip_ms": 36.508249992039055,
+      "render_observed_ms": 50.48237496614456,
+      "client_render_observed_ms": 68.90025001484901,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1195474944,
+          "charged_bytes": 380402712
+        },
+        "swift_helper": {
+          "rss_bytes": 47300608,
+          "charged_bytes": 35750512
+        },
+        "scenario_total": {
+          "rss_bytes": 1242775552,
+          "charged_bytes": 416153224
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i3swift_base64"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 7,
+        "handled_ms": 0.6319590210914612,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 14,
+        "roundtrip_ms": 0.7477080216631293
+      },
+      "mode": "swift_base64",
+      "trial": 2,
+      "iteration": 3
+    },
+    {
+      "schedule_ms": 22.19999998807907,
+      "decode_ms": 16.399999976158142,
+      "frames": 2372400,
+      "sample_rate": 48000,
+      "starts": 16,
+      "render_observed_ms": 42.19999998807907,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1209892864,
+          "charged_bytes": 395721776
+        },
+        "swift_helper": {
+          "rss_bytes": 42565632,
+          "charged_bytes": 31015536
+        },
+        "scenario_total": {
+          "rss_bytes": 1209892864,
+          "charged_bytes": 395721776
+        }
+      },
+      "stop": {
+        "api_ms": 0.10000002384185791,
+        "settled_ms": 5,
+        "pending": 0,
+        "source_released": true,
+        "generation": 17
+      },
+      "mode": "browser",
+      "trial": 2,
+      "iteration": 3
+    },
+    {
+      "channels": 1,
+      "cold_engine": false,
+      "decode_ms": 0.9083749651908875,
+      "decoded_bytes": 4744800,
+      "event": "render",
+      "frames": 1186200,
+      "generation": 7,
+      "handled_ms": 8.632584035396576,
+      "id": "t2i3swift_file",
+      "ok": true,
+      "pending": 1,
+      "request": 15,
+      "sample_rate": 24000,
+      "schedule_ms": 8.625,
+      "roundtrip_ms": 8.831750019453466,
+      "render_observed_ms": 40.67108404636383,
+      "client_render_observed_ms": 40.804624964948744,
+      "memory": {
+        "common_browser_and_driver": {
+          "rss_bytes": 1195556864,
+          "charged_bytes": 381369368
+        },
+        "swift_helper": {
+          "rss_bytes": 47333376,
+          "charged_bytes": 35783280
+        },
+        "scenario_total": {
+          "rss_bytes": 1242890240,
+          "charged_bytes": 417152648
+        }
+      },
+      "stop": {
+        "cancelled": [
+          "t2i3swift_file"
+        ],
+        "engine_running": true,
+        "event": "response",
+        "generation": 8,
+        "handled_ms": 0.7249590158462524,
+        "ok": true,
+        "pending": 0,
+        "playing": false,
+        "request": 16,
+        "roundtrip_ms": 0.8438749937340617
+      },
+      "mode": "swift_file",
+      "trial": 2,
+      "iteration": 3
+    }
+  ],
+  "checks": [
+    {
+      "trial": 0,
+      "native": {
+        "decoded_samples_identical": true,
+        "natural_queue": true,
+        "duplicate_rejected": true,
+        "invalid_audio_rejected": true,
+        "late_generation_rejected": true,
+        "old_completion_did_not_clear_new": true,
+        "released": true,
+        "ignored_callbacks": 10
+      },
+      "browser": {
+        "natural_queue": true,
+        "late_decode_suppressed": true
+      }
+    },
+    {
+      "trial": 1,
+      "native": {
+        "decoded_samples_identical": true,
+        "natural_queue": true,
+        "duplicate_rejected": true,
+        "invalid_audio_rejected": true,
+        "late_generation_rejected": true,
+        "old_completion_did_not_clear_new": true,
+        "released": true,
+        "ignored_callbacks": 10
+      },
+      "browser": {
+        "natural_queue": true,
+        "late_decode_suppressed": true
+      }
+    },
+    {
+      "trial": 2,
+      "native": {
+        "decoded_samples_identical": true,
+        "natural_queue": true,
+        "duplicate_rejected": true,
+        "invalid_audio_rejected": true,
+        "late_generation_rejected": true,
+        "old_completion_did_not_clear_new": true,
+        "released": true,
+        "ignored_callbacks": 10
+      },
+      "browser": {
+        "natural_queue": true,
+        "late_decode_suppressed": true
+      }
+    }
+  ],
+  "status": "complete",
+  "limits": "Same saved Kokoro audio; synthesis unchanged. Scheduling/render clocks are not physical audible latency. Browser UI retained; process RSS may double-count shared pages. OS audio-service memory excluded.",
+  "browser_decoded": {
+    "frames": 1186200,
+    "sample_rate": 24000,
+    "max_sample_error": 1.71661376953125e-05,
+    "mismatched_samples": 504424,
+    "asymmetric_mismatches": 0,
+    "float32_sha256": "cb1a79d19db24d145133c19fac1148fc1b03b7981316a470e3b54f4321788026"
+  },
+  "summary": {
+    "browser": {
+      "samples": 9,
+      "median_schedule_ms": 21.600000023841858,
+      "median_transfer_and_schedule_ms": 21.600000023841858,
+      "median_client_render_observed_ms": 42.19999998807907,
+      "median_decode_ms": 16.19999998807907,
+      "median_render_observed_ms": 42.19999998807907,
+      "median_stop_handler_ms": 0,
+      "median_scenario_charged_bytes": 392461360,
+      "median_scenario_rss_bytes": 1188855808,
+      "median_swift_charged_bytes": 27738736
+    },
+    "swift_file": {
+      "samples": 9,
+      "median_schedule_ms": 6.064832985401154,
+      "median_transfer_and_schedule_ms": 6.214916007593274,
+      "median_client_render_observed_ms": 38.61099999630824,
+      "median_decode_ms": 0.7876669764518738,
+      "median_render_observed_ms": 38.50004196166992,
+      "median_stop_handler_ms": 0.6790000200271606,
+      "median_scenario_charged_bytes": 410599048,
+      "median_scenario_rss_bytes": 1211334656,
+      "median_swift_charged_bytes": 29082248
+    },
+    "swift_base64": {
+      "samples": 9,
+      "median_schedule_ms": 15.068374991416931,
+      "median_transfer_and_schedule_ms": 34.29891698760912,
+      "median_client_render_observed_ms": 66.7024579597637,
+      "median_decode_ms": 8.246917009353638,
+      "median_render_observed_ms": 47.5077919960022,
+      "median_stop_handler_ms": 0.6395840048789978,
+      "median_scenario_charged_bytes": 406388360,
+      "median_scenario_rss_bytes": 1218052096,
+      "median_swift_charged_bytes": 32490096
+    },
+    "cold_native_schedule_ms": [
+      89.17308396100998,
+      96.77645897865295,
+      98.43900001049042
+    ],
+    "browser_context_startup_ms": [
+      11.400000035762787,
+      40.10000002384186,
+      39.40000003576279
+    ],
+    "swift_process_ready_ms": [
+      184.49104100000113,
+      7.272250019013882,
+      10.138374986127019
+    ]
+  },
+  "environment": {
+    "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+    "python": "3.15.3",
+    "native_build": {
+      "architecture": "arm64",
+      "macos": "27.2.1",
+      "artifact": ".native-runtime/audio-player/GemmaAudioPlayer",
+      "artifact_sha256": "b8cfd6ca1227180a3c409b254d8678db13bb6e28b9a368f6d57c50b38f9700b4",
+      "source_sha256": "820111e7d8debb9eefd15b0561f900ae794ca475c8d674237ae09debf2ce224a",
+      "compiler": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.2.0",
+      "minimum_macos": "11.0"
+    },
+    "app_audio_source_sha256": "5a5e7b61a033fdf3554ae21dc098b251ebf8fd7996d88d0ec10995fb7be8e967"
+  }
+}

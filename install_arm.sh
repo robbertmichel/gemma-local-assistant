@@ -5,7 +5,7 @@ usage() {
   cat <<'EOF'
 Install Gemma from this checkout on an Apple Silicon Mac.
 
-Usage: bash install_arm.sh [--profile small|medium|full] [--core-only] [--with-launch-agent] [--with-native-whisper]
+Usage: bash install_arm.sh [--profile small|medium|full] [--core-only] [--with-launch-agent] [--with-native-whisper] [--with-swift-audio-player]
 
 The medium profile is the default. Full uses Gemma 4 26B and needs at least
 32 GB of unified memory; small uses E2B and runs on an 8 GB Mac.
@@ -15,6 +15,7 @@ model on first use. --core-only stops after the core chat setup. The monthly
 browser hosts refresh is installed and activated only with --with-launch-agent.
 Voice installation builds the default C++ Whisper checker locally.
 --with-native-whisper is retained for compatibility; it is no longer needed.
+--with-swift-audio-player builds the playback experiment without enabling it.
 EOF
 }
 
@@ -22,6 +23,7 @@ profile=medium
 core_only=0
 with_launch_agent=0
 with_native_whisper=0
+with_swift_audio_player=0
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
@@ -32,14 +34,15 @@ while [[ "$#" -gt 0 ]]; do
     --core-only) core_only=1 ;;
     --with-launch-agent) with_launch_agent=1 ;;
     --with-native-whisper) with_native_whisper=1 ;;
+    --with-swift-audio-player) with_swift_audio_player=1 ;;
     -h|--help) usage; exit 0 ;;
     *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
   esac
   shift
 done
 
-if [[ "$core_only" -eq 1 && ( "$with_launch_agent" -eq 1 || "$with_native_whisper" -eq 1 ) ]]; then
-  printf '%s\n' '--with-launch-agent and --with-native-whisper cannot be combined with --core-only.' >&2
+if [[ "$core_only" -eq 1 && ( "$with_launch_agent" -eq 1 || "$with_native_whisper" -eq 1 || "$with_swift_audio_player" -eq 1 ) ]]; then
+  printf '%s\n' 'Voice/browser options cannot be combined with --core-only.' >&2
   exit 2
 fi
 if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
@@ -104,6 +107,9 @@ DOWNLOAD
 if [[ "$core_only" -eq 0 ]]; then
   printf '%s\n' 'Compiling the selected PCM audio converter for this Mac...'
   .venv-app/bin/python -m native_build --pcm-backend c
+  if [[ "$with_swift_audio_player" -eq 1 ]]; then
+    .venv-app/bin/python -m native_build --audio-player
+  fi
   if [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]]; then
     printf '%s\n' 'Building Apple speech and preparing English transcription with a Whisper base checker...'
     .venv-app/bin/python -m native_build --apple-speech

@@ -436,3 +436,21 @@ Real Chrome checks pass for source fidelity, diff reconstruction/word boundaries
 At100 short messages, rendering plus layout median1.4ms plain versus3.8ms card; retained JS heap3,380 versus67,600bytes, elements100 versus1,300. One-card timing is near timer resolution. Three blocks per mode, five measured renders after warmup, alternating order in one Chrome instance; forced GC. Heap excludes native DOM/GPU/process memory, not a whole-app/8GB measurement. Inference memory counters cover paired formats within a profile, not separate per-format allocation. [Browser evidence](intelligent-review-browser.json).
 
 Decision: retain ordinary chat rendering. This prototype supports an optional document-review component using application-owned sources and compact model summaries; it offers useful interaction at an explicit token/time/DOM cost. Avoid repeating source text or building a general JSX runtime. Near-term integration should preserve existing text streaming and tool contracts, then measure full-app history/voice/8GB memory before enabling it broadly. Reproduce with `benchmarks.intelligent_review_browser` in the existing Stagehand environment and `benchmarks.intelligent_review_models --profile e2b|12b [--compact]` in the isolated benchmark environment. Production is unchanged.
+
+## Kokoro playback through Swift — 2026-12-19
+
+Decision: **retain Kokoro synthesis and browser WebAudio playback**, confirmed by owner. An extra Swift AVAudioEngine player does not remove Kokoro or Chrome, and did not demonstrate a useful speed/memory tradeoff. Apple voices are parked because the owner prefers Kokoro. No production playback change was made.
+
+| Warm median, same49.425s Bella WAV | **Retained browser** | Swift local file | Swift base64 pipe |
+| --- | ---: | ---: | ---: |
+| Transfer/preparation/scheduling | **21.6 ms** | 6.2 ms | 34.3 ms |
+| Client-observed render progress | **42.2 ms** | 38.6 ms | 66.7 ms |
+| Extra Swift charged footprint | **None** | 27.7 MiB | 31.0 MiB |
+| Test-tree charged footprint | **374.3 MiB** | 391.6 MiB | 387.6 MiB |
+| Test-tree RSS | **1,133.8 MiB** | 1,155.2 MiB | 1,161.6 MiB |
+
+Three fresh helpers, rotating mode order, four iterations per mode; nine warm samples per mode after excluding iteration0. Apple M5/24GiB/macOS27.2.1, Swift6.4.2, saved af_bella speed1.2; synthesis/model costs unchanged and excluded. Test tree includes retained Chrome UI and Python benchmark driver; browser rows exclude the idle Swift helper. RSS can double-count shared pages. OS audio services and complete production-app memory are unmeasured; these snapshots do not establish isolated total-memory deltas. Render clocks differ and are not acoustic latency measurements. Browser playback resamples to its default context rate; Swift consumes24kHz then mixes to the device.
+
+Native file/base64 decoding matches the WAV's float32 oracle exactly. Chrome's24kHz decode uses asymmetric float32 scaling:504,424 samples differ, maximum0.0000171661 (less than one PCM16 step), all match the independently checked conversion rule. Both queues and Stop checks pass, including late browser decode suppression, stale native generations, duplicate/invalid input rejection, old callbacks and engine release. Two brief reduced-volume device excerpts were requested; no listening-quality score is claimed.
+
+An initial helper repeatedly scanned accumulating pipe input, producing555.9ms base64 roundtrips; scanning only when a newline arrives reduced the corrected median to34.3ms. Per-request autorelease pools also bound temporary Objective-C lifetimes. [Initial results](swift-audio-initial-results.json) retain the first completed run; [final results](swift-audio-results.json) contain corrected transport timing. First development output-device setup took about2.5s; subsequent cold engines89–98ms, helper readiness7–184ms. No guaranteed cold-start bound or8GB/Intel qualification. Existing287 Python tests (one skip), five Node voice/recording scripts, native build and installer syntax/help passed before cleanup. Prototype source is archived in Git; the owner's cleanup removes its working files/build hooks and leaves these findings.

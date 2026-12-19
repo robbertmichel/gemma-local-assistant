@@ -57,6 +57,29 @@ def build_apple() -> Path:
     return artifact
 
 
+def build_audio_player() -> Path:
+    """Install the optional playback experiment without enabling it in the app."""
+    destination = RUNTIME / "audio-player"
+    destination.mkdir(parents=True, exist_ok=True)
+    artifact = destination / "GemmaAudioPlayer"
+    sources = sorted((ROOT / "native/audio_player").glob("*.swift"))
+    architecture = platform.machine()
+    minimum = "11.0" if architecture == "arm64" else "10.15"
+    with tempfile.TemporaryDirectory(prefix=".building-", dir=destination) as temporary:
+        staged = Path(temporary) / artifact.name
+        subprocess.run(["xcrun", "swiftc", "-O", "-whole-module-optimization", "-parse-as-library",
+                        "-target", f"{architecture}-apple-macos{minimum}",
+                        "-module-cache-path", str(RUNTIME / "swift-module-cache"),
+                        *map(str, sources), "-o", str(staged)], check=True)
+        architectures = subprocess.check_output(["lipo", "-archs", str(staged)], text=True, timeout=15).split()
+        if architecture not in architectures:
+            raise RuntimeError("Audio player has the wrong architecture; previous installation preserved")
+        compiler = subprocess.check_output(["xcrun", "swiftc", "--version"], text=True, timeout=15).strip()
+        os.replace(staged, artifact)
+        record("audio-player", artifact, [*sources, Path(__file__)], compiler=compiler, minimum_macos=minimum)
+    return artifact
+
+
 def _compile_pcm(backend: str, artifact: Path) -> tuple[list[Path], str]:
     """Compile into staging; publication happens only after successful checks."""
     import shutil
@@ -103,6 +126,7 @@ def build_pcm(backend: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apple-speech", action="store_true", help="Compile the Swift helper on this Mac")
+    parser.add_argument("--audio-player", action="store_true", help="Compile the optional Swift playback experiment")
     parser.add_argument("--pcm-backend", choices=["c", "rust"], help="Compile a PCM candidate locally")
     parser.add_argument("--whisper-checker", action="store_true", help="Compile the native confidence checker")
     parser.add_argument("--prepare-whisper", action="store_true", help="Installer: fetch/build pinned source and convert cached base weights")
@@ -111,10 +135,12 @@ def main() -> None:
         parser.error("Build locally on the destination Apple Silicon or Intel Mac")
     if args.prepare_whisper and not args.whisper_checker:
         parser.error("--prepare-whisper requires --whisper-checker")
-    if not args.apple_speech and not args.pcm_backend and not args.whisper_checker:
+    if not args.apple_speech and not args.audio_player and not args.pcm_backend and not args.whisper_checker:
         parser.error("Choose a native component to build")
     if args.apple_speech:
         print(build_apple())
+    if args.audio_player:
+        print(build_audio_player())
     if args.pcm_backend:
         print(build_pcm(args.pcm_backend))
     if args.whisper_checker:

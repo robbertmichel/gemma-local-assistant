@@ -76,3 +76,31 @@ class NativeBuildTest(unittest.TestCase):
                     record.assert_not_called()
                 self.assertEqual(artifact.read_bytes(), b"previous good build")
                 self.assertFalse(staged_paths[0].parent.exists())
+
+    def test_failed_audio_player_build_preserves_installed_binary(self):
+        for failure in ("compile", "architecture"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as temporary:
+                runtime = Path(temporary)
+                destination = runtime/"audio-player"
+                destination.mkdir()
+                artifact = destination/"GemmaAudioPlayer"
+                artifact.write_bytes(b"previous good build")
+                staged_paths = []
+
+                def compile_candidate(command, **_kwargs):
+                    staged = Path(command[-1])
+                    staged_paths.append(staged)
+                    staged.write_bytes(b"incomplete candidate")
+                    if failure == "compile":
+                        raise RuntimeError("compile failed")
+
+                with patch.object(build, "RUNTIME", runtime), \
+                     patch.object(build.subprocess, "run", side_effect=compile_candidate), \
+                     patch.object(build.platform, "machine", return_value="arm64"), \
+                     patch.object(build.subprocess, "check_output", return_value="x86_64\n"), \
+                     patch.object(build, "record") as record:
+                    with self.assertRaises(RuntimeError):
+                        build.build_audio_player()
+                    record.assert_not_called()
+                self.assertEqual(artifact.read_bytes(), b"previous good build")
+                self.assertFalse(staged_paths[0].parent.exists())
