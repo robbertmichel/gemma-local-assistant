@@ -31,13 +31,43 @@ def read_image_attachment(path: str) -> bytes:
         return page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False).tobytes("png")
 
 
+def _read_bounded_text(file: Path, limit: int) -> str:
+    """Retain a prefix, still validating the entire UTF-8 input and strip boundary."""
+    parts: list[str] = []
+    retained = total = trimmed_size = 0
+    started = False
+    with file.open(encoding="utf-8-sig") as source:
+        while chunk := source.read(64 * 1024):
+            if not started:
+                chunk = chunk.lstrip()
+                if not chunk:
+                    continue
+                started = True
+            meaningful = chunk.rstrip()
+            if meaningful:
+                trimmed_size = total + len(meaningful)
+            if retained < limit:
+                prefix = chunk[:limit-retained]
+                parts.append(prefix)
+                retained += len(prefix)
+            total += len(chunk)
+    if not started:
+        raise ValueError("No readable text found in this file")
+    content = "".join(parts)
+    if trimmed_size > limit:
+        return content + f"\n[Document truncated at {limit:,} characters]"
+    return content.rstrip()
+
+
 def read_attachment(path: str, max_chars: int | None = MAX_CHARS) -> str:
     """Return supported file text, refusing oversized or empty documents."""
     file = Path(path).expanduser().resolve(strict=True)
-    if not file.is_file() or file.stat().st_size > MAX_BYTES:
+    if not file.is_file() or (file_bytes := file.stat().st_size) > MAX_BYTES:
         raise ValueError("Choose a file smaller than 50 MB")
     suffix = file.suffix.lower()
     if suffix in TEXT_SUFFIXES:
+        if max_chars is not None and max_chars >= 0 and file_bytes > 64 * 1024:
+            return _read_bounded_text(file, max_chars)
         content = file.read_text(encoding="utf-8-sig")
     elif suffix == ".pdf":
         content = "\n".join(page.extract_text() or "" for page in PdfReader(file).pages)

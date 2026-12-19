@@ -1,0 +1,140 @@
+{
+  "fixtures": [
+    {
+      "fixture": "small",
+      "bytes": 53253,
+      "sha256": "c600b9bdfe024be18851a1625346ccf7ce7e7d6ff5e6143716a5b5dde19a6605"
+    },
+    {
+      "fixture": "large",
+      "bytes": 13631493,
+      "sha256": "f9e55d027767bd34a8b9eef3a141d0d173d0f5c08a0cf687d0c8adf0a1938ddf"
+    }
+  ],
+  "limit_chars": 48000,
+  "rows": [
+    {
+      "mode": "legacy",
+      "median_ms": 0.055,
+      "process_peak_rss_mib": 67.56,
+      "traced_peak_bytes": 346216,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "small"
+    },
+    {
+      "mode": "current",
+      "median_ms": 0.057,
+      "process_peak_rss_mib": 67.3,
+      "traced_peak_bytes": 346261,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "small"
+    },
+    {
+      "mode": "current",
+      "median_ms": 0.064,
+      "process_peak_rss_mib": 67.52,
+      "traced_peak_bytes": 346261,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "small"
+    },
+    {
+      "mode": "legacy",
+      "median_ms": 0.059,
+      "process_peak_rss_mib": 67.31,
+      "traced_peak_bytes": 346216,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "small"
+    },
+    {
+      "mode": "legacy",
+      "median_ms": 0.055,
+      "process_peak_rss_mib": 67.61,
+      "traced_peak_bytes": 346216,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "small"
+    },
+    {
+      "mode": "current",
+      "median_ms": 0.064,
+      "process_peak_rss_mib": 67.61,
+      "traced_peak_bytes": 346261,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "small"
+    },
+    {
+      "mode": "legacy",
+      "median_ms": 4.407,
+      "process_peak_rss_mib": 157.47,
+      "traced_peak_bytes": 54659176,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "large"
+    },
+    {
+      "mode": "current",
+      "median_ms": 3.505,
+      "process_peak_rss_mib": 67.64,
+      "traced_peak_bytes": 631772,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "large"
+    },
+    {
+      "mode": "current",
+      "median_ms": 3.448,
+      "process_peak_rss_mib": 67.56,
+      "traced_peak_bytes": 631772,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "large"
+    },
+    {
+      "mode": "legacy",
+      "median_ms": 4.471,
+      "process_peak_rss_mib": 157.17,
+      "traced_peak_bytes": 54659176,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "large"
+    },
+    {
+      "mode": "legacy",
+      "median_ms": 4.524,
+      "process_peak_rss_mib": 157.39,
+      "traced_peak_bytes": 54659176,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "large"
+    },
+    {
+      "mode": "current",
+      "median_ms": 3.769,
+      "process_peak_rss_mib": 67.53,
+      "traced_peak_bytes": 631772,
+      "output_sha256": "de8fd27e7998abb194cf9d2ea436c9626c88b3e5337038137739eed5953734e4",
+      "fixture": "large"
+    }
+  ],
+  "summary": {
+    "small": {
+      "legacy": {
+        "median_ms": 0.055,
+        "process_peak_rss_mib": 67.56,
+        "traced_peak_bytes": 346216
+      },
+      "current": {
+        "median_ms": 0.064,
+        "process_peak_rss_mib": 67.52,
+        "traced_peak_bytes": 346261
+      }
+    },
+    "large": {
+      "legacy": {
+        "median_ms": 4.471,
+        "process_peak_rss_mib": 157.39,
+        "traced_peak_bytes": 54659176
+      },
+      "current": {
+        "median_ms": 3.505,
+        "process_peak_rss_mib": 67.56,
+        "traced_peak_bytes": 631772
+      }
+    }
+  },
+  "limits": "Synthetic UTF-8/BOM text fixture; complete input decoded by both readers, same stripped/truncated output and unchanged file hash. Three fresh processes per option, alternating order, five reads each. Process high-water RSS measured before separate tracemalloc run, includes imports/allocator, excludes whole app/OS cache footprint. Current character limit preserved; no C++/Rust port compared. No model or user files."
+}

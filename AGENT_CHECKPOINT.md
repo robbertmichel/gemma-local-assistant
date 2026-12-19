@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Bounded text attachments ready to commit — 2026-12-19
+
+- Parent `347ba7a` committed expiry polling. Current package message: **Bound memory while reading text attachments**. `attachments.py` retains bounded prefixes for text above64KiB, fully decodes to EOF and tracks stripped length; output/late decode errors preserved. Small/unlimited/negative paths preserved. New text benchmark/raw JSON:13,631,493bytes,3 processes/option,five reads,4.471→3.505ms,RSS157.39→67.56MiB,traced54,659,176→631,772bytes.53,253byte control0.055→0.064ms (no speed benefit claimed). Reran final timing without suite overlap; raw reflects final code. No C++/Rust port compared. Report/DONE/inventory updated.
+- `test_text_attachments.py`:3methods/48prefix-limit combinations plus malformed late UTF-8/empty cases pass. Full283tests, one skip, no failures (`/private/tmp/gemma-text-suite.log`). Diff/syntax clean. User files untouched, model/profile/context unchanged.
+- Read-only host snapshot before considering native inference abort:24GiB,M5; only idle Ollama22.42MiB, no llama loaded. vm.swapusage2,881.12MiB used, memory_pressure-Q82% free (not a safe model budget and not proof of current pressure). Did not start heavy12B under uncontrolled desktop load or infer capacity failure; defer controlled native abort/memory trial. Model files target7.8GiB/draft444MiB, selectedmedium16K unchanged. No user app restarted.
+- Next automatic work: DOCX/image/storage/chapter-export boundaries, browser transport and controlled quality trials. Keep per-item local commits/short messages; English-only speech scope, final real microphone/reference/8GB/Intel acceptance deferred.
+
 ## Job expiry polling ready to commit — 2026-12-19
 
 - Parent `17dc980` committed bounded browser compaction. Current package message: **Avoid copying retained jobs during expiry checks**. `web/jobs.py` scans at one monotonic instant, collects only expired IDs then deletes; no durable retention/storage/interface change. New benchmark/job-polling JSON: three processes/option/size, five batches100 polls.10,000 jobs0.784379→0.185071ms, temporary traced592,198→184bytes with no expired entries.500 jobs0.030515→0.009340ms. RSS differences small/no whole-app claim; no C++/Rust port compared. Real app jobs untouched.

@@ -329,3 +329,17 @@ Reproduce: `.venv-stagehand315/bin/python -m benchmarks.browser_compaction`. [Ra
 Expiry reads the clock once and collects only expired identifiers before deletion. It avoids copying every registry entry; the registry itself remains retained and scans are still linear. No new expiry cache, worker or storage format is introduced. Existing durable MP3/update jobs, running jobs, status copies, and temporary completion/error deadlines are preserved. The 184-byte case contains no expired IDs; allocation grows with the number actually expiring.
 
 Three fresh processes per option/size, alternating order, five batches of100 polls. Synthetic registry with500/10,000 durable jobs plus a future temporary result. RSS includes fixture/Python imports and is measured before a separate traced poll; small RSS differences are not evidence of lower whole-app memory. Thirteen focused expiry/checker tests pass, including multiple/exact deadlines and error completion. No C++/Rust alternative tested; current Python retained provisionally. Reproduce: `python -m benchmarks.job_polling`; [raw results](job-polling-results.json). No real app jobs, exports or model state were touched.
+
+## Bounded plain-text attachment retention — 2026-12-19
+
+| Workload / metric | Original whole-file decode | **Selected Python streaming retention / native UTF-8 decoder** |
+| --- | ---: | ---: |
+| 13,631,493-byte text, median read | 4.471 ms | **3.505 ms** |
+| Large input, process peak RSS | 157.39 MiB | **67.56 MiB** |
+| Large input, traced peak | 54,659,176 bytes | **631,772 bytes** |
+| 53,253-byte control, median read | 0.055 ms | **0.064 ms** |
+| Small control, process peak RSS | 67.56 MiB | **67.52 MiB** |
+
+For bounded text attachments larger than64KiB, retain at most the selected48,000-character prefix while continuing to decode/validate all UTF-8 input in64KiB chunks. Track the full stripped length so leading/trailing whitespace, spaces at the cutoff, Unicode and truncation markers match the old output exactly. Invalid UTF-8 beyond the retained prefix still raises. Small files keep the whole-file path; explicit unlimited/negative-limit behaviour is preserved. No file/model/context/character limit changes.
+
+Three fresh processes per option/fixture, alternating order, five reads each. Both complete outputs match by hash; fixture hashes remain unchanged. RSS includes document-library imports and allocator retention, sampled before separate traced reads; this is not whole-app physical memory. The small control shows no speed benefit and a9µs difference in medians. No C++/Rust implementation was compared. Three regression methods cover48 fixture/limit combinations, late invalid UTF-8 and empty/whitespace input. Full suite283tests, one skip, no failures. Reproduce: `python -m benchmarks.text_attachments`; [raw results](text-attachment-results.json). No user files/model touched. PDF/DOCX extraction and storage/export remain separate boundaries.

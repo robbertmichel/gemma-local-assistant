@@ -43,7 +43,7 @@
     },
     {
       "module": "attachments.py",
-      "lines": 57,
+      "lines": 87,
       "group": "root",
       "imports": [
         "model_profiles",
@@ -54,7 +54,7 @@
         "xml.etree",
         "zipfile"
       ],
-      "coverage": "Plain-PDF extraction boundary measured; other formats pending"
+      "coverage": "Bounded UTF-8 retention and plain-PDF extraction measured; DOCX/image boundaries pending"
     },
     {
       "module": "benchmark_gemma.py",

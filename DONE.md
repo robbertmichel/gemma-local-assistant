@@ -1,5 +1,7 @@
 # Done
 
+- Bounded retained text for large plain-text attachments while validating the complete UTF-8 input. Same strip/truncation output and late decode errors; small/unlimited paths preserved. Three fresh processes per option:13.63MB fixture4.471→3.505ms, peak RSS157.39→67.56MiB, traced54.66→0.63MB.53KB control0.055→0.064ms (no small-file speed claim). Tests cover48 limit/fixture cases; full283tests, one skip, no failures. Existing report/inventory updated. Native12B abort trial deferred after read-only resource check showed2.8GiB swap in use; no model/profile/context change or app restart.
+
 - Reduced job-poll expiry allocation by collecting only expired IDs and reading the clock once. Synthetic10,000-job poll0.784→0.185ms, traced temporary peak592,198→184bytes with no expired entries; retained registry unchanged. Durable/running/future jobs, exact deadlines, error expiry and status copies pass. Full Python suite280tests, one skip, no failures. Existing table/inventory updated (26 of96 boundaries). No C++/Rust ranking or whole-app RSS reduction claimed; real jobs untouched.
 
 - Bounded browser link collection to the first eight valid links before DOM compaction. Six isolated real-Chrome launches produced matching text/link digests and passed small-page/root/link checks. Synthetic10,000-link median11.0→3.4ms; sampled transient JS heap1,725,295→187,540bytes, excluding native DOM/browser memory. Existing report and inventory updated (25 of96 files have a measured boundary). No model, network page or microphone; no new native dependency.
