@@ -66,14 +66,18 @@ def summarize():
                 case['strict_json_passes']=valid
             item['cases'][name]=case
         results[path.name]=item
-    guards={}
-    for path in (HERE.parent/'.native-runtime/litert-test').glob('*guard.json'):
+    guard_files=list((HERE.parent/'.native-runtime/litert-test').glob('*guard.json'))
+    archived=HERE/'litert-summary.json'
+    guards=json.loads(archived.read_text()).get('guards',{}) if not guard_files and archived.is_file() else {}
+    for path in guard_files:
         guards[path.name]=json.loads(path.read_text())
-        guard=guards[path.name]
+    for guard in guards.values():
         if guard.get('stop_reason'):
             command=guard['command']
             target=Path(command[command.index('--output')+1]).name
             item=results.setdefault(target,dict(completed_runs=0,cases={},memory=None,load_s=None))
+            if not guard_files and item.get('status')=='complete':
+                continue  # An archived abort must not override a successful laptop rerun.
             item.update(status='aborted',error=guard['stop_reason'])
     summary=dict(results=results,guards=guards,
                  limitations=['Three warm repetitions per task in one loaded process; not independent hardware trials.',
