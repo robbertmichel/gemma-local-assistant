@@ -1,0 +1,68 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "baseline_revision": "7bfdd8a99cafb5c80d32bb4350d4942440f12234",
+  "rows": [
+    {
+      "backend": "legacy",
+      "median_ms": 210.881,
+      "peak_process_rss_mib": 43.83,
+      "peak_traced_bytes": 1580371,
+      "result_sha256": "299f1ebb19ae97e1dd5cf3a74c84a5654a99d8878224afa5d8e75309ff65b749",
+      "source_unchanged": true
+    },
+    {
+      "backend": "current",
+      "median_ms": 18.758,
+      "peak_process_rss_mib": 44.44,
+      "peak_traced_bytes": 1614803,
+      "result_sha256": "299f1ebb19ae97e1dd5cf3a74c84a5654a99d8878224afa5d8e75309ff65b749",
+      "source_unchanged": true
+    },
+    {
+      "backend": "current",
+      "median_ms": 18.662,
+      "peak_process_rss_mib": 44.3,
+      "peak_traced_bytes": 1614539,
+      "result_sha256": "299f1ebb19ae97e1dd5cf3a74c84a5654a99d8878224afa5d8e75309ff65b749",
+      "source_unchanged": true
+    },
+    {
+      "backend": "legacy",
+      "median_ms": 206.226,
+      "peak_process_rss_mib": 43.83,
+      "peak_traced_bytes": 1579795,
+      "result_sha256": "299f1ebb19ae97e1dd5cf3a74c84a5654a99d8878224afa5d8e75309ff65b749",
+      "source_unchanged": true
+    },
+    {
+      "backend": "legacy",
+      "median_ms": 207.14,
+      "peak_process_rss_mib": 43.94,
+      "peak_traced_bytes": 1580286,
+      "result_sha256": "299f1ebb19ae97e1dd5cf3a74c84a5654a99d8878224afa5d8e75309ff65b749",
+      "source_unchanged": true
+    },
+    {
+      "backend": "current",
+      "median_ms": 18.727,
+      "peak_process_rss_mib": 44.28,
+      "peak_traced_bytes": 1614275,
+      "result_sha256": "299f1ebb19ae97e1dd5cf3a74c84a5654a99d8878224afa5d8e75309ff65b749",
+      "source_unchanged": true
+    }
+  ],
+  "summary": {
+    "legacy": {
+      "median_ms": 207.14,
+      "peak_process_rss_mib": 43.83,
+      "peak_traced_bytes": 1580286
+    },
+    "current": {
+      "median_ms": 18.727,
+      "peak_process_rss_mib": 44.3,
+      "peak_traced_bytes": 1614539
+    }
+  },
+  "same_full_report": true,
+  "limits": "Synthetic 2000 numeric rows, 40 repeated SUM ranges, one deliberately wrong cached total. Three fresh processes per option, five warm batches, alternating order. Current cache is bounded at 128 ranges per sheet/audit. Process RSS excludes input creation and is captured before tracemalloc; not whole-app physical memory. No native arithmetic port or arbitrary formula recalculation."
+}

@@ -3,6 +3,7 @@
 from collections import Counter
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
+from functools import lru_cache, partial
 from pathlib import Path
 import re
 
@@ -44,6 +45,19 @@ def _header(sheet):
     return None
 
 
+def _range_total(sheet, min_col: int, min_row: int, max_col: int, max_row: int) -> Decimal | None:
+    total = Decimal(0)
+    for row in sheet.iter_rows(min_row=min_row, max_row=max_row,
+                               min_col=min_col, max_col=max_col, values_only=True):
+        for item in row:
+            if isinstance(item, str) and item.upper() in ERRORS:
+                return None
+            number = _money(item)
+            if number is not None:
+                total += number
+    return total
+
+
 def audit_path(path: Path) -> dict:
     """Scan stored formulas, cached results and transaction arithmetic without writing."""
     formulas = load_workbook(path, read_only=True, data_only=False)
@@ -60,6 +74,7 @@ def audit_path(path: Path) -> dict:
 
     try:
         for formula_sheet, value_sheet in zip(formulas.worksheets, values.worksheets):
+            range_total = lru_cache(maxsize=128)(partial(_range_total, value_sheet))
             sheet_name = formula_sheet.title
             scanned = 0
             formula_count = 0
@@ -129,20 +144,8 @@ def audit_path(path: Path) -> dict:
                 min_col, min_row, max_col, max_row = range_boundaries(address)
                 if max_row - min_row > 10000 or max_col - min_col > 100:
                     continue
-                total = Decimal(0)
-                valid = True
-                for row in value_sheet.iter_rows(min_row=min_row, max_row=max_row,
-                                                 min_col=min_col, max_col=max_col, values_only=True):
-                    for item in row:
-                        if isinstance(item, str) and item.upper() in ERRORS:
-                            valid = False
-                            break
-                        number = _money(item)
-                        if number is not None:
-                            total += number
-                    if not valid:
-                        break
-                if not valid:
+                total = range_total(min_col, min_row, max_col, max_row)
+                if total is None:
                     continue
                 sums_checked += 1
                 if abs(total - expected_cache) > MONEY_TOLERANCE:
