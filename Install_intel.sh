@@ -11,7 +11,7 @@ usage() {
   cat <<'EOF'
 Install the CPU chat profile on an Intel Mac.
 
-Usage: bash Install_intel.sh [--profile small|medium|large] [--with-native-whisper] [--with-swift-audio-player]
+Usage: bash Install_intel.sh [--profile small|medium|large] [--with-native-whisper]
 
 This installs:
   - MacPorts Python, Tk, CMake, LLVM, llama.cpp, FFmpeg, and eSpeak NG
@@ -28,13 +28,11 @@ Start the app after installation with:
   bash Run_intel.sh
 C++ Whisper checking is the default and is compiled locally during installation.
 --with-native-whisper is retained for compatibility; it is no longer needed.
---with-swift-audio-player builds the playback experiment without enabling it.
 EOF
 }
 
 profile="small"
 with_native_whisper=1
-with_swift_audio_player=0
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
@@ -43,7 +41,6 @@ while [[ "$#" -gt 0 ]]; do
         *) printf '%s\n' '--profile requires small, medium, or large.' >&2; exit 2 ;;
       esac ;;
     --with-native-whisper) with_native_whisper=1 ;;
-    --with-swift-audio-player) with_swift_audio_player=1 ;;
     -h|--help) usage; exit 0 ;;
     *) printf 'Unknown option: %s\n\n' "$1" >&2; usage >&2; exit 2 ;;
   esac
@@ -149,9 +146,6 @@ printf '%s\n' 'Installing core Python packages...'
 
 printf '%s\n' 'Compiling the selected PCM audio converter for this Mac...'
 .venv-app/bin/python -m native_build --pcm-backend c
-if [[ "$with_swift_audio_player" -eq 1 ]]; then
-  .venv-app/bin/python -m native_build --audio-player
-fi
 
 if [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]]; then
   printf '%s\n' 'Building Apple speech and preparing English transcription with a Whisper base checker...'
