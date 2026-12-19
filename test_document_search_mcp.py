@@ -55,5 +55,47 @@ class DocumentSearchMCPTest(unittest.TestCase):
             self.assertEqual(client.get("/api/document-source/../README.md").status_code, 404)
 
 
+    def test_scanner_prunes_hidden_and_symlink_paths_without_indexing_them(self):
+        (self.folder/"visible.md").write_text("visible interoperability")
+        nested = self.folder/"nested"
+        nested.mkdir()
+        (nested/"údaje.MD").write_text("nested metadata")
+        hidden = self.folder/".cache"
+        hidden.mkdir()
+        (hidden/"secret.txt").write_text("never index")
+        outside = self.folder.parent/"outside"
+        outside.mkdir()
+        (outside/"secret.md").write_text("never index")
+        (self.folder/"linked.md").symlink_to(outside/"secret.md")
+        (self.folder/"linked-dir").symlink_to(outside, target_is_directory=True)
+        (self.folder/"empty.txt").write_text("")
+        (self.folder/"unsupported.jpg").write_text("not a document")
+        (self.folder/"oversized.txt").write_text("x"*51)
+        real_scan = search.os.scandir
+        def guarded_scan(path):
+            self.assertNotEqual(Path(path), hidden)
+            self.assertNotEqual(Path(path), self.folder/"linked-dir")
+            return real_scan(path)
+        with patch.object(search.os, "scandir", side_effect=guarded_scan), \
+             patch.object(search, "MAX_BYTES", 50):
+            self.assertEqual(set(search._files()), {"visible.md", "nested/údaje.MD"})
+
+    def test_deleted_document_is_removed_from_index(self):
+        source = self.folder/"delete.md"
+        source.write_text("interoperability")
+        search.refresh_index()
+        source.unlink()
+        self.assertEqual(search.refresh_index()["files"], 0)
+        self.assertEqual(search.search_documents("interoperability"), [])
+
+    def test_scan_failure_preserves_existing_index(self):
+        (self.folder/"keep.md").write_text("interoperability")
+        search.refresh_index()
+        with patch.object(search.os, "scandir", side_effect=PermissionError("unreadable")):
+            with self.assertRaises(PermissionError):
+                search.refresh_index()
+        self.assertEqual(search.search_documents("interoperability")[0]["file"], "keep.md")
+
+
 if __name__ == "__main__":
     unittest.main()

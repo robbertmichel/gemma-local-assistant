@@ -1,0 +1,133 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "rows": [
+    {
+      "backend": "legacy",
+      "scan_ms": 30.041,
+      "scan_traced_bytes": 695891,
+      "initial_index_ms": 308.324,
+      "unchanged_refresh_ms": 32.11,
+      "full_query_ms": 33.852,
+      "files": 500,
+      "peak_process_rss_mib": 79.34,
+      "result_files": [
+        "doc0289.md",
+        "doc0411.md",
+        "doc0425.md",
+        "doc0440.md",
+        "doc0474.md",
+        "doc0487.md"
+      ]
+    },
+    {
+      "backend": "current",
+      "scan_ms": 13.112,
+      "scan_traced_bytes": 488023,
+      "initial_index_ms": 148.028,
+      "unchanged_refresh_ms": 16.081,
+      "full_query_ms": 16.103,
+      "files": 500,
+      "peak_process_rss_mib": 78.97,
+      "result_files": [
+        "doc0289.md",
+        "doc0411.md",
+        "doc0425.md",
+        "doc0440.md",
+        "doc0474.md",
+        "doc0487.md"
+      ]
+    },
+    {
+      "backend": "current",
+      "scan_ms": 13.356,
+      "scan_traced_bytes": 488023,
+      "initial_index_ms": 143.765,
+      "unchanged_refresh_ms": 16.064,
+      "full_query_ms": 16.678,
+      "files": 500,
+      "peak_process_rss_mib": 79.06,
+      "result_files": [
+        "doc0289.md",
+        "doc0411.md",
+        "doc0425.md",
+        "doc0440.md",
+        "doc0474.md",
+        "doc0487.md"
+      ]
+    },
+    {
+      "backend": "legacy",
+      "scan_ms": 29.744,
+      "scan_traced_bytes": 695891,
+      "initial_index_ms": 158.217,
+      "unchanged_refresh_ms": 32.001,
+      "full_query_ms": 33.295,
+      "files": 500,
+      "peak_process_rss_mib": 79.03,
+      "result_files": [
+        "doc0289.md",
+        "doc0411.md",
+        "doc0425.md",
+        "doc0440.md",
+        "doc0474.md",
+        "doc0487.md"
+      ]
+    },
+    {
+      "backend": "legacy",
+      "scan_ms": 29.309,
+      "scan_traced_bytes": 695891,
+      "initial_index_ms": 184.027,
+      "unchanged_refresh_ms": 32.111,
+      "full_query_ms": 33.231,
+      "files": 500,
+      "peak_process_rss_mib": 79.06,
+      "result_files": [
+        "doc0289.md",
+        "doc0411.md",
+        "doc0425.md",
+        "doc0440.md",
+        "doc0474.md",
+        "doc0487.md"
+      ]
+    },
+    {
+      "backend": "current",
+      "scan_ms": 13.541,
+      "scan_traced_bytes": 488023,
+      "initial_index_ms": 135.572,
+      "unchanged_refresh_ms": 15.497,
+      "full_query_ms": 16.721,
+      "files": 500,
+      "peak_process_rss_mib": 78.98,
+      "result_files": [
+        "doc0289.md",
+        "doc0411.md",
+        "doc0425.md",
+        "doc0440.md",
+        "doc0474.md",
+        "doc0487.md"
+      ]
+    }
+  ],
+  "summary": {
+    "legacy": {
+      "scan_ms": 29.744,
+      "scan_traced_bytes": 695891,
+      "initial_index_ms": 184.027,
+      "unchanged_refresh_ms": 32.11,
+      "full_query_ms": 33.295,
+      "peak_process_rss_mib": 79.06
+    },
+    "current": {
+      "scan_ms": 13.356,
+      "scan_traced_bytes": 488023,
+      "initial_index_ms": 143.765,
+      "unchanged_refresh_ms": 16.064,
+      "full_query_ms": 16.678,
+      "peak_process_rss_mib": 78.98
+    }
+  },
+  "same_result_files": true,
+  "limits": "Synthetic 500 visible/500 hidden files; three fresh processes per backend in alternating order, five warm batches per process. Initial index includes OS/SQLite IO and is noisy. RSS includes interpreter/imports/SQLite before tracemalloc; not whole-app physical memory. No Rust/C port of orchestration tested."
+}

@@ -1,5 +1,6 @@
 """Incremental local full-text index for files in Gemma Files."""
 
+import os
 import re
 import sqlite3
 import threading
@@ -31,15 +32,26 @@ def _connection() -> sqlite3.Connection:
 def _files() -> dict[str, Path]:
     found = {}
     FOLDER.mkdir(exist_ok=True)
-    for path in FOLDER.rglob("*"):
-        if not path.is_file() or path.is_symlink() or path.suffix.lower() not in SUFFIXES:
-            continue
-        relative = path.relative_to(FOLDER)
-        if (any(part.startswith(".") for part in relative.parts)
-                or not path.resolve().is_relative_to(FOLDER.resolve())
-                or not 0 < path.stat().st_size <= MAX_BYTES):
-            continue
-        found[relative.as_posix()] = path
+    root = FOLDER.resolve()
+    pending = [FOLDER]
+    while pending:
+        with os.scandir(pending.pop()) as entries:
+            for entry in entries:
+                if entry.name.startswith(".") or entry.is_symlink():
+                    continue
+                try:
+                    if entry.is_dir(follow_symlinks=False):
+                        pending.append(Path(entry.path))
+                        continue
+                    path = Path(entry.path)
+                    if path.suffix.lower() not in SUFFIXES or not entry.is_file(follow_symlinks=False):
+                        continue
+                    if (not path.resolve().is_relative_to(root)
+                            or not 0 < entry.stat(follow_symlinks=False).st_size <= MAX_BYTES):
+                        continue
+                    found[path.relative_to(FOLDER).as_posix()] = path
+                except FileNotFoundError:
+                    continue  # A concurrent deletion must not break every search.
     return found
 
 
