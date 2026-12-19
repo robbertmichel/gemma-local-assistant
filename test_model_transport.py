@@ -1,7 +1,8 @@
 """Stop must interrupt a stalled HTTP body without starting/unloading any model."""
 
 from contextlib import contextmanager, nullcontext
-from http.client import HTTPResponse
+from http.client import HTTPConnection, HTTPResponse
+import io
 import json
 import fcntl
 from pathlib import Path
@@ -11,9 +12,11 @@ import threading
 import time
 import unittest
 from unittest.mock import patch
+from urllib.error import HTTPError
+from urllib.request import Request
 
 import local_gemma
-from model_transport import cancellable_response
+from model_transport import cancellable_response, open_cancellable
 
 
 @contextmanager
@@ -167,6 +170,101 @@ class RuntimeLockTest(unittest.TestCase):
             self.assertFalse(local_gemma._runtime_locked)
             with (Path(temporary)/"server.lock").open("a") as released:
                 fcntl.flock(released, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+
+class HeaderRequestTest(unittest.TestCase):
+    def test_header_opener_preserves_normal_and_error_response_ownership(self):
+        for status in (200, 503):
+            with self.subTest(status=status):
+                client, peer = socket.socketpair()
+                observed = []
+                def connect(connection):
+                    observed.append(connection.timeout)
+                    connection.sock = client
+                def serve():
+                    data = b""
+                    while b"\r\n\r\n" not in data:
+                        data += peer.recv(4096)
+                    body = b'{"value":42}'
+                    peer.sendall((f"HTTP/1.1 {status} Result\r\nContent-Length: {len(body)}\r\n\r\n").encode()+body)
+                server = threading.Thread(target=serve)
+                peer.settimeout(1)
+                server.start()
+                try:
+                    with patch.object(HTTPConnection, "connect", connect):
+                        if status == 200:
+                            response = open_cancellable(Request("http://127.0.0.1/test"), timeout=2, cancelled=threading.Event())
+                            with response:
+                                self.assertEqual(json.load(response), {"value": 42})
+                        else:
+                            with self.assertRaises(HTTPError) as raised:
+                                open_cancellable(Request("http://127.0.0.1/test"), timeout=2, cancelled=threading.Event())
+                            self.assertFalse(raised.exception.fp.closed)
+                            with raised.exception as failure:
+                                self.assertEqual(json.load(failure), {"value": 42})
+                    self.assertEqual(observed, [1.0])
+                    self.assertEqual(client.fileno(), -1)
+                finally:
+                    peer.close(); client.close(); server.join(1)
+                self.assertFalse(server.is_alive())
+
+    def test_request_uses_cancellable_opener_when_stop_event_is_present(self):
+        event = threading.Event()
+        sentinel = object()
+        with patch.object(local_gemma, "open_cancellable", return_value=sentinel) as opened, \
+             patch.object(local_gemma, "urlopen", side_effect=AssertionError("uncancellable opener")):
+            self.assertIs(local_gemma._request("/test", {"a": 1}, cancelled=event), sentinel)
+            self.assertIs(opened.call_args.kwargs["cancelled"], event)
+            self.assertEqual(json.loads(opened.call_args.args[0].data), {"a": 1})
+
+    def test_error_body_read_is_bounded_closed_and_preserves_status(self):
+        class ErrorBody(io.BytesIO):
+            def read(self, size=-1):
+                self.requested_size = size
+                if size < 0: raise AssertionError("Unbounded error body")
+                return super().read(size)
+        body = ErrorBody(("é"*10000).encode())
+        failure = HTTPError("http://127.0.0.1/test", 503, "Unavailable", {}, body)
+        with patch.object(local_gemma, "urlopen", side_effect=failure):
+            with self.assertRaises(local_gemma.ResponseError) as raised:
+                local_gemma._request("/test")
+        self.assertEqual(raised.exception.status_code, 503)
+        self.assertEqual(str(raised.exception), "é"*500)
+        self.assertLessEqual(body.requested_size, 2000)
+        self.assertTrue(body.closed)
+
+
+class StartupCancellationTest(unittest.TestCase):
+    def test_existing_and_new_server_waits_cancel_without_unloading(self):
+        for existing in (True, False):
+            with self.subTest(existing=existing), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                target = root / "model.gguf"
+                target.touch()
+                cancelled = threading.Event()
+                timer = threading.Timer(0.02, cancelled.set)
+                with patch.multiple(local_gemma, PROFILES={}, TARGET=target, DRAFT=None,
+                                    PID_FILE=root / "pid", LOG_FILE=root / "log", _process=None), \
+                     patch.object(local_gemma, "_managed_pid", return_value=88 if existing else None), \
+                     patch.object(local_gemma, "_healthy", return_value=False) as health, \
+                     patch.object(local_gemma.shutil, "which", return_value="/fake/llama-server"), \
+                     patch.object(local_gemma.subprocess, "Popen") as launch, \
+                     patch.object(local_gemma, "stop_server") as stop:
+                    launch.return_value.pid = 99
+                    launch.return_value.poll.return_value = None
+                    started = time.monotonic()
+                    timer.start()
+                    try:
+                        with self.assertRaises(InterruptedError):
+                            local_gemma.ensure_server(cancelled=cancelled)
+                    finally:
+                        timer.cancel()
+                        timer.join(1)
+                    self.assertLess(time.monotonic() - started, 0.4)
+                    self.assertTrue(all(call.kwargs["cancelled"] is cancelled for call in health.call_args_list))
+                    self.assertEqual(launch.call_count, 0 if existing else 1)
+                    stop.assert_not_called()
+                    self.assertFalse(local_gemma._runtime_locked)
 
 
 if __name__ == "__main__":

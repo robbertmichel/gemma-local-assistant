@@ -1,0 +1,70 @@
+{
+  "phase": "headers",
+  "rows": [
+    {
+      "mode": "legacy",
+      "phase": "headers",
+      "cancel_return_ms": 478.416,
+      "process_peak_rss_mib": 30.34,
+      "peer_saw_disconnect": false,
+      "watcher_left_alive": false,
+      "round": 1
+    },
+    {
+      "mode": "bounded",
+      "phase": "headers",
+      "cancel_return_ms": 24.204,
+      "process_peak_rss_mib": 28.98,
+      "peer_saw_disconnect": true,
+      "watcher_left_alive": false,
+      "round": 1
+    },
+    {
+      "mode": "bounded",
+      "phase": "headers",
+      "cancel_return_ms": 25.473,
+      "process_peak_rss_mib": 28.86,
+      "peer_saw_disconnect": true,
+      "watcher_left_alive": false,
+      "round": 2
+    },
+    {
+      "mode": "legacy",
+      "phase": "headers",
+      "cancel_return_ms": 477.406,
+      "process_peak_rss_mib": 30.11,
+      "peer_saw_disconnect": false,
+      "watcher_left_alive": false,
+      "round": 2
+    },
+    {
+      "mode": "legacy",
+      "phase": "headers",
+      "cancel_return_ms": 477.493,
+      "process_peak_rss_mib": 30.27,
+      "peer_saw_disconnect": false,
+      "watcher_left_alive": false,
+      "round": 3
+    },
+    {
+      "mode": "bounded",
+      "phase": "headers",
+      "cancel_return_ms": 25.423,
+      "process_peak_rss_mib": 28.92,
+      "peer_saw_disconnect": true,
+      "watcher_left_alive": false,
+      "round": 3
+    }
+  ],
+  "medians": {
+    "legacy": {
+      "cancel_return_ms": 477.493,
+      "process_peak_rss_mib": 30.27
+    },
+    "bounded": {
+      "cancel_return_ms": 25.423,
+      "process_peak_rss_mib": 28.92
+    }
+  },
+  "limits": "Real loopback HTTP, selected stalled body/headers phase, no model. Three fresh processes per mode, alternating order. Legacy control waits for the fixture's 500ms peer timeout, not the app network timeout. Cancel guard shuts down the connection without unloading weights. RSS includes fixture server/client/threads, not app/LLM memory. Does not measure stalled TCP connect, model loading or vision fallback cancellation."
+}

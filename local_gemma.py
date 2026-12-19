@@ -18,7 +18,7 @@ import ollama as native_ollama
 
 
 from model_profiles import FULL, PROFILES, ROOT, active_profile
-from model_transport import acquire_file_lock, cancellable_lock, cancellable_response
+from model_transport import acquire_file_lock, cancellable_lock, cancellable_response, open_cancellable
 
 PROFILE = active_profile()
 TARGET = PROFILE.target
@@ -62,25 +62,34 @@ class ResponseError(RuntimeError):
         self.status_code = status_code
 
 
-def _request(path, payload=None, timeout=600):
+def _request(path, payload=None, timeout=600, cancelled=None):
     data = json.dumps(payload).encode() if payload is not None else None
     request = Request(BASE + path, data=data,
                       headers={"Content-Type": "application/json"})
     try:
-        return urlopen(request, timeout=timeout)
+        return (urlopen(request, timeout=timeout) if cancelled is None else
+                open_cancellable(request, timeout=timeout, cancelled=cancelled))
     except HTTPError as exc:
-        detail = exc.read().decode(errors="replace")[:500]
+        with exc, cancellable_response(exc.fp, cancelled):
+            detail = exc.read(2000).decode(errors="replace")[:500]
         raise ResponseError(detail or str(exc), exc.code) from exc
     except URLError as exc:
         raise RequestError(f"Gemma's local model server is unavailable: {exc.reason}") from exc
 
 
-def _healthy():
+def _healthy(cancelled=None):
     try:
-        with _request("/health", timeout=2) as response:
+        with _request("/health", timeout=2, cancelled=cancelled) as response, cancellable_response(response, cancelled):
             return json.load(response).get("status") == "ok"
     except (RequestError, ResponseError, TimeoutError, ValueError):
         return False
+
+
+def _startup_pause(cancelled: threading.Event | None):
+    if cancelled is None:
+        time.sleep(0.5)
+    elif cancelled.wait(0.5):
+        raise InterruptedError("Model startup wait cancelled")
 
 
 def _managed_pid(target=None, *, vision=None):
@@ -119,9 +128,9 @@ def _server_command(*, vision=False):
     return command
 
 
-def ensure_server(*, vision=False):
+def ensure_server(*, vision=False, cancelled=None):
     global _process
-    with exclusive_model_runtime():
+    with exclusive_model_runtime(cancelled=cancelled):
         for profile in PROFILES.values():
             if profile.target != TARGET and _managed_pid(profile.target) is not None:
                 stop_server(profile.target)
@@ -131,18 +140,18 @@ def ensure_server(*, vision=False):
         if pid is not None and _managed_pid(vision=vision) != pid:
             stop_server()
             pid = None
-        if _healthy():
+        if _healthy(cancelled=cancelled):
             if pid is None:
                 raise RequestError(f"Port 18082 is occupied by a different server; see {BASE}")
             return
         if pid is not None:
             deadline = time.monotonic() + 180
             while time.monotonic() < deadline:
-                if _healthy():
+                if _healthy(cancelled=cancelled):
                     return
                 if _managed_pid() is None:
                     break
-                time.sleep(0.5)
+                _startup_pause(cancelled)
             if _managed_pid() is not None:
                 raise RequestError(f"Existing Gemma model server did not become ready; see {LOG_FILE}")
         for path in (TARGET, None if vision else DRAFT):
@@ -155,6 +164,8 @@ def ensure_server(*, vision=False):
         if executable is None:
             raise RequestError("llama-server is missing. Install it with brew install llama.cpp.")
         command[0] = executable
+        if cancelled is not None and cancelled.is_set():
+            raise InterruptedError("Model startup wait cancelled")
         with LOG_FILE.open("a") as log:
             _process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
                                         stdout=log, stderr=subprocess.STDOUT)
@@ -163,9 +174,9 @@ def ensure_server(*, vision=False):
         while time.monotonic() < deadline:
             if _process.poll() is not None:
                 raise RequestError(f"Gemma model server exited; see {LOG_FILE}")
-            if _healthy():
+            if _healthy(cancelled=cancelled):
                 return
-            time.sleep(0.5)
+            _startup_pause(cancelled)
         raise RequestError(f"Gemma model server did not start; see {LOG_FILE}")
 
 
@@ -328,10 +339,10 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
             with exclusive_model_runtime(cancelled=cancelled):
                 if cancelled is not None and cancelled.is_set():
                     raise InterruptedError("Gemma response cancelled")
-                ensure_server(vision=vision)
+                ensure_server(vision=vision, cancelled=cancelled)
                 if cancelled is not None and cancelled.is_set():
                     raise InterruptedError("Gemma response cancelled")
-                with _request("/v1/chat/completions", payload) as response, cancellable_response(response, cancelled):
+                with _request("/v1/chat/completions", payload, cancelled=cancelled) as response, cancellable_response(response, cancelled):
                     for line in response:
                         if cancelled is not None and cancelled.is_set():
                             raise InterruptedError("Gemma response cancelled")
@@ -349,10 +360,10 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
     with exclusive_model_runtime(cancelled=cancelled):
         if cancelled is not None and cancelled.is_set():
             raise InterruptedError("Gemma response cancelled")
-        ensure_server(vision=vision)
+        ensure_server(vision=vision, cancelled=cancelled)
         if cancelled is not None and cancelled.is_set():
             raise InterruptedError("Gemma response cancelled")
-        with _request("/v1/chat/completions", payload) as response, cancellable_response(response, cancelled):
+        with _request("/v1/chat/completions", payload, cancelled=cancelled) as response, cancellable_response(response, cancelled):
             result = json.load(response)
     return _ChatResponse({"message": result["choices"][0]["message"]})
 

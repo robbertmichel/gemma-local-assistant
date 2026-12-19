@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Header and readiness cancellation ready to commit — 2026-12-19
+
+- Parent `444b606` committed compact Whisper words. Current package message: **Cancel model requests during headers and startup waits**. Keep short descriptive local commits per completed TODO; no push requested.
+- Updated `model_transport.py`, `local_gemma.py`, `test_model_transport.py`, `benchmarks/chat_transport.py` and new raw `chat-header-results.json`. Cancellable private opener bounds loopback connect to one second; socket guard covers headers/body, HTTP error bodies bounded/closed. Health probes and readiness pauses receive cancellation. Existing/new mock warmup exits promptly without unloading shared server; actual loading may continue. Model switching/shutdown and native inference abort remain unqualified.
+- Real local TCP benchmark: 3 processes/mode, alternate order, median header cancellation 25.423 vs control477.493ms. Fixture500ms timeout differs from production. RSS28.92vs30.27MiB includes client/server/threads, not app/model memory. No C++/Rust alternative tested for this boundary. Raw captured before readiness-only change. Focused24tests pass; full275tests, one skip, no failures (`/private/tmp/gemma-header-suite.log`); diff check passes. No user app/model started or restarted.
+- Existing report/DONE/TODO updated. Next automatic work: remaining module assessments (browser compaction/transport, jobs/storage, document export), controlled quality trials and actual-inference cancellation if resource headroom allows. English-only scope; final microphone/reference/8GB/Intel acceptance remains deferred.
+
 ## Compact Whisper marker ready to commit — 2026-12-19
 
 - Latest requested display change is implemented: `🤬 Whisper heard:` shows changed words only in composer/chat/restored history. Whole alternatives remain in evidence, history and choice actions. Static `TranscriptionReview.changedWords` uses bounded word alignment, ignores case/punctuation-only changes and marks omissions explicitly. Huge disagreements get a bounded fallback. Current assets app47/review5 require reload; no user app was restarted.
