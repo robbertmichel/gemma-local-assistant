@@ -10,10 +10,13 @@ async def compact_page(page) -> bool:
       if (bodyText.length <= 2800 && document.body.querySelectorAll('*').length <= 100) {
         return false;
       }
-      const links = Array.from(root.querySelectorAll('a[href]')).map(a => ({
-        text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0,80),
-        href: a.href
-      })).filter(x => x.text && /^https?:/.test(x.href)).slice(0,8);
+      const links = [];
+      for (const a of root.querySelectorAll('a[href]')) {
+        const text = (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0,80);
+        const href = a.href;
+        if (text && /^https?:/.test(href)) links.push({text, href});
+        if (links.length === 8) break;
+      }
       const heading = document.createElement('h1'); heading.textContent = document.title;
       const content = document.createElement('pre'); content.textContent = text.slice(0,6000);
       content.style.whiteSpace = 'pre-wrap';

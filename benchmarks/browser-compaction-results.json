@@ -1,0 +1,260 @@
+{
+  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "reference": "2ae0b81",
+  "reference_source_sha256": "54f1ae9da29140eebfe555f50d45ee61612dc68d4ce4960f9e40fb2c810a580f",
+  "rows": [
+    {
+      "anchors": 20,
+      "times_ms": [
+        0.10000002384185791,
+        0,
+        0.19999998807907104,
+        0.10000002384185791,
+        0
+      ],
+      "transient_heap_bytes": [
+        12025,
+        11981,
+        22845,
+        12429,
+        11981
+      ],
+      "result_sha256": "c639e9e9c31108e4fadf4562777626e5be89783f01c7c97d92f4f9259faeadfa",
+      "mode": "legacy"
+    },
+    {
+      "anchors": 10000,
+      "times_ms": [
+        11,
+        10.900000035762787,
+        11,
+        10.899999976158142,
+        10.699999988079071
+      ],
+      "transient_heap_bytes": [
+        1725295,
+        1725331,
+        1725295,
+        1725295,
+        1725295
+      ],
+      "result_sha256": "020017b5dca81b8854106d79d0fd64cb3ade3bff9d734662976db186508f6b86",
+      "mode": "legacy"
+    },
+    {
+      "anchors": 20,
+      "times_ms": [
+        0.10000002384185791,
+        0.10000002384185791,
+        0,
+        0,
+        0
+      ],
+      "transient_heap_bytes": [
+        12240,
+        17036,
+        10000,
+        10000,
+        10000
+      ],
+      "result_sha256": "c639e9e9c31108e4fadf4562777626e5be89783f01c7c97d92f4f9259faeadfa",
+      "mode": "current"
+    },
+    {
+      "anchors": 10000,
+      "times_ms": [
+        3.399999976158142,
+        3.400000035762787,
+        3.400000035762787,
+        3.600000023841858,
+        3.399999976158142
+      ],
+      "transient_heap_bytes": [
+        187540,
+        187576,
+        187540,
+        187540,
+        187528
+      ],
+      "result_sha256": "020017b5dca81b8854106d79d0fd64cb3ade3bff9d734662976db186508f6b86",
+      "mode": "current"
+    },
+    {
+      "anchors": 20,
+      "times_ms": [
+        0.10000002384185791,
+        0.19999998807907104,
+        0.09999996423721313,
+        0.10000002384185791,
+        0
+      ],
+      "transient_heap_bytes": [
+        12240,
+        17048,
+        10000,
+        10000,
+        10000
+      ],
+      "result_sha256": "c639e9e9c31108e4fadf4562777626e5be89783f01c7c97d92f4f9259faeadfa",
+      "mode": "current"
+    },
+    {
+      "anchors": 10000,
+      "times_ms": [
+        3.699999988079071,
+        3.5,
+        3.5,
+        3.5,
+        3.599999964237213
+      ],
+      "transient_heap_bytes": [
+        187540,
+        187576,
+        187540,
+        187540,
+        187540
+      ],
+      "result_sha256": "020017b5dca81b8854106d79d0fd64cb3ade3bff9d734662976db186508f6b86",
+      "mode": "current"
+    },
+    {
+      "anchors": 20,
+      "times_ms": [
+        0.10000002384185791,
+        0.09999996423721313,
+        0,
+        0.10000002384185791,
+        0
+      ],
+      "transient_heap_bytes": [
+        12037,
+        11981,
+        22845,
+        12429,
+        11981
+      ],
+      "result_sha256": "c639e9e9c31108e4fadf4562777626e5be89783f01c7c97d92f4f9259faeadfa",
+      "mode": "legacy"
+    },
+    {
+      "anchors": 10000,
+      "times_ms": [
+        11.300000011920929,
+        11.199999988079071,
+        10.900000035762787,
+        10.899999976158142,
+        11
+      ],
+      "transient_heap_bytes": [
+        1725295,
+        1725331,
+        1725295,
+        1725271,
+        1725295
+      ],
+      "result_sha256": "020017b5dca81b8854106d79d0fd64cb3ade3bff9d734662976db186508f6b86",
+      "mode": "legacy"
+    },
+    {
+      "anchors": 20,
+      "times_ms": [
+        0.09999996423721313,
+        0.10000002384185791,
+        0.10000002384185791,
+        0.10000002384185791,
+        0
+      ],
+      "transient_heap_bytes": [
+        12037,
+        11981,
+        22833,
+        12429,
+        11981
+      ],
+      "result_sha256": "c639e9e9c31108e4fadf4562777626e5be89783f01c7c97d92f4f9259faeadfa",
+      "mode": "legacy"
+    },
+    {
+      "anchors": 10000,
+      "times_ms": [
+        11.099999964237213,
+        11.300000011920929,
+        11.199999988079071,
+        10.899999976158142,
+        10.899999976158142
+      ],
+      "transient_heap_bytes": [
+        1725283,
+        1725331,
+        1725271,
+        1725295,
+        1725295
+      ],
+      "result_sha256": "020017b5dca81b8854106d79d0fd64cb3ade3bff9d734662976db186508f6b86",
+      "mode": "legacy"
+    },
+    {
+      "anchors": 20,
+      "times_ms": [
+        0.09999996423721313,
+        0.10000002384185791,
+        0,
+        0,
+        0
+      ],
+      "transient_heap_bytes": [
+        12228,
+        17048,
+        10000,
+        10000,
+        10000
+      ],
+      "result_sha256": "c639e9e9c31108e4fadf4562777626e5be89783f01c7c97d92f4f9259faeadfa",
+      "mode": "current"
+    },
+    {
+      "anchors": 10000,
+      "times_ms": [
+        4.100000023841858,
+        3.5,
+        3.400000035762787,
+        3.300000011920929,
+        3.400000035762787
+      ],
+      "transient_heap_bytes": [
+        187540,
+        187576,
+        187540,
+        187540,
+        187540
+      ],
+      "result_sha256": "020017b5dca81b8854106d79d0fd64cb3ade3bff9d734662976db186508f6b86",
+      "mode": "current"
+    }
+  ],
+  "summary": [
+    {
+      "anchors": 20,
+      "legacy": {
+        "median_ms": 0.1,
+        "median_transient_heap_bytes": 12037
+      },
+      "current": {
+        "median_ms": 0,
+        "median_transient_heap_bytes": 10000
+      }
+    },
+    {
+      "anchors": 10000,
+      "legacy": {
+        "median_ms": 11,
+        "median_transient_heap_bytes": 1725295
+      },
+      "current": {
+        "median_ms": 3.4,
+        "median_transient_heap_bytes": 187540
+      }
+    }
+  ],
+  "limits": "Synthetic DOM in six isolated headless Chrome launches, alternating mode, one warmup plus five measured runs each. Explicit GC precedes each timed compaction. JS heap delta sampled immediately after compaction, before output extraction; excludes DOM/native/GPU/process memory and can be affected by GC. Small pages, article/body fallback, invalid links and aria-label checked. No model or external URL. No C++/Rust port compared; Chrome owns DOM operations."
+}

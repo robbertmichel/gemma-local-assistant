@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MEASURED = {
     "local_gemma.py": "Body/header cancellation measured; runtime/readiness waits tested; native abort pending",
     "browser_agent/pihole_filter.py": "Hosts parsing comparison measured; streaming selected; DOM filtering pending",
+    "browser_agent/page_compact.py": "Real Chrome DOM compaction timing/JS heap comparison; bounded link loop selected",
     "model_transport.py": "Real loopback HTTP cancellation comparison; no model-memory claim",
     "voice/audio_pcm.py": "PCM alternatives measured; C chosen",
     "voice_engine.py": "PCM and Kokoro startup/response/codec boundaries measured; lifecycle tests",

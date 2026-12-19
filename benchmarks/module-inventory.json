@@ -7,7 +7,7 @@
     "voice": 20,
     "web": 36
   },
-  "boundary_covered_files": 24,
+  "boundary_covered_files": 25,
   "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
   "rows": [
     {
@@ -126,10 +126,10 @@
     },
     {
       "module": "browser_agent/page_compact.py",
-      "lines": 30,
+      "lines": 33,
       "group": "browser_agent",
       "imports": [],
-      "coverage": "Inventoried; individual benchmark/review pending"
+      "coverage": "Real Chrome DOM compaction timing/JS heap comparison; bounded link loop selected"
     },
     {
       "module": "browser_agent/pihole_filter.py",

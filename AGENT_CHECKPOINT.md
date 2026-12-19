@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Browser compaction ready to commit — 2026-12-19
+
+- Parent `2ae0b81` committed streaming hosts parsing. Current package message: **Stop collecting browser links after eight matches**. Production change only in `browser_agent/page_compact.py`, preserving text and first-eight valid links. New `benchmarks/browser_compaction.py` runs actual Chrome with synthetic DOM/no network/model; old source pinned to parent and hashed. Raw JSON saved. Six isolated launches alternate old/new, one warmup/five measured calls per fixture.10,000-link median11.0→3.4ms; sampled transient JS heap1,725,295→187,540bytes, excluding native DOM/browser/GPU memory.20-link timing below useful resolution; no speed ratio claimed. All output digests match; small-page no-op and main/article/body, invalid/empty/aria-label links pass. Browsers/clients/temp profiles closed. Log `/private/tmp/gemma-compaction.log`.
+- Syntax/diff checks pass; report/DONE/inventory updated (96 files,25 boundary-covered). TODO sweep still active. Next: jobs/storage lifecycle and document export, then remaining browser transport/native inference and quality trials. No user app restarted; final human/hardware qualification deferred, English-only speech scope.
+
 ## Browser hosts parser ready to commit — 2026-12-19
 
 - Parent `f45b8d9` committed header/readiness cancellation. Current package message: **Stream browser hosts parsing to reduce memory**. Keep separate local commits for completed TODO points; no push.
