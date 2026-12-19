@@ -69,7 +69,7 @@ class ChatReliabilityTest(unittest.TestCase):
                      "bf_emma", False, events.append, allow_web=False)
         flux.assert_not_called()
         spec = next(event["spec"] for event in events if event["type"] == "visualization")
-        self.assertIn("Whisper · Speech to text", spec["rows"][1])
+        self.assertIn("Apple speech + Whisper base check", spec["rows"][1])
         self.assertIn([1, 5], spec["edges"])
 
     def test_show_it_replays_saved_diagram(self):
@@ -125,6 +125,19 @@ class ChatReliabilityTest(unittest.TestCase):
             speech.close()
         engine.return_value.speak.assert_called_once_with("Hello, world.", return_audio=True)
         self.assertEqual(audio, ["UklGRg=="])
+
+    def test_stop_during_synthesis_does_not_emit_completed_stale_audio(self):
+        from threading import Event
+        cancelled, audio = Event(), []
+        def finish_after_stop(*args, **kwargs):
+            cancelled.set()
+            return "stale audio"
+        with patch("voice_engine.KokoroVoice") as engine:
+            engine.return_value.speak.side_effect = finish_after_stop
+            speech = SpeechQueue("af_bella", True, cancelled=cancelled, on_audio=audio.append)
+            speech.add("Stop before this reaches playback.")
+            speech.close()
+        self.assertEqual(audio, [])
 
     def test_app_speech_streams_audio_to_browser(self):
         events = []

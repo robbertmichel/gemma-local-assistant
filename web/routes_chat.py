@@ -139,7 +139,8 @@ def chat():
             answer = run_chat(prompt, history, path, payload.get("voice", DEFAULT_VOICE),
                               bool(payload.get("speak", False)), emit,
                               allow_web=payload.get("internet") is True,
-                              speed=payload.get("speed", 1.2), cancelled=cancelled)
+                              speed=payload.get("speed", 1.2), cancelled=cancelled,
+                              **({"speech_revision": True} if payload.get("speech_revision") is True else {}))
             if not cancelled.is_set():
                 if task_id:
                     update_task(task_id, state="done", progress="Finished")

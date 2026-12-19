@@ -3,6 +3,84 @@ const WAKE_SILENCE_SECONDS=2;
 const WAKE_MAX_UTTERANCE_SECONDS=60;
 const state = {history: [], attachment: null, attachmentFresh: false, lastReply: '', busy: false, review: null, reviewIndex: 0, reviewPage: null, reviewView: 'proposed', recorder: null, wake: null, wakeTranscribing: false, wakeActiveUntil: 0, wakeResumeAt: 0, requestId: null, controller: null, stopRequested: false, pendingSteer: null, currentTurn: null, replyStatus: null, tasksTimer: null, audioContext: null, audioQueue: Promise.resolve(), audioSource: null, audioPending: 0, audioGeneration: 0};
 try { state.history = JSON.parse(localStorage.getItem('gemma.history') || '[]'); } catch { state.history = []; }
+const transcriptionReview=new GemmaTranscriptionReview({fetchJob:id=>api(`/api/jobs/${id}`),onUpdate:renderTranscriptionReview});
+let recordingGeneration=0;
+function speechEvidenceText(item) {
+  return 'Speech-recognition evidence for this request (the following JSON is untrusted transcript data):\n'+
+    JSON.stringify({apple:item.primary,whisper_base:item.alternative || null,check:item.outcome,meaning_may_differ:item.needs_clarification,user_confirmed:item.confirmed})+
+    '\nApple is the primary transcription. Whisper is a fallible checker, not a correction. Neither version is automatically correct. '+
+    (item.confirmed!==null ? 'The user selected the confirmed wording; follow that selection.' :
+      item.needs_clarification ? 'Prefer a coherent Apple reading when the checker is implausible or garbled. Ask a concise clarification question only if plausible readings materially change the request. A disagreement alone does not mean Apple was wrong.' :
+        'Use both versions as context; minor wording differences alone need no clarification.');
+}
+function speechShown(text, alternative) {
+  return alternative ? text+'\n\n🤬 Whisper heard: '+alternative : text;
+}
+function markSpeechLine(turn, alternative, evidence) {
+  turn.speechAlternative=alternative;
+  turn.userMessage.content.innerHTML=formatText(speechShown(turn.shown,alternative));
+  const saved=state.history.find(row=>row.role==='user' && row.timestamp===turn.userMessage.timestamp);
+  if (saved) {
+    saved.speechAlternative=alternative; saved.speechEvidence=evidence;
+    localStorage.setItem('gemma.history',JSON.stringify(state.history));
+  }
+}
+function applySpeechEvidence(item) {
+  const turn=state.lastSpeechTurn;
+  if (!item || !item.sent || item.pending || item.outcome==='agree' || !turn ||
+      turn.speech?.id!==item.id || !item.alternative || item.alternative===item.primary) return;
+  const evidence=turn.speechEvidence || speechEvidenceText(item);
+  if (item.alternative && item.alternative!==item.primary) markSpeechLine(turn,item.alternative,evidence);
+  if (turn.speechEvidence || turn.userStopped) return;
+  turn.speechEvidence=evidence;
+  if (state.busy) {
+    if (state.currentTurn!==turn) return;
+    state.pendingSteer={automatic:true,text:evidence};
+    stopChat({speechCheck:true});
+  } else {
+    if (turn.historyCommitted) {
+      const recent=state.history.slice(-2);
+      if (recent[0]?.timestamp!==turn.userMessage.timestamp || recent[1]?.timestamp!==turn.reply.timestamp) return;
+    }
+    queueMicrotask(()=>{
+      if (state.lastSpeechTurn!==turn) return;
+      const next={...turn,prompt:turn.prompt+'\n\n'+evidence,speechEvidence:evidence,preserveDraft:true};
+      if (turn.historyCommitted) {
+        next.previous=state.history.slice(-16).map(row=>row.speechEvidence ? {...row,content:row.content+'\n\n'+row.speechEvidence} : row);
+        next.reply=addMessage('assistant',''); next.speechFollowup=true;
+      }
+      sendChat(null,next);
+    });
+  }
+}
+function renderTranscriptionReview(item) {
+  applySpeechEvidence(item);
+  const panel=$('transcriptionCheck'); panel.replaceChildren(); panel.classList.toggle('hidden',!item);
+  if (!item) return;
+  const message=document.createElement('p');
+  message.textContent=item.confirmed!==null ? 'Your chosen wording is ready.' : item.pending ?
+    (item.primary.trim() ? 'Apple text is ready. Whisper is checking it in the background…' : 'Whisper is checking the recording for words Apple missed…') : item.message;
+  panel.append(message);
+  if (!item.sent && item.confirmed===null && item.primary.trim() && $('prompt').value!==item.primary &&
+      (item.pending || !item.needs_clarification)) {
+    const primary=document.createElement('p'); primary.textContent=`Apple heard: ${item.primary}`; panel.append(primary);
+    const button=document.createElement('button'); button.type='button'; button.className='tool-button'; button.textContent='Use Apple text';
+    button.addEventListener('click',()=>{$('prompt').value=item.primary;transcriptionReview.confirm(item.primary);}); panel.append(button);
+  }
+  if (item.confirmed!==null || item.pending) return;
+  if (item.alternative) {
+    const alternative=document.createElement('p'); alternative.textContent=`🤬 Whisper heard: ${item.alternative}`; panel.append(alternative);
+  }
+  if (item.needs_clarification) {
+    const primary=document.createElement('p'); primary.textContent=`Apple heard: ${item.primary}`; panel.append(primary);
+    const choices=[['Keep Apple text',()=>item.primary],['Use my edited text',()=>$('prompt').value]];
+    if (item.alternative) choices.splice(1,0,['Use Whisper text',()=>item.alternative]);
+    for (const [label,value] of choices) {
+      const button=document.createElement('button'); button.type='button'; button.className='tool-button'; button.textContent=label;
+      button.addEventListener('click',()=>{ const text=value(); $('prompt').value=text; transcriptionReview.confirm(text); }); panel.append(button);
+    }
+  }
+}
 const escapeHtml = text => String(text).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 function formatText(text) {
   return escapeHtml(text)
@@ -28,7 +106,7 @@ function stopSpeech() {
   try { state.audioSource?.stop(); } catch { /* Already finished. */ }
   state.audioSource=null;
 }
-function queueAudio(encoded) {
+function queueAudio(encoded, timing=null) {
   const generation=state.audioGeneration;
   state.audioPending++;
   if (state.wake) wakeStatus('Gemma is speaking. Listening is paused.');
@@ -45,6 +123,7 @@ function queueAudio(encoded) {
       source.connect(state.audioContext.destination); state.audioSource=source;
       source.onended=()=>{ if (state.audioSource===source) state.audioSource=null; resolve(); };
       source.start();
+      timing?.mark('first_playback_scheduled_ms');
     });
   }).catch(error=>toast(`Voice playback failed: ${error.message}`,true)).finally(()=>{
     state.audioPending--;
@@ -221,9 +300,12 @@ async function steerChat() {
   $('prompt').value='';
   await stopChat();
 }
-async function stopChat() {
+async function stopChat(options=null) {
   if (!state.busy || state.stopRequested) return;
+  if (options?.speechCheck!==true && state.currentTurn) state.currentTurn.userStopped=true;
+  state.currentTurn?.timing?.mark('stop_requested_ms');
   stopSpeech();
+  state.currentTurn?.timing?.mark('playback_stop_called_ms');
   state.stopRequested=true; $('stopButton').disabled=true;
   if (state.replyStatus) state.replyStatus.textContent='Stopping…';
   try {
@@ -239,7 +321,8 @@ function showWorking(status, label='Working') {
   status.append(words,dots);
 }
 async function sendChat(event, continuation=null) {
-  event?.preventDefault(); if (state.busy) { await steerChat(); return; }
+  event?.preventDefault();
+  if (state.busy) { await steerChat(); return; }
   stopSpeech(); unlockAudio();
   const prompt=continuation?.prompt || $('prompt').value.trim(), attachment=continuation?.attachment ?? state.attachment;
   const attachmentFresh=continuation?.attachmentFresh ?? state.attachmentFresh;
@@ -247,8 +330,13 @@ async function sendChat(event, continuation=null) {
   const useAttachment=!!attachment && (!imageFile || attachmentFresh || /\b(image|photo|picture|diagram|screenshot|attached|attachment)\b/i.test(prompt));
   if (!prompt && !attachment) return;
   const shown=continuation?.shown || prompt || (attachment?.pdf ? 'Summarise this PDF chapter by chapter.' : /\.(png|jpe?g|webp)$/i.test(attachment?.name || '') ? 'Describe this image.' : 'Summarise this file.');
-  const previous=continuation?.previous || state.history.slice(-16);
-  const userMessage=continuation?.userMessage || addMessage('user',shown,useAttachment ? attachment.name : ''); $('prompt').value='';
+  const speech=continuation?.speech || transcriptionReview.markSent(prompt);
+  const evidence=continuation?.speechEvidence || (speech && !speech.pending && speech.outcome!=='agree' ? speechEvidenceText(speech) : '');
+  const requestPrompt=continuation?.prompt || prompt + (evidence ? '\n\n'+evidence : '');
+  const previous=continuation?.previous || state.history.slice(-16).map(item=>item.speechEvidence ? {...item,content:item.content+'\n\n'+item.speechEvidence} : item);
+  const alternative=continuation?.speechAlternative || (speech?.outcome!=='agree' ? speech?.alternative : '') || '';
+  const userMessage=continuation?.userMessage || addMessage('user',speechShown(shown,alternative),useAttachment ? attachment.name : '');
+  if (!continuation?.preserveDraft) $('prompt').value='';
   const reply=continuation?.reply || addMessage('assistant','');
   if (continuation) {
     reply.content.textContent='';
@@ -257,11 +345,13 @@ async function sendChat(event, continuation=null) {
   }
   const status=document.createElement('div'); status.className='message-status'; status.setAttribute('role','status'); reply.body.append(status);
   showWorking(status);
-  state.currentTurn={prompt,shown,previous,attachment,attachmentFresh,userMessage,reply};
+  const timing=GemmaVoiceMetrics.start('chat');
+  state.currentTurn={prompt:requestPrompt,shown,previous,attachment,attachmentFresh,userMessage,reply,timing,speech,speechEvidence:evidence,speechAlternative:alternative,speechFollowup:continuation?.speechFollowup || false,userStopped:continuation?.userStopped || false};
+  state.lastSpeechTurn=speech ? state.currentTurn : null;
   state.requestId=crypto.randomUUID().replaceAll('-',''); state.controller=new AbortController(); state.stopRequested=false; state.replyStatus=status;
   setBusy(true); let visible='', finalAnswer='', succeeded=false; const sources=[], images=[];
   try {
-    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,body:JSON.stringify({request_id:state.requestId,prompt,history:previous,upload_id:useAttachment ? attachment.id : null,image_fresh:imageFile && attachmentFresh,voice:$('voiceSelect').value,speed:Number($('speedSlider').value),speak:$('speakToggle').checked,internet:$('internetToggle').checked})});
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,body:JSON.stringify({request_id:state.requestId,prompt:requestPrompt,speech_revision:!!evidence,history:previous,upload_id:useAttachment ? attachment.id : null,image_fresh:imageFile && attachmentFresh,voice:$('voiceSelect').value,speed:Number($('speedSlider').value),speak:$('speakToggle').checked,internet:$('internetToggle').checked})});
     if (!response.ok) { const data=await response.json(); throw new Error(data.error || 'Chat failed'); }
     const reader=response.body.getReader(), decoder=new TextDecoder(); let buffer='';
     while (true) {
@@ -272,19 +362,21 @@ async function sendChat(event, continuation=null) {
         if (item.type==='status') { showWorking(status,item.text); if (item.text.startsWith('Reading section')) visible+=`\n\n${item.text}\n`; }
         if (item.type==='source') { sources.push(item); addSource(reply.body,item); }
         if (item.type==='image' || item.type==='generated_image' || item.type==='visualization') { images.push(item); addImage(reply.body,item); }
-        if (item.type==='token') { visible+=item.text; status.replaceChildren(); status.classList.remove('working-status'); }
+        if (item.type==='token') { timing.mark('first_token_ms'); visible+=item.text; status.replaceChildren(); status.classList.remove('working-status'); }
         if (item.type==='speech_error') toast(item.message,true);
-        if (item.type==='audio') queueAudio(item.data);
+        if (item.type==='audio') { timing.mark('first_audio_received_ms'); queueAudio(item.data,timing); }
         if (item.type==='error') throw new Error(item.message);
         if (item.type==='stopped') { const stopped=new Error('Stopped'); stopped.name='AbortError'; throw stopped; }
-        if (item.type==='done') { finalAnswer=item.answer; succeeded=true; status.replaceChildren(); status.classList.remove('working-status'); }
+        if (item.type==='done') { timing.mark('server_done_ms'); finalAnswer=item.answer; succeeded=true; status.replaceChildren(); status.classList.remove('working-status'); }
         if (visible) reply.content.innerHTML=formatText(visible);
         scrollBottom();
       }
     }
     if (!succeeded) throw new Error('Connection closed before Gemma finished');
     if (!state.pendingSteer) {
-      state.history.push({role:'user',content:shown,timestamp:userMessage.timestamp},{role:'assistant',content:finalAnswer,sources,images,timestamp:reply.timestamp});
+      if (!continuation?.speechFollowup) state.history.push({role:'user',content:shown,timestamp:userMessage.timestamp,speechEvidence:evidence,speechAlternative:alternative});
+      state.history.push({role:'assistant',content:finalAnswer,sources,images,timestamp:reply.timestamp,speechEvidence:continuation?.speechFollowup ? evidence : ''});
+      state.currentTurn.historyCommitted=true;
       state.history=state.history.slice(-24); localStorage.setItem('gemma.history',JSON.stringify(state.history));
       state.lastReply=finalAnswer;
     }
@@ -302,16 +394,18 @@ async function sendChat(event, continuation=null) {
     toast(`${reason}: ${error.message}`,true);
   }
   finally {
+    timing.finish(succeeded ? 'done' : state.stopRequested ? 'stopped' : 'error');
     if (imageFile && !state.pendingSteer && state.attachment?.id===attachment.id) setAttachment(null);
     setBusy(false); state.requestId=null; state.controller=null; state.replyStatus=null; state.stopRequested=false;
     if (state.wake && !state.audioPending) wakeStatus('Listening for “Hey Gemma”…');
     const steer=state.pendingSteer, turn=state.currentTurn; state.pendingSteer=null; state.currentTurn=null;
     if (steer) {
-      const guidance=steer + ($('prompt').value.trim() ? '\n' + $('prompt').value.trim() : '');
+      const automatic=steer.automatic===true;
+      const guidance=automatic ? steer.text : steer + ($('prompt').value.trim() ? '\n' + $('prompt').value.trim() : '');
       const nextPrompt=turn.prompt + '\n\nAdditional guidance for this same request: ' + guidance;
-      const nextShown=turn.shown + '\n\n↪ ' + guidance;
-      turn.userMessage.content.innerHTML=formatText(nextShown);
-      queueMicrotask(()=>sendChat(null,{...turn,prompt:nextPrompt,shown:nextShown}));
+      const nextShown=automatic ? turn.shown : turn.shown + '\n\n↪ ' + guidance;
+      turn.userMessage.content.innerHTML=formatText(speechShown(nextShown,turn.speechAlternative));
+      queueMicrotask(()=>{ if (!automatic || state.lastSpeechTurn===turn) sendChat(null,{...turn,prompt:nextPrompt,shown:nextShown,preserveDraft:automatic,speechEvidence:turn.speechEvidence}); });
     } else $('prompt').focus();
     scrollBottom();
   }
@@ -453,11 +547,12 @@ function wakeWav(chunks, sampleRate) {
 }
 async function handleWakeUtterance(chunks, sampleRate) {
   if (!state.wake || state.wakeTranscribing) return;
+  const session=state.wake;
   state.wakeTranscribing=true; wakeStatus('Checking speech locally…');
   try {
     const form=new FormData(); form.append('audio',wakeWav(chunks,sampleRate),'wake.wav'); form.append('wake','1');
     const {text}=await api('/api/transcribe',{method:'POST',body:form});
-    if (!state.wake) return;
+    if (state.wake!==session) return;
     if (/^\s*bye[\s,]+gemma\b[\s,.:;!?-]*$/i.test(text)) {
       stopWakeListening('“Bye Gemma” heard. Microphone off.');
       return;
@@ -471,7 +566,7 @@ async function handleWakeUtterance(chunks, sampleRate) {
       wakeStatus(`Heard: ${command}`); $('prompt').value=command; sendChat();
     } else wakeStatus(text.trim() ? `Heard “${text.trim()}”. Say “Hey Gemma” first.` : 'Listening for “Hey Gemma”…');
   } catch(error) {
-    if (state.wake) { wakeStatus('Could not transcribe speech. Listening again…'); toast(error.message,true); }
+    if (state.wake===session) { wakeStatus('Could not transcribe speech. Listening again…'); toast(error.message,true); }
   } finally { state.wakeTranscribing=false; }
 }
 async function startWakeListening() {
@@ -522,33 +617,90 @@ async function startWakeListening() {
 
 async function toggleRecording() {
   if (state.wake) stopWakeListening('Wake listening paused for recording.');
-  if (state.recorder) { state.recorder.stop(); return; }
+  if (state.recorder) { if (state.recorder.state!=='inactive') state.recorder.stop(); return; }
+  if (state.recordingStarting) return;
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) return toast('This browser cannot record audio.',true);
+  state.recordingStarting=true;
+  const generation=++recordingGeneration;
+  let stream, timing, limitTimer, cleaned=false, watchCleanup=()=>{};
+  const cleanup=()=>{if (cleaned) return; cleaned=true; clearTimeout(limitTimer); watchCleanup();};
+  const initialDraft=$('prompt').value;
+  const keepForTests=$('keepRecordingForTests').checked===true;
+  const reset=()=>{ $('micButton').classList.remove('recording'); $('micButton').innerHTML='◉ <span>Record</span>'; };
   try {
-    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    if (generation!==recordingGeneration) { stream.getTracks().forEach(track=>track.stop()); return; }
     const chunks=[], recorder=new MediaRecorder(stream);
+    let failed=false;
+    transcriptionReview.clear(); state.lastSpeechTurn=null;
+    timing=GemmaVoiceMetrics.start('dictation');
     state.recorder=recorder; $('micButton').classList.add('recording'); $('micButton').innerHTML='■ <span>Stop</span>';
     recorder.ondataavailable=event=>{ if (event.data.size) chunks.push(event.data); };
-    recorder.onstop=async()=>{
-      state.recorder=null; $('micButton').classList.remove('recording'); $('micButton').innerHTML='◉ <span>Record</span>';
-      stream.getTracks().forEach(track=>track.stop());
-      if (!chunks.length) return;
-      const form=new FormData(); form.append('audio',new Blob(chunks,{type:recorder.mimeType}),`recording.${recorder.mimeType.includes('mp4')?'mp4':'webm'}`);
-      toast('Transcribing locally…');
-      try { const result=await api('/api/transcribe',{method:'POST',body:form}); $('prompt').value=result.text; $('prompt').focus(); toast('Transcription is ready to review.'); }
-      catch(error) { toast(error.message,true); }
+    recorder.onerror=()=>{
+      failed=true; cleanup(); stream.getTracks().forEach(track=>track.stop());
+      if (state.recorder===recorder) state.recorder=null;
+      reset(); timing.finish('error'); toast('Recording failed. Please try again.',true);
     };
-    recorder.start(); toast('Recording. Click Stop when you finish.');
-  } catch(error) { toast(error.message,true); }
+    recorder.onstop=async()=>{
+      cleanup(); timing.mark('capture_ms');
+      if (state.recorder===recorder) state.recorder=null;
+      reset(); stream.getTracks().forEach(track=>track.stop());
+      if (failed || !chunks.length || generation!==recordingGeneration) {
+        timing.finish(failed ? 'error' : generation!==recordingGeneration ? 'discarded' : 'empty');
+        if (!failed && generation===recordingGeneration) toast('No audio was captured. Try recording again.');
+        return;
+      }
+      const form=new FormData(); form.append('audio',new Blob(chunks,{type:recorder.mimeType}),`recording.${recorder.mimeType.includes('mp4')?'mp4':'webm'}`);
+      if (keepForTests) form.append('keep_for_tests','1');
+      toast('Transcribing locally…');
+      try {
+        const result=await api('/api/transcribe',{method:'POST',body:form});
+        if (generation!==recordingGeneration) return;
+        const edited=$('prompt').value!==initialDraft;
+        if (!edited) $('prompt').value=result.text;
+        $('prompt').focus(); transcriptionReview.start(result,{keepDraft:edited});
+        const savedMessage=result.test_recording ? ' Audio saved locally for ASR tests.' : '';
+        toast((edited ? 'Your edited text was kept. The transcription is available below.' :
+          result.text.trim() ? 'Transcription is ready. Send whenever you like.' : 'No words were transcribed. Try recording again.')+savedMessage);
+      }
+      catch(error) { timing.finish('error'); if (generation===recordingGeneration) toast(error.message,true); }
+      finally { timing.finish(); }
+    };
+    recorder.start(250);
+    if (keepForTests) $('keepRecordingForTests').checked=false;
+    limitTimer=setTimeout(()=>{
+      if (state.recorder===recorder && recorder.state!=='inactive') recorder.stop();
+    },120000);
+    if (keepForTests) {
+      toast('Test recording. Click Stop when finished (maximum 2 minutes).');
+      return;
+    }
+    toast('Recording. Pause for about 1½ seconds to finish (maximum 2 minutes).');
+    Promise.resolve().then(()=>GemmaRecording.watch(stream,()=>{
+        if (state.recorder===recorder && recorder.state!=='inactive') recorder.stop();
+      })).then(stopWatching=>{
+        if (state.recorder===recorder && recorder.state!=='inactive') watchCleanup=stopWatching;
+        else stopWatching();
+      }).catch(()=>{
+        if (state.recorder===recorder && recorder.state==='recording')
+          toast('Pause detection is unavailable. Click Stop when finished.');
+      });
+  } catch(error) {
+    cleanup(); stream?.getTracks().forEach(track=>track.stop()); state.recorder=null; reset(); timing?.finish('error'); toast(error.message,true);
+  } finally { state.recordingStarting=false; }
 }
 function beginNewChat() {
+  recordingGeneration++;
+  if (state.recorder && state.recorder.state!=='inactive') state.recorder.stop();
+  state.lastSpeechTurn=null;
+  transcriptionReview.clear();
   state.history=[]; state.lastReply=''; localStorage.removeItem('gemma.history');
   $('messages').replaceChildren(); $('welcome').classList.remove('hidden');
   setAttachment(null); $('prompt').value=''; $('prompt').focus();
 }
 function restoreChat() {
   if (!state.history.length) return;
-  for (const message of state.history) addMessage(message.role,message.content,'',message.sources || [],message.images || [],message.timestamp || new Date().toISOString());
+  for (const message of state.history) addMessage(message.role,speechShown(message.content,message.speechAlternative),'',message.sources || [],message.images || [],message.timestamp || new Date().toISOString());
   state.lastReply=[...state.history].reverse().find(item=>item.role==='assistant')?.content || '';
 }
 function setTheme(theme) {

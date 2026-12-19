@@ -3,16 +3,42 @@
 import tempfile
 import threading
 import os
+import re
 import shutil
+import time
 from pathlib import Path
 
 from flask import Blueprint, request
+from voice.transcription import wake_text
+from voice.apple_transcription import AppleSpeechError, configured_backend, run_helper, transcribe_file
+from web.transcription_checks import start_check
+from web.asr_test_recordings import preserve_recording
 
 
 speech_api = Blueprint("speech_api", __name__)
 _model = None
 _lock = threading.Lock()
 FORMATS = {".webm", ".ogg", ".mp4", ".m4a", ".wav"}
+
+
+@speech_api.get("/api/speech/status")
+def speech_status():
+    backend = configured_backend()
+    if backend == "whisper":
+        return {"backend": backend, "model_loaded": _model is not None}
+    if backend != "apple":
+        return {"error": "GEMMA_STT_BACKEND must be whisper or apple"}, 503
+    arguments = ["status"]
+    if "locale" in request.args:
+        locale = request.args["locale"]
+        engine = request.args.get("engine", "auto")
+        if not re.fullmatch(r"[a-zA-Z]{2,3}(?:[-_][a-zA-Z0-9]{2,8})*", locale) or engine not in {"auto", "transcriber", "dictation"}:
+            return {"error": "Choose a valid locale and auto, transcriber or dictation engine."}, 400
+        arguments.extend([locale, engine])
+    try:
+        return {"backend": backend, "apple": run_helper(arguments, timeout=15)}
+    except AppleSpeechError as exc:
+        return {"error": str(exc)}, 503
 
 
 def ensure_ffmpeg() -> bool:
@@ -30,6 +56,7 @@ def ensure_ffmpeg() -> bool:
 @speech_api.post("/api/transcribe")
 def transcribe():
     global _model
+    started = time.perf_counter()
     audio = request.files.get("audio")
     if audio is None:
         return {"error": "No recording received"}, 400
@@ -42,21 +69,60 @@ def transcribe():
         path = Path(handle.name)
         audio.save(handle)
     try:
+        saved = None
+        if request.form.get("keep_for_tests") == "1" and request.form.get("wake") != "1":
+            try:
+                saved = preserve_recording(path)
+            except OSError:
+                return {"error": "The test recording could not be saved. Transcription was not started."}, 503
+        backend = configured_backend()
+        if backend not in {"whisper", "apple"}:
+            return {"error": "GEMMA_STT_BACKEND must be whisper or apple"}, 503
+        if backend == "apple":
+            if request.form.get("wake") == "1":
+                return {"error": "Apple wake listening is not qualified yet. Use Record for reviewed dictation."}, 409
+            with _lock:
+                try:
+                    result = transcribe_file(path, locale=os.getenv("GEMMA_APPLE_LOCALE", "en-US"),
+                                             engine=os.getenv("GEMMA_APPLE_SPEECH_ENGINE", "auto"),
+                                             retention=os.getenv("GEMMA_APPLE_RETENTION", "while-in-use"))
+                except AppleSpeechError as exc:
+                    return {"error": str(exc)}, 503
+            try:
+                result["check"] = start_check(path, result["text"], result.get("locale", "en-US"))
+            except Exception:
+                result["check"] = {"state": "unavailable", "message": "The second pass could not start. Review and confirm the transcript."}
+            if saved:
+                result["test_recording"] = saved
+            return result
         with _lock:
+            acquired = time.perf_counter()
+            cold = _model is None
             if _model is None:
                 import whisper
 
                 _model = whisper.load_model("small")
+            loaded = time.perf_counter()
             try:
                 options = {"fp16": False}
                 if request.form.get("wake") == "1":
                     options.update(initial_prompt="Hey Gemma. Bye Gemma.",
                                    condition_on_previous_text=False)
-                text = _model.transcribe(str(path), **options)["text"].strip()
+                wake = request.form.get("wake") == "1"
+                if wake:
+                    options.update(temperature=0.0)
+                result = _model.transcribe(str(path), **options)
+                text = wake_text(result) if wake else result["text"].strip()
+                finished = time.perf_counter()
             except FileNotFoundError as exc:
                 if exc.filename == "ffmpeg":
                     return {"error": "FFmpeg could not be started. Restart Gemma and try again."}, 503
                 raise
-        return {"text": text}
+        return {"text": text, **({"test_recording": saved} if saved else {}), "timings": {
+            "cold_model": cold,
+            "prepare_and_queue_ms": round((acquired - started) * 1000, 2),
+            "model_load_ms": round((loaded - acquired) * 1000, 2),
+            "transcribe_ms": round((finished - loaded) * 1000, 2),
+            "total_ms": round((finished - started) * 1000, 2)}}
     finally:
         path.unlink(missing_ok=True)

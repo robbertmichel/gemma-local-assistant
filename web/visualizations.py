@@ -11,18 +11,20 @@ from web.context_filter import FOLLOWUP_REFERENCE
 
 MODEL_ARCHITECTURE = (
     "Gemma Local Assistant uses Gemma 4 for chat and vision (small: E2B; medium: 12B; "
-    "full: 26B A4B), Whisper for speech-to-text, Kokoro for text-to-speech, and "
+    "full: 26B A4B), Apple speech for browser transcription on macOS 26+ with a "
+    "Whisper base second pass, Kokoro for text-to-speech, and "
     "FLUX.2 Klein for image generation. Gemma prepares structured charts, flowcharts "
     "and Venn diagrams, and the local chat interface renders their labels and values. "
     "The intern is the MTP draft model. It proposes tokens that Gemma checks in medium "
-    "and full text chat. Small and vision requests run without it."
+    "and full text chat. Small and vision requests run without it. Whisper small "
+    "remains the older-macOS and explicit transcription fallback."
 )
 MODEL_DIAGRAM = {
     "kind": "flow",
     "title": "Models used by Gemma Local Assistant",
     "rows": [
         ["Gemma Local Assistant"],
-        ["Gemma 4 · Chat and vision", "Whisper · Speech to text", "Kokoro · Text to speech",
+        ["Gemma 4 · Chat and vision", "Apple speech + Whisper base check", "Kokoro · Text to speech",
          "FLUX.2 Klein · Images"],
         ["Small: E2B · Medium: 12B · Full: 26B A4B", "Intern · MTP draft model · Medium and full text chat"],
     ],

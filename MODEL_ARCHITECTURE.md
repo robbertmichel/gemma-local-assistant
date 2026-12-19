@@ -1,6 +1,6 @@
 # Model architecture
 
-Gemma runs on my Mac. I use Gemma 4 for chat and image understanding, Whisper to turn my voice into text, Kokoro to speak the reply, and FLUX to make new images. Each model has its own job.
+Gemma runs on my Mac. I use Gemma 4 for chat and image understanding, Apple speech with a Whisper base second pass for browser recordings on macOS 26+, Kokoro to speak the reply, and FLUX to make new images. Each model has its own job.
 
 ```mermaid
 ---
@@ -9,7 +9,7 @@ config:
 ---
 flowchart TD
     A["Gemma Local Assistant"] --> B["Gemma 4 · Chat and vision"]
-    A --> C["Whisper · Speech to text"]
+    A --> C["Apple speech + Whisper base check"]
     A --> D["Kokoro · Text to speech"]
     A --> E["FLUX.2 Klein · Images"]
     B --> F["Small: E2B · Medium: 12B · Full: 26B A4B"]
@@ -40,7 +40,7 @@ The small profile runs without a draft model. Image requests use the vision proj
 ## What happens when I ask Gemma something
 
 - **Chat.** The app sends the conversation to Gemma 4 through local llama.cpp. If I attach an image, Gemma uses the vision projector to read it.
-- **Voice.** Whisper small transcribes the recording. Gemma answers the transcript, then Kokoro 82M reads the reply aloud when speech is enabled.
+- **Voice.** Apple speech transcribes a browser recording on macOS 26+. A temporary multilingual Whisper base worker checks it. Gemma can start responding to the Apple text while the check runs. Different wording is marked in chat with 🤬 and both versions steer the conversation; Gemma can ask for clarification when meaning could differ. Automatic follow-ups do not rerun tools. The checker exits to release its memory. Older macOS, the CLI and an explicit fallback retain Whisper small. Gemma answers with the available speech evidence, then Kokoro 82M reads the reply aloud when enabled.
 - **Images.** Gemma writes the prompt, then gives the memory back before FLUX.2 Klein 4B renders the image. Gemma Vision can then look for visible anatomy and lettering issues.
 - **Charts and diagrams.** Gemma prepares the labels, values, and connections. The chat draws them locally. Flowcharts and Venn diagrams have a hand-drawn look. A chart uses the values supplied in the conversation or attachment.
 - **Web.** With browsing enabled, Gemma can check public sources and put up to three links below the answer. Chrome reads pages in the background. Gemma answers locally and leaves the links out of the spoken reply.

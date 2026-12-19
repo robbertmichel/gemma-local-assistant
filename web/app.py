@@ -7,6 +7,7 @@ from flask import Flask, abort, request, render_template
 from attachments import MAX_BYTES
 from local_gemma import PROFILE
 from voice import DEFAULT_VOICE
+from voice.apple_transcription import configured_backend
 
 
 app = Flask(__name__, static_folder="static", static_url_path="/assets", template_folder="static")
@@ -26,7 +27,8 @@ def same_origin() -> None:
 def index():
     return render_template("index.html", model_name=PROFILE.target.stem,
                            model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
-                           flux_enabled=os.getenv("GEMMA_CPU_ONLY") != "1")
+                           flux_enabled=os.getenv("GEMMA_CPU_ONLY") != "1",
+                           apple_speech=configured_backend() == "apple")
 
 
 @app.get("/api/health")

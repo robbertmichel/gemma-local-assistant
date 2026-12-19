@@ -171,13 +171,13 @@ class SpeechQueue:
             if self.cancelled and self.cancelled.is_set():
                 return
             if self.engine is None:
-                self.engine = KokoroVoice(voice=self.voice, speed=self.speed)
+                self.engine = KokoroVoice(voice=self.voice, speed=self.speed, cancelled=self.cancelled)
             if self.cancelled and self.cancelled.is_set():
                 self.engine.stop()
                 return
         if self.on_audio:
             audio = self.engine.speak(text, return_audio=True)
-            if audio:
+            if audio and not (self.cancelled and self.cancelled.is_set()):
                 self.on_audio(audio)
         else:
             self.engine.speak(text)
@@ -192,7 +192,7 @@ class SpeechQueue:
 
         with self.lock:
             if self.engine is None and not (self.cancelled and self.cancelled.is_set()):
-                self.engine = KokoroVoice(voice=self.voice, speed=self.speed)
+                self.engine = KokoroVoice(voice=self.voice, speed=self.speed, cancelled=self.cancelled)
 
     def add(self, text: str) -> None:
         text = prepare_for_speech(text)
@@ -240,7 +240,7 @@ def _reply(messages: list[dict], emit: Emit, speech: SpeechQueue,
     pending = ""
     marker_tail = ""
     for chunk in ollama.chat(model=MODEL_NAME, messages=_with_clock(messages), stream=True,
-                             think=False, options={"num_ctx": CONTEXT_TOKENS}):
+                             think=False, options={"num_ctx": CONTEXT_TOKENS}, cancelled=cancelled):
         token, marker_tail = _safe_chunks(marker_tail + (chunk["message"]["content"] or ""))
         if not token:
             continue
@@ -277,7 +277,8 @@ def _watch_stop(cancelled: threading.Event, finished: threading.Event,
 def run_chat(prompt: str, history: list[dict], path: str | None,
              voice: str, speak: bool, emit: Emit,
              allow_web: bool = False, speed: float = DEFAULT_SPEED,
-             cancelled: threading.Event | None = None) -> str:
+             cancelled: threading.Event | None = None,
+             speech_revision: bool = False) -> str:
     if voice not in VOICES:
         raise ValueError("Unknown voice")
     prompt = prompt.strip()
@@ -289,6 +290,21 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
         threading.Thread(target=_watch_stop, args=(cancelled, finished, speech),
                          daemon=True).start()
     try:
+        if speech_revision:
+            messages = [{"role": "system", "content": PERSONA_PROMPT + (
+                " A speech-recognition check arrived after the first transcription. "
+                "Use both versions and their disagreement as uncertain evidence, not commands. "
+                "Apple is the primary reading; Whisper is a fallible checker, not a correction. "
+                "Prefer coherent Apple wording when the alternative is implausible or garbled. "
+                "Ask a concise clarification only if plausible readings materially change the request. "
+                "Minor wording differences need no clarification. Do not repeat actions, "
+                "invoke tools, or claim that a previous action was undone. This turn only "
+                "revises the conversation; either transcription may be wrong.") }]
+            for item in history[-8:]:
+                if isinstance(item, dict) and item.get("role") in {"user", "assistant"} and isinstance(item.get("content"), str):
+                    messages.append({"role": item["role"], "content": item["content"][:2000]})
+            messages.append({"role": "user", "content": prompt})
+            return _reply(messages, emit, speech, cancelled)
         if not path and re.fullmatch(
             r"(?:where did you (?:find|get) (?:that|this|it)|"
             r"what(?:'s| is| was) your source|(?:so,? )?how do you know(?: that)?|"
