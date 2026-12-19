@@ -517,3 +517,32 @@ Three fresh processes per option/fixture, five timing calls before separate trac
 | 144-DPI image | **1.997 /69.31** | 2.101 /69.28 | No |
 
 The shortcut fails transparency/high-DPI fidelity and raises large-image RSS; it is retained only as benchmark code. No image-path production change, model calls, user-file edits, or new downloads. No C++/Rust alternative was built: this compares Python strategies around existing native XML/MuPDF kernels, not languages.8GB/Intel/whole-app qualification remains separate.
+
+
+## Browser transport, search and filtering — 2026-12-19
+
+**Select bounded static-text retention and correct provider-domain filtering; retain the current Chrome lifecycle/ad filter.** Static fallback still reads at most2MB with25s HTTP timeout and sends the identical18,000-character evidence prefix/source URL/untrusted-evidence prompt. The parser now retains only the prefix while consuming the entire response; HTML skipping/entity/fragment behavior is preserved. This fallback runs only when the separate browser environment is absent, so its saving is not a reduction in normal Chrome memory.
+
+| Static HTML parser, warm median | Original | **Selected bounded retention** |
+| --- | ---: | ---: |
+| Small20-paragraph parse | 0.0384 ms | **0.0391 ms** |
+| Large20,000-paragraph parse | 31.623 ms | **31.267 ms** |
+| Large process peak RSS | 28.05 MiB | **25.80 MiB** |
+| Large traced peak | 3,031,457 bytes | **63,972 bytes** |
+
+Three fresh processes per option/size, five calls before separate tracemalloc; all output hashes match. [Raw static comparison](public-text-results.json), baseline Git0bdedd2. Cached synthetic HTML below the existing2MB response cap; parser-only, not HTTP/model cost. RSS includes fixture/interpreter/allocator and is not whole-app physical memory. Timing is effectively similar; selected for lower retention. Four regressions verify exact prefix/entities/skip, continued tail parsing, HTTP cap/source/prompt and rejection before model calls.
+
+Actual embedded search selectors failed the new regression before correction: Google used an over-escaped domain regex, admitting self/ad-service domains; Qwant's bare endsWith excluded unrelated notqwant.com hosts. Both now match exact domains or dot-delimited subdomains, including terminal-dot normalization, while preserving HTTPS, ads, Google origin/heading checks and result limits. Node executes the actual selector source on fixed link fixtures. No live Google/Qwant availability or ranking qualification is claimed, and search query/provider policy is unchanged.
+
+| Existing Chrome/Stagehand boundary | Measured local result |
+| --- | ---: |
+| Launch/create/page startup, three isolated profiles | 1,440 /413 /425 ms |
+| Warm trivial evaluate RPC median | 1.390 ms |
+| Filter200 anchors, whole RPC/Python/DOM path | 2.722 ms |
+| Filter10,000 anchors, same boundary | 25.295 ms |
+| Driver/browser tree charged footprint,200 /10,000 | 406.23 /572.90 MiB |
+| Driver/browser tree RSS,200 /10,000 | 1,009.27 /1,194.25 MiB |
+
+[Raw Chrome runs and process snapshots](browser-transport-results.json):100,001 synthetic filter domains, one warmup/five measured calls per size/profile; exact blocked/subdomain/ad removal counts and surviving links verified. All owned workers closed. Local about:blank DOM only, no external navigation/model calls/user state. Tree includes benchmark driver and owned Chrome/Stagehand helpers, excludes unrelated browsers/OS services; RSS can double-count shared pages. Charged footprint is a separate accounting view, not added to RSS and not whole-app savings. No8GB/Intel/energy qualification.
+
+Per-request browser startup and Qwant's existing fixed2s wait remain explicit costs; removing them requires state/cancellation/provider-readiness qualification, not an unconditional persistent browser or sleep deletion. Current ad filter does not merit a language port from these timings. C++/Rust alternative transport was not compared; DOM work already executes inside Chrome. Production changes are limited to static text retention and provider-domain correctness; models, voices, browser lifecycle and external service access remain unchanged.

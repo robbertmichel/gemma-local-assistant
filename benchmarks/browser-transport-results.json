@@ -1,0 +1,589 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "runs": [
+    {
+      "trial": 0,
+      "anchors": 200,
+      "startup_ms": 1440.4630829812959,
+      "rpc_ms": [
+        1.7571659991517663,
+        1.3897090102545917,
+        1.6341249574907124,
+        4.044250003062189,
+        1.2058750144205987
+      ],
+      "filter_ms": [
+        2.9878749628551304,
+        5.331750027835369,
+        2.536459011025727,
+        2.722040982916951,
+        2.422290970571339
+      ],
+      "removed": 44,
+      "remaining": 161,
+      "memory_before": {
+        "processes": [
+          {
+            "pid": 39890,
+            "rss_bytes": 76283904,
+            "charged_bytes": 62865960
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 76283904,
+        "charged_bytes": 62865960
+      },
+      "memory_active": {
+        "processes": [
+          {
+            "pid": 39906,
+            "rss_bytes": 200654848,
+            "charged_bytes": 55494336
+          },
+          {
+            "pid": 39912,
+            "rss_bytes": 107233280,
+            "charged_bytes": 144082216
+          },
+          {
+            "pid": 39913,
+            "rss_bytes": 66764800,
+            "charged_bytes": 12485688
+          },
+          {
+            "pid": 39914,
+            "rss_bytes": 40435712,
+            "charged_bytes": 8356968
+          },
+          {
+            "pid": 39915,
+            "rss_bytes": 53870592,
+            "charged_bytes": 10323024
+          },
+          {
+            "pid": 39917,
+            "rss_bytes": 115687424,
+            "charged_bytes": 30262760
+          },
+          {
+            "pid": 39920,
+            "rss_bytes": 104513536,
+            "charged_bytes": 25019808
+          },
+          {
+            "pid": 39890,
+            "rss_bytes": 81723392,
+            "charged_bytes": 65716872
+          },
+          {
+            "pid": 39933,
+            "rss_bytes": 139624448,
+            "charged_bytes": 41895520
+          },
+          {
+            "pid": 39934,
+            "rss_bytes": 78856192,
+            "charged_bytes": 14107896
+          },
+          {
+            "pid": 39935,
+            "rss_bytes": 63619072,
+            "charged_bytes": 12616880
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 1052983296,
+        "charged_bytes": 420361968
+      }
+    },
+    {
+      "trial": 0,
+      "anchors": 10000,
+      "startup_ms": 1440.4630829812959,
+      "rpc_ms": [
+        1.7571659991517663,
+        1.3897090102545917,
+        1.6341249574907124,
+        4.044250003062189,
+        1.2058750144205987
+      ],
+      "filter_ms": [
+        25.295458966866136,
+        24.87824996933341,
+        24.456124985590577,
+        31.58429200993851,
+        24.13412497844547
+      ],
+      "removed": 2004,
+      "remaining": 8001,
+      "memory_before": {
+        "processes": [
+          {
+            "pid": 39890,
+            "rss_bytes": 76283904,
+            "charged_bytes": 62865960
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 76283904,
+        "charged_bytes": 62865960
+      },
+      "memory_active": {
+        "processes": [
+          {
+            "pid": 39906,
+            "rss_bytes": 208732160,
+            "charged_bytes": 58934976
+          },
+          {
+            "pid": 39912,
+            "rss_bytes": 109297664,
+            "charged_bytes": 152929576
+          },
+          {
+            "pid": 39913,
+            "rss_bytes": 67715072,
+            "charged_bytes": 13222968
+          },
+          {
+            "pid": 39914,
+            "rss_bytes": 40435712,
+            "charged_bytes": 8356968
+          },
+          {
+            "pid": 39915,
+            "rss_bytes": 53870592,
+            "charged_bytes": 10323024
+          },
+          {
+            "pid": 39917,
+            "rss_bytes": 115687424,
+            "charged_bytes": 30262760
+          },
+          {
+            "pid": 39920,
+            "rss_bytes": 256065536,
+            "charged_bytes": 158959200
+          },
+          {
+            "pid": 39890,
+            "rss_bytes": 87015424,
+            "charged_bytes": 71008904
+          },
+          {
+            "pid": 39933,
+            "rss_bytes": 171245568,
+            "charged_bytes": 70010512
+          },
+          {
+            "pid": 39934,
+            "rss_bytes": 78921728,
+            "charged_bytes": 14107896
+          },
+          {
+            "pid": 39935,
+            "rss_bytes": 63619072,
+            "charged_bytes": 12616880
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 1252605952,
+        "charged_bytes": 600733664
+      }
+    },
+    {
+      "trial": 1,
+      "anchors": 200,
+      "startup_ms": 412.974416045472,
+      "rpc_ms": [
+        1.97366694919765,
+        2.544292015954852,
+        1.5840829582884908,
+        1.0853750281967223,
+        1.301624986808747
+      ],
+      "filter_ms": [
+        3.4352500224485993,
+        2.6788340182974935,
+        3.3418340026400983,
+        2.546542033087462,
+        2.4898750125430524
+      ],
+      "removed": 44,
+      "remaining": 161,
+      "memory_before": {
+        "processes": [
+          {
+            "pid": 39890,
+            "rss_bytes": 86982656,
+            "charged_bytes": 70976136
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 86982656,
+        "charged_bytes": 70976136
+      },
+      "memory_active": {
+        "processes": [
+          {
+            "pid": 39939,
+            "rss_bytes": 200671232,
+            "charged_bytes": 55838376
+          },
+          {
+            "pid": 39943,
+            "rss_bytes": 106987520,
+            "charged_bytes": 143721792
+          },
+          {
+            "pid": 39944,
+            "rss_bytes": 67256320,
+            "charged_bytes": 12665888
+          },
+          {
+            "pid": 39945,
+            "rss_bytes": 40353792,
+            "charged_bytes": 8291456
+          },
+          {
+            "pid": 39946,
+            "rss_bytes": 54018048,
+            "charged_bytes": 10486912
+          },
+          {
+            "pid": 39947,
+            "rss_bytes": 115687424,
+            "charged_bytes": 30328344
+          },
+          {
+            "pid": 39950,
+            "rss_bytes": 104415232,
+            "charged_bytes": 24937840
+          },
+          {
+            "pid": 39951,
+            "rss_bytes": 140410880,
+            "charged_bytes": 41977416
+          },
+          {
+            "pid": 39952,
+            "rss_bytes": 78823424,
+            "charged_bytes": 14124280
+          },
+          {
+            "pid": 39953,
+            "rss_bytes": 63537152,
+            "charged_bytes": 12551368
+          },
+          {
+            "pid": 39890,
+            "rss_bytes": 87048192,
+            "charged_bytes": 71041672
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 1059209216,
+        "charged_bytes": 425965344
+      }
+    },
+    {
+      "trial": 1,
+      "anchors": 10000,
+      "startup_ms": 412.974416045472,
+      "rpc_ms": [
+        1.97366694919765,
+        2.544292015954852,
+        1.5840829582884908,
+        1.0853750281967223,
+        1.301624986808747
+      ],
+      "filter_ms": [
+        25.524707976728678,
+        25.561499991454184,
+        28.31054205307737,
+        33.233583031687886,
+        24.61716701509431
+      ],
+      "removed": 2004,
+      "remaining": 8001,
+      "memory_before": {
+        "processes": [
+          {
+            "pid": 39890,
+            "rss_bytes": 86982656,
+            "charged_bytes": 70976136
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 86982656,
+        "charged_bytes": 70976136
+      },
+      "memory_active": {
+        "processes": [
+          {
+            "pid": 39939,
+            "rss_bytes": 208748544,
+            "charged_bytes": 59213504
+          },
+          {
+            "pid": 39943,
+            "rss_bytes": 109101056,
+            "charged_bytes": 154912064
+          },
+          {
+            "pid": 39944,
+            "rss_bytes": 67960832,
+            "charged_bytes": 13337632
+          },
+          {
+            "pid": 39945,
+            "rss_bytes": 40353792,
+            "charged_bytes": 8291456
+          },
+          {
+            "pid": 39946,
+            "rss_bytes": 54018048,
+            "charged_bytes": 10503296
+          },
+          {
+            "pid": 39947,
+            "rss_bytes": 115703808,
+            "charged_bytes": 30328344
+          },
+          {
+            "pid": 39950,
+            "rss_bytes": 251133952,
+            "charged_bytes": 153962056
+          },
+          {
+            "pid": 39951,
+            "rss_bytes": 172113920,
+            "charged_bytes": 70043232
+          },
+          {
+            "pid": 39952,
+            "rss_bytes": 78888960,
+            "charged_bytes": 14124280
+          },
+          {
+            "pid": 39953,
+            "rss_bytes": 63537152,
+            "charged_bytes": 12551368
+          },
+          {
+            "pid": 39890,
+            "rss_bytes": 87654400,
+            "charged_bytes": 71647880
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 1249214464,
+        "charged_bytes": 598915112
+      }
+    },
+    {
+      "trial": 2,
+      "anchors": 200,
+      "startup_ms": 425.26266601635143,
+      "rpc_ms": [
+        1.6752079827710986,
+        1.3466249802149832,
+        1.0679580154828727,
+        1.057624991517514,
+        1.1012500035576522
+      ],
+      "filter_ms": [
+        2.872166980523616,
+        2.569083997514099,
+        2.756750036496669,
+        2.538417000323534,
+        2.863292000256479
+      ],
+      "removed": 44,
+      "remaining": 161,
+      "memory_before": {
+        "processes": [
+          {
+            "pid": 39890,
+            "rss_bytes": 87621632,
+            "charged_bytes": 71615112
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 87621632,
+        "charged_bytes": 71615112
+      },
+      "memory_active": {
+        "processes": [
+          {
+            "pid": 39969,
+            "rss_bytes": 200753152,
+            "charged_bytes": 55953112
+          },
+          {
+            "pid": 39973,
+            "rss_bytes": 107642880,
+            "charged_bytes": 146277672
+          },
+          {
+            "pid": 39974,
+            "rss_bytes": 67190784,
+            "charged_bytes": 12583992
+          },
+          {
+            "pid": 39975,
+            "rss_bytes": 38387712,
+            "charged_bytes": 6456328
+          },
+          {
+            "pid": 39976,
+            "rss_bytes": 53985280,
+            "charged_bytes": 10454144
+          },
+          {
+            "pid": 39977,
+            "rss_bytes": 115310592,
+            "charged_bytes": 29935080
+          },
+          {
+            "pid": 39980,
+            "rss_bytes": 104529920,
+            "charged_bytes": 25003352
+          },
+          {
+            "pid": 39981,
+            "rss_bytes": 140394496,
+            "charged_bytes": 42075744
+          },
+          {
+            "pid": 39982,
+            "rss_bytes": 78888960,
+            "charged_bytes": 14189816
+          },
+          {
+            "pid": 39983,
+            "rss_bytes": 63504384,
+            "charged_bytes": 12518600
+          },
+          {
+            "pid": 39890,
+            "rss_bytes": 87703552,
+            "charged_bytes": 71697032
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 1058291712,
+        "charged_bytes": 427144872
+      }
+    },
+    {
+      "trial": 2,
+      "anchors": 10000,
+      "startup_ms": 425.26266601635143,
+      "rpc_ms": [
+        1.6752079827710986,
+        1.3466249802149832,
+        1.0679580154828727,
+        1.057624991517514,
+        1.1012500035576522
+      ],
+      "filter_ms": [
+        25.941957952454686,
+        25.059500010684133,
+        24.89179203985259,
+        28.95275002811104,
+        24.39204097026959
+      ],
+      "removed": 2004,
+      "remaining": 8001,
+      "memory_before": {
+        "processes": [
+          {
+            "pid": 39890,
+            "rss_bytes": 87621632,
+            "charged_bytes": 71615112
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 87621632,
+        "charged_bytes": 71615112
+      },
+      "memory_active": {
+        "processes": [
+          {
+            "pid": 39969,
+            "rss_bytes": 208830464,
+            "charged_bytes": 59246320
+          },
+          {
+            "pid": 39973,
+            "rss_bytes": 109674496,
+            "charged_bytes": 154748224
+          },
+          {
+            "pid": 39974,
+            "rss_bytes": 67895296,
+            "charged_bytes": 13255736
+          },
+          {
+            "pid": 39975,
+            "rss_bytes": 38387712,
+            "charged_bytes": 6456328
+          },
+          {
+            "pid": 39976,
+            "rss_bytes": 53985280,
+            "charged_bytes": 10470528
+          },
+          {
+            "pid": 39977,
+            "rss_bytes": 115326976,
+            "charged_bytes": 29935080
+          },
+          {
+            "pid": 39980,
+            "rss_bytes": 255131648,
+            "charged_bytes": 157877832
+          },
+          {
+            "pid": 39981,
+            "rss_bytes": 172146688,
+            "charged_bytes": 69731960
+          },
+          {
+            "pid": 39982,
+            "rss_bytes": 78954496,
+            "charged_bytes": 14189816
+          },
+          {
+            "pid": 39983,
+            "rss_bytes": 63504384,
+            "charged_bytes": 12518600
+          },
+          {
+            "pid": 39890,
+            "rss_bytes": 88424448,
+            "charged_bytes": 72417928
+          }
+        ],
+        "unavailable": [],
+        "rss_bytes": 1252261888,
+        "charged_bytes": 600848352
+      }
+    }
+  ],
+  "status": "complete",
+  "limits": "Three isolated headless Chrome profiles; local synthetic DOM,100001 synthetic filter domains. No external URL, network/model search or user state. One warmup plus five measured filter calls per size. Whole RPC/filter time, not DOM-only timing. Tree snapshots include driver/owned Chrome/Stagehand helpers, exclude unrelated browser and OS services. RSS may double-count shared pages; charged footprint is not total production app memory. Cold OS caches/8GB/Intel/energy unqualified.",
+  "summary": {
+    "200": {
+      "median_filter_ms": 2.722040982916951,
+      "median_tree_charged_bytes": 425965344,
+      "median_tree_rss_bytes": 1058291712
+    },
+    "10000": {
+      "median_filter_ms": 25.295458966866136,
+      "median_tree_charged_bytes": 600733664,
+      "median_tree_rss_bytes": 1252261888
+    }
+  }
+}

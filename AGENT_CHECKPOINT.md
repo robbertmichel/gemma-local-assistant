@@ -1,6 +1,10 @@
 # Gemma agent checkpoint
 
-## Next three module steps authorised — 2026-12-19
+## Three requested module steps complete — 2026-12-19
+
+- Step3 complete: identical bounded18K static evidence text, large traced3.03MB→64KB and process28.05→25.80MiB at similar31ms parse; static fallback only. Actual-source Google/Qwant regressions reproduced incorrect domain matching before fixes; boundary/ad/result/origin checks now pass. Local Chrome probe measured413–1,440ms startup,1.39ms RPC,2.72/25.30ms200/10K-anchor filters, charged tree406/573MiB includes driver/helpers, no whole-app memory claim. Browser lifecycle/ad filter/Qwant2s wait retained pending readiness/lifecycle evidence. No external navigation/model calls/new libraries. All owned workers closed.
+- Final298 Python tests(one skip), six Node scripts, shell syntax and diff checks pass (`/private/tmp/gemma-three-steps-tests.log`). Existing report/source register/DONE/ignored TODO updated; all three scoped assessments complete. Local commit message **Bound static browser evidence and fix search domain filters**. Earlier progress notes below are historical. Step1 commit65e3350; step2 commit0bdedd2 plus compatibility correction2d611ed. No push or live-app restart; restart Gemma to load changed imported modules. Human/8GB/Intel/whole-app, small native confidence integration and actual chat abort qualification remain open.
+- Owner asked why small native wake is blocked: explained CLI text/timestamps lack no_speech_prob/avg_logprob/compression_ratio, so fail-closed filtering rejects genuine speech; bypass would admit uncertain/silence output. Base bridge has native confidence but enforces base weights. Small-specific confidence helper plus speech/non-speech qualification is feasible future integration, not an inherent C++ issue or an adopted backend. No additional implementation authorised by that question alone.
 
 - Step2 review correction: preserve the old descendant-only `.//p` selection even for a nonstandard paragraph XML root. Two depth guards and an explicit regression added; all four DOCX regression methods pass. Local corrective commit message **Preserve DOCX descendant paragraph semantics**. Third browser assessment remains in progress; its unrelated working files are excluded from this corrective commit.
 

@@ -1,0 +1,152 @@
+{
+  "reference": "0bdedd2",
+  "runs": [
+    {
+      "mode": "old",
+      "median_ms": 0.038416997995227575,
+      "process_peak_rss_mib": 24.015625,
+      "traced_peak_bytes": 3970,
+      "output_sha256": "a45490681e3df63463b58d1fd748f70bbad657121983881df9f4a5cbe1113c81",
+      "case": "small",
+      "trial": 0,
+      "input_bytes": 1061
+    },
+    {
+      "mode": "new",
+      "median_ms": 0.03933301195502281,
+      "process_peak_rss_mib": 24.0,
+      "traced_peak_bytes": 3989,
+      "output_sha256": "a45490681e3df63463b58d1fd748f70bbad657121983881df9f4a5cbe1113c81",
+      "case": "small",
+      "trial": 0,
+      "input_bytes": 1061
+    },
+    {
+      "mode": "new",
+      "median_ms": 0.03912503598257899,
+      "process_peak_rss_mib": 23.921875,
+      "traced_peak_bytes": 3989,
+      "output_sha256": "a45490681e3df63463b58d1fd748f70bbad657121983881df9f4a5cbe1113c81",
+      "case": "small",
+      "trial": 1,
+      "input_bytes": 1061
+    },
+    {
+      "mode": "old",
+      "median_ms": 0.037959020119160414,
+      "process_peak_rss_mib": 23.90625,
+      "traced_peak_bytes": 3970,
+      "output_sha256": "a45490681e3df63463b58d1fd748f70bbad657121983881df9f4a5cbe1113c81",
+      "case": "small",
+      "trial": 1,
+      "input_bytes": 1061
+    },
+    {
+      "mode": "old",
+      "median_ms": 0.038959027733653784,
+      "process_peak_rss_mib": 23.703125,
+      "traced_peak_bytes": 3970,
+      "output_sha256": "a45490681e3df63463b58d1fd748f70bbad657121983881df9f4a5cbe1113c81",
+      "case": "small",
+      "trial": 2,
+      "input_bytes": 1061
+    },
+    {
+      "mode": "new",
+      "median_ms": 0.03858399577438831,
+      "process_peak_rss_mib": 23.859375,
+      "traced_peak_bytes": 3989,
+      "output_sha256": "a45490681e3df63463b58d1fd748f70bbad657121983881df9f4a5cbe1113c81",
+      "case": "small",
+      "trial": 2,
+      "input_bytes": 1061
+    },
+    {
+      "mode": "old",
+      "median_ms": 32.334666000679135,
+      "process_peak_rss_mib": 28.046875,
+      "traced_peak_bytes": 3031457,
+      "output_sha256": "4543a00cb6788d091b4f0f839babc5a86c49c01686c8fd0b055bff5409717192",
+      "case": "large",
+      "trial": 0,
+      "input_bytes": 1000061
+    },
+    {
+      "mode": "new",
+      "median_ms": 31.267290993127972,
+      "process_peak_rss_mib": 25.796875,
+      "traced_peak_bytes": 63972,
+      "output_sha256": "4543a00cb6788d091b4f0f839babc5a86c49c01686c8fd0b055bff5409717192",
+      "case": "large",
+      "trial": 0,
+      "input_bytes": 1000061
+    },
+    {
+      "mode": "new",
+      "median_ms": 30.432333005592227,
+      "process_peak_rss_mib": 25.765625,
+      "traced_peak_bytes": 63972,
+      "output_sha256": "4543a00cb6788d091b4f0f839babc5a86c49c01686c8fd0b055bff5409717192",
+      "case": "large",
+      "trial": 1,
+      "input_bytes": 1000061
+    },
+    {
+      "mode": "old",
+      "median_ms": 31.259084003977478,
+      "process_peak_rss_mib": 28.3125,
+      "traced_peak_bytes": 3031457,
+      "output_sha256": "4543a00cb6788d091b4f0f839babc5a86c49c01686c8fd0b055bff5409717192",
+      "case": "large",
+      "trial": 1,
+      "input_bytes": 1000061
+    },
+    {
+      "mode": "old",
+      "median_ms": 31.62274998612702,
+      "process_peak_rss_mib": 28.046875,
+      "traced_peak_bytes": 3031457,
+      "output_sha256": "4543a00cb6788d091b4f0f839babc5a86c49c01686c8fd0b055bff5409717192",
+      "case": "large",
+      "trial": 2,
+      "input_bytes": 1000061
+    },
+    {
+      "mode": "new",
+      "median_ms": 31.58420801628381,
+      "process_peak_rss_mib": 25.9375,
+      "traced_peak_bytes": 63972,
+      "output_sha256": "4543a00cb6788d091b4f0f839babc5a86c49c01686c8fd0b055bff5409717192",
+      "case": "large",
+      "trial": 2,
+      "input_bytes": 1000061
+    }
+  ],
+  "limits": "Cached synthetic HTML below the existing2MB response cap, three fresh processes per option/size and five timed calls before separate tracemalloc. Parsing only, excludes HTTP/model/Chrome. RSS includes interpreter/input/allocator, not whole-app physical memory.",
+  "summary": {
+    "small": {
+      "old": {
+        "median_ms": 0.038416997995227575,
+        "process_peak_rss_mib": 23.90625,
+        "traced_peak_bytes": 3970
+      },
+      "new": {
+        "median_ms": 0.03912503598257899,
+        "process_peak_rss_mib": 23.921875,
+        "traced_peak_bytes": 3989
+      }
+    },
+    "large": {
+      "old": {
+        "median_ms": 31.62274998612702,
+        "process_peak_rss_mib": 28.046875,
+        "traced_peak_bytes": 3031457
+      },
+      "new": {
+        "median_ms": 31.267290993127972,
+        "process_peak_rss_mib": 25.796875,
+        "traced_peak_bytes": 63972
+      }
+    }
+  }
+}

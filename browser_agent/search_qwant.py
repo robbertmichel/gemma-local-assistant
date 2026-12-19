@@ -28,7 +28,10 @@ async def search(query: str, kind: str) -> list[dict[str, str]]:
               .map(a => ({title: a.innerText.trim(), url: a.href,
                 sponsored: !!a.closest('[data-ad],[aria-label*="advertisement" i],.sponsored')}))
               .filter(x => x.title && x.url.startsWith('https://') && !x.sponsored
-                && !new URL(x.url).hostname.endsWith('qwant.com')).slice(0,20)""")
+                && !['qwant.com'].some(domain => {
+                  const host = new URL(x.url).hostname.replace(/[.]$/, '');
+                  return host === domain || host.endsWith('.' + domain);
+                })).slice(0,20)""")
             terms = [word.lower() for word in query.split() if len(word) > 2]
             results = [item for item in results if any(
                 term in (item["title"] + " " + item["url"]).lower() for term in terms)]

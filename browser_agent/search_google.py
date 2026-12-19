@@ -27,7 +27,9 @@ async def search(query: str, kind: str) -> list[dict[str, str]]:
                 const heading = link.querySelector('h3,[role="heading"]');
                 if (!heading || link.closest('#tads,#bottomads,[data-text-ad]')) return [];
                 const url = new URL(link.href);
-                if (url.protocol !== 'https:' || /(^|\\.)(google\\.com|googleadservices\\.com)$/.test(url.hostname)) return [];
+                const host = url.hostname.replace(/\.$/, '');
+                if (url.protocol !== 'https:' || ['google.com', 'googleadservices.com'].some(
+                  domain => host === domain || host.endsWith('.' + domain))) return [];
                 const title = heading.innerText.trim();
                 return title ? [{title, url: url.href, provider: 'Google'}] : [];
               }).slice(0, 10);
