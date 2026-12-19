@@ -13,13 +13,13 @@ def paragraphs(source):
     for event, node in ElementTree.iterparse(source, events=('start', 'end')):
         if event == 'start':
             parents.append(node)
-            if node.tag == NS+'p':
+            if node.tag == NS+'p' and len(parents) > 1:
                 active.append((assigned, [])); assigned += 1
             continue
         if node.tag == NS+'t':
             for _, pieces in active:
                 pieces.append(node.text or '')
-        if node.tag == NS+'p':
+        if node.tag == NS+'p' and len(parents) > 1:
             index, pieces = active.pop()
             ready[index] = ''.join(pieces)
             # Nested paragraphs must follow their containing paragraph, as

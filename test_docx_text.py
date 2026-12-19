@@ -56,3 +56,10 @@ class DocxTextTest(unittest.TestCase):
                 self.assertEqual(read_attachment(str(path),limit),read_docx(path,limit))
             with ZipFile(path,'w') as archive: archive.writestr('word/document.xml',document(body)+'</broken>')
             with self.assertRaises(ET.ParseError): read_attachment(str(path),1)
+
+    def test_nonstandard_paragraph_root_still_matches_descendant_only_selection(self):
+        xml=f'<w:p xmlns:w="{NS[1:-1]}"><w:r><w:t>Root excluded</w:t></w:r><w:p><w:r><w:t>Child retained</w:t></w:r></w:p></w:p>'
+        with tempfile.TemporaryDirectory() as name:
+            path=Path(name)/'sample.docx'
+            with ZipFile(path,'w') as archive: archive.writestr('word/document.xml',xml)
+            self.assertEqual(read_docx(path,None),'Child retained')
