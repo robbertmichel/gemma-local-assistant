@@ -1,0 +1,211 @@
+{
+  "rows": [
+    {
+      "buffer_bytes": 16384,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1473,
+      "process_peak_rss_mib": 75.52,
+      "traced_peak_bytes": 166299,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 65536,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1543,
+      "process_peak_rss_mib": 75.52,
+      "traced_peak_bytes": 133777,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 262144,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1541,
+      "process_peak_rss_mib": 75.45,
+      "traced_peak_bytes": 133777,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 65536,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1455,
+      "process_peak_rss_mib": 75.5,
+      "traced_peak_bytes": 133777,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 262144,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.16,
+      "process_peak_rss_mib": 75.45,
+      "traced_peak_bytes": 133777,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 16384,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.3686,
+      "process_peak_rss_mib": 75.45,
+      "traced_peak_bytes": 166299,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 262144,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1845,
+      "process_peak_rss_mib": 75.28,
+      "traced_peak_bytes": 133777,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 16384,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1816,
+      "process_peak_rss_mib": 75.17,
+      "traced_peak_bytes": 166299,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 65536,
+      "in_memory_source": true,
+      "input_bytes": 32768,
+      "median_ms": 0.1449,
+      "process_peak_rss_mib": 75.41,
+      "traced_peak_bytes": 133777,
+      "output_sha256": "ab0d545df5ac2410efd333d872aa5ec350a9e76c1e2b0134dd583dd43386a15a"
+    },
+    {
+      "buffer_bytes": 16384,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 4.4447,
+      "process_peak_rss_mib": 75.47,
+      "traced_peak_bytes": 166611,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 65536,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 4.3663,
+      "process_peak_rss_mib": 75.52,
+      "traced_peak_bytes": 264915,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 262144,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 3.3242,
+      "process_peak_rss_mib": 75.48,
+      "traced_peak_bytes": 658131,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 65536,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 4.9028,
+      "process_peak_rss_mib": 75.19,
+      "traced_peak_bytes": 264915,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 262144,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 3.525,
+      "process_peak_rss_mib": 75.48,
+      "traced_peak_bytes": 658131,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 16384,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 4.2906,
+      "process_peak_rss_mib": 75.48,
+      "traced_peak_bytes": 166611,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 262144,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 3.3524,
+      "process_peak_rss_mib": 75.47,
+      "traced_peak_bytes": 658131,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 16384,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 4.7203,
+      "process_peak_rss_mib": 75.47,
+      "traced_peak_bytes": 166611,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    },
+    {
+      "buffer_bytes": 65536,
+      "in_memory_source": false,
+      "input_bytes": 25165824,
+      "median_ms": 4.7199,
+      "process_peak_rss_mib": 75.06,
+      "traced_peak_bytes": 264915,
+      "output_sha256": "3aeeafaaa021610a97aa154b4ca4dcacac203824da3fea78f786ce114a296fcd"
+    }
+  ],
+  "summary": [
+    {
+      "input_bytes": 32768,
+      "buffer_bytes": 16384,
+      "median_ms": 0.1816,
+      "process_peak_rss_mib": 75.45,
+      "traced_peak_bytes": 166299
+    },
+    {
+      "input_bytes": 32768,
+      "buffer_bytes": 65536,
+      "median_ms": 0.1455,
+      "process_peak_rss_mib": 75.5,
+      "traced_peak_bytes": 133777
+    },
+    {
+      "input_bytes": 32768,
+      "buffer_bytes": 262144,
+      "median_ms": 0.16,
+      "process_peak_rss_mib": 75.45,
+      "traced_peak_bytes": 133777
+    },
+    {
+      "input_bytes": 25165824,
+      "buffer_bytes": 16384,
+      "median_ms": 4.4447,
+      "process_peak_rss_mib": 75.47,
+      "traced_peak_bytes": 166611
+    },
+    {
+      "input_bytes": 25165824,
+      "buffer_bytes": 65536,
+      "median_ms": 4.7199,
+      "process_peak_rss_mib": 75.19,
+      "traced_peak_bytes": 264915
+    },
+    {
+      "input_bytes": 25165824,
+      "buffer_bytes": 262144,
+      "median_ms": 3.3524,
+      "process_peak_rss_mib": 75.48,
+      "traced_peak_bytes": 658131
+    }
+  ],
+  "limits": "Existing storage API and Werkzeug copy, synthetic32KiB BytesIO/24MiB disk stream. Three fresh processes per buffer/size with rotating order; five saves each. File content and input hashes match. RSS includes imports/fixture/allocator, before separate traced save; excludes web-server multipart parsing and whole-app memory. No C++/Rust alternative tested; no app/model/user files."
+}

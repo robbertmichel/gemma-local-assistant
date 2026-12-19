@@ -7,7 +7,7 @@
     "voice": 20,
     "web": 36
   },
-  "boundary_covered_files": 27,
+  "boundary_covered_files": 28,
   "limits": "Coverage describes measured boundaries, not complete module qualification. AST inventory is not runtime review or a performance result. Existing raw benchmark scripts at root remain listed as tooling.",
   "rows": [
     {
@@ -1244,7 +1244,7 @@
         "uuid",
         "werkzeug.utils"
       ],
-      "coverage": "Inventoried; individual benchmark/review pending"
+      "coverage": "Validated upload copy buffer comparison measured; 256KiB selected; image decode pending"
     },
     {
       "module": "web/task_commands.py",

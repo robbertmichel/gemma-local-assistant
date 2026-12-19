@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Upload buffer ready to commit — 2026-12-19
+
+- Parent `ebb5953` committed chapter writing; its full suite284tests/one skip passed. Current message: **Use a bounded larger buffer for upload copies**. `web/storage.py` passes256KiB to FileStorage.save; no validation/interface changes. New upload benchmark/raw JSON compares16/64/256KiB, three fresh processes/option/size, rotating order/five saves.24MiB disk stream4.4447→3.3524ms, traced166,611→658,131bytes (491,520 more temporary bytes), RSS75.47→75.48MiB unchanged.32KiB BytesIO0.1816→0.1600ms,64KiB fastest0.1455ms; fixed256KiB chosen for large case, no universal or memory-reduction claim. Hashes match, fixture sources untouched.
+- New short-read/ownership/byte and empty/oversize cleanup tests plus library/image13pass. Syntax/diff clean. Existing report/DONE/inventory updated (96 files,28 boundaries). No user data, app restart, model or dependencies touched. Need commit before next point; next automatic boundary is task persistence baseline/possible improvements, then DOCX/images/browser transport and controlled quality trials. Heavy native12B trial remains deferred for controlled desktop headroom, final human/hardware checks still deferred.
+
 ## Chapter assembly ready to commit — 2026-12-19
 
 - Parent `929b6c6` committed bounded text attachments. Current message: **Write chapter exports without whole-chapter copies**. `pdf_chapter_export.py` writes header/sections/separators to its temporary stream, preserving atomic replace and progress. Parts list still retained. New benchmark/raw JSON compares checked original source at parent with synthetic extracted sections (no PDF/model/user files). Complete output bytes match, no normal leftover temp.1,000sections13.151→11.796ms,RSS258.98→96.39MiB,traced102,392,446→17,267,429bytes.10sections0.513→0.598ms, allocation1,160,302→342,803bytes: explicit small-case tradeoff. No native port/whole-app memory claim.

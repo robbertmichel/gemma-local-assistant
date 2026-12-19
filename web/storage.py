@@ -25,7 +25,7 @@ def save_upload(file) -> tuple[str, str]:
     folder = UPLOADS / identifier
     folder.mkdir(parents=True)
     target = folder / name
-    file.save(target)
+    file.save(target, buffer_size=256 * 1024)
     if not target.stat().st_size or target.stat().st_size > MAX_BYTES:
         target.unlink(missing_ok=True)
         folder.rmdir()

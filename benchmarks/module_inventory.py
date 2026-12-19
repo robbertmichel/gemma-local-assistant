@@ -12,6 +12,7 @@ MEASURED = {
     "browser_agent/pihole_filter.py": "Hosts parsing comparison measured; streaming selected; DOM filtering pending",
     "browser_agent/page_compact.py": "Real Chrome DOM compaction timing/JS heap comparison; bounded link loop selected",
     "web/jobs.py": "Status polling/expiry comparison measured; expired-ID-only scan selected",
+    "web/storage.py": "Validated upload copy buffer comparison measured; 256KiB selected; image decode pending",
     "model_transport.py": "Real loopback HTTP cancellation comparison; no model-memory claim",
     "voice/audio_pcm.py": "PCM alternatives measured; C chosen",
     "voice_engine.py": "PCM and Kokoro startup/response/codec boundaries measured; lifecycle tests",
