@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Silent Whisper agreement — 2026-12-19
+
+- Owner requested no Whisper comments when wording matches. Implemented in `web/static/app.js`: hide agreement panel, using the existing changed-word formatter for case/punctuation equivalence. Preserve Apple restore for edited drafts without Whisper comments; pending/error/disagreement UI stays available. `web/static/index.html` now loads app48; refresh required, no app restart performed.
+- Updated `test_transcription_review.js` for exact/reported agreement, punctuation/case equivalence, empty reported agreement, draft restore, confirmation, pending and error visibility. All five Node transcription-diff/review, recording-browser/pause and voice-browser harnesses pass; app syntax and diff checks pass. DONE updated. No dependencies/model/backend changes. Local commit: **Hide Whisper comments when transcripts agree**. Existing performance queue and final human/hardware checks remain as recorded below.
+
 ## Runtime status clarification — 2026-12-19
 
 - Parent `9ec5d7d` committed task-persistence comparison. Owner questioned remaining provisional labels. They conflated retained implementation, missing alternative-language comparison and pending real-world qualification. Updated existing benchmark legend/table/text to separate them, keep bold current choices and preserve all numeric evidence. Apple primary and C++ base checker are selected; pending tests do not undo that decision. Legacy small still uses Python in older-macOS/explicit browser fallback and Ears CLI, with small-model native migration genuinely unfinished. Earlier small CLI trial had unmatched timing boundaries, no verified accuracy/equivalent confidence; native peak RSS655vsPython1766MiB warrants follow-up.

@@ -120,6 +120,33 @@ async function main() {
   assert.equal(input.value,'Typed draft');
   panel.children.find(child=>child.textContent==='Use Apple text').handlers.click();
   assert.equal(input.value,item.primary);assert.equal(confirmed,item.primary);
-  console.log('Apple-first sending, steering, source labels, draft choices, stop and stale-result checks passed.');
+  panel.classList.toggle=(name,value)=>{if(name==='hidden') panel.hidden=value;};
+  for (const [outcome,alternative] of [
+    ['agree','Hey, Gemma. Can you hear me?'],
+    ['different','HEY GEMMA CAN YOU HEAR ME'],
+    ['agree',''],
+  ]) {
+    input.value='Hey Gemma, can you hear me?';
+    const agreement={...item,primary:input.value,alternative,outcome,needs_clarification:outcome==='different'};
+    ui.renderTranscriptionReview(agreement);
+    assert.equal(panel.hidden,true);
+    assert.equal(panel.children.length,0);
+    assert.equal(sandbox.speechShown(agreement.primary,alternative),agreement.primary);
+    input.value='My edited draft';
+    ui.renderTranscriptionReview(agreement);
+    assert.equal(panel.hidden,false);
+    assert.equal(input.value,'My edited draft');
+    assert.ok(panel.children.every(child=>!child.textContent.includes('Whisper')));
+    panel.children.find(child=>child.textContent==='Use Apple text').handlers.click();
+    assert.equal(input.value,agreement.primary);
+    ui.renderTranscriptionReview({...agreement,confirmed:agreement.primary});
+    assert.equal(panel.hidden,true);
+  }
+  ui.renderTranscriptionReview({...item,primary:input.value,pending:true});
+  assert.equal(panel.hidden,false);
+  ui.renderTranscriptionReview({...item,primary:input.value,alternative:'',outcome:'unavailable',message:'Check failed.'});
+  assert.equal(panel.hidden,false);
+  assert.equal(panel.children[0].textContent,'Check failed.');
+  console.log('Apple-first sending, steering, source labels, draft choices, silent agreement, stop and stale-result checks passed.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

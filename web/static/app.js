@@ -58,18 +58,21 @@ function renderTranscriptionReview(item) {
   applySpeechEvidence(item);
   const panel=$('transcriptionCheck'); panel.replaceChildren(); panel.classList.toggle('hidden',!item);
   if (!item) return;
+  const difference=item.alternative ? GemmaTranscriptionReview.changedWords(item.primary,item.alternative) : '';
+  const agrees=!item.pending && (item.outcome==='agree' || (item.alternative && !difference));
+  const offerApple=!item.sent && item.confirmed===null && item.primary.trim() && $('prompt').value!==item.primary &&
+    (item.pending || !item.needs_clarification || agrees);
+  if (agrees && !offerApple) { panel.classList.toggle('hidden',true); return; }
   const message=document.createElement('p');
-  message.textContent=item.confirmed!==null ? 'Your chosen wording is ready.' : item.pending ?
+  message.textContent=agrees ? 'Your edited text was kept. The Apple transcription is available.' : item.confirmed!==null ? 'Your chosen wording is ready.' : item.pending ?
     (item.primary.trim() ? 'Apple text is ready. Whisper is checking it in the background…' : 'Whisper is checking the recording for words Apple missed…') : item.message;
   panel.append(message);
-  if (!item.sent && item.confirmed===null && item.primary.trim() && $('prompt').value!==item.primary &&
-      (item.pending || !item.needs_clarification)) {
+  if (offerApple) {
     const primary=document.createElement('p'); primary.textContent=`Apple heard: ${item.primary}`; panel.append(primary);
     const button=document.createElement('button'); button.type='button'; button.className='tool-button'; button.textContent='Use Apple text';
     button.addEventListener('click',()=>{$('prompt').value=item.primary;transcriptionReview.confirm(item.primary);}); panel.append(button);
   }
-  if (item.confirmed!==null || item.pending) return;
-  const difference=item.alternative ? GemmaTranscriptionReview.changedWords(item.primary,item.alternative) : '';
+  if (agrees || item.confirmed!==null || item.pending) return;
   if (difference) {
     const alternative=document.createElement('p'); alternative.textContent=`🤬 Whisper heard: ${difference}`; panel.append(alternative);
   }
