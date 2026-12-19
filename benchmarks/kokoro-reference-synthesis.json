@@ -1,0 +1,17 @@
+{
+  "backend": "Kokoro MLX",
+  "voice": "af_bella",
+  "speed": 1.2,
+  "startup_ms": 1510.39,
+  "synthesize_and_ipc_ms": 8113.54,
+  "source_script_sha256": "d7f943b0d632939630f04b5e4bf0ae25a0cb28b65d0e895cbfd03cad817723bf",
+  "audio_sha256": "61b18c92cc264439f526eb8d81c4adf3f5045c6efa36ab21f1118c149cf46349",
+  "audio_bytes": 2372444,
+  "audio_seconds": 49.425,
+  "sample_rate": 24000,
+  "channels": 1,
+  "sample_width": 2,
+  "process_peak_rss_mib": 33.390625,
+  "largest_child_peak_rss_mib": 478.4375,
+  "limits": "One file-only synthesis, no playback or microphone. Startup versus first long utterance, not repeated latency or total physical/GPU memory. Script supplied as text, not ASR prompt."
+}

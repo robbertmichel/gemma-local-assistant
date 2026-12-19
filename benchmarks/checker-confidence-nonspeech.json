@@ -1,0 +1,39 @@
+{
+  "seed": 42,
+  "sample_rate": 16000,
+  "frames": 48000,
+  "format": "mono PCM16",
+  "noise": "uniform integer -30..30",
+  "tone": "int(3000*sin(2*pi*440*i/16000))",
+  "cases": [
+    {
+      "input": "quiet_noise",
+      "backend": "python",
+      "nonempty": false,
+      "reliable": false,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "quiet_noise",
+      "backend": "bridge",
+      "nonempty": true,
+      "reliable": false,
+      "normalized_sha256": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+    },
+    {
+      "input": "tone",
+      "backend": "python",
+      "nonempty": false,
+      "reliable": false,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input": "tone",
+      "backend": "bridge",
+      "nonempty": true,
+      "reliable": false,
+      "normalized_sha256": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2"
+    }
+  ],
+  "limits": "One synthetic trial each; not real-room VAD or broad no-speech qualification. Text omitted."
+}

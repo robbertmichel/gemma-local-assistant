@@ -1,0 +1,98 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "pdf_normalized_equal": true,
+  "excel_values_equal": true,
+  "inputs_unchanged": true,
+  "rows": [
+    {
+      "module": "speech_text",
+      "median_ms": 0.1549,
+      "baseline_peak_rss_mib": 24.19,
+      "peak_rss_mib": 24.19,
+      "peak_traced_bytes": 26412,
+      "output_sha256": "8094813146e84c1135db16888f39119eb6c29523639e62642682b13ba1fed13b"
+    },
+    {
+      "module": "sentences",
+      "median_ms": 0.0555,
+      "baseline_peak_rss_mib": 24.27,
+      "peak_rss_mib": 24.27,
+      "peak_traced_bytes": 10932,
+      "output_sha256": "ea565f9e4b4d4f81dfbc298c38e25b97e348b385794ed92a16cdffcc70033b4b"
+    },
+    {
+      "module": "transcript_compare",
+      "median_ms": 0.002,
+      "baseline_peak_rss_mib": 24.09,
+      "peak_rss_mib": 24.09,
+      "peak_traced_bytes": 1836,
+      "output_sha256": "6f612d70b7d17c7540956c653923e814abfabf4b1129ffdde86f3bb354cc92f0"
+    },
+    {
+      "module": "wake_filter",
+      "median_ms": 0.0074,
+      "baseline_peak_rss_mib": 24.38,
+      "peak_rss_mib": 24.38,
+      "peak_traced_bytes": 872,
+      "output_sha256": "86ff2c7811906f0dea779b7c895778b36137ba5a2f16d4ade9a082f6795c6aee"
+    },
+    {
+      "module": "context_filter",
+      "median_ms": 0.0207,
+      "baseline_peak_rss_mib": 24.02,
+      "peak_rss_mib": 24.02,
+      "peak_traced_bytes": 1630,
+      "output_sha256": "e44644ce6cce39abcc1b6f52178a7aecb54e5e2a78ec93aec438f1175779ae53"
+    },
+    {
+      "module": "document_chunks",
+      "median_ms": 1.1667,
+      "baseline_peak_rss_mib": 74.2,
+      "peak_rss_mib": 75.06,
+      "peak_traced_bytes": 999106,
+      "output_sha256": "1f7458dafa0cb8ca4679cf1a046c89b5a2651aaf2668234db4b97bbb68a37f0b"
+    },
+    {
+      "module": "pdf_pypdf",
+      "median_ms": 14.1178,
+      "baseline_peak_rss_mib": 37.11,
+      "peak_rss_mib": 38.64,
+      "peak_traced_bytes": 598270,
+      "output_sha256": "1951f3c832652614861ed90bb960548a2e9a8e0f9d6d6abe240745e4e81cc24d"
+    },
+    {
+      "module": "pdf_pymupdf",
+      "median_ms": 17.2488,
+      "baseline_peak_rss_mib": 56.86,
+      "peak_rss_mib": 60.02,
+      "peak_traced_bytes": 51851,
+      "output_sha256": "1951f3c832652614861ed90bb960548a2e9a8e0f9d6d6abe240745e4e81cc24d"
+    },
+    {
+      "module": "excel_stream",
+      "median_ms": 9.498,
+      "baseline_peak_rss_mib": 40.88,
+      "peak_rss_mib": 42.86,
+      "peak_traced_bytes": 941867,
+      "output_sha256": "fd80eeed194a11c443fd559d6c3c96847883847ec80f5a8a6c8ebfd28390c594"
+    },
+    {
+      "module": "excel_eager",
+      "median_ms": 14.7102,
+      "baseline_peak_rss_mib": 40.69,
+      "peak_rss_mib": 50.86,
+      "peak_traced_bytes": 2591599,
+      "output_sha256": "fd80eeed194a11c443fd559d6c3c96847883847ec80f5a8a6c8ebfd28390c594"
+    },
+    {
+      "module": "excel_audit",
+      "median_ms": 25.5737,
+      "baseline_peak_rss_mib": 40.77,
+      "peak_rss_mib": 44.61,
+      "peak_traced_bytes": 1759779,
+      "output_sha256": "0678f8d57e6d871e5eed8347f8972d3fdaa760194746830eb5041028c0c96afd"
+    }
+  ],
+  "limits": "Synthetic fixtures only: 30 simple PDF pages, 2000 transaction rows. Five warm timing batches in fresh process per module; no cold-cache or whole-app claim. RSS excludes parent fixture generation, includes module imports and retained allocators; measured before tracemalloc. Traced allocations exclude native allocations. No alternative-language winner from a baseline alone."
+}

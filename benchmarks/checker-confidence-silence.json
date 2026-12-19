@@ -1,0 +1,255 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3",
+  "locale": "en-US",
+  "threads": 2,
+  "device": "cpu",
+  "model": "multilingual base",
+  "audio_sha256": "d303811b8c84619667cd0501342f84ec6cbe69f7aa3856dcf52fabda374c92b8",
+  "rust_scope": "Rust exec launcher over identical whisper.cpp binary; not Rust inference kernels",
+  "all_normalized_outputs_equal": false,
+  "summary": {
+    "python": {
+      "median_wall_ms": 1470.1,
+      "median_peak_child_rss_mib": 801.17
+    },
+    "native": {
+      "median_wall_ms": 360.45,
+      "median_peak_child_rss_mib": 244.22
+    },
+    "rust": {
+      "median_wall_ms": 354.61,
+      "median_peak_child_rss_mib": 244.17
+    },
+    "bridge": {
+      "median_wall_ms": 74.51,
+      "median_peak_child_rss_mib": 18.08
+    }
+  },
+  "runs": [
+    {
+      "round": 1,
+      "backend": "python",
+      "wall_ms": 1522.2,
+      "peak_child_rss_mib": 801.16,
+      "nonempty": false,
+      "word_count": 0,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timings": {
+        "imports_ms": 766.69,
+        "load_ms": 274.07,
+        "decode_ms": 283.2
+      },
+      "reliable": false
+    },
+    {
+      "round": 1,
+      "backend": "native",
+      "wall_ms": 348.09,
+      "peak_child_rss_mib": 244.22,
+      "nonempty": true,
+      "word_count": 1,
+      "normalized_sha256": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd",
+      "timing_log": [
+        "whisper_print_timings:     load time =    42.90 ms",
+        "whisper_print_timings:     fallbacks =   0 p /   0 h",
+        "whisper_print_timings:      mel time =     1.63 ms",
+        "whisper_print_timings:   sample time =     1.12 ms /     1 runs (     1.12 ms per run)",
+        "whisper_print_timings:   encode time =   266.32 ms /     1 runs (   266.32 ms per run)",
+        "whisper_print_timings:   decode time =    13.63 ms /     6 runs (     2.27 ms per run)",
+        "whisper_print_timings:   batchd time =     7.45 ms /     3 runs (     2.48 ms per run)",
+        "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+        "whisper_print_timings:    total time =   335.87 ms"
+      ],
+      "reliable": null
+    },
+    {
+      "round": 1,
+      "backend": "rust",
+      "wall_ms": 373.2,
+      "peak_child_rss_mib": 244.17,
+      "nonempty": true,
+      "word_count": 1,
+      "normalized_sha256": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd",
+      "timing_log": [
+        "whisper_print_timings:     load time =    43.89 ms",
+        "whisper_print_timings:     fallbacks =   0 p /   0 h",
+        "whisper_print_timings:      mel time =     1.63 ms",
+        "whisper_print_timings:   sample time =     1.20 ms /     1 runs (     1.20 ms per run)",
+        "whisper_print_timings:   encode time =   286.34 ms /     1 runs (   286.34 ms per run)",
+        "whisper_print_timings:   decode time =    15.68 ms /     6 runs (     2.61 ms per run)",
+        "whisper_print_timings:   batchd time =     7.13 ms /     3 runs (     2.38 ms per run)",
+        "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+        "whisper_print_timings:    total time =   358.78 ms"
+      ],
+      "reliable": null
+    },
+    {
+      "round": 1,
+      "backend": "bridge",
+      "wall_ms": 70.33,
+      "peak_child_rss_mib": 18.14,
+      "nonempty": false,
+      "word_count": 0,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timings": {
+        "normalize_ms": 25.53,
+        "helper_ms": 13.41
+      },
+      "reliable": false,
+      "helper_peak_rss_mib": 6.08
+    },
+    {
+      "round": 2,
+      "backend": "native",
+      "wall_ms": 361.69,
+      "peak_child_rss_mib": 244.27,
+      "nonempty": true,
+      "word_count": 1,
+      "normalized_sha256": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd",
+      "timing_log": [
+        "whisper_print_timings:     load time =    44.44 ms",
+        "whisper_print_timings:     fallbacks =   0 p /   0 h",
+        "whisper_print_timings:      mel time =     1.54 ms",
+        "whisper_print_timings:   sample time =     1.21 ms /     1 runs (     1.21 ms per run)",
+        "whisper_print_timings:   encode time =   276.37 ms /     1 runs (   276.37 ms per run)",
+        "whisper_print_timings:   decode time =    14.80 ms /     6 runs (     2.47 ms per run)",
+        "whisper_print_timings:   batchd time =     6.91 ms /     3 runs (     2.30 ms per run)",
+        "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+        "whisper_print_timings:    total time =   348.36 ms"
+      ],
+      "reliable": null
+    },
+    {
+      "round": 2,
+      "backend": "rust",
+      "wall_ms": 354.61,
+      "peak_child_rss_mib": 244.2,
+      "nonempty": true,
+      "word_count": 1,
+      "normalized_sha256": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd",
+      "timing_log": [
+        "whisper_print_timings:     load time =    43.49 ms",
+        "whisper_print_timings:     fallbacks =   0 p /   0 h",
+        "whisper_print_timings:      mel time =     1.59 ms",
+        "whisper_print_timings:   sample time =     1.13 ms /     1 runs (     1.13 ms per run)",
+        "whisper_print_timings:   encode time =   268.80 ms /     1 runs (   268.80 ms per run)",
+        "whisper_print_timings:   decode time =    15.54 ms /     6 runs (     2.59 ms per run)",
+        "whisper_print_timings:   batchd time =     7.08 ms /     3 runs (     2.36 ms per run)",
+        "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+        "whisper_print_timings:    total time =   340.42 ms"
+      ],
+      "reliable": null
+    },
+    {
+      "round": 2,
+      "backend": "bridge",
+      "wall_ms": 74.51,
+      "peak_child_rss_mib": 18.08,
+      "nonempty": false,
+      "word_count": 0,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timings": {
+        "normalize_ms": 26.65,
+        "helper_ms": 14.36
+      },
+      "reliable": false,
+      "helper_peak_rss_mib": 6.08
+    },
+    {
+      "round": 2,
+      "backend": "python",
+      "wall_ms": 1470.1,
+      "peak_child_rss_mib": 801.3,
+      "nonempty": false,
+      "word_count": 0,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timings": {
+        "imports_ms": 736.22,
+        "load_ms": 274.6,
+        "decode_ms": 267.5
+      },
+      "reliable": false
+    },
+    {
+      "round": 3,
+      "backend": "rust",
+      "wall_ms": 350.36,
+      "peak_child_rss_mib": 244.17,
+      "nonempty": true,
+      "word_count": 1,
+      "normalized_sha256": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd",
+      "timing_log": [
+        "whisper_print_timings:     load time =    42.41 ms",
+        "whisper_print_timings:     fallbacks =   0 p /   0 h",
+        "whisper_print_timings:      mel time =     1.55 ms",
+        "whisper_print_timings:   sample time =     1.18 ms /     1 runs (     1.18 ms per run)",
+        "whisper_print_timings:   encode time =   265.96 ms /     1 runs (   265.96 ms per run)",
+        "whisper_print_timings:   decode time =    14.20 ms /     6 runs (     2.37 ms per run)",
+        "whisper_print_timings:   batchd time =     6.42 ms /     3 runs (     2.14 ms per run)",
+        "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+        "whisper_print_timings:    total time =   334.84 ms"
+      ],
+      "reliable": null
+    },
+    {
+      "round": 3,
+      "backend": "bridge",
+      "wall_ms": 75.0,
+      "peak_child_rss_mib": 18.06,
+      "nonempty": false,
+      "word_count": 0,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timings": {
+        "normalize_ms": 29.7,
+        "helper_ms": 14.12
+      },
+      "reliable": false,
+      "helper_peak_rss_mib": 6.09
+    },
+    {
+      "round": 3,
+      "backend": "python",
+      "wall_ms": 1459.57,
+      "peak_child_rss_mib": 801.17,
+      "nonempty": false,
+      "word_count": 0,
+      "normalized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timings": {
+        "imports_ms": 717.36,
+        "load_ms": 274.52,
+        "decode_ms": 265.04
+      },
+      "reliable": false
+    },
+    {
+      "round": 3,
+      "backend": "native",
+      "wall_ms": 360.45,
+      "peak_child_rss_mib": 244.2,
+      "nonempty": true,
+      "word_count": 1,
+      "normalized_sha256": "b8425ed598139d46d59dbacdbcc4b5518c53c7da2740281a434698a0249e9bfd",
+      "timing_log": [
+        "whisper_print_timings:     load time =    45.73 ms",
+        "whisper_print_timings:     fallbacks =   0 p /   0 h",
+        "whisper_print_timings:      mel time =     1.54 ms",
+        "whisper_print_timings:   sample time =     1.13 ms /     1 runs (     1.13 ms per run)",
+        "whisper_print_timings:   encode time =   275.23 ms /     1 runs (   275.23 ms per run)",
+        "whisper_print_timings:   decode time =    14.35 ms /     6 runs (     2.39 ms per run)",
+        "whisper_print_timings:   batchd time =     6.63 ms /     3 runs (     2.21 ms per run)",
+        "whisper_print_timings:   prompt time =     0.00 ms /     1 runs (     0.00 ms per run)",
+        "whisper_print_timings:    total time =   347.71 ms"
+      ],
+      "reliable": null
+    }
+  ],
+  "limits": [
+    "Fresh processes; OS file/model caches may already be warm. No retained-model warm measurement.",
+    "PyTorch FP32 execution versus converted default F16 native weights; not a language-only comparison.",
+    "Both temperature zero, greedy, no fallback, locale hint and no prior-text context; implementations differ.",
+    "Child process peak RSS excludes the app, Apple services, browser and chat; not physical footprint.",
+    "Native CLI lacks equivalent confidence fields. Equal text does not qualify checker reliability.",
+    "Transcript hashes compare outputs, not correctness. No transcript retained in report."
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "source": "Owner-consented scripted English voice sample, 2026-12-18",
+  "owner_reported_position": null,
+  "locale": "en-US",
+  "capture": "Owner explicit microphone test recording, 36.54 seconds decoded, first three script paragraphs; stopped early",
+  "runs": [
+    {
+      "round_number": 1,
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 58.47,
+        "helper_ms": 464.62,
+        "total_ms": 523.09
+      },
+      "process_wall_ms": 569.12,
+      "process_peak_rss_mib": 22.62,
+      "largest_child_peak_rss_mib": 18.44,
+      "words": 97,
+      "normalized_sha256": "be29e45ff0c5478cf9856984357b82296a9a4f38a325b629895ddf12a67dd032",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 92,
+          "substitutions": 7,
+          "deletions": 3,
+          "insertions": 0,
+          "word_errors": 10,
+          "wer": 0.105263
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 93,
+          "substitutions": 2,
+          "deletions": 2,
+          "insertions": 0,
+          "word_errors": 4,
+          "wer": 0.042105
+        }
+      }
+    },
+    {
+      "round_number": 1,
+      "backend_test": "python",
+      "requested_locale": "en-US",
+      "timings": {
+        "imports_ms": 662.62,
+        "load_ms": 265.93,
+        "decode_ms": 1001.6
+      },
+      "process_wall_ms": 2124.19,
+      "process_peak_rss_mib": 821.69,
+      "largest_child_peak_rss_mib": 14.77,
+      "reliable": true,
+      "words": 100,
+      "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 11,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 13,
+          "wer": 0.136842
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 9,
+          "wer": 0.094737
+        }
+      }
+    },
+    {
+      "round_number": 1,
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 55.41,
+        "helper_ms": 940.96
+      },
+      "process_wall_ms": 1047.06,
+      "process_peak_rss_mib": 22.48,
+      "largest_child_peak_rss_mib": 246.38,
+      "reliable": true,
+      "words": 100,
+      "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 11,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 13,
+          "wer": 0.136842
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 9,
+          "wer": 0.094737
+        }
+      }
+    },
+    {
+      "round_number": 2,
+      "backend_test": "python",
+      "requested_locale": "en-US",
+      "timings": {
+        "imports_ms": 665.68,
+        "load_ms": 265.85,
+        "decode_ms": 1019.4
+      },
+      "process_wall_ms": 2135.94,
+      "process_peak_rss_mib": 821.88,
+      "largest_child_peak_rss_mib": 14.78,
+      "reliable": true,
+      "words": 100,
+      "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 11,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 13,
+          "wer": 0.136842
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 9,
+          "wer": 0.094737
+        }
+      }
+    },
+    {
+      "round_number": 2,
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 55.78,
+        "helper_ms": 928.0
+      },
+      "process_wall_ms": 1028.03,
+      "process_peak_rss_mib": 22.44,
+      "largest_child_peak_rss_mib": 246.31,
+      "reliable": true,
+      "words": 100,
+      "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 11,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 13,
+          "wer": 0.136842
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 9,
+          "wer": 0.094737
+        }
+      }
+    },
+    {
+      "round_number": 2,
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 55.54,
+        "helper_ms": 456.43,
+        "total_ms": 511.97
+      },
+      "process_wall_ms": 554.46,
+      "process_peak_rss_mib": 22.72,
+      "largest_child_peak_rss_mib": 18.36,
+      "words": 97,
+      "normalized_sha256": "be29e45ff0c5478cf9856984357b82296a9a4f38a325b629895ddf12a67dd032",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 92,
+          "substitutions": 7,
+          "deletions": 3,
+          "insertions": 0,
+          "word_errors": 10,
+          "wer": 0.105263
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 93,
+          "substitutions": 2,
+          "deletions": 2,
+          "insertions": 0,
+          "word_errors": 4,
+          "wer": 0.042105
+        }
+      }
+    },
+    {
+      "round_number": 3,
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 56.03,
+        "helper_ms": 982.18
+      },
+      "process_wall_ms": 1076.14,
+      "process_peak_rss_mib": 22.23,
+      "largest_child_peak_rss_mib": 246.38,
+      "reliable": true,
+      "words": 100,
+      "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 11,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 13,
+          "wer": 0.136842
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 9,
+          "wer": 0.094737
+        }
+      }
+    },
+    {
+      "round_number": 3,
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 56.18,
+        "helper_ms": 459.76,
+        "total_ms": 515.94
+      },
+      "process_wall_ms": 556.34,
+      "process_peak_rss_mib": 22.75,
+      "largest_child_peak_rss_mib": 18.45,
+      "words": 97,
+      "normalized_sha256": "be29e45ff0c5478cf9856984357b82296a9a4f38a325b629895ddf12a67dd032",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 92,
+          "substitutions": 7,
+          "deletions": 3,
+          "insertions": 0,
+          "word_errors": 10,
+          "wer": 0.105263
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 93,
+          "substitutions": 2,
+          "deletions": 2,
+          "insertions": 0,
+          "word_errors": 4,
+          "wer": 0.042105
+        }
+      }
+    },
+    {
+      "round_number": 3,
+      "backend_test": "python",
+      "requested_locale": "en-US",
+      "timings": {
+        "imports_ms": 675.5,
+        "load_ms": 276.81,
+        "decode_ms": 1024.8
+      },
+      "process_wall_ms": 2179.65,
+      "process_peak_rss_mib": 821.64,
+      "largest_child_peak_rss_mib": 14.8,
+      "reliable": true,
+      "words": 100,
+      "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+      "accuracy": {
+        "literal": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 11,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 13,
+          "wer": 0.136842
+        },
+        "script_format_normalized": {
+          "reference_words": 95,
+          "hypothesis_words": 95,
+          "substitutions": 7,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 9,
+          "wer": 0.094737
+        }
+      }
+    }
+  ],
+  "agreement": [
+    {
+      "round_number": 1,
+      "pair": "apple/python",
+      "word_sequence_ratio": 0.9239,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 1,
+      "pair": "apple/cpp",
+      "word_sequence_ratio": 0.9239,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 2,
+      "pair": "apple/python",
+      "word_sequence_ratio": 0.9239,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 2,
+      "pair": "apple/cpp",
+      "word_sequence_ratio": 0.9239,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 3,
+      "pair": "apple/cpp",
+      "word_sequence_ratio": 0.9239,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 3,
+      "pair": "apple/python",
+      "word_sequence_ratio": 0.9239,
+      "exact_words_equal": false
+    }
+  ],
+  "limits": "3 fresh processes each, rotating first backend. Largest component RSS is not concurrent sum or Apple service memory. Agreement is not accuracy. Reference scores assume the reference matches actual speech. Full transcripts omitted.",
+  "audio_sha256": "7a5ea2014e0a420fbb3b0f76461ce6b6bf8d5f2769c1d4f102a9101ef425ebf9",
+  "audio_seconds": null,
+  "reference_sha256": "89696efee22fc5cacc0c4dbf75db3ec1b3dae58760dfe17d767963d51562c278",
+  "accuracy_policy": {
+    "case_and_punctuation_ignored": true,
+    "owner_script_number_formats": true,
+    "limits": "Optional finite formatting rules equate 915 with nine fifteen; literal counts remain available. No semantic accuracy or speaker identification claim."
+  },
+  "summary": {
+    "apple": {
+      "process_wall_ms": 556.34,
+      "process_peak_rss_mib": 22.72,
+      "largest_child_peak_rss_mib": 18.44
+    },
+    "python": {
+      "process_wall_ms": 2135.94,
+      "process_peak_rss_mib": 821.69,
+      "largest_child_peak_rss_mib": 14.78
+    },
+    "cpp": {
+      "process_wall_ms": 1047.06,
+      "process_peak_rss_mib": 22.44,
+      "largest_child_peak_rss_mib": 246.38
+    }
+  }
+}

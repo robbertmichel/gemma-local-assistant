@@ -1,0 +1,211 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "source": "https://www.youtube.com/watch?v=WkFM5k7GzEY",
+  "owner_reported_position": "18:57",
+  "locale": "en-GB",
+  "capture": "Live system audio; not seek-aligned; no microphone",
+  "audio_sha256": "2524de30371cc50ef55f277291f7d3ee5fe02e9258d6eb5bc7775ddadce97690",
+  "runs": [
+    {
+      "round_number": 1,
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 30.15,
+        "helper_ms": 427.15,
+        "total_ms": 457.3
+      },
+      "process_wall_ms": 512.22,
+      "process_peak_rss_mib": 22.75,
+      "largest_child_peak_rss_mib": 18.31,
+      "words": 79,
+      "normalized_sha256": "f2f3d2c65eb4df4d1ca6147d4a9efb79c642c3ee0664d160c046e72156df84b2"
+    },
+    {
+      "round_number": 1,
+      "backend_test": "python",
+      "requested_locale": "en-GB",
+      "timings": {
+        "imports_ms": 769.89,
+        "load_ms": 286.88,
+        "decode_ms": 762.19
+      },
+      "process_wall_ms": 2046.76,
+      "process_peak_rss_mib": 810.42,
+      "largest_child_peak_rss_mib": 14.33,
+      "reliable": true,
+      "words": 83,
+      "normalized_sha256": "718c84c99ea292a08fab49c54ca5d8bb803a2d07578c179324f524b77f8e0dc0"
+    },
+    {
+      "round_number": 1,
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "requested_locale": "en-GB",
+      "timings": {
+        "normalize_ms": 29.23,
+        "helper_ms": 674.37
+      },
+      "process_wall_ms": 760.27,
+      "process_peak_rss_mib": 22.11,
+      "largest_child_peak_rss_mib": 243.27,
+      "reliable": true,
+      "words": 84,
+      "normalized_sha256": "7a3abc7d731075cd75e487583dd80aee1ff6dd23556dd06abf066c9b8fea41d8"
+    },
+    {
+      "round_number": 2,
+      "backend_test": "python",
+      "requested_locale": "en-GB",
+      "timings": {
+        "imports_ms": 773.02,
+        "load_ms": 274.82,
+        "decode_ms": 766.24
+      },
+      "process_wall_ms": 2024.16,
+      "process_peak_rss_mib": 811.31,
+      "largest_child_peak_rss_mib": 14.31,
+      "reliable": true,
+      "words": 83,
+      "normalized_sha256": "718c84c99ea292a08fab49c54ca5d8bb803a2d07578c179324f524b77f8e0dc0"
+    },
+    {
+      "round_number": 2,
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "requested_locale": "en-GB",
+      "timings": {
+        "normalize_ms": 30.15,
+        "helper_ms": 655.2
+      },
+      "process_wall_ms": 736.44,
+      "process_peak_rss_mib": 22.14,
+      "largest_child_peak_rss_mib": 246.53,
+      "reliable": true,
+      "words": 84,
+      "normalized_sha256": "7a3abc7d731075cd75e487583dd80aee1ff6dd23556dd06abf066c9b8fea41d8"
+    },
+    {
+      "round_number": 2,
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 33.07,
+        "helper_ms": 426.57,
+        "total_ms": 459.64
+      },
+      "process_wall_ms": 509.39,
+      "process_peak_rss_mib": 22.73,
+      "largest_child_peak_rss_mib": 18.36,
+      "words": 79,
+      "normalized_sha256": "f2f3d2c65eb4df4d1ca6147d4a9efb79c642c3ee0664d160c046e72156df84b2"
+    },
+    {
+      "round_number": 3,
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "requested_locale": "en-GB",
+      "timings": {
+        "normalize_ms": 30.21,
+        "helper_ms": 650.17
+      },
+      "process_wall_ms": 724.22,
+      "process_peak_rss_mib": 22.39,
+      "largest_child_peak_rss_mib": 243.17,
+      "reliable": true,
+      "words": 84,
+      "normalized_sha256": "7a3abc7d731075cd75e487583dd80aee1ff6dd23556dd06abf066c9b8fea41d8"
+    },
+    {
+      "round_number": 3,
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "requested_locale": "en-US",
+      "timings": {
+        "normalize_ms": 28.76,
+        "helper_ms": 406.32,
+        "total_ms": 435.09
+      },
+      "process_wall_ms": 477.41,
+      "process_peak_rss_mib": 22.52,
+      "largest_child_peak_rss_mib": 18.34,
+      "words": 79,
+      "normalized_sha256": "f2f3d2c65eb4df4d1ca6147d4a9efb79c642c3ee0664d160c046e72156df84b2"
+    },
+    {
+      "round_number": 3,
+      "backend_test": "python",
+      "requested_locale": "en-GB",
+      "timings": {
+        "imports_ms": 749.24,
+        "load_ms": 276.4,
+        "decode_ms": 760.97
+      },
+      "process_wall_ms": 2028.21,
+      "process_peak_rss_mib": 810.59,
+      "largest_child_peak_rss_mib": 14.28,
+      "reliable": true,
+      "words": 83,
+      "normalized_sha256": "718c84c99ea292a08fab49c54ca5d8bb803a2d07578c179324f524b77f8e0dc0"
+    }
+  ],
+  "agreement": [
+    {
+      "round_number": 1,
+      "pair": "apple/python",
+      "word_sequence_ratio": 0.9012,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 1,
+      "pair": "apple/cpp",
+      "word_sequence_ratio": 0.908,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 2,
+      "pair": "apple/python",
+      "word_sequence_ratio": 0.9012,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 2,
+      "pair": "apple/cpp",
+      "word_sequence_ratio": 0.908,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 3,
+      "pair": "apple/cpp",
+      "word_sequence_ratio": 0.908,
+      "exact_words_equal": false
+    },
+    {
+      "round_number": 3,
+      "pair": "apple/python",
+      "word_sequence_ratio": 0.9012,
+      "exact_words_equal": false
+    }
+  ],
+  "limits": "3 fresh processes each, rotating first backend. Largest component RSS is not concurrent sum or Apple service memory. No reference transcript: agreement is not accuracy. Full transcripts omitted.",
+  "audio_seconds": 20.0531875,
+  "summary": {
+    "apple": {
+      "process_wall_ms": 509.39,
+      "process_peak_rss_mib": 22.73,
+      "largest_child_peak_rss_mib": 18.34
+    },
+    "python": {
+      "process_wall_ms": 2028.21,
+      "process_peak_rss_mib": 810.59,
+      "largest_child_peak_rss_mib": 14.31
+    },
+    "cpp": {
+      "process_wall_ms": 736.44,
+      "process_peak_rss_mib": 22.14,
+      "largest_child_peak_rss_mib": 243.27
+    }
+  }
+}

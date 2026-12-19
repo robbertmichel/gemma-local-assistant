@@ -1,0 +1,28 @@
+Fri Dec 18 20:04:36 2026    /private/tmp/gemma-checker-base.prof
+
+         2648600 function calls (2610836 primitive calls) in 1.729 seconds
+
+   Ordered by: cumulative time
+   List reduced from 8329 to 20 due to restriction <20>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      217    0.004    0.000    2.910    0.013 __init__.py:1(<module>)
+   1592/1    0.036    0.000    1.720    1.720 {built-in method builtins.exec}
+   1378/9    0.002    0.000    1.002    0.111 <frozen importlib._bootstrap>:1307(_find_and_load)
+   1348/9    0.003    0.000    1.002    0.111 <frozen importlib._bootstrap>:1210(_find_and_load_unlocked)
+   1320/9    0.001    0.000    1.001    0.111 <frozen importlib._bootstrap>:846(_load_unlocked)
+   1252/9    0.001    0.000    1.001    0.111 <frozen importlib._bootstrap_external>:745(exec_module)
+  5006/19    0.001    0.000    0.999    0.053 <frozen importlib._bootstrap>:488(_call_with_frames_removed)
+ 2633/202    0.001    0.000    0.798    0.004 {built-in method builtins.__import__}
+ 1242/148    0.001    0.000    0.789    0.005 <frozen importlib._bootstrap>:1397(_handle_fromlist)
+ 1377/750    0.002    0.000    0.396    0.001 <frozen importlib._bootstrap>:1288(_resolve_parents)
+      2/1    0.000    0.000    0.357    0.357 <frozen runpy>:204(run_module)
+      2/1    0.000    0.000    0.351    0.351 <frozen runpy>:65(_run_code)
+      2/1    0.000    0.000    0.351    0.351 whisper_check_worker.py:1(<module>)
+      2/1    0.000    0.000    0.351    0.351 whisper_check_worker.py:37(main)
+        1    0.000    0.000    0.351    0.351 whisper_check_worker.py:9(transcribe_file)
+        1    0.000    0.000    0.351    0.351 transcribe.py:38(transcribe)
+        1    0.000    0.000    0.350    0.350 transcribe.py:184(decode_with_fallback)
+        1    0.000    0.000    0.350    0.350 _contextlib.py:154(no_grad)
+        1    0.000    0.000    0.350    0.350 decoding.py:792(decode)
+     1253    0.003    0.000    0.337    0.000 <frozen importlib._bootstrap_external>:814(get_code)

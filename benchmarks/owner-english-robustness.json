@@ -1,0 +1,478 @@
+{
+  "variants": {
+    "control": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "source": null,
+      "owner_reported_position": null,
+      "locale": "en-US",
+      "capture": "Synthetic control variant of owner-authorised recording",
+      "runs": [
+        {
+          "round_number": 1,
+          "backend_test": "apple",
+          "backend": "apple-transcriber",
+          "requested_locale": "en-US",
+          "timings": {
+            "normalize_ms": 33.74,
+            "helper_ms": 475.92,
+            "total_ms": 509.66
+          },
+          "process_wall_ms": 551.73,
+          "process_peak_rss_mib": 22.72,
+          "largest_child_peak_rss_mib": 18.39,
+          "words": 97,
+          "normalized_sha256": "be29e45ff0c5478cf9856984357b82296a9a4f38a325b629895ddf12a67dd032",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 7,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 10,
+              "wer": 0.105263
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 2,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 4,
+              "wer": 0.042105
+            }
+          }
+        },
+        {
+          "round_number": 1,
+          "backend_test": "python",
+          "requested_locale": "en-US",
+          "timings": {
+            "imports_ms": 684.07,
+            "load_ms": 267.03,
+            "decode_ms": 1046.77
+          },
+          "process_wall_ms": 2208.07,
+          "process_peak_rss_mib": 821.39,
+          "largest_child_peak_rss_mib": 14.39,
+          "reliable": true,
+          "words": 100,
+          "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 95,
+              "substitutions": 11,
+              "deletions": 1,
+              "insertions": 1,
+              "word_errors": 13,
+              "wer": 0.136842
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 95,
+              "substitutions": 7,
+              "deletions": 1,
+              "insertions": 1,
+              "word_errors": 9,
+              "wer": 0.094737
+            }
+          }
+        },
+        {
+          "round_number": 1,
+          "backend_test": "cpp",
+          "backend": "whisper.cpp",
+          "requested_locale": "en-US",
+          "timings": {
+            "normalize_ms": 30.29,
+            "helper_ms": 991.18
+          },
+          "process_wall_ms": 1071.44,
+          "process_peak_rss_mib": 22.33,
+          "largest_child_peak_rss_mib": 246.36,
+          "reliable": true,
+          "words": 100,
+          "normalized_sha256": "3392307f89736b71cc84db624c21dd37357f1317a5389bcf5123d8d2195aa0d0",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 95,
+              "substitutions": 11,
+              "deletions": 1,
+              "insertions": 1,
+              "word_errors": 13,
+              "wer": 0.136842
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 95,
+              "substitutions": 7,
+              "deletions": 1,
+              "insertions": 1,
+              "word_errors": 9,
+              "wer": 0.094737
+            }
+          }
+        }
+      ],
+      "agreement": [
+        {
+          "round_number": 1,
+          "pair": "apple/python",
+          "word_sequence_ratio": 0.9239,
+          "exact_words_equal": false
+        },
+        {
+          "round_number": 1,
+          "pair": "apple/cpp",
+          "word_sequence_ratio": 0.9239,
+          "exact_words_equal": false
+        }
+      ],
+      "limits": "1 fresh processes each, rotating first backend. Largest component RSS is not concurrent sum or Apple service memory. Agreement is not accuracy. Reference scores assume the reference matches actual speech. Full transcripts omitted.",
+      "audio_sha256": "4aa633c53d674b8806868613c86f54bccb498f4fd6f736359460c32f2d80ae02",
+      "audio_seconds": 36.54,
+      "reference_sha256": "89696efee22fc5cacc0c4dbf75db3ec1b3dae58760dfe17d767963d51562c278",
+      "accuracy_policy": {
+        "case_and_punctuation_ignored": true,
+        "owner_script_number_formats": true,
+        "limits": "Optional finite formatting rules equate 915 with nine fifteen; literal counts remain available. No semantic accuracy or speaker identification claim."
+      },
+      "summary": {
+        "apple": {
+          "process_wall_ms": 551.73,
+          "process_peak_rss_mib": 22.72,
+          "largest_child_peak_rss_mib": 18.39
+        },
+        "python": {
+          "process_wall_ms": 2208.07,
+          "process_peak_rss_mib": 821.39,
+          "largest_child_peak_rss_mib": 14.39
+        },
+        "cpp": {
+          "process_wall_ms": 1071.44,
+          "process_peak_rss_mib": 22.33,
+          "largest_child_peak_rss_mib": 246.36
+        }
+      }
+    },
+    "quiet": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "source": null,
+      "owner_reported_position": null,
+      "locale": "en-US",
+      "capture": "Synthetic quiet variant of owner-authorised recording",
+      "runs": [
+        {
+          "round_number": 1,
+          "backend_test": "apple",
+          "backend": "apple-transcriber",
+          "requested_locale": "en-US",
+          "timings": {
+            "normalize_ms": 35.83,
+            "helper_ms": 459.02,
+            "total_ms": 494.85
+          },
+          "process_wall_ms": 536.9,
+          "process_peak_rss_mib": 22.5,
+          "largest_child_peak_rss_mib": 18.41,
+          "words": 97,
+          "normalized_sha256": "be29e45ff0c5478cf9856984357b82296a9a4f38a325b629895ddf12a67dd032",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 7,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 10,
+              "wer": 0.105263
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 2,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 4,
+              "wer": 0.042105
+            }
+          }
+        },
+        {
+          "round_number": 1,
+          "backend_test": "python",
+          "requested_locale": "en-US",
+          "timings": {
+            "imports_ms": 685.57,
+            "load_ms": 274.44,
+            "decode_ms": 1091.88
+          },
+          "process_wall_ms": 2252.18,
+          "process_peak_rss_mib": 822.02,
+          "largest_child_peak_rss_mib": 14.38,
+          "reliable": true,
+          "words": 98,
+          "normalized_sha256": "091f99c882b4ebe185e550b29ecf6fa92ed51bdc41fc15a7f420b7660b4e447b",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 11,
+              "deletions": 3,
+              "insertions": 1,
+              "word_errors": 15,
+              "wer": 0.157895
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 7,
+              "deletions": 3,
+              "insertions": 1,
+              "word_errors": 11,
+              "wer": 0.115789
+            }
+          }
+        },
+        {
+          "round_number": 1,
+          "backend_test": "cpp",
+          "backend": "whisper.cpp",
+          "requested_locale": "en-US",
+          "timings": {
+            "normalize_ms": 30.31,
+            "helper_ms": 998.78
+          },
+          "process_wall_ms": 1078.0,
+          "process_peak_rss_mib": 22.17,
+          "largest_child_peak_rss_mib": 246.39,
+          "reliable": true,
+          "words": 98,
+          "normalized_sha256": "091f99c882b4ebe185e550b29ecf6fa92ed51bdc41fc15a7f420b7660b4e447b",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 11,
+              "deletions": 3,
+              "insertions": 1,
+              "word_errors": 15,
+              "wer": 0.157895
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 7,
+              "deletions": 3,
+              "insertions": 1,
+              "word_errors": 11,
+              "wer": 0.115789
+            }
+          }
+        }
+      ],
+      "agreement": [
+        {
+          "round_number": 1,
+          "pair": "apple/python",
+          "word_sequence_ratio": 0.9128,
+          "exact_words_equal": false
+        },
+        {
+          "round_number": 1,
+          "pair": "apple/cpp",
+          "word_sequence_ratio": 0.9128,
+          "exact_words_equal": false
+        }
+      ],
+      "limits": "1 fresh processes each, rotating first backend. Largest component RSS is not concurrent sum or Apple service memory. Agreement is not accuracy. Reference scores assume the reference matches actual speech. Full transcripts omitted.",
+      "audio_sha256": "7327012b0ebd4927a992383cd2fa2edfd48d16671869e91edfe510104b4025a9",
+      "audio_seconds": 36.54,
+      "reference_sha256": "89696efee22fc5cacc0c4dbf75db3ec1b3dae58760dfe17d767963d51562c278",
+      "accuracy_policy": {
+        "case_and_punctuation_ignored": true,
+        "owner_script_number_formats": true,
+        "limits": "Optional finite formatting rules equate 915 with nine fifteen; literal counts remain available. No semantic accuracy or speaker identification claim."
+      },
+      "summary": {
+        "apple": {
+          "process_wall_ms": 536.9,
+          "process_peak_rss_mib": 22.5,
+          "largest_child_peak_rss_mib": 18.41
+        },
+        "python": {
+          "process_wall_ms": 2252.18,
+          "process_peak_rss_mib": 822.02,
+          "largest_child_peak_rss_mib": 14.38
+        },
+        "cpp": {
+          "process_wall_ms": 1078.0,
+          "process_peak_rss_mib": 22.17,
+          "largest_child_peak_rss_mib": 246.39
+        }
+      }
+    },
+    "noise": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "source": null,
+      "owner_reported_position": null,
+      "locale": "en-US",
+      "capture": "Synthetic noise variant of owner-authorised recording",
+      "runs": [
+        {
+          "round_number": 1,
+          "backend_test": "apple",
+          "backend": "apple-transcriber",
+          "requested_locale": "en-US",
+          "timings": {
+            "normalize_ms": 34.84,
+            "helper_ms": 462.01,
+            "total_ms": 496.85
+          },
+          "process_wall_ms": 537.58,
+          "process_peak_rss_mib": 22.47,
+          "largest_child_peak_rss_mib": 18.42,
+          "words": 97,
+          "normalized_sha256": "f646d4a5d2620b4517012780b57ef1dd19ff3b1abadf3612f33afd81bb0134e6",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 8,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 11,
+              "wer": 0.115789
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 3,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "round_number": 1,
+          "backend_test": "python",
+          "requested_locale": "en-US",
+          "timings": {
+            "imports_ms": 714.87,
+            "load_ms": 283.17,
+            "decode_ms": 1002.21
+          },
+          "process_wall_ms": 2232.77,
+          "process_peak_rss_mib": 821.16,
+          "largest_child_peak_rss_mib": 14.34,
+          "reliable": true,
+          "words": 99,
+          "normalized_sha256": "4540c043bf40b2a0e8bab05a866ae0f8e365c4e04b9d3c66f1da3b75fd888b36",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 94,
+              "substitutions": 13,
+              "deletions": 2,
+              "insertions": 1,
+              "word_errors": 16,
+              "wer": 0.168421
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 94,
+              "substitutions": 9,
+              "deletions": 2,
+              "insertions": 1,
+              "word_errors": 12,
+              "wer": 0.126316
+            }
+          }
+        },
+        {
+          "round_number": 1,
+          "backend_test": "cpp",
+          "backend": "whisper.cpp",
+          "requested_locale": "en-US",
+          "timings": {
+            "normalize_ms": 33.65,
+            "helper_ms": 1022.94
+          },
+          "process_wall_ms": 1108.15,
+          "process_peak_rss_mib": 22.44,
+          "largest_child_peak_rss_mib": 246.36,
+          "reliable": true,
+          "words": 99,
+          "normalized_sha256": "4540c043bf40b2a0e8bab05a866ae0f8e365c4e04b9d3c66f1da3b75fd888b36",
+          "accuracy": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 94,
+              "substitutions": 13,
+              "deletions": 2,
+              "insertions": 1,
+              "word_errors": 16,
+              "wer": 0.168421
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 94,
+              "substitutions": 9,
+              "deletions": 2,
+              "insertions": 1,
+              "word_errors": 12,
+              "wer": 0.126316
+            }
+          }
+        }
+      ],
+      "agreement": [
+        {
+          "round_number": 1,
+          "pair": "apple/python",
+          "word_sequence_ratio": 0.898,
+          "exact_words_equal": false
+        },
+        {
+          "round_number": 1,
+          "pair": "apple/cpp",
+          "word_sequence_ratio": 0.898,
+          "exact_words_equal": false
+        }
+      ],
+      "limits": "1 fresh processes each, rotating first backend. Largest component RSS is not concurrent sum or Apple service memory. Agreement is not accuracy. Reference scores assume the reference matches actual speech. Full transcripts omitted.",
+      "audio_sha256": "6b3bb7424a4c63e6ecd7607f6f771af0ef7c536295978af19b7766bd99fda4e7",
+      "audio_seconds": 36.54,
+      "reference_sha256": "89696efee22fc5cacc0c4dbf75db3ec1b3dae58760dfe17d767963d51562c278",
+      "accuracy_policy": {
+        "case_and_punctuation_ignored": true,
+        "owner_script_number_formats": true,
+        "limits": "Optional finite formatting rules equate 915 with nine fifteen; literal counts remain available. No semantic accuracy or speaker identification claim."
+      },
+      "summary": {
+        "apple": {
+          "process_wall_ms": 537.58,
+          "process_peak_rss_mib": 22.47,
+          "largest_child_peak_rss_mib": 18.42
+        },
+        "python": {
+          "process_wall_ms": 2232.77,
+          "process_peak_rss_mib": 821.16,
+          "largest_child_peak_rss_mib": 14.34
+        },
+        "cpp": {
+          "process_wall_ms": 1108.15,
+          "process_peak_rss_mib": 22.44,
+          "largest_child_peak_rss_mib": 246.36
+        }
+      }
+    }
+  },
+  "seed": 42,
+  "limits": "Synthetic perturbations of one speaker; not other accents, real room noise, VAD or whole-app memory qualification. Noise targets 20 dB whole-clip signal/noise RMS before clipping; quiet gain 0.25 (-12.04 dB).",
+  "original_sha256": "7a5ea2014e0a420fbb3b0f76461ce6b6bf8d5f2769c1d4f102a9101ef425ebf9"
+}

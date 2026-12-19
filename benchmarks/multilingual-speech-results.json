@@ -1,0 +1,126 @@
+{
+  "scope_note": "Historical supplemental probes before owner clarification. Current work is English-only; Dutch is future reference and Slovak belongs to a separate project. These cases are not active acceptance requirements.",
+  "cases": [
+    {
+      "locale": "nl-NL",
+      "voice": "Xander (Dutch (Netherlands))",
+      "reference_words": 23,
+      "reference_sha256": "9766856506f8e3911f97e45ce8fa98e3f77cc54fddda095fec7ebf571043a7c1",
+      "engines": {
+        "apple": {
+          "backend": "apple-dictation",
+          "requested_locale": "nl-NL",
+          "timings": {
+            "normalize_ms": 25.34,
+            "helper_ms": 237.12,
+            "total_ms": 262.46
+          },
+          "total_wall_ms": 264.67,
+          "process_peak_rss_mib": 22.5,
+          "largest_child_peak_rss_mib": 17.81,
+          "state": "complete",
+          "accuracy": {
+            "literal": {
+              "reference_words": 23,
+              "hypothesis_words": 23,
+              "substitutions": 2,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 2,
+              "wer": 0.086957
+            }
+          },
+          "normalized_sha256": "90c3cea993adc71423aa0ddb01bd9fd715499760830d24d819eec3dc6cdc844a"
+        },
+        "cpp": {
+          "backend": "whisper.cpp",
+          "requested_locale": "nl-NL",
+          "reliable": true,
+          "timings": {
+            "normalize_ms": 26.76,
+            "helper_ms": 444.54
+          },
+          "total_wall_ms": 472.03,
+          "process_peak_rss_mib": 22.42,
+          "largest_child_peak_rss_mib": 244.45,
+          "state": "complete",
+          "accuracy": {
+            "literal": {
+              "reference_words": 23,
+              "hypothesis_words": 22,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 1,
+              "word_errors": 8,
+              "wer": 0.347826
+            }
+          },
+          "normalized_sha256": "dbeb8369dbb84717b407f40036a6311977aa56f1ccb9a5e5e37abcd09b641672"
+        }
+      },
+      "audio_sha256": "70884b02c60435fef306899ea216dcb6c378faafab975657055a0e98a2efc065",
+      "fixture": "web/data/asr-tests/synthetic-nl-NL-70884b02c60435fef306899ea216dcb6c378faafab975657055a0e98a2efc065.wav"
+    },
+    {
+      "locale": "sk-SK",
+      "voice": "Laura",
+      "reference_words": 22,
+      "reference_sha256": "fdac5ae0eff7853bb6eb0e2160e8dd7b42588f3321d376a9e1b5bcc6c3036f8a",
+      "engines": {
+        "apple": {
+          "backend": "apple-dictation",
+          "requested_locale": "sk-SK",
+          "timings": {
+            "normalize_ms": 26.18,
+            "helper_ms": 219.53,
+            "total_ms": 245.71
+          },
+          "total_wall_ms": 247.97,
+          "process_peak_rss_mib": 22.69,
+          "largest_child_peak_rss_mib": 17.88,
+          "state": "complete",
+          "accuracy": {
+            "literal": {
+              "reference_words": 22,
+              "hypothesis_words": 21,
+              "substitutions": 1,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 2,
+              "wer": 0.090909
+            }
+          },
+          "normalized_sha256": "e01802989f6faf14e436b5c249d014e97bff73d08113b03636dfd0db1b1f98d3"
+        },
+        "cpp": {
+          "backend": "whisper.cpp",
+          "requested_locale": "sk-SK",
+          "reliable": true,
+          "timings": {
+            "normalize_ms": 25.84,
+            "helper_ms": 500.91
+          },
+          "total_wall_ms": 527.44,
+          "process_peak_rss_mib": 22.19,
+          "largest_child_peak_rss_mib": 244.97,
+          "state": "complete",
+          "accuracy": {
+            "literal": {
+              "reference_words": 22,
+              "hypothesis_words": 23,
+              "substitutions": 15,
+              "deletions": 0,
+              "insertions": 1,
+              "word_errors": 16,
+              "wer": 0.727273
+            }
+          },
+          "normalized_sha256": "a344cd0cb0afb92cd551a09f97c66dae71037d52f6aabb2c9b648c831180567b"
+        }
+      },
+      "audio_sha256": "d5718ca78d98ca470980fdf9163279677ddc5329acf4e35e6d5b19f1f2b0cc1a",
+      "fixture": "web/data/asr-tests/synthetic-sk-SK-d5718ca78d98ca470980fdf9163279677ddc5329acf4e35e6d5b19f1f2b0cc1a.wav"
+    }
+  ],
+  "limits": "One synthetic case per locale/engine, fixed order; not repeated timing, a language winner, real speakers, accent or room qualification. Existing listed macOS voices only; no explicit model download, preparation, playback or microphone in this harness. Script not passed to recognizers. Literal distance includes spelling/formatting and TTS pronunciation. Hashed WAV fixtures retained in ignored local test storage; generation temporary files cleaned. Full transcripts omitted from this JSON; differing synthetic spans printed for review."
+}

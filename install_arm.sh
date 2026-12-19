@@ -5,7 +5,7 @@ usage() {
   cat <<'EOF'
 Install Gemma from this checkout on an Apple Silicon Mac.
 
-Usage: bash install.sh [--profile small|medium|full] [--core-only] [--with-launch-agent]
+Usage: bash install_arm.sh [--profile small|medium|full] [--core-only] [--with-launch-agent] [--with-native-whisper]
 
 The medium profile is the default. Full uses Gemma 4 26B and needs at least
 32 GB of unified memory; small uses E2B and runs on an 8 GB Mac.
@@ -13,12 +13,15 @@ The installer sets up core chat, voice, image and browser dependencies, download
 the Gemma and Kokoro models, and builds the local app wrapper. FLUX downloads its
 model on first use. --core-only stops after the core chat setup. The monthly
 browser hosts refresh is installed and activated only with --with-launch-agent.
+Voice installation builds the default C++ Whisper checker locally.
+--with-native-whisper is retained for compatibility; it is no longer needed.
 EOF
 }
 
 profile=medium
 core_only=0
 with_launch_agent=0
+with_native_whisper=0
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
@@ -28,14 +31,15 @@ while [[ "$#" -gt 0 ]]; do
       esac ;;
     --core-only) core_only=1 ;;
     --with-launch-agent) with_launch_agent=1 ;;
+    --with-native-whisper) with_native_whisper=1 ;;
     -h|--help) usage; exit 0 ;;
     *) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
   esac
   shift
 done
 
-if [[ "$core_only" -eq 1 && "$with_launch_agent" -eq 1 ]]; then
-  printf '%s\n' '--with-launch-agent cannot be combined with --core-only.' >&2
+if [[ "$core_only" -eq 1 && ( "$with_launch_agent" -eq 1 || "$with_native_whisper" -eq 1 ) ]]; then
+  printf '%s\n' '--with-launch-agent and --with-native-whisper cannot be combined with --core-only.' >&2
   exit 2
 fi
 if [[ "$(uname -s)" != Darwin || "$(uname -m)" != arm64 ]]; then
@@ -53,7 +57,7 @@ cd "$project_root"
 printf '%s\n' 'Installing Homebrew packages...'
 brew_packages=(python@3.15 python-tk@3.15 llama.cpp)
 if [[ "$core_only" -eq 0 ]]; then
-  brew_packages+=(ffmpeg)
+  brew_packages+=(ffmpeg cmake)
 fi
 brew install "${brew_packages[@]}"
 export PATH="$(brew --prefix)/bin:$PATH"
@@ -98,6 +102,16 @@ install_gemma(PROFILES[sys.argv[1]])
 DOWNLOAD
 
 if [[ "$core_only" -eq 0 ]]; then
+  printf '%s\n' 'Compiling the selected PCM audio converter for this Mac...'
+  .venv-app/bin/python -m native_build --pcm-backend c
+  if [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]]; then
+    printf '%s\n' 'Building Apple speech and preparing English transcription with a Whisper base checker...'
+    .venv-app/bin/python -m native_build --apple-speech
+    ".native-runtime/Gemma Speech.app/Contents/MacOS/GemmaSpeech" prepare en-US auto
+  fi
+  printf '%s\n' 'Building the default C++ Whisper checker from pinned source on this Mac...'
+  .venv-app/bin/python -c 'from pathlib import Path; import whisper; None if (Path.home()/".cache/whisper/base.pt").is_file() else whisper.load_model("base")'
+  .venv-app/bin/python -m native_build --whisper-checker --prepare-whisper
   printf '%s\n' 'Installing speech packages and building Kokoro...'
   create_venv .venv-mlx315
   .venv-mlx315/bin/python -m pip install --ignore-requires-python -r voice/requirements-mlx.txt

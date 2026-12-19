@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "assets_requested": false,
+      "capture_started": false,
+      "engine": "transcriber",
+      "installed": true,
+      "locale": "en-US",
+      "ok": true
+    },
+    {
+      "assets_requested": false,
+      "capture_started": false,
+      "engine": "transcriber",
+      "installed": false,
+      "locale": "en-GB",
+      "ok": true
+    },
+    {
+      "assets_requested": false,
+      "capture_started": false,
+      "engine": "dictation",
+      "installed": true,
+      "locale": "nl-NL",
+      "ok": true
+    },
+    {
+      "assets_requested": false,
+      "capture_started": false,
+      "engine": "dictation",
+      "installed": true,
+      "locale": "sk-SK",
+      "ok": true
+    }
+  ],
+  "limits": "Exact selected-module installed status, no analyzer, capture, asset preparation or download. Slovak was explicitly prepared earlier in this qualification session."
+}

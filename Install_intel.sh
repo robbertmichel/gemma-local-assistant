@@ -11,7 +11,7 @@ usage() {
   cat <<'EOF'
 Install the CPU chat profile on an Intel Mac.
 
-Usage: bash Install_intel.sh [--profile small|medium|large]
+Usage: bash Install_intel.sh [--profile small|medium|large] [--with-native-whisper]
 
 This installs:
   - MacPorts Python, Tk, CMake, LLVM, llama.cpp, FFmpeg, and eSpeak NG
@@ -26,10 +26,13 @@ Not installed on Intel:
 
 Start the app after installation with:
   bash Run_intel.sh
+C++ Whisper checking is the default and is compiled locally during installation.
+--with-native-whisper is retained for compatibility; it is no longer needed.
 EOF
 }
 
 profile="small"
+with_native_whisper=1
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
@@ -37,6 +40,7 @@ while [[ "$#" -gt 0 ]]; do
         small|medium|large) profile="$2"; shift ;;
         *) printf '%s\n' '--profile requires small, medium, or large.' >&2; exit 2 ;;
       esac ;;
+    --with-native-whisper) with_native_whisper=1 ;;
     -h|--help) usage; exit 0 ;;
     *) printf 'Unknown option: %s\n\n' "$1" >&2; usage >&2; exit 2 ;;
   esac
@@ -139,6 +143,21 @@ printf '%s\n' 'Installing core Python packages...'
 .venv-app/bin/python -m pip install -r requirements-app.txt
 # The current Intel macOS Torch wheel was built against NumPy 1.x.
 .venv-app/bin/python -m pip install 'numpy<2'
+
+printf '%s\n' 'Compiling the selected PCM audio converter for this Mac...'
+.venv-app/bin/python -m native_build --pcm-backend c
+
+if [[ "$(sw_vers -productVersion | cut -d. -f1)" -ge 26 ]]; then
+  printf '%s\n' 'Building Apple speech and preparing English transcription with a Whisper base checker...'
+  .venv-app/bin/python -m native_build --apple-speech
+  ".native-runtime/Gemma Speech.app/Contents/MacOS/GemmaSpeech" prepare en-US auto
+fi
+
+if [[ "$with_native_whisper" -eq 1 ]]; then
+  printf '%s\n' 'Building the default C++ Whisper checker from pinned source on this Mac...'
+  .venv-app/bin/python -c 'from pathlib import Path; import whisper; None if (Path.home()/".cache/whisper/base.pt").is_file() else whisper.load_model("base")'
+  .venv-app/bin/python -m native_build --whisper-checker --prepare-whisper
+fi
 
 printf '%s\n' 'Installing CPU Kokoro through ONNX Runtime...'
 .venv-app/bin/python -m pip install -r requirements-intel-kokoro.txt

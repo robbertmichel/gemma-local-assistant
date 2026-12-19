@@ -1,0 +1,223 @@
+{
+  "rows": [
+    {
+      "backend": "readline",
+      "audio_seconds": 1,
+      "wire_bytes": 64026,
+      "median_ms": 0.102,
+      "peak_traced_bytes": 271184,
+      "process_peak_rss_mib": 20.02,
+      "payload_equal": true,
+      "round": 1
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 1,
+      "wire_bytes": 64026,
+      "median_ms": 0.108,
+      "peak_traced_bytes": 329423,
+      "process_peak_rss_mib": 19.73,
+      "payload_equal": true,
+      "round": 1
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 1,
+      "wire_bytes": 64026,
+      "median_ms": 0.099,
+      "peak_traced_bytes": 329423,
+      "process_peak_rss_mib": 20.0,
+      "payload_equal": true,
+      "round": 2
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 1,
+      "wire_bytes": 64026,
+      "median_ms": 0.103,
+      "peak_traced_bytes": 271184,
+      "process_peak_rss_mib": 19.72,
+      "payload_equal": true,
+      "round": 2
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 1,
+      "wire_bytes": 64026,
+      "median_ms": 0.103,
+      "peak_traced_bytes": 270640,
+      "process_peak_rss_mib": 19.98,
+      "payload_equal": true,
+      "round": 3
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 1,
+      "wire_bytes": 64026,
+      "median_ms": 0.094,
+      "peak_traced_bytes": 329423,
+      "process_peak_rss_mib": 19.72,
+      "payload_equal": true,
+      "round": 3
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 10,
+      "wire_bytes": 640026,
+      "median_ms": 0.556,
+      "peak_traced_bytes": 1418574,
+      "process_peak_rss_mib": 23.42,
+      "payload_equal": true,
+      "round": 1
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 10,
+      "wire_bytes": 640026,
+      "median_ms": 0.529,
+      "peak_traced_bytes": 1489422,
+      "process_peak_rss_mib": 22.47,
+      "payload_equal": true,
+      "round": 1
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 10,
+      "wire_bytes": 640026,
+      "median_ms": 0.532,
+      "peak_traced_bytes": 1489422,
+      "process_peak_rss_mib": 22.47,
+      "payload_equal": true,
+      "round": 2
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 10,
+      "wire_bytes": 640026,
+      "median_ms": 0.561,
+      "peak_traced_bytes": 1419118,
+      "process_peak_rss_mib": 23.58,
+      "payload_equal": true,
+      "round": 2
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 10,
+      "wire_bytes": 640026,
+      "median_ms": 0.573,
+      "peak_traced_bytes": 1419118,
+      "process_peak_rss_mib": 23.25,
+      "payload_equal": true,
+      "round": 3
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 10,
+      "wire_bytes": 640026,
+      "median_ms": 0.504,
+      "peak_traced_bytes": 1489422,
+      "process_peak_rss_mib": 22.64,
+      "payload_equal": true,
+      "round": 3
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 60,
+      "wire_bytes": 3840026,
+      "median_ms": 3.354,
+      "peak_traced_bytes": 7837988,
+      "process_peak_rss_mib": 42.23,
+      "payload_equal": true,
+      "round": 1
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 60,
+      "wire_bytes": 3840026,
+      "median_ms": 2.795,
+      "peak_traced_bytes": 8217102,
+      "process_peak_rss_mib": 36.36,
+      "payload_equal": true,
+      "round": 1
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 60,
+      "wire_bytes": 3840026,
+      "median_ms": 2.806,
+      "peak_traced_bytes": 8217102,
+      "process_peak_rss_mib": 36.47,
+      "payload_equal": true,
+      "round": 2
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 60,
+      "wire_bytes": 3840026,
+      "median_ms": 3.042,
+      "peak_traced_bytes": 7838532,
+      "process_peak_rss_mib": 42.12,
+      "payload_equal": true,
+      "round": 2
+    },
+    {
+      "backend": "readline",
+      "audio_seconds": 60,
+      "wire_bytes": 3840026,
+      "median_ms": 3.055,
+      "peak_traced_bytes": 7837988,
+      "process_peak_rss_mib": 42.19,
+      "payload_equal": true,
+      "round": 3
+    },
+    {
+      "backend": "bounded",
+      "audio_seconds": 60,
+      "wire_bytes": 3840026,
+      "median_ms": 2.804,
+      "peak_traced_bytes": 8217646,
+      "process_peak_rss_mib": 36.53,
+      "payload_equal": true,
+      "round": 3
+    }
+  ],
+  "summary": {
+    "1": {
+      "readline": {
+        "median_ms": 0.103,
+        "peak_traced_bytes": 271184,
+        "process_peak_rss_mib": 19.98
+      },
+      "bounded": {
+        "median_ms": 0.099,
+        "peak_traced_bytes": 329423,
+        "process_peak_rss_mib": 19.73
+      }
+    },
+    "10": {
+      "readline": {
+        "median_ms": 0.561,
+        "peak_traced_bytes": 1419118,
+        "process_peak_rss_mib": 23.42
+      },
+      "bounded": {
+        "median_ms": 0.529,
+        "peak_traced_bytes": 1489422,
+        "process_peak_rss_mib": 22.47
+      }
+    },
+    "60": {
+      "readline": {
+        "median_ms": 3.055,
+        "peak_traced_bytes": 7837988,
+        "process_peak_rss_mib": 42.19
+      },
+      "bounded": {
+        "median_ms": 2.804,
+        "peak_traced_bytes": 8217102,
+        "process_peak_rss_mib": 36.47
+      }
+    }
+  },
+  "limits": "Synthetic PCM16 24kHz mono-sized base64 response, real pipe and writer thread. Three fresh processes per option/size, alternating first backend; five warm batches per process. No model/playback/SSE/browser or Rust/C++ implementation. Codec payload must match exactly. RSS includes fixture/interpreter and is sampled before tracemalloc; traced values omit native allocations."
+}

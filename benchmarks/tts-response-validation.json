@@ -1,0 +1,57 @@
+{
+  "voice": "af_bella",
+  "speed": 1.2,
+  "runs": [
+    {
+      "startup_ms": 305.45,
+      "requests": [
+        {
+          "request": 1,
+          "synthesize_and_ipc_ms": 1391.09,
+          "audio_bytes": 261644,
+          "audio_seconds": 5.45
+        },
+        {
+          "request": 2,
+          "synthesize_and_ipc_ms": 253.39,
+          "audio_bytes": 261644,
+          "audio_seconds": 5.45
+        }
+      ],
+      "process_peak_rss_mib": 21.1875,
+      "largest_child_peak_rss_mib": 465.40625,
+      "worker_exited": true
+    }
+  ],
+  "transport": [
+    {
+      "audio_seconds": 1,
+      "wav_bytes": 48044,
+      "median_codec_ms": 0.084,
+      "peak_traced_bytes": 192320,
+      "limits": "Warm C-backed base64/JSON encode/decode only; no pipe, SSE, browser or model. Synthetic PCM bytes preserved."
+    },
+    {
+      "audio_seconds": 10,
+      "wav_bytes": 480044,
+      "median_codec_ms": 0.832,
+      "peak_traced_bytes": 1920320,
+      "limits": "Warm C-backed base64/JSON encode/decode only; no pipe, SSE, browser or model. Synthetic PCM bytes preserved."
+    },
+    {
+      "audio_seconds": 60,
+      "wav_bytes": 2880044,
+      "median_codec_ms": 5.719,
+      "peak_traced_bytes": 11520320,
+      "limits": "Warm C-backed base64/JSON encode/decode only; no pipe, SSE, browser or model. Synthetic PCM bytes preserved."
+    }
+  ],
+  "limits": "Sequential fresh parent/MLX worker per trial, two same-text requests each. Existing local Bella only; no playback, microphone, download, model/voice selection change or parallel Gemma. First/warm utterances differ in backend cache state. RSS high-water excludes total physical/GPU memory. Transport baseline alone is not a Rust/C++ ranking.",
+  "medians": {
+    "startup_ms": 305.45,
+    "process_peak_rss_mib": 21.19,
+    "largest_child_peak_rss_mib": 465.41,
+    "first_request_ms": 1391.09,
+    "second_request_ms": 253.39
+  }
+}

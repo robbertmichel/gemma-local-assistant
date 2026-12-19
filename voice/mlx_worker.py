@@ -2,14 +2,12 @@
 
 import contextlib
 import base64
-import io
 import json
 import os
 import signal
 import subprocess
 import sys
 import tempfile
-import wave
 from pathlib import Path
 
 import mlx.core as mx
@@ -30,17 +28,8 @@ def send(value: dict) -> None:
 
 def wav_audio(chunks: list[np.ndarray], sample_rate: int) -> bytes:
     """Encode a spoken sentence for playback by the browser or desktop."""
-    if not chunks:
-        return b""
-    audio = np.concatenate(chunks)
-    samples = (np.clip(audio, -1.0, 1.0) * 32767).astype("<i2")
-    output_bytes = io.BytesIO()
-    with wave.open(output_bytes, "wb") as output:
-        output.setnchannels(1)
-        output.setsampwidth(2)
-        output.setframerate(sample_rate)
-        output.writeframes(samples.tobytes())
-    return output_bytes.getvalue()
+    from voice.audio_pcm import wav_audio as encode
+    return encode(chunks, sample_rate)
 
 
 def _stop_worker(_signum, _frame):

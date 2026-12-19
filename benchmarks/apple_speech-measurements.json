@@ -1,0 +1,2501 @@
+{
+  "assessed": "2026-12-18",
+  "cases": {
+    "english": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "locale": "en-US",
+      "runs": [
+        {
+          "wall_ms": 242.11,
+          "timings": {
+            "analysis_ms": 158.98275,
+            "setup_ms": 52.739,
+            "total_ms": 211.72175
+          },
+          "engine": "transcriber",
+          "helper_peak_rss_mib": 17.45,
+          "nonempty": true,
+          "normalized_reference_match": true
+        },
+        {
+          "wall_ms": 187.39,
+          "timings": {
+            "analysis_ms": 136.916584,
+            "setup_ms": 44.394916,
+            "total_ms": 181.3115
+          },
+          "engine": "transcriber",
+          "helper_peak_rss_mib": 17.41,
+          "nonempty": true,
+          "normalized_reference_match": true
+        },
+        {
+          "wall_ms": 184.63,
+          "timings": {
+            "analysis_ms": 134.171334,
+            "setup_ms": 44.149875,
+            "total_ms": 178.321209
+          },
+          "engine": "transcriber",
+          "helper_peak_rss_mib": 17.5,
+          "nonempty": true,
+          "normalized_reference_match": true
+        }
+      ],
+      "limits": "Helper process RSS excludes system models. Repeated one-shot helpers; service caches may already be warm. No full-app or smaller-Mac qualification.",
+      "service_memory_pass": {
+        "observer_errors": [],
+        "limits": "Separate pass. Selected speech/Siri/ML service RSS only; shared pages can be counted repeatedly. Not total physical or attributable speech memory.",
+        "rss_summary": {
+          "snapshot_count": 4,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2112,
+              "max_rss_kib": 2112
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83648,
+              "max_rss_kib": 83648
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 7552,
+              "max_rss_kib": 7552
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6048,
+              "max_rss_kib": 6048
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 1712,
+              "max_rss_kib": 1712
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 2032,
+              "max_rss_kib": 2032
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7424,
+              "max_rss_kib": 7424
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 1984,
+              "max_rss_kib": 1984
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 9056,
+              "max_rss_kib": 9056
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16288,
+              "max_rss_kib": 16288
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 86648,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16336,
+              "max_rss_kib": 17040
+            },
+            {
+              "pid": 86649,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 12624,
+              "max_rss_kib": 65312
+            }
+          ]
+        }
+      }
+    },
+    "silence": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "locale": "en-US",
+      "runs": [
+        {
+          "wall_ms": 131.62,
+          "timings": {
+            "analysis_ms": 77.688625,
+            "setup_ms": 47.203042,
+            "total_ms": 124.891667
+          },
+          "engine": "transcriber",
+          "helper_peak_rss_mib": 17.02,
+          "nonempty": false,
+          "normalized_reference_match": true
+        },
+        {
+          "wall_ms": 97.83,
+          "timings": {
+            "analysis_ms": 47.091167,
+            "setup_ms": 44.447708,
+            "total_ms": 91.538875
+          },
+          "engine": "transcriber",
+          "helper_peak_rss_mib": 17.0,
+          "nonempty": false,
+          "normalized_reference_match": true
+        },
+        {
+          "wall_ms": 97.61,
+          "timings": {
+            "analysis_ms": 47.494875,
+            "setup_ms": 44.023459,
+            "total_ms": 91.518334
+          },
+          "engine": "transcriber",
+          "helper_peak_rss_mib": 17.0,
+          "nonempty": false,
+          "normalized_reference_match": true
+        }
+      ],
+      "limits": "Helper process RSS excludes system models. Repeated one-shot helpers; service caches may already be warm. No full-app or smaller-Mac qualification."
+    },
+    "dutch_synthetic": {
+      "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+      "locale": "nl-NL",
+      "runs": [
+        {
+          "wall_ms": 494.26,
+          "timings": {
+            "analysis_ms": 433.928084,
+            "setup_ms": 53.775708,
+            "total_ms": 487.703792
+          },
+          "engine": "dictation",
+          "helper_peak_rss_mib": 17.64,
+          "nonempty": true,
+          "normalized_reference_match": false
+        },
+        {
+          "wall_ms": 149.47,
+          "timings": {
+            "analysis_ms": 94.908583,
+            "setup_ms": 48.712667,
+            "total_ms": 143.62125
+          },
+          "engine": "dictation",
+          "helper_peak_rss_mib": 17.72,
+          "nonempty": true,
+          "normalized_reference_match": false
+        },
+        {
+          "wall_ms": 166.17,
+          "timings": {
+            "analysis_ms": 105.645291,
+            "setup_ms": 49.351542,
+            "total_ms": 154.996833
+          },
+          "engine": "dictation",
+          "helper_peak_rss_mib": 17.73,
+          "nonempty": true,
+          "normalized_reference_match": false
+        }
+      ],
+      "limits": "Helper process RSS excludes system models. Repeated one-shot helpers; service caches may already be warm. No full-app or smaller-Mac qualification."
+    },
+    "retention_reused_helper": {
+      "summary": {
+        "while-in-use": {
+          "median_total_ms": 128.27,
+          "median_analysis_ms": 126.45,
+          "max_helper_rss_mib": 18.14,
+          "all_reference_match": true
+        },
+        "lingering": {
+          "median_total_ms": 118.09,
+          "median_analysis_ms": 116.44,
+          "max_helper_rss_mib": 18.14,
+          "all_reference_match": true
+        },
+        "process-lifetime": {
+          "median_total_ms": 118.7,
+          "median_analysis_ms": 116.96,
+          "max_helper_rss_mib": 18.12,
+          "all_reference_match": true
+        }
+      },
+      "runs": [
+        {
+          "round": 0,
+          "index": 0,
+          "policy": "while-in-use",
+          "total_ms": 205.916583,
+          "analysis_ms": 156.223792,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 1,
+          "policy": "while-in-use",
+          "total_ms": 133.415458,
+          "analysis_ms": 131.6345,
+          "helper_peak_rss_mib": 17.78125,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 2,
+          "policy": "while-in-use",
+          "total_ms": 127.782291,
+          "analysis_ms": 125.982125,
+          "helper_peak_rss_mib": 17.875,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 3,
+          "policy": "while-in-use",
+          "total_ms": 126.63275,
+          "analysis_ms": 124.884125,
+          "helper_peak_rss_mib": 17.9375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 4,
+          "policy": "while-in-use",
+          "total_ms": 126.057125,
+          "analysis_ms": 124.276833,
+          "helper_peak_rss_mib": 17.984375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 5,
+          "policy": "while-in-use",
+          "total_ms": 126.005125,
+          "analysis_ms": 124.295417,
+          "helper_peak_rss_mib": 18.015625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 0,
+          "policy": "lingering",
+          "total_ms": 176.653625,
+          "analysis_ms": 130.518417,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 1,
+          "policy": "lingering",
+          "total_ms": 121.368125,
+          "analysis_ms": 119.656875,
+          "helper_peak_rss_mib": 17.875,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 2,
+          "policy": "lingering",
+          "total_ms": 118.64275,
+          "analysis_ms": 116.904042,
+          "helper_peak_rss_mib": 18.0,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 3,
+          "policy": "lingering",
+          "total_ms": 117.731166,
+          "analysis_ms": 116.097583,
+          "helper_peak_rss_mib": 18.0625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 4,
+          "policy": "lingering",
+          "total_ms": 118.756958,
+          "analysis_ms": 117.097708,
+          "helper_peak_rss_mib": 18.109375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 5,
+          "policy": "lingering",
+          "total_ms": 118.439,
+          "analysis_ms": 116.776584,
+          "helper_peak_rss_mib": 18.140625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 0,
+          "policy": "process-lifetime",
+          "total_ms": 177.678459,
+          "analysis_ms": 131.284709,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 1,
+          "policy": "process-lifetime",
+          "total_ms": 119.569291,
+          "analysis_ms": 117.764708,
+          "helper_peak_rss_mib": 17.796875,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 2,
+          "policy": "process-lifetime",
+          "total_ms": 118.756375,
+          "analysis_ms": 117.00425,
+          "helper_peak_rss_mib": 17.9375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 3,
+          "policy": "process-lifetime",
+          "total_ms": 123.915458,
+          "analysis_ms": 122.103958,
+          "helper_peak_rss_mib": 18.03125,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 4,
+          "policy": "process-lifetime",
+          "total_ms": 123.039417,
+          "analysis_ms": 121.134709,
+          "helper_peak_rss_mib": 18.078125,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 5,
+          "policy": "process-lifetime",
+          "total_ms": 117.917209,
+          "analysis_ms": 116.132125,
+          "helper_peak_rss_mib": 18.109375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "policy": "process-lifetime",
+          "total_ms": 176.071834,
+          "analysis_ms": 129.031709,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "policy": "process-lifetime",
+          "total_ms": 118.437625,
+          "analysis_ms": 116.571167,
+          "helper_peak_rss_mib": 17.84375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "policy": "process-lifetime",
+          "total_ms": 117.770125,
+          "analysis_ms": 116.032167,
+          "helper_peak_rss_mib": 17.953125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "policy": "process-lifetime",
+          "total_ms": 118.584542,
+          "analysis_ms": 116.718875,
+          "helper_peak_rss_mib": 18.03125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "policy": "process-lifetime",
+          "total_ms": 117.75875,
+          "analysis_ms": 116.036,
+          "helper_peak_rss_mib": 18.078125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "policy": "process-lifetime",
+          "total_ms": 118.602917,
+          "analysis_ms": 116.832375,
+          "helper_peak_rss_mib": 18.125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "policy": "lingering",
+          "total_ms": 175.459625,
+          "analysis_ms": 130.347417,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "policy": "lingering",
+          "total_ms": 116.865166,
+          "analysis_ms": 115.170416,
+          "helper_peak_rss_mib": 17.84375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "policy": "lingering",
+          "total_ms": 116.756084,
+          "analysis_ms": 115.135959,
+          "helper_peak_rss_mib": 17.953125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "policy": "lingering",
+          "total_ms": 116.563834,
+          "analysis_ms": 114.902,
+          "helper_peak_rss_mib": 18.0,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "policy": "lingering",
+          "total_ms": 117.584083,
+          "analysis_ms": 116.007916,
+          "helper_peak_rss_mib": 18.046875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "policy": "lingering",
+          "total_ms": 116.435666,
+          "analysis_ms": 114.855375,
+          "helper_peak_rss_mib": 18.078125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "policy": "while-in-use",
+          "total_ms": 176.366166,
+          "analysis_ms": 130.918083,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "policy": "while-in-use",
+          "total_ms": 129.315333,
+          "analysis_ms": 127.571875,
+          "helper_peak_rss_mib": 17.796875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "policy": "while-in-use",
+          "total_ms": 129.373666,
+          "analysis_ms": 127.386583,
+          "helper_peak_rss_mib": 17.890625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "policy": "while-in-use",
+          "total_ms": 128.32525,
+          "analysis_ms": 126.577792,
+          "helper_peak_rss_mib": 17.96875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "policy": "while-in-use",
+          "total_ms": 128.993625,
+          "analysis_ms": 127.077458,
+          "helper_peak_rss_mib": 18.015625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "policy": "while-in-use",
+          "total_ms": 128.199667,
+          "analysis_ms": 126.319459,
+          "helper_peak_rss_mib": 18.0625,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "policy": "lingering",
+          "total_ms": 180.64125,
+          "analysis_ms": 132.831375,
+          "helper_peak_rss_mib": 17.46875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "policy": "lingering",
+          "total_ms": 118.914792,
+          "analysis_ms": 117.238292,
+          "helper_peak_rss_mib": 17.8125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "policy": "lingering",
+          "total_ms": 117.718208,
+          "analysis_ms": 116.0935,
+          "helper_peak_rss_mib": 17.953125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "policy": "lingering",
+          "total_ms": 117.575875,
+          "analysis_ms": 115.958416,
+          "helper_peak_rss_mib": 18.0,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "policy": "lingering",
+          "total_ms": 119.543916,
+          "analysis_ms": 117.885875,
+          "helper_peak_rss_mib": 18.046875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "policy": "lingering",
+          "total_ms": 117.638,
+          "analysis_ms": 115.922666,
+          "helper_peak_rss_mib": 18.078125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "policy": "process-lifetime",
+          "total_ms": 177.124416,
+          "analysis_ms": 130.6255,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "policy": "process-lifetime",
+          "total_ms": 118.345708,
+          "analysis_ms": 116.523375,
+          "helper_peak_rss_mib": 17.796875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "policy": "process-lifetime",
+          "total_ms": 119.872875,
+          "analysis_ms": 118.1535,
+          "helper_peak_rss_mib": 17.953125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "policy": "process-lifetime",
+          "total_ms": 118.378417,
+          "analysis_ms": 116.690875,
+          "helper_peak_rss_mib": 18.0,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "policy": "process-lifetime",
+          "total_ms": 118.653167,
+          "analysis_ms": 116.923542,
+          "helper_peak_rss_mib": 18.046875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "policy": "process-lifetime",
+          "total_ms": 119.182375,
+          "analysis_ms": 117.436292,
+          "helper_peak_rss_mib": 18.078125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "policy": "while-in-use",
+          "total_ms": 181.039208,
+          "analysis_ms": 133.161583,
+          "helper_peak_rss_mib": 17.53125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "policy": "while-in-use",
+          "total_ms": 129.792458,
+          "analysis_ms": 127.855417,
+          "helper_peak_rss_mib": 17.90625,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "policy": "while-in-use",
+          "total_ms": 128.214958,
+          "analysis_ms": 126.209875,
+          "helper_peak_rss_mib": 18.0,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "policy": "while-in-use",
+          "total_ms": 127.476833,
+          "analysis_ms": 125.415625,
+          "helper_peak_rss_mib": 18.046875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "policy": "while-in-use",
+          "total_ms": 126.175708,
+          "analysis_ms": 124.433875,
+          "helper_peak_rss_mib": 18.09375,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "policy": "while-in-use",
+          "total_ms": 127.1845,
+          "analysis_ms": 125.465917,
+          "helper_peak_rss_mib": 18.140625,
+          "reference_match": true
+        }
+      ],
+      "limits": "Six sessions per helper, three policy orders, already-warm OS models; no cold-cache or full-app result. Lifetime retention is a persistent-process experiment, not the one-shot app setting.",
+      "service_rss_summary": {
+        "process-lifetime": {
+          "snapshot_count": 12,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2176,
+              "max_rss_kib": 2176
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83616,
+              "max_rss_kib": 83616
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 11088,
+              "max_rss_kib": 11088
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6096,
+              "max_rss_kib": 6096
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6272,
+              "max_rss_kib": 6272
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 59488,
+              "max_rss_kib": 59488
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7456,
+              "max_rss_kib": 7456
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 6224,
+              "max_rss_kib": 6224
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 9360,
+              "max_rss_kib": 9360
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16288,
+              "max_rss_kib": 16304
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 88950,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52592,
+              "max_rss_kib": 52592
+            },
+            {
+              "pid": 88969,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52688,
+              "max_rss_kib": 52688
+            },
+            {
+              "pid": 89013,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52800,
+              "max_rss_kib": 52816
+            },
+            {
+              "pid": 88950,
+              "name": "(localspeechrecog)",
+              "min_rss_kib": 0,
+              "max_rss_kib": 0
+            },
+            {
+              "pid": 89038,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16336,
+              "max_rss_kib": 18432
+            },
+            {
+              "pid": 89039,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 11200,
+              "max_rss_kib": 70576
+            },
+            {
+              "pid": 89038,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 18432,
+              "max_rss_kib": 18432
+            }
+          ]
+        },
+        "lingering": {
+          "snapshot_count": 12,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2176,
+              "max_rss_kib": 2176
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83616,
+              "max_rss_kib": 83616
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 11088,
+              "max_rss_kib": 11088
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6096,
+              "max_rss_kib": 6096
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6272,
+              "max_rss_kib": 6272
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 59488,
+              "max_rss_kib": 59488
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7456,
+              "max_rss_kib": 7456
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 6224,
+              "max_rss_kib": 6224
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 9360,
+              "max_rss_kib": 9360
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16288,
+              "max_rss_kib": 16288
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 88948,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 56720,
+              "max_rss_kib": 56720
+            },
+            {
+              "pid": 88950,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52592,
+              "max_rss_kib": 52720
+            },
+            {
+              "pid": 88969,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52688,
+              "max_rss_kib": 52688
+            },
+            {
+              "pid": 89012,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16320,
+              "max_rss_kib": 18400
+            },
+            {
+              "pid": 89013,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 12080,
+              "max_rss_kib": 67760
+            },
+            {
+              "pid": 89012,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 18400,
+              "max_rss_kib": 18400
+            }
+          ]
+        },
+        "while-in-use": {
+          "snapshot_count": 12,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2176,
+              "max_rss_kib": 2176
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83616,
+              "max_rss_kib": 83616
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 11088,
+              "max_rss_kib": 11088
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6096,
+              "max_rss_kib": 6096
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6272,
+              "max_rss_kib": 6272
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 59488,
+              "max_rss_kib": 59488
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7456,
+              "max_rss_kib": 7456
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 6224,
+              "max_rss_kib": 6224
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 9360,
+              "max_rss_kib": 9360
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16288,
+              "max_rss_kib": 16288
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 88934,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52736,
+              "max_rss_kib": 52736
+            },
+            {
+              "pid": 88948,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 56720,
+              "max_rss_kib": 56832
+            },
+            {
+              "pid": 88950,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52720,
+              "max_rss_kib": 52720
+            },
+            {
+              "pid": 88969,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 52688,
+              "max_rss_kib": 52688
+            },
+            {
+              "pid": 88988,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16288,
+              "max_rss_kib": 18416
+            },
+            {
+              "pid": 88989,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 11248,
+              "max_rss_kib": 66400
+            },
+            {
+              "pid": 88934,
+              "name": "(localspeechrecog)",
+              "min_rss_kib": 52608,
+              "max_rss_kib": 52608
+            }
+          ]
+        }
+      }
+    },
+    "retention_one_shot": {
+      "summary": {
+        "while-in-use": {
+          "median_total_ms": 178.76,
+          "median_analysis_ms": 132.94,
+          "max_helper_rss_mib": 17.52,
+          "all_reference_match": true,
+          "median_wall_ms": 184.94
+        },
+        "lingering": {
+          "median_total_ms": 178.04,
+          "median_analysis_ms": 132.1,
+          "max_helper_rss_mib": 17.52,
+          "all_reference_match": true,
+          "median_wall_ms": 184.36
+        },
+        "process-lifetime": {
+          "median_total_ms": 179.22,
+          "median_analysis_ms": 133.22,
+          "max_helper_rss_mib": 17.55,
+          "all_reference_match": true,
+          "median_wall_ms": 185.36
+        }
+      },
+      "runs": [
+        {
+          "round": 0,
+          "index": 0,
+          "policy": "while-in-use",
+          "total_ms": 195.363042,
+          "analysis_ms": 147.558958,
+          "wall_ms": 201.57637499505654,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 1,
+          "policy": "while-in-use",
+          "total_ms": 181.16225,
+          "analysis_ms": 135.585125,
+          "wall_ms": 187.80041602440178,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 2,
+          "policy": "while-in-use",
+          "total_ms": 177.029417,
+          "analysis_ms": 132.08725,
+          "wall_ms": 182.89604200981557,
+          "helper_peak_rss_mib": 17.375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 3,
+          "policy": "while-in-use",
+          "total_ms": 175.181,
+          "analysis_ms": 129.960834,
+          "wall_ms": 181.1282499693334,
+          "helper_peak_rss_mib": 17.34375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 4,
+          "policy": "while-in-use",
+          "total_ms": 176.334042,
+          "analysis_ms": 131.564625,
+          "wall_ms": 182.22112499643117,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 5,
+          "policy": "while-in-use",
+          "total_ms": 176.552417,
+          "analysis_ms": 131.056375,
+          "wall_ms": 182.82116600312293,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 0,
+          "policy": "lingering",
+          "total_ms": 177.668416,
+          "analysis_ms": 132.197583,
+          "wall_ms": 183.87112498749048,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 1,
+          "policy": "lingering",
+          "total_ms": 175.911875,
+          "analysis_ms": 130.452834,
+          "wall_ms": 182.16324999229982,
+          "helper_peak_rss_mib": 17.484375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 2,
+          "policy": "lingering",
+          "total_ms": 176.000291,
+          "analysis_ms": 131.254708,
+          "wall_ms": 182.1086669806391,
+          "helper_peak_rss_mib": 17.484375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 3,
+          "policy": "lingering",
+          "total_ms": 178.819666,
+          "analysis_ms": 133.096458,
+          "wall_ms": 185.12412504060194,
+          "helper_peak_rss_mib": 17.515625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 4,
+          "policy": "lingering",
+          "total_ms": 177.958042,
+          "analysis_ms": 132.00325,
+          "wall_ms": 184.40641701454297,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 5,
+          "policy": "lingering",
+          "total_ms": 178.434084,
+          "analysis_ms": 131.949167,
+          "wall_ms": 184.62308403104544,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 0,
+          "policy": "process-lifetime",
+          "total_ms": 179.128209,
+          "analysis_ms": 133.754625,
+          "wall_ms": 185.21100003272295,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 1,
+          "policy": "process-lifetime",
+          "total_ms": 177.109542,
+          "analysis_ms": 132.138125,
+          "wall_ms": 183.30833304207772,
+          "helper_peak_rss_mib": 17.390625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 2,
+          "policy": "process-lifetime",
+          "total_ms": 177.102125,
+          "analysis_ms": 131.925542,
+          "wall_ms": 183.29716700827703,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 3,
+          "policy": "process-lifetime",
+          "total_ms": 178.130833,
+          "analysis_ms": 133.134,
+          "wall_ms": 184.34195802547038,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 4,
+          "policy": "process-lifetime",
+          "total_ms": 176.855708,
+          "analysis_ms": 130.503791,
+          "wall_ms": 183.0661669955589,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 0,
+          "index": 5,
+          "policy": "process-lifetime",
+          "total_ms": 177.858459,
+          "analysis_ms": 132.50375,
+          "wall_ms": 184.20908303232864,
+          "helper_peak_rss_mib": 17.390625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "policy": "process-lifetime",
+          "total_ms": 184.043791,
+          "analysis_ms": 133.23225,
+          "wall_ms": 191.70454202685505,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "policy": "process-lifetime",
+          "total_ms": 178.325,
+          "analysis_ms": 132.251917,
+          "wall_ms": 184.5777080161497,
+          "helper_peak_rss_mib": 17.46875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "policy": "process-lifetime",
+          "total_ms": 180.102042,
+          "analysis_ms": 134.844625,
+          "wall_ms": 186.38483301037923,
+          "helper_peak_rss_mib": 17.390625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "policy": "process-lifetime",
+          "total_ms": 177.062833,
+          "analysis_ms": 132.128375,
+          "wall_ms": 183.1374170142226,
+          "helper_peak_rss_mib": 17.375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "policy": "process-lifetime",
+          "total_ms": 180.681042,
+          "analysis_ms": 134.948917,
+          "wall_ms": 187.1749580022879,
+          "helper_peak_rss_mib": 17.484375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "policy": "process-lifetime",
+          "total_ms": 184.186875,
+          "analysis_ms": 133.942,
+          "wall_ms": 190.39245799649507,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "policy": "lingering",
+          "total_ms": 178.695958,
+          "analysis_ms": 131.784833,
+          "wall_ms": 184.96591603616253,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "policy": "lingering",
+          "total_ms": 177.301959,
+          "analysis_ms": 131.823,
+          "wall_ms": 183.58679197262973,
+          "helper_peak_rss_mib": 17.390625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "policy": "lingering",
+          "total_ms": 179.219125,
+          "analysis_ms": 134.079291,
+          "wall_ms": 185.3577500442043,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "policy": "lingering",
+          "total_ms": 180.897958,
+          "analysis_ms": 134.329416,
+          "wall_ms": 187.4707080423832,
+          "helper_peak_rss_mib": 17.46875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "policy": "lingering",
+          "total_ms": 184.166625,
+          "analysis_ms": 139.030958,
+          "wall_ms": 190.3747500036843,
+          "helper_peak_rss_mib": 17.359375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "policy": "lingering",
+          "total_ms": 191.414667,
+          "analysis_ms": 140.077708,
+          "wall_ms": 198.78716603852808,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 0,
+          "policy": "while-in-use",
+          "total_ms": 187.402292,
+          "analysis_ms": 136.563,
+          "wall_ms": 193.88012500712648,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 1,
+          "policy": "while-in-use",
+          "total_ms": 178.71725,
+          "analysis_ms": 131.738583,
+          "wall_ms": 185.01887505408376,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 2,
+          "policy": "while-in-use",
+          "total_ms": 181.863708,
+          "analysis_ms": 134.435833,
+          "wall_ms": 187.9603749839589,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 3,
+          "policy": "while-in-use",
+          "total_ms": 178.074417,
+          "analysis_ms": 131.516833,
+          "wall_ms": 184.4082919997163,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 4,
+          "policy": "while-in-use",
+          "total_ms": 179.293375,
+          "analysis_ms": 132.983292,
+          "wall_ms": 185.46266702469438,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 1,
+          "index": 5,
+          "policy": "while-in-use",
+          "total_ms": 180.29325,
+          "analysis_ms": 133.604875,
+          "wall_ms": 186.58408295596018,
+          "helper_peak_rss_mib": 17.46875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "policy": "lingering",
+          "total_ms": 177.578417,
+          "analysis_ms": 131.613792,
+          "wall_ms": 183.88983304612339,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "policy": "lingering",
+          "total_ms": 176.499125,
+          "analysis_ms": 131.424625,
+          "wall_ms": 182.70966701675206,
+          "helper_peak_rss_mib": 17.46875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "policy": "lingering",
+          "total_ms": 178.130292,
+          "analysis_ms": 132.731292,
+          "wall_ms": 184.30362502112985,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "policy": "lingering",
+          "total_ms": 177.857666,
+          "analysis_ms": 132.368458,
+          "wall_ms": 184.1740000527352,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "policy": "lingering",
+          "total_ms": 180.057792,
+          "analysis_ms": 134.8115,
+          "wall_ms": 186.38416699832305,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "policy": "lingering",
+          "total_ms": 177.946833,
+          "analysis_ms": 131.116958,
+          "wall_ms": 183.84870898444206,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "policy": "process-lifetime",
+          "total_ms": 179.514084,
+          "analysis_ms": 134.107875,
+          "wall_ms": 185.61283400049433,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "policy": "process-lifetime",
+          "total_ms": 186.422916,
+          "analysis_ms": 139.6445,
+          "wall_ms": 192.78741598827764,
+          "helper_peak_rss_mib": 17.453125,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "policy": "process-lifetime",
+          "total_ms": 177.612584,
+          "analysis_ms": 132.267,
+          "wall_ms": 183.49529203260317,
+          "helper_peak_rss_mib": 17.46875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "policy": "process-lifetime",
+          "total_ms": 179.308625,
+          "analysis_ms": 134.565875,
+          "wall_ms": 185.50033296924084,
+          "helper_peak_rss_mib": 17.4375,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "policy": "process-lifetime",
+          "total_ms": 181.433292,
+          "analysis_ms": 135.391,
+          "wall_ms": 187.55770899588242,
+          "helper_peak_rss_mib": 17.546875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "policy": "process-lifetime",
+          "total_ms": 179.600708,
+          "analysis_ms": 133.21775,
+          "wall_ms": 185.71312498534098,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 0,
+          "policy": "while-in-use",
+          "total_ms": 178.794125,
+          "analysis_ms": 132.889584,
+          "wall_ms": 184.86416595987976,
+          "helper_peak_rss_mib": 17.484375,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 1,
+          "policy": "while-in-use",
+          "total_ms": 178.735541,
+          "analysis_ms": 133.566583,
+          "wall_ms": 184.69004199141636,
+          "helper_peak_rss_mib": 17.40625,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 2,
+          "policy": "while-in-use",
+          "total_ms": 178.875666,
+          "analysis_ms": 133.26,
+          "wall_ms": 185.4900830076076,
+          "helper_peak_rss_mib": 17.515625,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 3,
+          "policy": "while-in-use",
+          "total_ms": 178.336583,
+          "analysis_ms": 132.846541,
+          "wall_ms": 184.81012497795746,
+          "helper_peak_rss_mib": 17.375,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 4,
+          "policy": "while-in-use",
+          "total_ms": 181.852083,
+          "analysis_ms": 133.5965,
+          "wall_ms": 188.36670799646527,
+          "helper_peak_rss_mib": 17.421875,
+          "reference_match": true
+        },
+        {
+          "round": 2,
+          "index": 5,
+          "policy": "while-in-use",
+          "total_ms": 176.028625,
+          "analysis_ms": 131.540375,
+          "wall_ms": 182.2086670435965,
+          "helper_peak_rss_mib": 17.484375,
+          "reference_match": true
+        }
+      ],
+      "one_shot": true,
+      "limits": "Three policy orders, already-warm OS models; no cold-cache or full-app result. Lifetime retention ends with each helper process.",
+      "observer_errors": [],
+      "service_rss_summary": {
+        "process-lifetime": {
+          "snapshot_count": 16,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2176,
+              "max_rss_kib": 2176
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83568,
+              "max_rss_kib": 83568
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 11088,
+              "max_rss_kib": 11088
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6096,
+              "max_rss_kib": 6096
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6272,
+              "max_rss_kib": 6272
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 59488,
+              "max_rss_kib": 59488
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7520,
+              "max_rss_kib": 7520
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 6224,
+              "max_rss_kib": 6224
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 10192,
+              "max_rss_kib": 10192
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16256,
+              "max_rss_kib": 16256
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 89586,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51232,
+              "max_rss_kib": 51232
+            },
+            {
+              "pid": 89588,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51248,
+              "max_rss_kib": 51376
+            },
+            {
+              "pid": 89604,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50832,
+              "max_rss_kib": 50928
+            },
+            {
+              "pid": 89606,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51280,
+              "max_rss_kib": 51408
+            },
+            {
+              "pid": 89608,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51184,
+              "max_rss_kib": 51296
+            },
+            {
+              "pid": 89610,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50912,
+              "max_rss_kib": 51136
+            },
+            {
+              "pid": 89612,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51280,
+              "max_rss_kib": 51392
+            },
+            {
+              "pid": 89614,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51200,
+              "max_rss_kib": 51312
+            },
+            {
+              "pid": 89616,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51024,
+              "max_rss_kib": 51024
+            },
+            {
+              "pid": 89672,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50848,
+              "max_rss_kib": 50848
+            },
+            {
+              "pid": 89676,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51360,
+              "max_rss_kib": 51376
+            },
+            {
+              "pid": 89681,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50992,
+              "max_rss_kib": 51008
+            },
+            {
+              "pid": 89685,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51424,
+              "max_rss_kib": 51440
+            },
+            {
+              "pid": 89701,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51072,
+              "max_rss_kib": 51088
+            },
+            {
+              "pid": 89706,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50960,
+              "max_rss_kib": 50976
+            },
+            {
+              "pid": 89711,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16384,
+              "max_rss_kib": 17072
+            },
+            {
+              "pid": 89712,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 12608,
+              "max_rss_kib": 62752
+            },
+            {
+              "pid": 89715,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11520,
+              "max_rss_kib": 16960
+            },
+            {
+              "pid": 89716,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6928,
+              "max_rss_kib": 57088
+            },
+            {
+              "pid": 89719,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11552,
+              "max_rss_kib": 16992
+            },
+            {
+              "pid": 89721,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 1168,
+              "max_rss_kib": 60784
+            },
+            {
+              "pid": 89719,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 17488,
+              "max_rss_kib": 17488
+            },
+            {
+              "pid": 89724,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16320,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89725,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 12928,
+              "max_rss_kib": 64864
+            },
+            {
+              "pid": 89728,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11520,
+              "max_rss_kib": 17072
+            },
+            {
+              "pid": 89729,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 8960,
+              "max_rss_kib": 60224
+            },
+            {
+              "pid": 89732,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11520,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89733,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 4800,
+              "max_rss_kib": 61952
+            },
+            {
+              "pid": 89732,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 17568,
+              "max_rss_kib": 17568
+            }
+          ]
+        },
+        "lingering": {
+          "snapshot_count": 16,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2176,
+              "max_rss_kib": 2176
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83568,
+              "max_rss_kib": 83568
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 11088,
+              "max_rss_kib": 11088
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6096,
+              "max_rss_kib": 6096
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6272,
+              "max_rss_kib": 6272
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 59488,
+              "max_rss_kib": 59488
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7520,
+              "max_rss_kib": 7520
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 6224,
+              "max_rss_kib": 6224
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 10192,
+              "max_rss_kib": 10192
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16256,
+              "max_rss_kib": 16256
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 89580,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 55584,
+              "max_rss_kib": 55776
+            },
+            {
+              "pid": 89582,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50880,
+              "max_rss_kib": 51040
+            },
+            {
+              "pid": 89584,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50880,
+              "max_rss_kib": 51040
+            },
+            {
+              "pid": 89586,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51232,
+              "max_rss_kib": 51344
+            },
+            {
+              "pid": 89588,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51376,
+              "max_rss_kib": 51376
+            },
+            {
+              "pid": 89604,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50928,
+              "max_rss_kib": 50928
+            },
+            {
+              "pid": 89606,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51408,
+              "max_rss_kib": 51408
+            },
+            {
+              "pid": 89608,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51296,
+              "max_rss_kib": 51296
+            },
+            {
+              "pid": 89610,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51136,
+              "max_rss_kib": 51136
+            },
+            {
+              "pid": 89612,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51392,
+              "max_rss_kib": 51392
+            },
+            {
+              "pid": 89614,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51312,
+              "max_rss_kib": 51312
+            },
+            {
+              "pid": 89616,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51024,
+              "max_rss_kib": 51024
+            },
+            {
+              "pid": 89671,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16320,
+              "max_rss_kib": 17056
+            },
+            {
+              "pid": 89672,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 12768,
+              "max_rss_kib": 63616
+            },
+            {
+              "pid": 89675,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11520,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89676,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6896,
+              "max_rss_kib": 51376
+            },
+            {
+              "pid": 89679,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11424,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89681,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 21376,
+              "max_rss_kib": 60432
+            },
+            {
+              "pid": 89679,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 17504,
+              "max_rss_kib": 17504
+            },
+            {
+              "pid": 89684,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16320,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89685,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 11728,
+              "max_rss_kib": 62928
+            },
+            {
+              "pid": 89700,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11552,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89701,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6832,
+              "max_rss_kib": 51088
+            },
+            {
+              "pid": 89704,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 4560,
+              "max_rss_kib": 17568
+            },
+            {
+              "pid": 89584,
+              "name": "(localspeechrecog)",
+              "min_rss_kib": 50880,
+              "max_rss_kib": 50880
+            },
+            {
+              "pid": 89706,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 17376,
+              "max_rss_kib": 60352
+            }
+          ]
+        },
+        "while-in-use": {
+          "snapshot_count": 16,
+          "processes": [
+            {
+              "pid": 371,
+              "name": "corespeechd_system",
+              "min_rss_kib": 2176,
+              "max_rss_kib": 2176
+            },
+            {
+              "pid": 587,
+              "name": "modelmanagerd",
+              "min_rss_kib": 17344,
+              "max_rss_kib": 17344
+            },
+            {
+              "pid": 737,
+              "name": "Siri AI",
+              "min_rss_kib": 83568,
+              "max_rss_kib": 83568
+            },
+            {
+              "pid": 791,
+              "name": "corespeechd",
+              "min_rss_kib": 11088,
+              "max_rss_kib": 11088
+            },
+            {
+              "pid": 873,
+              "name": "Siri",
+              "min_rss_kib": 6096,
+              "max_rss_kib": 6096
+            },
+            {
+              "pid": 21765,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 6272,
+              "max_rss_kib": 6272
+            },
+            {
+              "pid": 38783,
+              "name": "siriappintentsd",
+              "min_rss_kib": 1088,
+              "max_rss_kib": 1088
+            },
+            {
+              "pid": 44485,
+              "name": "com.apple.siri.embeddedspeech",
+              "min_rss_kib": 59488,
+              "max_rss_kib": 59488
+            },
+            {
+              "pid": 44975,
+              "name": "siriinferenced",
+              "min_rss_kib": 7520,
+              "max_rss_kib": 7520
+            },
+            {
+              "pid": 47750,
+              "name": "sirittsd",
+              "min_rss_kib": 6224,
+              "max_rss_kib": 6224
+            },
+            {
+              "pid": 56646,
+              "name": "mlhostd",
+              "min_rss_kib": 6160,
+              "max_rss_kib": 6160
+            },
+            {
+              "pid": 56746,
+              "name": "siriknowledged",
+              "min_rss_kib": 10192,
+              "max_rss_kib": 10192
+            },
+            {
+              "pid": 59245,
+              "name": "siriactionsd",
+              "min_rss_kib": 16256,
+              "max_rss_kib": 16256
+            },
+            {
+              "pid": 81739,
+              "name": "speechmaintenanced",
+              "min_rss_kib": 8336,
+              "max_rss_kib": 8336
+            },
+            {
+              "pid": 89550,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51216,
+              "max_rss_kib": 51216
+            },
+            {
+              "pid": 89552,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50848,
+              "max_rss_kib": 50960
+            },
+            {
+              "pid": 89554,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51344,
+              "max_rss_kib": 51520
+            },
+            {
+              "pid": 89580,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 55776,
+              "max_rss_kib": 55776
+            },
+            {
+              "pid": 89582,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51040,
+              "max_rss_kib": 51040
+            },
+            {
+              "pid": 89584,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51040,
+              "max_rss_kib": 51040
+            },
+            {
+              "pid": 89586,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51344,
+              "max_rss_kib": 51344
+            },
+            {
+              "pid": 89588,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51376,
+              "max_rss_kib": 51376
+            },
+            {
+              "pid": 89604,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 50928,
+              "max_rss_kib": 50928
+            },
+            {
+              "pid": 89606,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51408,
+              "max_rss_kib": 51408
+            },
+            {
+              "pid": 89608,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51296,
+              "max_rss_kib": 51296
+            },
+            {
+              "pid": 89610,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51136,
+              "max_rss_kib": 51136
+            },
+            {
+              "pid": 89612,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51392,
+              "max_rss_kib": 51392
+            },
+            {
+              "pid": 89614,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51312,
+              "max_rss_kib": 51312
+            },
+            {
+              "pid": 89616,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 51024,
+              "max_rss_kib": 51024
+            },
+            {
+              "pid": 89642,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16336,
+              "max_rss_kib": 17104
+            },
+            {
+              "pid": 89643,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 12800,
+              "max_rss_kib": 61760
+            },
+            {
+              "pid": 89550,
+              "name": "(localspeechrecog)",
+              "min_rss_kib": 0,
+              "max_rss_kib": 0
+            },
+            {
+              "pid": 89647,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11520,
+              "max_rss_kib": 17008
+            },
+            {
+              "pid": 89648,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 5520,
+              "max_rss_kib": 32176
+            },
+            {
+              "pid": 89647,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 17712,
+              "max_rss_kib": 17712
+            },
+            {
+              "pid": 89648,
+              "name": "(localspeechrecog)",
+              "min_rss_kib": 51376,
+              "max_rss_kib": 51376
+            },
+            {
+              "pid": 89652,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16336,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89653,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 15712,
+              "max_rss_kib": 64432
+            },
+            {
+              "pid": 89656,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11552,
+              "max_rss_kib": 17024
+            },
+            {
+              "pid": 89657,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 10256,
+              "max_rss_kib": 60112
+            },
+            {
+              "pid": 89660,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 11520,
+              "max_rss_kib": 17008
+            },
+            {
+              "pid": 89661,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 4944,
+              "max_rss_kib": 32784
+            },
+            {
+              "pid": 89660,
+              "name": "(GemmaSpeech)",
+              "min_rss_kib": 17536,
+              "max_rss_kib": 17536
+            },
+            {
+              "pid": 89661,
+              "name": "(localspeechrecog)",
+              "min_rss_kib": 60656,
+              "max_rss_kib": 60656
+            },
+            {
+              "pid": 89665,
+              "name": "GemmaSpeech",
+              "min_rss_kib": 16304,
+              "max_rss_kib": 17056
+            },
+            {
+              "pid": 89666,
+              "name": "localspeechrecognition",
+              "min_rss_kib": 13328,
+              "max_rss_kib": 63296
+            }
+          ]
+        }
+      }
+    }
+  },
+  "storage_note": "Timing trials retained individually. Repeated service snapshots aggregated by PID/name to RSS minima/maxima; not physical footprint or attributable memory."
+}
