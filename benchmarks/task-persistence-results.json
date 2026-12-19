@@ -1,0 +1,81 @@
+{
+  "rows": [
+    {
+      "mode": "current",
+      "read_ms": 0.4307,
+      "write_ms": 0.5614,
+      "update_ms": 3.9003,
+      "process_peak_rss_mib": 31.17,
+      "update_traced_peak_bytes": 1386555,
+      "file_bytes": 118974,
+      "output_sha256": "0ae97fddc5613571f3afccd962acd098383edaab93282072ca71316f85da2fbf"
+    },
+    {
+      "mode": "streamed",
+      "read_ms": 0.3797,
+      "write_ms": 1.7301,
+      "update_ms": 8.8462,
+      "process_peak_rss_mib": 30.73,
+      "update_traced_peak_bytes": 845995,
+      "file_bytes": 118974,
+      "output_sha256": "0ae97fddc5613571f3afccd962acd098383edaab93282072ca71316f85da2fbf"
+    },
+    {
+      "mode": "streamed",
+      "read_ms": 0.4286,
+      "write_ms": 1.7592,
+      "update_ms": 8.4225,
+      "process_peak_rss_mib": 30.77,
+      "update_traced_peak_bytes": 845995,
+      "file_bytes": 118974,
+      "output_sha256": "0ae97fddc5613571f3afccd962acd098383edaab93282072ca71316f85da2fbf"
+    },
+    {
+      "mode": "current",
+      "read_ms": 0.4078,
+      "write_ms": 0.5364,
+      "update_ms": 3.4468,
+      "process_peak_rss_mib": 31.25,
+      "update_traced_peak_bytes": 1386555,
+      "file_bytes": 118974,
+      "output_sha256": "0ae97fddc5613571f3afccd962acd098383edaab93282072ca71316f85da2fbf"
+    },
+    {
+      "mode": "current",
+      "read_ms": 0.3843,
+      "write_ms": 0.5172,
+      "update_ms": 5.1787,
+      "process_peak_rss_mib": 31.17,
+      "update_traced_peak_bytes": 1386555,
+      "file_bytes": 118974,
+      "output_sha256": "0ae97fddc5613571f3afccd962acd098383edaab93282072ca71316f85da2fbf"
+    },
+    {
+      "mode": "streamed",
+      "read_ms": 0.3937,
+      "write_ms": 1.7916,
+      "update_ms": 8.1278,
+      "process_peak_rss_mib": 31.56,
+      "update_traced_peak_bytes": 845995,
+      "file_bytes": 118974,
+      "output_sha256": "0ae97fddc5613571f3afccd962acd098383edaab93282072ca71316f85da2fbf"
+    }
+  ],
+  "summary": {
+    "current": {
+      "read_ms": 0.4078,
+      "write_ms": 0.5364,
+      "update_ms": 3.9003,
+      "process_peak_rss_mib": 31.17,
+      "update_traced_peak_bytes": 1386555
+    },
+    "streamed": {
+      "read_ms": 0.3937,
+      "write_ms": 1.7592,
+      "update_ms": 8.4225,
+      "process_peak_rss_mib": 30.77,
+      "update_traced_peak_bytes": 845995
+    }
+  },
+  "limits": "Synthetic500-task maximum retained list; fixed clock for byte comparison. Three fresh processes per writer, alternating order, five batches/five actions each; cached local file I/O with atomic replacement, no fsync durability claim. Process high-water RSS measured before separate traced update, includes fixture/imports/allocator, not whole-app physical memory. JSON/string vs incremental writer comparison only; no C++/Rust alternative tested. App tasks/schedules/model untouched."
+}

@@ -1,5 +1,7 @@
 # Done
 
+- Assessed task persistence at500 retained tasks and kept the current JSON-string writer. Incremental JSON produced identical bytes and reduced traced allocation1.39→0.85MB but slowed update3.9003→8.4225ms (write0.5364→1.7592ms). Ten task-store tests pass; no production persistence change. Existing table/inventory updated (29 of96 boundaries). Synthetic isolated files/fixed clock only; app tasks/schedules untouched, no native serializer ranking.
+
 - Compared upload buffers through the validated storage API and chose256KiB.24MiB disk-stream median4.4447→3.3524ms, with491,520 more temporary bytes per save and effectively unchanged process RSS; small source faster than original but64KiB trial faster still. Existing validation/byte hashes/short reads/source ownership/size cleanup pass (13 focused tests). Updated existing comparison table and inventory (28 of96 boundaries). No adaptive policy, model, app uploads or user files changed; no C++/Rust ranking.
 
 - Wrote chapter Markdown sections directly to the atomic temporary file instead of assembling whole-chapter strings. Complete byte hashes match; page/header/newline and failed-write preservation regressions pass. Synthetic1,000-section export13.151→11.796ms, RSS258.98→96.39MiB, traced102.39→17.27MB;10-section export0.085ms slower with lower allocation. Existing report/inventory updated (27 of96 boundaries). PDF parsing and retained section list excluded; no C++/Rust ranking or whole-app claim.
