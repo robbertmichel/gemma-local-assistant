@@ -3,7 +3,6 @@
 import atexit
 import base64
 from contextlib import contextmanager
-import fcntl
 import json
 import os
 from pathlib import Path
@@ -19,6 +18,7 @@ import ollama as native_ollama
 
 
 from model_profiles import FULL, PROFILES, ROOT, active_profile
+from model_transport import acquire_file_lock, cancellable_lock, cancellable_response
 
 PROFILE = active_profile()
 TARGET = PROFILE.target
@@ -34,15 +34,17 @@ CPU_ONLY = os.getenv("GEMMA_CPU_ONLY") == "1"
 
 
 @contextmanager
-def exclusive_model_runtime():
+def exclusive_model_runtime(cancelled=None):
     """Keep local Gemma and FLUX from running at the same time."""
     global _runtime_locked
-    with _lock:
+    with cancellable_lock(_lock, cancelled):
         if _runtime_locked:
             yield
             return
         with PID_FILE.with_suffix(".lock").open("a") as lock_file:
-            fcntl.flock(lock_file, fcntl.LOCK_EX)
+            acquire_file_lock(lock_file, cancelled)
+            if cancelled is not None and cancelled.is_set():
+                raise InterruptedError("Model wait cancelled")
             _runtime_locked = True
             try:
                 yield
@@ -284,14 +286,16 @@ def _messages_for_api(messages):
     return output
 
 
-def chat(model, messages, stream=False, think=False, options=None, tools=None, **_kwargs):
+def chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, **_kwargs):
+    if cancelled is not None and cancelled.is_set():
+        raise InterruptedError("Gemma response cancelled")
     options = options or {}
     api_messages = _messages_for_api(messages)
     vision = any(isinstance(message["content"], list) for message in api_messages)
     if vision and PROFILE == FULL and (not TARGET.is_file() or not MMPROJ.is_file()):
         if stream:
             def vision_chunks():
-                with exclusive_model_runtime():
+                with exclusive_model_runtime(cancelled=cancelled):
                     stop_server()
                     try:
                         response = native_ollama.chat(
@@ -303,7 +307,7 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
                 if content:
                     yield {"message": {"content": content}}
             return vision_chunks()
-        with exclusive_model_runtime():
+        with exclusive_model_runtime(cancelled=cancelled):
             stop_server()
             try:
                 return native_ollama.chat(model="gemma4-26b-16k:latest",
@@ -321,10 +325,16 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
         payload["tools"] = tools
     if stream:
         def chunks():
-            with exclusive_model_runtime():
+            with exclusive_model_runtime(cancelled=cancelled):
+                if cancelled is not None and cancelled.is_set():
+                    raise InterruptedError("Gemma response cancelled")
                 ensure_server(vision=vision)
-                with _request("/v1/chat/completions", payload) as response:
+                if cancelled is not None and cancelled.is_set():
+                    raise InterruptedError("Gemma response cancelled")
+                with _request("/v1/chat/completions", payload) as response, cancellable_response(response, cancelled):
                     for line in response:
+                        if cancelled is not None and cancelled.is_set():
+                            raise InterruptedError("Gemma response cancelled")
                         if not line.startswith(b"data: "):
                             continue
                         data = line[6:].strip()
@@ -336,9 +346,13 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, *
                             if content:
                                 yield {"message": {"content": content}}
         return chunks()
-    with exclusive_model_runtime():
+    with exclusive_model_runtime(cancelled=cancelled):
+        if cancelled is not None and cancelled.is_set():
+            raise InterruptedError("Gemma response cancelled")
         ensure_server(vision=vision)
-        with _request("/v1/chat/completions", payload) as response:
+        if cancelled is not None and cancelled.is_set():
+            raise InterruptedError("Gemma response cancelled")
+        with _request("/v1/chat/completions", payload) as response, cancellable_response(response, cancelled):
             result = json.load(response)
     return _ChatResponse({"message": result["choices"][0]["message"]})
 

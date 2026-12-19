@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "mode": "legacy",
+      "cancel_return_ms": 476.354,
+      "process_peak_rss_mib": 30.17,
+      "peer_saw_disconnect": false,
+      "watcher_left_alive": false,
+      "round": 1
+    },
+    {
+      "mode": "bounded",
+      "cancel_return_ms": 31.008,
+      "process_peak_rss_mib": 30.23,
+      "peer_saw_disconnect": true,
+      "watcher_left_alive": false,
+      "round": 1
+    },
+    {
+      "mode": "bounded",
+      "cancel_return_ms": 33.218,
+      "process_peak_rss_mib": 30.31,
+      "peer_saw_disconnect": true,
+      "watcher_left_alive": false,
+      "round": 2
+    },
+    {
+      "mode": "legacy",
+      "cancel_return_ms": 478.783,
+      "process_peak_rss_mib": 30.28,
+      "peer_saw_disconnect": false,
+      "watcher_left_alive": false,
+      "round": 2
+    },
+    {
+      "mode": "legacy",
+      "cancel_return_ms": 476.278,
+      "process_peak_rss_mib": 30.05,
+      "peer_saw_disconnect": false,
+      "watcher_left_alive": false,
+      "round": 3
+    },
+    {
+      "mode": "bounded",
+      "cancel_return_ms": 29.873,
+      "process_peak_rss_mib": 30.36,
+      "peer_saw_disconnect": true,
+      "watcher_left_alive": false,
+      "round": 3
+    }
+  ],
+  "medians": {
+    "legacy": {
+      "cancel_return_ms": 476.354,
+      "process_peak_rss_mib": 30.17
+    },
+    "bounded": {
+      "cancel_return_ms": 31.008,
+      "process_peak_rss_mib": 30.31
+    }
+  },
+  "limits": "Real urllib loopback HTTP, partial body, no model. Three fresh processes per mode, alternating order. Legacy control waits for the fixture's 500ms peer timeout; that is not the application's network timeout. New guard shuts down the connection after cancellation, without model unload. RSS includes fixture server/client and threads, not app/LLM memory. Does not qualify request headers/connect, model loading, lock acquisition or vision fallback cancellation."
+}
