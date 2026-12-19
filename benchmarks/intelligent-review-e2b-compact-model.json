@@ -1,0 +1,347 @@
+{
+  "backend": "llama-metal",
+  "model": "/Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it-Q4_K_M.gguf",
+  "context": 8192,
+  "max_output": 160,
+  "mtp": false,
+  "runs": [
+    {
+      "case": "plain_summary",
+      "iteration": 0,
+      "wall_s": 0.4065609580138698,
+      "ttft_s": 0.18806766701163724,
+      "answer": "The revised draft changes the launch day and expands the approval requirement.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 92,
+          "prompt_ms": 186.113,
+          "prompt_per_token_ms": 2.022967391304348,
+          "prompt_per_second": 494.32334119594015,
+          "predicted_n": 14,
+          "predicted_ms": 218.527,
+          "predicted_per_token_ms": 16.80976923076923,
+          "predicted_per_second": 59.489216435497674
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 0,
+      "wall_s": 0.7806098330183886,
+      "ttft_s": 0.06337487499695271,
+      "answer": "{\"kind\": \"review\", \"version\": 1, \"summary\": \"The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.\"}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 123,
+          "prompt_ms": 61.657,
+          "prompt_per_token_ms": 0.5012764227642276,
+          "prompt_per_second": 1994.9073097945086,
+          "predicted_n": 45,
+          "predicted_ms": 717.137,
+          "predicted_per_token_ms": 16.29856818181818,
+          "predicted_per_second": 61.355082780556586
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    },
+    {
+      "case": "plain_summary",
+      "iteration": 1,
+      "wall_s": 0.27459549997001886,
+      "ttft_s": 0.06480733398348093,
+      "answer": "The revised draft changes the launch day and expands the approval requirement.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 92,
+          "prompt_ms": 62.613,
+          "prompt_per_token_ms": 0.6805760869565217,
+          "prompt_per_second": 1469.3434270838325,
+          "predicted_n": 14,
+          "predicted_ms": 209.834,
+          "predicted_per_token_ms": 16.141076923076923,
+          "predicted_per_second": 61.95373485707749
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 1,
+      "wall_s": 0.765542583016213,
+      "ttft_s": 0.06154958298429847,
+      "answer": "{\"kind\": \"review\", \"version\": 1, \"summary\": \"The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.\"}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 123,
+          "prompt_ms": 59.962,
+          "prompt_per_token_ms": 0.4874959349593496,
+          "prompt_per_second": 2051.299156132217,
+          "predicted_n": 45,
+          "predicted_ms": 704.08,
+          "predicted_per_token_ms": 16.001818181818184,
+          "predicted_per_second": 62.49289853425746
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    },
+    {
+      "case": "plain_summary",
+      "iteration": 2,
+      "wall_s": 0.2694583749980666,
+      "ttft_s": 0.058739874977618456,
+      "answer": "The revised draft changes the launch day and expands the approval requirement.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 92,
+          "prompt_ms": 57.382,
+          "prompt_per_token_ms": 0.6237173913043478,
+          "prompt_per_second": 1603.2902303858355,
+          "predicted_n": 14,
+          "predicted_ms": 210.772,
+          "predicted_per_token_ms": 16.21323076923077,
+          "predicted_per_second": 61.678021748619365
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 2,
+      "wall_s": 0.784727499994915,
+      "ttft_s": 0.061540499969851226,
+      "answer": "{\"kind\": \"review\", \"version\": 1, \"summary\": \"The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.\"}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 123,
+          "prompt_ms": 60.141,
+          "prompt_per_token_ms": 0.4889512195121951,
+          "prompt_per_second": 2045.1937945827303,
+          "predicted_n": 45,
+          "predicted_ms": 723.205,
+          "predicted_per_token_ms": 16.436477272727274,
+          "predicted_per_second": 60.84028733208426
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    },
+    {
+      "case": "plain_summary",
+      "iteration": 3,
+      "wall_s": 0.27023420797195286,
+      "ttft_s": 0.0582966249785386,
+      "answer": "The revised draft changes the launch day and expands the approval requirement.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 92,
+          "prompt_ms": 57.094,
+          "prompt_per_token_ms": 0.6205869565217391,
+          "prompt_per_second": 1611.3777279574035,
+          "predicted_n": 14,
+          "predicted_ms": 211.922,
+          "predicted_per_token_ms": 16.301692307692306,
+          "predicted_per_second": 61.34332443068676
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 3,
+      "wall_s": 0.769808541983366,
+      "ttft_s": 0.06378895899979398,
+      "answer": "{\"kind\": \"review\", \"version\": 1, \"summary\": \"The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.\"}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 123,
+          "prompt_ms": 62.427,
+          "prompt_per_token_ms": 0.5075365853658537,
+          "prompt_per_second": 1970.3013119323368,
+          "predicted_n": 45,
+          "predicted_ms": 706.083,
+          "predicted_per_token_ms": 16.04734090909091,
+          "predicted_per_second": 62.315620118314705
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The revised draft changes the launch day to Thursday and specifies that both Design and Support must approve, whereas the original only mentioned Design approval.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    }
+  ],
+  "command": [
+    "llama-server",
+    "--model",
+    "/Users/robbertmichel/my_voice_project/.native-runtime/litert-test/gemma-4-E2B-it-Q4_K_M.gguf",
+    "--ctx-size",
+    "8192",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18089",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "all",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--no-webui",
+    "--no-mmproj",
+    "--cache-reuse",
+    "0",
+    "--slot-prompt-similarity",
+    "1.0",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0"
+  ],
+  "status": "complete",
+  "load_s": 0.8384348339750431,
+  "memory": {
+    "peak_physical_bytes": 231116232,
+    "peak_rss_bytes": 3395158016,
+    "host_swap_before": 3673161728,
+    "host_swap_peak": 3673161728,
+    "host_swap_after": 3673161728,
+    "whole_host_before": {
+      "total": 25769803776,
+      "available": 11312250880,
+      "percent": 56.1,
+      "used": 11262164992,
+      "free": 560611328,
+      "active": 8508997632,
+      "inactive": 10631249920,
+      "wired": 2753167360
+    },
+    "whole_host_peak_used": 11735498752,
+    "whole_host_min_available": 10849320960,
+    "whole_host_after": {
+      "total": 25769803776,
+      "available": 10909138944,
+      "percent": 57.7,
+      "used": 11683086336,
+      "free": 205766656,
+      "active": 7366688768,
+      "inactive": 10672029696,
+      "wired": 4316397568
+    }
+  },
+  "exitcode": 0,
+  "summary": {
+    "card_summary": {
+      "samples": 3,
+      "median_wall_s": 0.769808541983366,
+      "median_ttft_s": 0.06154958298429847,
+      "median_output_tokens": 45,
+      "source_fidelity_passes": 3,
+      "schema_passes": 3,
+      "strict_json_passes": 3
+    },
+    "plain_summary": {
+      "samples": 3,
+      "median_wall_s": 0.27023420797195286,
+      "median_ttft_s": 0.058739874977618456,
+      "median_output_tokens": 14,
+      "source_fidelity_passes": 3,
+      "schema_passes": 0,
+      "strict_json_passes": 0
+    }
+  },
+  "guard": {
+    "command": [
+      ".venv-litert/bin/python",
+      "-m",
+      "benchmarks.intelligent_review_models",
+      "--profile",
+      "e2b",
+      "--compact"
+    ],
+    "elapsed_s": 5.47896675002994,
+    "exitcode": 0,
+    "stop_reason": null,
+    "sampled_process_tree_peak_rss_bytes": 3425370112,
+    "sampled_process_tree_peak_physical_bytes": 249565216,
+    "whole_host_before": {
+      "total": 25769803776,
+      "available": 11328241664,
+      "percent": 56.0,
+      "used": 11244797952,
+      "free": 576798720,
+      "active": 8492105728,
+      "inactive": 10631249920,
+      "wired": 2752692224
+    },
+    "whole_host_min_available": 10849320960,
+    "whole_host_after": {
+      "total": 25769803776,
+      "available": 10909138944,
+      "percent": 57.7,
+      "used": 11683086336,
+      "free": 205766656,
+      "active": 7366688768,
+      "inactive": 10672029696,
+      "wired": 4316397568
+    },
+    "host_swap_start_bytes": 3673161728,
+    "host_swap_end_bytes": 3673161728
+  }
+}

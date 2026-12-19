@@ -1,0 +1,367 @@
+{
+  "backend": "llama-metal",
+  "model": "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+  "context": 16384,
+  "max_output": 160,
+  "mtp": true,
+  "runs": [
+    {
+      "case": "plain_summary",
+      "iteration": 0,
+      "wall_s": 1.7287236249540001,
+      "ttft_s": 0.5888986249919981,
+      "answer": "The launch day was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 586.275,
+          "prompt_per_token_ms": 6.1070312499999995,
+          "prompt_per_second": 163.74568248688757,
+          "predicted_n": 24,
+          "predicted_ms": 1139.924,
+          "predicted_per_token_ms": 49.56191304347826,
+          "predicted_per_second": 20.176783715405588,
+          "draft_n": 22,
+          "draft_n_accepted": 13
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 0,
+      "wall_s": 2.6148474579676986,
+      "ttft_s": 0.6096004999708384,
+      "answer": "{\n  \"kind\": \"review\",\n  \"version\": 1,\n  \"summary\": \"The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.\"\n}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 127,
+          "prompt_ms": 604.925,
+          "prompt_per_token_ms": 4.763188976377952,
+          "prompt_per_second": 209.94338141091873,
+          "predicted_n": 49,
+          "predicted_ms": 2005.29,
+          "predicted_per_token_ms": 41.776875,
+          "predicted_per_second": 23.936687461663897,
+          "draft_n": 38,
+          "draft_n_accepted": 29
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    },
+    {
+      "case": "plain_summary",
+      "iteration": 1,
+      "wall_s": 1.7546645830152556,
+      "ttft_s": 0.5963177079684101,
+      "answer": "The launch day was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 585.338,
+          "prompt_per_token_ms": 6.097270833333333,
+          "prompt_per_second": 164.00780403800883,
+          "predicted_n": 24,
+          "predicted_ms": 1158.309,
+          "predicted_per_token_ms": 50.361260869565214,
+          "predicted_per_second": 19.856532237943416,
+          "draft_n": 22,
+          "draft_n_accepted": 13
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 1,
+      "wall_s": 2.5991746250074357,
+      "ttft_s": 0.6221424170071259,
+      "answer": "{\n  \"kind\": \"review\",\n  \"version\": 1,\n  \"summary\": \"The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.\"\n}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 127,
+          "prompt_ms": 610.514,
+          "prompt_per_token_ms": 4.807196850393701,
+          "prompt_per_second": 208.02143767382896,
+          "predicted_n": 49,
+          "predicted_ms": 1977.076,
+          "predicted_per_token_ms": 41.189083333333336,
+          "predicted_per_second": 24.278277618058183,
+          "draft_n": 38,
+          "draft_n_accepted": 29
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    },
+    {
+      "case": "plain_summary",
+      "iteration": 2,
+      "wall_s": 1.721835749980528,
+      "ttft_s": 0.5867255000048317,
+      "answer": "The launch day was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 578.221,
+          "prompt_per_token_ms": 6.023135416666666,
+          "prompt_per_second": 166.02648468319208,
+          "predicted_n": 24,
+          "predicted_ms": 1135.08,
+          "predicted_per_token_ms": 49.35130434782609,
+          "predicted_per_second": 20.262888959368503,
+          "draft_n": 22,
+          "draft_n_accepted": 13
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 2,
+      "wall_s": 2.5804716249695048,
+      "ttft_s": 0.6134461249457672,
+      "answer": "{\n  \"kind\": \"review\",\n  \"version\": 1,\n  \"summary\": \"The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.\"\n}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 127,
+          "prompt_ms": 603.418,
+          "prompt_per_token_ms": 4.751322834645669,
+          "prompt_per_second": 210.46770232243654,
+          "predicted_n": 49,
+          "predicted_ms": 1967.051,
+          "predicted_per_token_ms": 40.98022916666667,
+          "predicted_per_second": 24.402010929050647,
+          "draft_n": 38,
+          "draft_n_accepted": 29
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    },
+    {
+      "case": "plain_summary",
+      "iteration": 3,
+      "wall_s": 1.7407269590185024,
+      "ttft_s": 0.5914147089933977,
+      "answer": "The launch day was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 96,
+          "prompt_ms": 582.024,
+          "prompt_per_token_ms": 6.06275,
+          "prompt_per_second": 164.94165189064367,
+          "predicted_n": 24,
+          "predicted_ms": 1149.225,
+          "predicted_per_token_ms": 49.96630434782608,
+          "predicted_per_second": 20.013487350170767,
+          "draft_n": 22,
+          "draft_n_accepted": 13
+        }
+      },
+      "source_fidelity": true,
+      "source_binding": "application-owned originals; model supplies summary only"
+    },
+    {
+      "case": "card_summary",
+      "iteration": 3,
+      "wall_s": 2.6169839169597253,
+      "ttft_s": 0.623862000007648,
+      "answer": "{\n  \"kind\": \"review\",\n  \"version\": 1,\n  \"summary\": \"The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.\"\n}",
+      "native": {
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 127,
+          "prompt_ms": 613.643,
+          "prompt_per_token_ms": 4.831834645669292,
+          "prompt_per_second": 206.96072472105118,
+          "predicted_n": 49,
+          "predicted_ms": 1993.163,
+          "predicted_per_token_ms": 41.524229166666665,
+          "predicted_per_second": 24.08232542948068,
+          "draft_n": 38,
+          "draft_n_accepted": 29
+        }
+      },
+      "strict_json": true,
+      "compact_keys_ok": true,
+      "source_binding": "application-owned originals; model supplies summary only",
+      "parsed_spec": {
+        "kind": "review",
+        "version": 1,
+        "summary": "The launch date was moved from Tuesday to Thursday, and the approval requirement was expanded to include both Design and Support.",
+        "title": "Draft comparison",
+        "original": "Launch Tuesday. Design approves. Invite 50 teams.",
+        "revised": "Launch Thursday. Design and Support approve. Invite 50 teams."
+      },
+      "source_fidelity": true,
+      "schema_ok": true
+    }
+  ],
+  "command": [
+    "llama-server",
+    "--model",
+    "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+    "--ctx-size",
+    "16384",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18089",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "all",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--no-webui",
+    "--no-mmproj",
+    "--cache-reuse",
+    "0",
+    "--slot-prompt-similarity",
+    "1.0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-model",
+    "/Users/robbertmichel/my_voice_project/models/12b/mtp-gemma-4-12b-it.gguf",
+    "--spec-draft-n-max",
+    "2",
+    "--spec-draft-ngl",
+    "all"
+  ],
+  "status": "complete",
+  "load_s": 1.4723645419580862,
+  "memory": {
+    "peak_physical_bytes": 1306583224,
+    "peak_rss_bytes": 10081665024,
+    "host_swap_before": 3673161728,
+    "host_swap_peak": 3673161728,
+    "host_swap_after": 3664773120,
+    "whole_host_before": {
+      "total": 25769803776,
+      "available": 10909138944,
+      "percent": 57.7,
+      "used": 11683086336,
+      "free": 205766656,
+      "active": 7366688768,
+      "inactive": 10672029696,
+      "wired": 4316397568
+    },
+    "whole_host_peak_used": 17338892288,
+    "whole_host_min_available": 4835213312,
+    "whole_host_after": {
+      "total": 25769803776,
+      "available": 4920180736,
+      "percent": 80.9,
+      "used": 17261690880,
+      "free": 221511680,
+      "active": 4698275840,
+      "inactive": 4685578240,
+      "wired": 12563415040
+    }
+  },
+  "exitcode": 0,
+  "summary": {
+    "card_summary": {
+      "samples": 3,
+      "median_wall_s": 2.5991746250074357,
+      "median_ttft_s": 0.6221424170071259,
+      "median_output_tokens": 49,
+      "source_fidelity_passes": 3,
+      "schema_passes": 3,
+      "strict_json_passes": 3
+    },
+    "plain_summary": {
+      "samples": 3,
+      "median_wall_s": 1.7407269590185024,
+      "median_ttft_s": 0.5914147089933977,
+      "median_output_tokens": 24,
+      "source_fidelity_passes": 3,
+      "schema_passes": 0,
+      "strict_json_passes": 0
+    }
+  },
+  "guard": {
+    "command": [
+      ".venv-litert/bin/python",
+      "-m",
+      "benchmarks.intelligent_review_models",
+      "--profile",
+      "12b",
+      "--compact"
+    ],
+    "elapsed_s": 19.105775042029563,
+    "exitcode": 0,
+    "stop_reason": null,
+    "sampled_process_tree_peak_rss_bytes": 10111991808,
+    "sampled_process_tree_peak_physical_bytes": 1307124472,
+    "whole_host_before": {
+      "total": 25769803776,
+      "available": 10909138944,
+      "percent": 57.7,
+      "used": 11683086336,
+      "free": 205766656,
+      "active": 7366688768,
+      "inactive": 10672029696,
+      "wired": 4316397568
+    },
+    "whole_host_min_available": 4835180544,
+    "whole_host_after": {
+      "total": 25769803776,
+      "available": 4920180736,
+      "percent": 80.9,
+      "used": 17261690880,
+      "free": 221511680,
+      "active": 4698275840,
+      "inactive": 4685578240,
+      "wired": 12563415040
+    },
+    "host_swap_start_bytes": 3673161728,
+    "host_swap_end_bytes": 3664773120
+  }
+}

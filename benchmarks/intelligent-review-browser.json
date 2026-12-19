@@ -1,0 +1,282 @@
+{
+  "checks": {
+    "passed": true,
+    "checks": [
+      "source fidelity",
+      "diff reconstruction",
+      "stable identity/focus",
+      "selection preservation",
+      "text fallback",
+      "partial/stale/schema/size rejection",
+      "Stop precedence",
+      "literal markup",
+      "reload selection",
+      "real keyboard arrow/end"
+    ],
+    "revision": 2,
+    "model_specs_rendered": 16,
+    "storage_limit": 100
+  },
+  "performance": {
+    "rows": [
+      {
+        "count": 1,
+        "mode": "text",
+        "times_ms": [
+          0,
+          0.09999996423721313,
+          0.10000002384185791,
+          0.19999998807907104,
+          0.19999998807907104
+        ],
+        "retained_js_heap_bytes": [
+          9964,
+          9964,
+          9964,
+          9964,
+          9952
+        ],
+        "elements": 1
+      },
+      {
+        "count": 1,
+        "mode": "card",
+        "times_ms": [
+          0.10000002384185791,
+          0,
+          0.10000002384185791,
+          0.10000002384185791,
+          0.09999996423721313
+        ],
+        "retained_js_heap_bytes": [
+          664,
+          720,
+          676,
+          728,
+          728
+        ],
+        "elements": 13
+      },
+      {
+        "count": 1,
+        "mode": "card",
+        "times_ms": [
+          0.20000004768371582,
+          0,
+          0.10000002384185791,
+          0.09999996423721313,
+          0
+        ],
+        "retained_js_heap_bytes": [
+          676,
+          676,
+          664,
+          816,
+          676
+        ],
+        "elements": 13
+      },
+      {
+        "count": 1,
+        "mode": "text",
+        "times_ms": [
+          0.09999996423721313,
+          0,
+          0.19999998807907104,
+          0,
+          0
+        ],
+        "retained_js_heap_bytes": [
+          9964,
+          10144,
+          10044,
+          10024,
+          212
+        ],
+        "elements": 1
+      },
+      {
+        "count": 1,
+        "mode": "text",
+        "times_ms": [
+          0.09999996423721313,
+          0,
+          0,
+          0,
+          0
+        ],
+        "retained_js_heap_bytes": [
+          212,
+          212,
+          212,
+          212,
+          188
+        ],
+        "elements": 1
+      },
+      {
+        "count": 1,
+        "mode": "card",
+        "times_ms": [
+          0.09999996423721313,
+          0.10000002384185791,
+          0,
+          0,
+          0.09999996423721313
+        ],
+        "retained_js_heap_bytes": [
+          676,
+          676,
+          676,
+          676,
+          676
+        ],
+        "elements": 13
+      },
+      {
+        "count": 100,
+        "mode": "text",
+        "times_ms": [
+          1.300000011920929,
+          1.300000011920929,
+          1.300000011920929,
+          1.300000011920929,
+          1.300000011920929
+        ],
+        "retained_js_heap_bytes": [
+          3392,
+          3380,
+          3380,
+          6436,
+          3380
+        ],
+        "elements": 100
+      },
+      {
+        "count": 100,
+        "mode": "card",
+        "times_ms": [
+          3.600000023841858,
+          3.900000035762787,
+          3.800000011920929,
+          3.799999952316284,
+          3.799999952316284
+        ],
+        "retained_js_heap_bytes": [
+          69912,
+          88588,
+          71744,
+          75340,
+          67636
+        ],
+        "elements": 1300
+      },
+      {
+        "count": 100,
+        "mode": "card",
+        "times_ms": [
+          3.600000023841858,
+          3.699999988079071,
+          3.800000011920929,
+          3.799999952316284,
+          3.800000011920929
+        ],
+        "retained_js_heap_bytes": [
+          67636,
+          67600,
+          67636,
+          67600,
+          67588
+        ],
+        "elements": 1300
+      },
+      {
+        "count": 100,
+        "mode": "text",
+        "times_ms": [
+          1.2999999523162842,
+          1.399999976158142,
+          1.300000011920929,
+          1.399999976158142,
+          1.4000000357627869
+        ],
+        "retained_js_heap_bytes": [
+          3380,
+          3380,
+          3380,
+          3380,
+          3380
+        ],
+        "elements": 100
+      },
+      {
+        "count": 100,
+        "mode": "text",
+        "times_ms": [
+          1.399999976158142,
+          1.300000011920929,
+          1.4000000357627869,
+          1.399999976158142,
+          1.199999988079071
+        ],
+        "retained_js_heap_bytes": [
+          3380,
+          3380,
+          3380,
+          3380,
+          3380
+        ],
+        "elements": 100
+      },
+      {
+        "count": 100,
+        "mode": "card",
+        "times_ms": [
+          3.800000011920929,
+          3.899999976158142,
+          4,
+          3.699999988079071,
+          3.899999976158142
+        ],
+        "retained_js_heap_bytes": [
+          83972,
+          67612,
+          67600,
+          67600,
+          67600
+        ],
+        "elements": 1300
+      }
+    ],
+    "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "limits": "Synthetic short source texts; common browser/runtime already loaded. Forced-GC JS heap excludes native DOM, GPU, OS and process memory. Layout included; no full-app or 8GB claim."
+  },
+  "summary": [
+    {
+      "count": 1,
+      "text": {
+        "median_ms": 0,
+        "median_retained_js_bytes": 9964,
+        "elements": 1
+      },
+      "card": {
+        "median_ms": 0.09999996423721313,
+        "median_retained_js_bytes": 676,
+        "elements": 13
+      }
+    },
+    {
+      "count": 100,
+      "text": {
+        "median_ms": 1.399999976158142,
+        "median_retained_js_bytes": 3380,
+        "elements": 100
+      },
+      "card": {
+        "median_ms": 3.799999952316284,
+        "median_retained_js_bytes": 67600,
+        "elements": 1300
+      }
+    }
+  ]
+}

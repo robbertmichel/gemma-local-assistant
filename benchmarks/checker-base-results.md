@@ -409,3 +409,26 @@ Separate short12B/MTP memory passes completed without new swap. Host available m
 All completed text trials preserve the amount, deletion instruction and reference facts. Both stacks add Markdown fences to JSON-only cases, failing strict JSON formatting; no external tools were executed. LiteRT cancellation/recovery passed in completed trials. Quantizations differ (QAT artifacts versus current GGUF Q4/Q5), so this is a practical stack comparison, not identical-weight kernel isolation or broad quality equivalence. Retain defaults;12B Metal/MTP is a promising integration candidate, E2B ANE/MTP a document/battery candidate requiring memory/energy qualification.
 
 26B16K trials were stopped by the supervisor on >256MiB new host swap: LiteRT default KV, current llama.cpp/MTP, and LiteRT INT8 KV all triggered it before a completed answer. Actual observed increases were about0.50/0.26/0.50GiB at detection. No26B speed/accuracy winner; this is a capacity failure under this desktop load, not a universal24GiB limit. Initial missing-cache, engine-level drafter and unsupported26B-audio configuration errors are preserved. Compare26B on a controlled32GB+ target before adoption. Benchmark code and raw JSON stay reproducible in `benchmarks/litert_*.py`; vendor caches/models remain ignored, no installers or production dependencies changed.
+
+## Intelligent UI document comparison — 2026-12-19
+
+Built an isolated [Original/Revised/Diff prototype](intelligent_review.html), with a [preview](intelligent-review-preview.png), after the Google experiment. Application-owned controls render bounded versioned text data; no generated JS/HTML execution, dependencies or live-chat changes. Diff highlights one contiguous changed passage at word boundaries; it is not a minimal multiple-span diff. Exact original/revised reconstruction is checked.
+
+| Model / answer format | Warm response s | Output tokens |
+| --- | ---: | ---: |
+| E2B, full plain comparison | 0.817 | 48 |
+| E2B, self-contained card JSON | 1.382 | 84 |
+| E2B, summary-only text with app-owned drafts | 0.270 | 14 |
+| E2B, compact card JSON with app-owned drafts | 0.770 | 45 |
+| 12B/MTP, full plain comparison | 2.898 | 57 |
+| 12B/MTP, self-contained card JSON | 4.196 | 96 |
+| 12B/MTP, summary-only text with app-owned drafts | 1.741 | 24 |
+| 12B/MTP, compact card JSON with app-owned drafts | 2.599 | 49 |
+
+32 real model outputs, same synthetic draft pair, four repetitions per format; table excludes first repetition and reports three warm medians. Current llama.cpp E2B8K and12B/MTP16K;160-token ceiling, thinking off,greedy, no prompt-cache reuse. All16 structured answers pass strict JSON/schema checks. Self-contained outputs copy both drafts exactly; compact variants bind originals/title in the app rather than ask the model to repeat them. Summaries differ in length/detail, so these are practical response measurements, not isolated syntax overhead. Plain text begins appearing at its recorded TTFT; cards need a complete validated block, so do not equate first JSON token with a usable card. [Full E2B](intelligent-review-e2b-model.json), [full12B](intelligent-review-12b-model.json), [compact E2B](intelligent-review-e2b-compact-model.json), [compact12B](intelligent-review-12b-compact-model.json).
+
+Real Chrome checks pass for source fidelity, diff reconstruction/word boundaries, stable button identity/focus, selection during updates, text fallback, partial/stale/oversize/schema rejection, Stop precedence, literal markup, reload selection and actual arrow/end keys. All16 generated specs render correctly. Stored selections are bounded to100, with document text excluded from that storage. Manual screen-reader and complete live-app streaming/history integration remain untested.
+
+At100 short messages, rendering plus layout median1.4ms plain versus3.8ms card; retained JS heap3,380 versus67,600bytes, elements100 versus1,300. One-card timing is near timer resolution. Three blocks per mode, five measured renders after warmup, alternating order in one Chrome instance; forced GC. Heap excludes native DOM/GPU/process memory, not a whole-app/8GB measurement. Inference memory counters cover paired formats within a profile, not separate per-format allocation. [Browser evidence](intelligent-review-browser.json).
+
+Decision: retain ordinary chat rendering. This prototype supports an optional document-review component using application-owned sources and compact model summaries; it offers useful interaction at an explicit token/time/DOM cost. Avoid repeating source text or building a general JSX runtime. Near-term integration should preserve existing text streaming and tool contracts, then measure full-app history/voice/8GB memory before enabling it broadly. Reproduce with `benchmarks.intelligent_review_browser` in the existing Stagehand environment and `benchmarks.intelligent_review_models --profile e2b|12b [--compact]` in the isolated benchmark environment. Production is unchanged.
