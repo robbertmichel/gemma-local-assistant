@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Progress format corrected — complete 2026-12-20
+
+- Latest owner instruction supersedes the earlier remaining/total format: announce `(<closed>/<total>)`, checked/all current TODO checkboxes. Keep compact checked entries while moving completion details to DONE, resolving the old remove-completed/counting conflict. Updated SKILLS.md/ignored TODO/DONE before commit **Count closed TODO items in progress announcements**; verified(2/24), diff check passes. Earlier22/24 figures below are historical remaining counts, not closed tasks.
+- Warm benchmark now complete: six matched groups, no guard abort, all owned workers exit. Retained15s idle median RSS492,568,576bytes/charged448,709,952; after-idle WAV144.40ms versus1557.00ms released. First WAV1454.79/1426.22ms, later mixed sentences379.29/1731.89ms. Stop/recreate/recover pass after fixing harness to accept the exact cancelled worker-EOF error already handled by SpeechQueue; initial failed artifact preserved. No production cache policy changed. Next: finish living report/source register/validation, mark this compact TODO checked(3/24), commit/push experiment, then Decision Maker is next. Do not rerun these passed heavy trials or load a duplicate chat model.
+
 ## TODO announcement rule — complete 2026-12-20
 
 - Owner required announcing every new TODO item with remaining/total count, e.g.(15/376). Added explicit checkbox-count semantics to SKILLS.md and ignored TODO workflow; current active keep-warm item makes22 unchecked/24 total. DONE updated before commit **Announce TODO scope and remaining count**; diff check passes. Count actual queue checkboxes, not old module inventory. Continue warm comparison after this instruction-only commit.
