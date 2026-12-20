@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## TODO announcement rule — complete 2026-12-20
+
+- Owner required announcing every new TODO item with remaining/total count, e.g.(15/376). Added explicit checkbox-count semantics to SKILLS.md and ignored TODO workflow; current active keep-warm item makes22 unchecked/24 total. DONE updated before commit **Announce TODO scope and remaining count**; diff check passes. Count actual queue checkboxes, not old module inventory. Continue warm comparison after this instruction-only commit.
+- Prior completed commits through8df2629 were pushed successfully; local HEAD matched origin/main. New warm benchmark is in progress: first release group returned failure at Stop because client raised RuntimeError rather than harness-required InterruptedError, no swap growth. Preserve failure artifact before changes; capture detailed error/timing and compare existing cancellation caller semantics. No app cache policy installed and no real-model Decoder/Decision Maker run yet. Three benchmark files remain uncommitted; finish/record current scoped comparison before next item.
+
 ## Kokoro warm-retention comparison — authorised next 2026-12-20
 
 - Owner asked memory cost, was told measured readiness~235MiB RSS/~213MiB charged and synthesis peak461–465MiB, conservative~0.5GB budget; sustained post-synthesis idle not yet measured. Owner agreed to a bounded current24GB-Mac test. Measure one retained worker across sequential replies versus release-after-use: first/warm request latency, actual idle RSS/charged at intervals, explicit cleanup/Stop and host swap guard. Existing cached Bella/1.2 only, no playback/download/app policy change. Keep8GB/Intel defaults; no production retention adoption implied by this experiment.
