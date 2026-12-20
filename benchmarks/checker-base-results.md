@@ -1,5 +1,25 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Installed16GiB Kokoro retention rule — 2026-12-20
+
+**Selected: INI-driven single exclusive Kokoro pool for web and CLI.** `[tts] keep_warm=auto` retains between replies at saved system RAM>=16GiB, releases below/unknown; `off` restores release-after-reply and `on` is explicit override. All installer types inherit template policy; current ignored INI updated without changing saved hardware/models/voice. First speech loads lazily; no eager startup load. Below threshold, all sentences of one CLI/web reply still share an engine. Browser voice/speed preferences override installed defaults, including initial speed fallback.
+
+Voice/speed/backend/path identity changes replace idle weights. Every request has a lease and its own cancellation event; native response reader is rebound only during exclusive checkout and cleared idle. Old released Stop cannot kill a later borrower. Stop/synthesis/startup failures discard; waiting checkout cancellation never touches the current owner. Native workers terminate/reap; ONNX stop remains non-preemptive, holds ownership until synthesis returns, then discards. Before FLUX, free idle speech and mark any active speech for disposal when it returns. This does not claim active ONNX speech memory is already gone when FLUX starts. Process exit/CLI cleanup releases idle workers.
+
+[Guarded actual production-pool smoke](kokoro-pool-smoke.json), runner[kokoro_pool_smoke.py](kokoro_pool_smoke.py): one24GiB/M5 speech-only run, Bella1.2, valid mono24kHz PCM16 WAVs, no playback. No new swap; two owned workers reaped/handles closed. Old queue cancellation during next lease exercised; in-flight native Stop returns the already-qualified cancelled worker-EOF error, no stale playback.
+
+| Production-pool step | WAV ready / Stop join | Worker RSS after reply | Worker charged footprint |
+| --- | ---: | ---: | ---: |
+| First short reply (includes cold imports/startup) |7577.64ms|459.09MiB|453.64MiB|
+| Same short reply, retained worker |106.55ms|459.77MiB|538.09MiB|
+| Stop/discard/join |5.37ms|worker exited|worker exited|
+| Fresh recovery (different short wording) |1470.36ms|458.69MiB|453.25MiB|
+
+RSS/charged are overlapping accounting views, never added. This single smoke is functional evidence, not a new matched speed/quality benchmark: first-call cold import cost differs from fresh recovery, and readiness is not audible onset. Earlier three-pair retained/released experiment remains the comparison baseline (~1.41s post-idle short-WAV saving,~470MiB retained RSS). No whole-app/16GiB/Intel/energy/pronunciation-equivalence qualification claimed; owner will retest other computers later.
+
+Validation:13 new threshold/ownership/serialization/non-preemptive/error/CLI/web tests;342 full Python tests(one skip),6 Node checks, installer shell syntax, read-only diagnostics show keep-warm enabled without inference-framework import. Other hardware acceptance remains open. Production synthesis algorithm/voice weights/browser playback unchanged.
+
+
 ## Unified installation configuration — 2026-12-20
 
 **Selected: one ignored `gemma.ini`, shared stdlib reader and atomic installer writer.** Tracked template owns the model catalogue. Every ARM/full/core-only and Intel installer invokes the same configurator before model preparation and the existing Stop/switch smoke afterward. Model paths, CPU/runtime settings and speech/ASR selections come from it; reinstall preserves choices while refreshing hardware facts. Explicit overrides and missing-INI legacy migration remain. No model or voice replacement.

@@ -13,6 +13,7 @@ import sys
 from gemma_config import config_path, load, path_setting, setting
 from model_profiles import active_profile, PROFILES
 from voice.apple_transcription import configured_backend
+from voice.retention import warm_enabled
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -143,6 +144,7 @@ def snapshot() -> dict:
                 "transcription": backend if backend in {"apple", "whisper"} else "invalid",
                 "checker": checker_backend if checking and checker_backend in {"cpp", "python"} else "disabled" if not checking else "invalid",
                 "speech": runtime if runtime in {"mlx", "onnx"} else "invalid",
+                "speech_keep_warm": warm_enabled(),
                 "voice": voice if voice in {"af_heart", "af_bella", "bf_emma"} else "invalid"},
             "files_ready": ready, "assets": sections, "errors": errors, "memory": memory(),
             "limits": "File checks only: no worker started, model loaded, build, download, microphone or package importability probe. Apple exact-locale assets, ABI/architecture, running-service health and Chrome readiness are not established."}

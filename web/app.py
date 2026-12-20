@@ -8,6 +8,7 @@ from gemma_config import cpu_only
 from attachments import MAX_BYTES
 from local_gemma import PROFILE
 from voice import DEFAULT_VOICE
+from voice.speed import DEFAULT_SPEED
 from voice.apple_transcription import configured_backend
 
 
@@ -28,6 +29,7 @@ def same_origin() -> None:
 def index():
     return render_template("index.html", model_name=PROFILE.target.stem,
                            model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
+                           default_speed=DEFAULT_SPEED,
                            flux_enabled=not cpu_only(),
                            apple_speech=configured_backend() == "apple")
 

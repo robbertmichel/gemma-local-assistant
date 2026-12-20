@@ -46,10 +46,10 @@ class SpeechTextTest(unittest.TestCase):
     def test_stream_preserves_markdown_but_speaks_clean_sentences(self):
         tokens = ["**Hello", " there.** ", "This is a long", " second sentence. "]
         chunks = ({"message": {"content": token}} for token in tokens)
-        with patch("assistant.ollama.chat", return_value=chunks), patch("assistant.speak") as speak:
+        with patch("assistant.ollama.chat", return_value=chunks), patch("voice.speaker.acquire_voice") as factory:
             answer = assistant.stream_reply([{"role": "user", "content": "Hi"}])
         self.assertEqual(answer, "".join(tokens))
-        self.assertEqual([call.args[0] for call in speak.call_args_list],
+        self.assertEqual([call.args[0] for call in factory.return_value.speak.call_args_list],
                          ["Hello there.", "This is a long second sentence."])
 
     def test_browser_speaks_first_sentence_before_generation_finishes(self):

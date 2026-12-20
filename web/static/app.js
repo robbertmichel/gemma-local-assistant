@@ -829,7 +829,7 @@ function wireInterface() {
   if(Array.from($('voiceSelect').options).some(option=>option.value===savedVoice)) $('voiceSelect').value=savedVoice;
   $('voiceSelect').addEventListener('change',()=>localStorage.setItem('gemma.voice',$('voiceSelect').value));
   const savedSpeed=Number(localStorage.getItem('gemma.speed'));
-  $('speedSlider').value=Number.isFinite(savedSpeed) && savedSpeed>=0.8 && savedSpeed<=1.6 ? String(savedSpeed) : '1.2';
+  $('speedSlider').value=Number.isFinite(savedSpeed) && savedSpeed>=0.8 && savedSpeed<=1.6 ? String(savedSpeed) : $('speedSlider').defaultValue;
   const updateSpeed=()=>{ $('speedValue').textContent=`${Number($('speedSlider').value).toFixed(2).replace(/0$/,'')}×`; localStorage.setItem('gemma.speed',$('speedSlider').value); };
   $('speedSlider').addEventListener('input',updateSpeed); updateSpeed();
   $('speakToggle').checked=localStorage.getItem('gemma.speak')!=='false';

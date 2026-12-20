@@ -7,7 +7,8 @@ from cli_runtime import browser_reply as _browser_reply
 from cli_runtime import run as _run
 from cli_runtime import stream_reply as _stream_reply
 from model_profiles import active_profile
-from voice.speaker import speak
+from voice.speaker import speak, speech_session
+from voice.retention import release_idle
 
 MODEL_NAME = active_profile().target.stem
 PERSONA_PROMPT = (
@@ -37,12 +38,14 @@ PERSONA_PROMPT = (
 
 
 def stream_reply(messages: list) -> str:
-    return _stream_reply(messages, MODEL_NAME, ollama.chat, speak)
+    with speech_session() as output:
+        return _stream_reply(messages, MODEL_NAME, ollama.chat, output)
 
 def browser_reply(command: str) -> str:
     return _browser_reply(command, speak)
 
 def cleanup() -> None:
+    release_idle()
     ollama.stop_server()
     print("\n[System] Conversation ended; Gemma model unloaded.")
 

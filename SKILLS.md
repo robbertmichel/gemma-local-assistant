@@ -81,6 +81,7 @@ Text-to-speech using Kokoro.
 ### Kokoro Guidelines
 
 - Create `KPipeline` once and reuse it.
+- Use the shared exclusive `voice.retention` lease for app speech. Read installation facts/settings from ignored `gemma.ini` through `gemma_config`; all installer types share the template/configurator. Default `keep_warm=auto` retains between replies at16GiB+ saved RAM and releases below/unknown; preserve within-reply reuse. Stop/failure discard, stale-request isolation and active ONNX deferred disposal are required; free idle speech before FLUX. Physical qualification on other computers remains separate.
 - Avoid reloading voices repeatedly.
 - Skip synthesis for empty text.
 - Keep audio generation separate from playback.

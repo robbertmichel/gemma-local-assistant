@@ -139,6 +139,8 @@ def generate_image(request: str, history: list[dict], emit, cancelled: threading
             if cancelled and cancelled.is_set():
                 raise InterruptedError("Image generation stopped")
             emit({"type": "status", "text": "Loading FLUX and creating the image"})
+            from voice.retention import release_idle
+            release_idle()
             # Release Gemma's unified memory before loading the image model.
             ollama.stop_server()
             IMAGES.mkdir(parents=True, exist_ok=True)

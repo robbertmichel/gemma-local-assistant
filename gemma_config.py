@@ -27,6 +27,7 @@ def validate(config: configparser.ConfigParser) -> None:
         raise ValueError('gemma.ini profile must be small, medium or full')
     for section, key, choices in (
         ('tts', 'runtime', {'mlx', 'onnx'}),
+        ('tts', 'keep_warm', {'auto', 'on', 'off'}),
         ('tts', 'voice', {'af_bella', 'af_heart', 'bf_emma'}),
         ('asr', 'backend', {'auto', 'apple', 'whisper'}),
         ('asr', 'small_backend', {'cpp', 'python'}),

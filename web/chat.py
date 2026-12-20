@@ -158,20 +158,20 @@ class SpeechQueue:
         self.pool = ThreadPoolExecutor(max_workers=1) if enabled else None
         self.jobs = deque()
         self.engine = None
-        self.cancelled = cancelled
+        self.cancelled = cancelled if cancelled is not None else threading.Event()
         self.lock = threading.Lock()
         self.on_error = on_error
         self.on_audio = on_audio
         self.error_reported = False
 
     def _speak(self, text: str) -> None:
-        from voice_engine import KokoroVoice
+        from voice.retention import acquire_voice
 
         with self.lock:
             if self.cancelled and self.cancelled.is_set():
                 return
             if self.engine is None:
-                self.engine = KokoroVoice(voice=self.voice, speed=self.speed, cancelled=self.cancelled)
+                self.engine = acquire_voice(voice=self.voice, speed=self.speed, cancelled=self.cancelled)
             if self.cancelled and self.cancelled.is_set():
                 self.engine.stop()
                 return
@@ -188,11 +188,11 @@ class SpeechQueue:
             self.pool.submit(self._load_engine)
 
     def _load_engine(self) -> None:
-        from voice_engine import KokoroVoice
+        from voice.retention import acquire_voice
 
         with self.lock:
             if self.engine is None and not (self.cancelled and self.cancelled.is_set()):
-                self.engine = KokoroVoice(voice=self.voice, speed=self.speed, cancelled=self.cancelled)
+                self.engine = acquire_voice(voice=self.voice, speed=self.speed, cancelled=self.cancelled)
 
     def add(self, text: str) -> None:
         text = prepare_for_speech(text)
@@ -227,6 +227,7 @@ class SpeechQueue:
                     self.engine.close()
 
     def cancel(self) -> None:
+        self.cancelled.set()
         if self.pool:
             self.pool.shutdown(wait=False, cancel_futures=True)
         with self.lock:
