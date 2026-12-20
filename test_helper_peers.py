@@ -47,6 +47,18 @@ class PeerTest(unittest.TestCase):
             began=time.perf_counter();self.assertTrue(presence.snapshot()['checking'])
             self.assertLess(time.perf_counter()-began,.1)
 
+    def test_address_only_peer_is_pending_not_model_ready(self):
+        _,row=helper_config.peer({'id':str(uuid4()),'address':'owner@pending.invalid','label':'Pending'})
+        row['id']='pending'
+        self.assertEqual(row['project'],'')
+        with patch.object(presence.subprocess,'run') as run:
+            run.return_value.returncode=0;run.return_value.stdout=''
+            result=presence.probe(row)
+            self.assertTrue(result['available'])
+            self.assertTrue(result['setup_pending'])
+            self.assertFalse(result['ready'])
+            self.assertEqual(run.call_args.args[0][-1],'/usr/bin/true')
+
     def test_probe_never_prompts_or_disables_host_verification(self):
         row={'id':'one','address':'owner@peer.invalid','project':'/a project','label':'Peer'}
         with patch.object(presence.subprocess,'run') as run:

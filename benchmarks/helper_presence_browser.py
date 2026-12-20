@@ -37,14 +37,17 @@ async def main():
               window.presenceData={servers:[{available:true,ready:false,label:'Desktop'}],unavailable:1};
               await window.refreshPresence();
               const inactive=list.textContent.includes('Desktop')&&list.textContent.includes('inactive');
+              window.presenceData={servers:[{available:true,ready:false,setup_pending:true,label:'Pending'}],unavailable:0};
+              await window.refreshPresence();
+              const pending=list.textContent.includes('finish helper setup');
               window.presenceData={servers:[],unavailable:2};await window.refreshPresence();
               const absent=!list.children.length&&status.textContent.includes('2');
               window.fetch=async()=>{throw new Error('offline')};await window.refreshPresence();
               return {literal_label:safe,inactive_visible:inactive,absent_removed:absent,
                 connection_loss:status.textContent.includes('Chat remains available'),
-                right_hand_card:document.getElementById('toolsPanel').contains(list)};
+                right_hand_card:document.getElementById('toolsPanel').contains(list),pending_visible:pending};
             })()""")
-            assert len(checks)==5 and all(checks.values()),checks
+            assert len(checks)==6 and all(checks.values()),checks
             (ROOT/'benchmarks/helper-presence-browser.json').write_text(json.dumps(checks,indent=2)+'\n')
             print(checks)
         finally:

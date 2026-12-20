@@ -43,15 +43,19 @@ def block(settings: dict) -> str:
         f'{key} = {json.dumps(value)}\n' for key, value in settings.items())
 
 
-def register(path: Path, settings: dict) -> None:
+def register(path: Path, settings: dict, *, replace_owned=False) -> None:
     previous = path.read_text() if path.is_file() else ''
     parsed = tomllib.loads(previous)
     existing = parsed.get('mcp_servers', {}).get('gemma_helper')
     if existing is not None:
         if existing != settings:
-            raise ValueError('Gemma helper already configured differently; review that table before changing it')
-        return
-    updated = previous.rstrip() + '\n\n' + block(settings)
+            if not replace_owned or not set(existing)<=set(settings):
+                raise ValueError('Gemma helper already configured differently; review that table before changing it')
+            pattern=r'(?ms)^\[mcp_servers\.gemma_helper\][ \t]*\n.*?(?=^\[|\Z)'
+            updated,count=re.subn(pattern,lambda _:block(settings)+'\n',previous)
+            if count!=1: raise ValueError('Review the existing helper table before replacing it')
+        else: return
+    else: updated = previous.rstrip() + '\n\n' + block(settings)
     tomllib.loads(updated)
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, delete=False) as stream:
@@ -138,7 +142,10 @@ def main() -> None:
         args.remote_root = setting('helper','ssh_project') or None
     settings = connection(args.ssh_host, args.remote_root)
     if args.register:
-        register(ROOT/'.codex/config.toml', settings)
+        launcher={'command':str(ROOT/'.venv-app/bin/python'),
+                  'args':[str(ROOT/'helper_launcher.py')],'cwd':str(ROOT),
+                  'startup_timeout_sec':30,'tool_timeout_sec':120}
+        register(ROOT/'.codex/config.toml', launcher,replace_owned=args.install)
         print('Configured project MCP. Restart the Codex extension/thread to discover Gemma Helper.')
     else:
         print(block(settings))

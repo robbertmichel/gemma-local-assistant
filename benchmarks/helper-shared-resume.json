@@ -1,0 +1,234 @@
+{
+  "status": "passed",
+  "scope": "Two independent loopback stdio MCP sessions sharing one selected host. No physical remote client/SSH acceptance or cloud quota measurement.",
+  "peak_model_rss": 9091678208,
+  "peak_model_charged": 1715707320,
+  "swap_before": 2616786944,
+  "host_ready_ms": 1485.0360830314457,
+  "gates": {
+    "disconnect_isolated": true,
+    "same_model_after_disconnect": true,
+    "client_reconnect": true,
+    "queued_timeout": true,
+    "timeout_releases_lock": true,
+    "voice_cleanup": true,
+    "voice_valid": true,
+    "host_restart_reconnect": true,
+    "rollout_checker": true
+  },
+  "prior_gate_evidence": "benchmarks/helper-shared.json; earlier four gates passed before harness wait failure",
+  "disconnected_caller_cancelled": true,
+  "disconnect_survivor": {
+    "answer": "13 euros [S1]",
+    "sources": [
+      {
+        "id": "S1",
+        "location": "caller-supplied excerpt",
+        "excerpt": "# Context entry0: a synthetic ordinary note.\n# Context entry1: a synthetic ordinary note.\n# Context entry2: a synthetic ordinary note.\n# Context entry3: a synthetic ordinary note.\n# Context entry4: a synthetic ordinary note.\n# Context entry5: a synthetic ordinary note.\n# Context entry6: a synthetic ordinary note.\n# Context entry7: a synthetic ordinary note.\n# Context entry8: a synthetic ordinary note.\n# Context entry9: a synthetic ordinary note.\n# Context entry10: a synthetic ordinary note.\n# Context entry11: a synthetic ordinary note.\n# Context entry12: a synthetic ordinary note.\n# Context entry13: a synthetic ordinary note.\n# Context entry14: a synthetic ordinary note.\n# Context entry15: a synthetic ordinary note.\n# Context entry16: a synthetic ordinary note.\n# Context entry17: a synthetic ordinary note.\n# Context entry18: a synthetic ordinary note.\n# Context entry19: a synthetic ordinary note.\n# Context entry20: a synthetic ordinary note.\n# Context entry21: a synthetic ordinary note.\n# Context entry22: a synthetic ordinary note.\n# Context entry23: a synthetic ordinary note.\n# Context entry24: a synthetic ordinary note.\n# Context entry25: a synthetic ordinary note.\n# Context entry26: a synthetic ordinary note.\n# Context entry27: a synthetic ordinary note.\n# Context entry28: a synthetic ordinary note.\n# Context entry29: a synthetic ordinary note.\n# Context entry30: a synthetic ordinary note.\n# Context entry31: a synthetic ordinary note.\n# Context entry32: a synthetic ordinary note.\n# Context entry33: a synthetic ordinary note.\n# Context entry34: a synthetic ordinary note.\n# Context entry35: a synthetic ordinary note.\n# Context entry36: a synthetic ordinary note.\n# Context entry37: a synthetic ordinary note.\n# Context entry38: a synthetic ordinary note.\n# Context entry39: a synthetic ordinary note.\n# Context entry40: a synthetic ordinary note.\n# Context entry41: a synthetic ordinary note.\n# Context entry42: a synthetic ordinary note.\n# Context entry43: a synthetic ordinary note.\n# Context entry44: a synthetic ordinary note.\n# Context entry45: a synthetic ordinary note.\n# Context entry46: a synthetic ordinary note.\n# Context entry47: a synthetic ordinary note.\n# Context entry48: a synthetic ordinary note.\n# Context entry49: a synthetic ordinary note.\n# Context entry50: a synthetic ordinary note.\n# Context entry51: a synthetic ordinary note.\n# Context entry52: a synthetic ordinary note.\n# Context entry53: a synthetic ordinary note.\n# Context entry54: a synthetic ordinary note.\n# Context entry55: a synthetic ordinary note.\n# Context entry56: a synthetic ordinary note.\n# Context entry57: a synthetic ordinary note.\n# Context entry58: a synthetic ordinary note.\n# Context entry59: a synthetic ordinary note.\n# Context entry60: a synthetic ordinary note.\n# Context entry61: a synthetic ordinary note.\n# Context entry62: a synthetic ordinary note.\n# Context entry63: a synthetic ordinary note.\n# Context entry64: a synthetic ordinary note.\n# Context entry65: a synthetic ordinary note.\n# Context entry66: a synthetic ordinary note.\n# Context entry67: a synthetic ordinary note.\n# Context entry68: a synthetic ordinary note.\n# Context entry69: a synthetic ordinary note.\n# Context entry70: a synthetic ordinary note.\n# Context entry71: a synthetic ordinary note.\n# Context entry72: a synthetic ordinary note.\n# Context entry73: a synthetic ordinary note.\n# Context entry74: a synthetic ordinary note.\n# Context entry75: a synthetic ordinary note.\n# Context entry76: a synthetic ordinary note.\n# Context entry77: a synthetic ordinary note.\n# Context entry78: a synthetic ordinary note.\n# Context entry79: a synthetic ordinary note.\n# Context entry80: a synthetic ordinary note.\n# Context entry81: a synthetic ordinary note.\n# Context entry82: a synthetic ordinary note.\n# Context entry83: a synthetic ordinary note.\n# Context entry84: a synthetic ordinary note.\n# Context entry85: a synthetic ordinary note.\n# Context entry86: a synthetic ordinary note.\n# Context entry87: a synthetic ordinary note.\n# Context entry88: a synthetic ordinary note.\n# Context entry89: a synthetic ordinary note.\n# Context entry90: a synthetic ordinary note.\n# Context entry91: a synthetic ordinary note.\n# Context entry92: a synthetic ordinary note.\n# Context entry93: a synthetic ordinary note.\n# Context entry94: a synthetic ordinary note.\n# Context entry95: a synthetic ordinary note.\n# Context entry96: a synthetic ordinary note.\n# Context entry97: a synthetic ordinary note.\n# Context entry98: a synthetic ordinary note.\n# Context entry99: a synthetic ordinary note.\nNora paid13 euros, not30.",
+        "excerpt_sha256": "41e49080e55c11fd911edb9838f9d264b6f3fea4edde91a337e8c7413fa6cda0"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 1393,
+    "queue_ms": 0.28,
+    "elapsed_ms": 4167.92,
+    "usage": {},
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 1394,
+      "prompt_ms": 3884.713,
+      "prompt_per_token_ms": 2.7867381635581063,
+      "prompt_per_second": 358.84246789917296,
+      "predicted_n": 8,
+      "predicted_ms": 256.817,
+      "predicted_per_token_ms": 36.68814285714286,
+      "predicted_per_second": 27.256762597491598,
+      "draft_n": 6,
+      "draft_n_accepted": 4
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice",
+    "limitation": "Only supplied excerpt reviewed; surrounding code and tests were not inspected."
+  },
+  "reconnected_answer": {
+    "answer": "Nora paid 13 euros for invoicealpha [S1].",
+    "sources": [
+      {
+        "file": "facts.md",
+        "page": null,
+        "location": "Lines 1\u20132",
+        "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+        "id": "S1",
+        "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+      },
+      {
+        "file": "dispute.md",
+        "page": null,
+        "location": "Lines 1\u20131",
+        "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+        "id": "S2",
+        "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 368,
+    "queue_ms": 0.45,
+    "elapsed_ms": 1558.7,
+    "usage": {},
+    "timings": {
+      "cache_n": 75,
+      "prompt_n": 294,
+      "prompt_ms": 1040.745,
+      "prompt_per_token_ms": 3.5399489795918364,
+      "prompt_per_second": 282.4899471051987,
+      "predicted_n": 15,
+      "predicted_ms": 494.425,
+      "predicted_per_token_ms": 35.316071428571426,
+      "predicted_per_second": 28.315720281134652,
+      "draft_n": 12,
+      "draft_n_accepted": 8
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice"
+  },
+  "queued_timeout_ms": 5005.616042006295,
+  "voice_overlap_answer": {
+    "answer": "Nora paid 13 euros for invoicealpha [S1].",
+    "sources": [
+      {
+        "file": "facts.md",
+        "page": null,
+        "location": "Lines 1\u20132",
+        "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+        "id": "S1",
+        "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+      },
+      {
+        "file": "dispute.md",
+        "page": null,
+        "location": "Lines 1\u20131",
+        "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+        "id": "S2",
+        "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 368,
+    "queue_ms": 0.15,
+    "elapsed_ms": 863.38,
+    "usage": {},
+    "timings": {
+      "cache_n": 364,
+      "prompt_n": 5,
+      "prompt_ms": 218.434,
+      "prompt_per_token_ms": 43.6868,
+      "prompt_per_second": 22.890209399635587,
+      "predicted_n": 15,
+      "predicted_ms": 617.318,
+      "predicted_per_token_ms": 44.094142857142856,
+      "predicted_per_second": 22.678749040202945,
+      "draft_n": 12,
+      "draft_n_accepted": 8
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice"
+  },
+  "voice_shape": [
+    1,
+    2,
+    24000,
+    112800
+  ],
+  "voice_memory": {
+    "rss_bytes": 410894336,
+    "charged_bytes": 479855936
+  },
+  "voice_worker_reaped": true,
+  "voice_handles_closed": true,
+  "host_restart": {
+    "previous_pid": 98482,
+    "new_pid": 98872,
+    "old_model_exited": true
+  },
+  "after_restart": {
+    "answer": "Nora paid 13 euros for invoicealpha [S1].",
+    "sources": [
+      {
+        "file": "facts.md",
+        "page": null,
+        "location": "Lines 1\u20132",
+        "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+        "id": "S1",
+        "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+      },
+      {
+        "file": "dispute.md",
+        "page": null,
+        "location": "Lines 1\u20131",
+        "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+        "id": "S2",
+        "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 368,
+    "queue_ms": 268.93,
+    "elapsed_ms": 2126.43,
+    "usage": {},
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 369,
+      "prompt_ms": 1321.571,
+      "prompt_per_token_ms": 3.581493224932249,
+      "prompt_per_second": 279.21314859360564,
+      "predicted_n": 15,
+      "predicted_ms": 491.8,
+      "predicted_per_token_ms": 35.128571428571426,
+      "predicted_per_second": 28.466856445709638,
+      "draft_n": 12,
+      "draft_n_accepted": 8
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice"
+  },
+  "rollout_checker": {
+    "ready": true,
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "synthetic_answer": {
+      "answer": "The function returns 4 (S1).",
+      "sources": [
+        {
+          "id": "S1",
+          "location": "caller-supplied excerpt",
+          "excerpt": "def answer():\n    return 2+2\n",
+          "excerpt_sha256": "8181738e91e88625bfc098e0a2d805dd317181164d9e3a5ce3f354c8d46f3b75"
+        }
+      ],
+      "model": "gemma-4-12b-it-qat-q4_0.gguf",
+      "input_tokens": 208,
+      "queue_ms": 0.18,
+      "elapsed_ms": 1020.19,
+      "usage": {},
+      "timings": {
+        "cache_n": 75,
+        "prompt_n": 134,
+        "prompt_ms": 673.465,
+        "prompt_per_token_ms": 5.025858208955224,
+        "prompt_per_second": 198.9709932958654,
+        "predicted_n": 10,
+        "predicted_ms": 325.858,
+        "predicted_per_token_ms": 36.20644444444444,
+        "predicted_per_second": 27.619392496117943,
+        "draft_n": 8,
+        "draft_n_accepted": 5
+      },
+      "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+      "status": "advice",
+      "limitation": "Only supplied excerpt reviewed; surrounding code and tests were not inspected."
+    },
+    "arithmetic_preserved": true
+  },
+  "host_reaped": true,
+  "model_exited": true,
+  "swap_after": 2616786944
+}

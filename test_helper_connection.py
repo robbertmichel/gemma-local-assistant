@@ -40,6 +40,11 @@ class HelperConnectionTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'differently'):
                 register(path, connection('mac.local', '/remote/project'))
             self.assertEqual(path.read_text(), published)
+            changed=dict(settings,args=['helper_launcher.py'])
+            register(path,changed,replace_owned=True)
+            updated=tomllib.loads(path.read_text())
+            self.assertEqual(updated['mcp_servers']['gemma_helper'],changed)
+            self.assertEqual(updated['mcp_servers']['other']['command'],'other')
 
     def test_optional_noninteractive_setup_skips_and_offline_host_does_not_block_install(self):
         args=SimpleNamespace(ssh_host=None,remote_root=None,client_address=None,local=False)

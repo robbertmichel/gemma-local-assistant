@@ -22,14 +22,22 @@ def local_status() -> dict:
 
 
 def probe(peer: dict) -> dict:
-    settings = connection(peer['address'], peer['project'])
+    pending = not peer.get('project')
+    try:
+        settings = connection(peer['address'], peer.get('project') or '/')
+    except (ValueError,KeyError):
+        return {'id':peer.get('id','invalid'),'available':False}
     arguments = settings['args']
     arguments = ['ConnectTimeout=3' if value=='ConnectTimeout=10' else value for value in arguments]
     arguments[-1] = arguments[-1].removesuffix('-m web.gemma_helper_mcp_server') + (
         '-c '+"'import json;from helper_presence import local_status;print(json.dumps(local_status()))'")
+    if pending: arguments[-1]='/usr/bin/true'
     try:
         process = subprocess.run([settings['command'], *arguments], capture_output=True, text=True, timeout=5)
         if process.returncode or len(process.stdout)>4096: raise ValueError('No verified response')
+        if pending:
+            return {'id':peer['id'],'label':peer.get('label','Gemma computer'),
+                    'available':True,'ready':False,'setup_pending':True}
         result = json.loads(process.stdout)
         if result.get('available') is not True or not isinstance(result.get('ready'), bool):
             raise ValueError('Invalid presence response')

@@ -91,7 +91,8 @@ def gates(report: dict) -> dict:
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default='benchmarks/helper-smoke.json')
-    parser.add_argument('--phase', choices=('lookup','controls'), default='lookup')
+    parser.add_argument('--phase', choices=('lookup','controls','shared'), default='lookup')
+    parser.add_argument('--resume-shared',action='store_true',help='Resume from disconnect after preserved earlier gates')
     args=parser.parse_args()
     result=ROOT/args.output
     if result.exists(): raise RuntimeError('Preserve the previous result; select a new output file')
@@ -126,9 +127,25 @@ def main() -> None:
         if args.phase=='lookup':
             asyncio.run(trial(config,report))
             report['gates']=gates(report)
-        else:
+        elif args.phase=='controls':
             from benchmarks.helper_controls import trial as control_trial
             asyncio.run(control_trial(config,report))
+        else:
+            from benchmarks.helper_shared import trial as shared_trial
+            def restart():
+                nonlocal host
+                previous=gemma._managed_pid()
+                host.terminate();host.wait(timeout=30)
+                if gemma._managed_pid() is not None:
+                    raise RuntimeError('Old owned model did not exit; no second model will start')
+                host=subprocess.Popen([sys.executable,'helper_host.py'],cwd=ROOT,stdout=log,stderr=log)
+                deadline=time.monotonic()+120
+                while not gemma._healthy():
+                    if host.poll() is not None or time.monotonic()>deadline:
+                        raise RuntimeError('Owned host failed to restart')
+                    time.sleep(.1)
+                return {'previous_pid':previous,'new_pid':gemma._managed_pid(),'old_model_exited':True}
+            asyncio.run(asyncio.wait_for(shared_trial(config,report,restart,resume=args.resume_shared),timeout=150))
         if not all(report['gates'].values()):raise RuntimeError('Synthetic content gates failed')
         report['status']='passed'
     except BaseException as exc:

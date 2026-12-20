@@ -17,8 +17,8 @@ def address(value: str) -> str:
 
 def peer(data: dict) -> tuple[str, dict]:
     identifier = str(UUID(data['id']))
-    project = str(data['project'])
-    if not Path(project).is_absolute() or len(project)>1024 or any(c in project for c in '\n\r\0'):
+    project = str(data.get('project',''))
+    if project and (not Path(project).is_absolute() or len(project)>1024 or any(c in project for c in '\n\r\0')):
         raise ValueError('Peer checkout path must be absolute')
     label = str(data.get('label', 'Gemma computer')).strip()
     if not 0<len(label)<=80 or any(c in label for c in '\n\r\0'):

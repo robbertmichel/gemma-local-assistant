@@ -23,7 +23,7 @@
           const label=document.createElement('strong');
           label.textContent=row.label || 'Gemma computer';
           const detail=document.createElement('small');
-          detail.textContent=row.ready ? 'Gemma ready' : 'Online · Gemma inactive';
+          detail.textContent=row.setup_pending ? 'Online · finish helper setup' : row.ready ? 'Gemma ready' : 'Online · Gemma inactive';
           item.append(label,detail);list.append(item);
         }
         previous=signature;

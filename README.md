@@ -109,7 +109,7 @@ ssh -o BatchMode=yes user@host true
 
 Load a passphrase-protected key into your SSH agent before the second command. Never copy the private key. Repeat the connection/key setup in the reverse direction if the host should execute tests on that client; registering an address alone grants no reverse access. Full Disk Access remains off on both computers.
 
-Setup saves the host address, checkout path, this computer's return address and peer directory in **ignored `gemma.ini`**. A successful SSH login registers the return address with the host's INI and returns its known peer directory. Offline hosts do not block installation: settings remain saved and registration can be retried with `.venv-app/bin/python configure_helper.py --announce`. Machine-specific Codex configuration is also ignored; SSH addresses/keys/results do not belong on GitHub.
+Setup saves the host address, checkout path, this computer's return address and peer directory in **ignored `gemma.ini`**. A successful SSH login registers the return address with the host's INI and returns its known peer directory. Offline hosts do not block installation: settings remain saved and registration can be retried with `.venv-app/bin/python configure_helper.py --announce`. Codex starts a small launcher that reads the INI when each connection opens; reconnect/restart Codex after changing hosts. Installation can replace its generated helper entry while preserving other Codex settings; customised extra helper fields require review. Machine-specific Codex configuration is also ignored; SSH addresses/keys/results do not belong on GitHub.
 
 On the model host, keep the service available during testing:
 

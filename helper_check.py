@@ -47,6 +47,9 @@ def main() -> int:
               'and a normal SSH login plus BatchMode key/agent login succeeds. Full Disk Access stays OFF.')
         print('Settings/results remain local in ignored gemma.ini and .native-runtime/.')
         return 1
+    if result.get('setup_pending'):
+        print('SSH reachable; finish helper installation/checkout registration on that computer.')
+        return 1
     if not result.get('ready'):
         print('Computer reachable; Gemma text service inactive. Start helper_host.py on that computer.')
         return 1
