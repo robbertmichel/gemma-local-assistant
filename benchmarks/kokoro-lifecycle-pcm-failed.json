@@ -1,0 +1,1882 @@
+{
+  "status": "failed",
+  "baseline": "ac2eff1",
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.15.3 (main, Dec  8 2026, 12:07:03) [Clang 21.0.0 (clang-2100.4.1.1)]",
+  "sentence": "Please keep the meeting at three thirty.",
+  "voice": "af_bella",
+  "speed": 1.2,
+  "samples": [
+    {
+      "kind": "control",
+      "version": "baseline",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 0.28336933301761746,
+      "stderr": "",
+      "measurement": {
+        "kind": "control",
+        "version": "baseline",
+        "source_sha256": "ba6a2802b5aa0511acafca34bf38c73221e612e520bc4a9b1524bb102a86e208",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 0.7229589973576367,
+            "close_ms": 0.0017909915186464787
+          },
+          {
+            "cycle": 1,
+            "load_ms": 0.6574169965460896,
+            "close_ms": 0.0012500095181167126
+          },
+          {
+            "cycle": 2,
+            "load_ms": 0.6582500063814223,
+            "close_ms": 0.001249951310455799
+          },
+          {
+            "cycle": 3,
+            "load_ms": 0.6065830239094794,
+            "close_ms": 0.001167005393654108
+          },
+          {
+            "cycle": 4,
+            "load_ms": 0.6857499829493463,
+            "close_ms": 0.001374981366097927
+          },
+          {
+            "cycle": 5,
+            "load_ms": 0.6712910253554583,
+            "close_ms": 0.0011659576557576656
+          },
+          {
+            "cycle": 6,
+            "load_ms": 0.5938750109635293,
+            "close_ms": 0.0010840012691915035
+          },
+          {
+            "cycle": 7,
+            "load_ms": 0.712667009793222,
+            "close_ms": 0.001541979145258665
+          },
+          {
+            "cycle": 8,
+            "load_ms": 0.612083007581532,
+            "close_ms": 0.001166015863418579
+          },
+          {
+            "cycle": 9,
+            "load_ms": 0.7008329848758876,
+            "close_ms": 0.001249951310455799
+          },
+          {
+            "cycle": 10,
+            "load_ms": 0.628374982625246,
+            "close_ms": 0.0009170034900307655
+          },
+          {
+            "cycle": 11,
+            "load_ms": 0.6057499558664858,
+            "close_ms": 0.001167005393654108
+          },
+          {
+            "cycle": 12,
+            "load_ms": 0.622958003077656,
+            "close_ms": 0.0010410440154373646
+          },
+          {
+            "cycle": 13,
+            "load_ms": 0.6583340000361204,
+            "close_ms": 0.001333013642579317
+          },
+          {
+            "cycle": 14,
+            "load_ms": 0.5889579770155251,
+            "close_ms": 0.0008749775588512421
+          },
+          {
+            "cycle": 15,
+            "load_ms": 0.6252090097405016,
+            "close_ms": 0.0008329516276717186
+          }
+        ],
+        "closed_wrappers_alive": 16,
+        "control_models_alive": 16,
+        "traced_retained_bytes": 134250584,
+        "traced_peak_bytes": 134263171,
+        "parent_before": {
+          "rss_bytes": 55443456,
+          "charged_bytes": 40075840
+        },
+        "parent_after": {
+          "rss_bytes": 190365696,
+          "charged_bytes": 175096528
+        },
+        "parent_peak_rss_bytes": 190365696,
+        "largest_child_peak_rss_bytes": 7258112
+      },
+      "trial": 0
+    },
+    {
+      "kind": "control",
+      "version": "fixed",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 0.2697352499817498,
+      "stderr": "",
+      "measurement": {
+        "kind": "control",
+        "version": "fixed",
+        "source_sha256": "7666c0d113dd61db3d68f6b6e92ca7249e3f788d4e5be6814386699a40abf32a",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 0.6968330126255751,
+            "close_ms": 0.008249946404248476
+          },
+          {
+            "cycle": 1,
+            "load_ms": 0.29104098211973906,
+            "close_ms": 0.002667016815394163
+          },
+          {
+            "cycle": 2,
+            "load_ms": 0.27366698486730456,
+            "close_ms": 0.002167013008147478
+          },
+          {
+            "cycle": 3,
+            "load_ms": 0.2607920323498547,
+            "close_ms": 0.0024579931050539017
+          },
+          {
+            "cycle": 4,
+            "load_ms": 0.2512499922886491,
+            "close_ms": 0.002166023477911949
+          },
+          {
+            "cycle": 5,
+            "load_ms": 0.24254200980067253,
+            "close_ms": 0.0017919810488820076
+          },
+          {
+            "cycle": 6,
+            "load_ms": 0.25937502505257726,
+            "close_ms": 0.0018330174498260021
+          },
+          {
+            "cycle": 7,
+            "load_ms": 0.2496660454198718,
+            "close_ms": 0.0019579892978072166
+          },
+          {
+            "cycle": 8,
+            "load_ms": 0.25004101917147636,
+            "close_ms": 0.0020420411601662636
+          },
+          {
+            "cycle": 9,
+            "load_ms": 0.2869169693440199,
+            "close_ms": 0.0037499703466892242
+          },
+          {
+            "cycle": 10,
+            "load_ms": 0.26741594774648547,
+            "close_ms": 0.002208980731666088
+          },
+          {
+            "cycle": 11,
+            "load_ms": 0.2577919512987137,
+            "close_ms": 0.002207991201430559
+          },
+          {
+            "cycle": 12,
+            "load_ms": 0.28320803539827466,
+            "close_ms": 0.0029589864425361156
+          },
+          {
+            "cycle": 13,
+            "load_ms": 0.2627500216476619,
+            "close_ms": 0.002207991201430559
+          },
+          {
+            "cycle": 14,
+            "load_ms": 0.25287497555837035,
+            "close_ms": 0.002208980731666088
+          },
+          {
+            "cycle": 15,
+            "load_ms": 0.2537910477258265,
+            "close_ms": 0.0017500133253633976
+          }
+        ],
+        "closed_wrappers_alive": 0,
+        "control_models_alive": 0,
+        "traced_retained_bytes": 14416,
+        "traced_peak_bytes": 8416620,
+        "parent_before": {
+          "rss_bytes": 55508992,
+          "charged_bytes": 40092200
+        },
+        "parent_after": {
+          "rss_bytes": 64012288,
+          "charged_bytes": 48595496
+        },
+        "parent_peak_rss_bytes": 64012288,
+        "largest_child_peak_rss_bytes": 0
+      },
+      "trial": 0
+    },
+    {
+      "kind": "control",
+      "version": "fixed",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 0.2812167500378564,
+      "stderr": "",
+      "measurement": {
+        "kind": "control",
+        "version": "fixed",
+        "source_sha256": "7666c0d113dd61db3d68f6b6e92ca7249e3f788d4e5be6814386699a40abf32a",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 0.750708975829184,
+            "close_ms": 0.005167035851627588
+          },
+          {
+            "cycle": 1,
+            "load_ms": 0.2899589599110186,
+            "close_ms": 0.0029999646358191967
+          },
+          {
+            "cycle": 2,
+            "load_ms": 0.2799579524435103,
+            "close_ms": 0.003207998815923929
+          },
+          {
+            "cycle": 3,
+            "load_ms": 0.26816700119525194,
+            "close_ms": 0.002458051312714815
+          },
+          {
+            "cycle": 4,
+            "load_ms": 0.2549999626353383,
+            "close_ms": 0.0022909953258931637
+          },
+          {
+            "cycle": 5,
+            "load_ms": 0.24912500521168113,
+            "close_ms": 0.00204198295250535
+          },
+          {
+            "cycle": 6,
+            "load_ms": 0.2549999626353383,
+            "close_ms": 0.002249958924949169
+          },
+          {
+            "cycle": 7,
+            "load_ms": 0.25029201060533524,
+            "close_ms": 0.0022919848561286926
+          },
+          {
+            "cycle": 8,
+            "load_ms": 0.24641701020300388,
+            "close_ms": 0.002167013008147478
+          },
+          {
+            "cycle": 9,
+            "load_ms": 0.28095796005800366,
+            "close_ms": 0.004792003892362118
+          },
+          {
+            "cycle": 10,
+            "load_ms": 0.26516697835177183,
+            "close_ms": 0.002540997229516506
+          },
+          {
+            "cycle": 11,
+            "load_ms": 0.257332983892411,
+            "close_ms": 0.0019589788280427456
+          },
+          {
+            "cycle": 12,
+            "load_ms": 0.301916035823524,
+            "close_ms": 0.0035410048440098763
+          },
+          {
+            "cycle": 13,
+            "load_ms": 0.2735410234890878,
+            "close_ms": 0.0022500171326100826
+          },
+          {
+            "cycle": 14,
+            "load_ms": 0.26225001784041524,
+            "close_ms": 0.0021249870769679546
+          },
+          {
+            "cycle": 15,
+            "load_ms": 0.29149994952604175,
+            "close_ms": 0.002040993422269821
+          }
+        ],
+        "closed_wrappers_alive": 0,
+        "control_models_alive": 0,
+        "traced_retained_bytes": 14416,
+        "traced_peak_bytes": 8416620,
+        "parent_before": {
+          "rss_bytes": 55754752,
+          "charged_bytes": 40370776
+        },
+        "parent_after": {
+          "rss_bytes": 64208896,
+          "charged_bytes": 48824920
+        },
+        "parent_peak_rss_bytes": 64208896,
+        "largest_child_peak_rss_bytes": 0
+      },
+      "trial": 1
+    },
+    {
+      "kind": "control",
+      "version": "baseline",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 0.28936241602059454,
+      "stderr": "",
+      "measurement": {
+        "kind": "control",
+        "version": "baseline",
+        "source_sha256": "ba6a2802b5aa0511acafca34bf38c73221e612e520bc4a9b1524bb102a86e208",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 0.6647910340689123,
+            "close_ms": 0.001625041477382183
+          },
+          {
+            "cycle": 1,
+            "load_ms": 0.6639999919570982,
+            "close_ms": 0.001249951310455799
+          },
+          {
+            "cycle": 2,
+            "load_ms": 0.6635829922743142,
+            "close_ms": 0.001208973117172718
+          },
+          {
+            "cycle": 3,
+            "load_ms": 0.705457990989089,
+            "close_ms": 0.0012500095181167126
+          },
+          {
+            "cycle": 4,
+            "load_ms": 0.6155839655548334,
+            "close_ms": 0.0009579816833138466
+          },
+          {
+            "cycle": 5,
+            "load_ms": 0.6532080005854368,
+            "close_ms": 0.0011659576557576656
+          },
+          {
+            "cycle": 6,
+            "load_ms": 0.6386250024661422,
+            "close_ms": 0.0010840012691915035
+          },
+          {
+            "cycle": 7,
+            "load_ms": 0.6089590024203062,
+            "close_ms": 0.0009579816833138466
+          },
+          {
+            "cycle": 8,
+            "load_ms": 0.7162090041674674,
+            "close_ms": 0.001167005393654108
+          },
+          {
+            "cycle": 9,
+            "load_ms": 0.6497090216726065,
+            "close_ms": 0.00100000761449337
+          },
+          {
+            "cycle": 10,
+            "load_ms": 0.6023330497555435,
+            "close_ms": 0.0009580398909747601
+          },
+          {
+            "cycle": 11,
+            "load_ms": 0.6375419907271862,
+            "close_ms": 0.0008749775588512421
+          },
+          {
+            "cycle": 12,
+            "load_ms": 0.6184999947436154,
+            "close_ms": 0.0008749775588512421
+          },
+          {
+            "cycle": 13,
+            "load_ms": 0.6587919779121876,
+            "close_ms": 0.001125037670135498
+          },
+          {
+            "cycle": 14,
+            "load_ms": 0.6072089890949428,
+            "close_ms": 0.0010830117389559746
+          },
+          {
+            "cycle": 15,
+            "load_ms": 0.6202500080689788,
+            "close_ms": 0.0009160139597952366
+          }
+        ],
+        "closed_wrappers_alive": 16,
+        "control_models_alive": 16,
+        "traced_retained_bytes": 134250584,
+        "traced_peak_bytes": 134263171,
+        "parent_before": {
+          "rss_bytes": 55541760,
+          "charged_bytes": 40157736
+        },
+        "parent_after": {
+          "rss_bytes": 190382080,
+          "charged_bytes": 175096504
+        },
+        "parent_peak_rss_bytes": 190382080,
+        "largest_child_peak_rss_bytes": 7258112
+      },
+      "trial": 1
+    },
+    {
+      "kind": "control",
+      "version": "baseline",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 0.28305462503340095,
+      "stderr": "",
+      "measurement": {
+        "kind": "control",
+        "version": "baseline",
+        "source_sha256": "ba6a2802b5aa0511acafca34bf38c73221e612e520bc4a9b1524bb102a86e208",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 0.6593330181203783,
+            "close_ms": 0.0016249832697212696
+          },
+          {
+            "cycle": 1,
+            "load_ms": 0.6367920432239771,
+            "close_ms": 0.001292035449296236
+          },
+          {
+            "cycle": 2,
+            "load_ms": 0.6397920078597963,
+            "close_ms": 0.001166015863418579
+          },
+          {
+            "cycle": 3,
+            "load_ms": 0.641416001599282,
+            "close_ms": 0.001207983586937189
+          },
+          {
+            "cycle": 4,
+            "load_ms": 0.6035830010659993,
+            "close_ms": 0.0010409858077764511
+          },
+          {
+            "cycle": 5,
+            "load_ms": 0.6709580193273723,
+            "close_ms": 0.0012090313248336315
+          },
+          {
+            "cycle": 6,
+            "load_ms": 0.6195409805513918,
+            "close_ms": 0.0010409858077764511
+          },
+          {
+            "cycle": 7,
+            "load_ms": 0.6150829722173512,
+            "close_ms": 0.000959029421210289
+          },
+          {
+            "cycle": 8,
+            "load_ms": 0.5967500037513673,
+            "close_ms": 0.0009160139597952366
+          },
+          {
+            "cycle": 9,
+            "load_ms": 0.6084999768063426,
+            "close_ms": 0.0009170034900307655
+          },
+          {
+            "cycle": 10,
+            "load_ms": 0.6144999642856419,
+            "close_ms": 0.0008330098353326321
+          },
+          {
+            "cycle": 11,
+            "load_ms": 0.6657500052824616,
+            "close_ms": 0.0012500095181167126
+          },
+          {
+            "cycle": 12,
+            "load_ms": 0.6237080087885261,
+            "close_ms": 0.0010409858077764511
+          },
+          {
+            "cycle": 13,
+            "load_ms": 0.6040420266799629,
+            "close_ms": 0.00104197533801198
+          },
+          {
+            "cycle": 14,
+            "load_ms": 0.605915964115411,
+            "close_ms": 0.0009170034900307655
+          },
+          {
+            "cycle": 15,
+            "load_ms": 0.621457991655916,
+            "close_ms": 0.0009170034900307655
+          }
+        ],
+        "closed_wrappers_alive": 16,
+        "control_models_alive": 16,
+        "traced_retained_bytes": 134250584,
+        "traced_peak_bytes": 134263171,
+        "parent_before": {
+          "rss_bytes": 55541760,
+          "charged_bytes": 40190552
+        },
+        "parent_after": {
+          "rss_bytes": 190349312,
+          "charged_bytes": 175096552
+        },
+        "parent_peak_rss_bytes": 190349312,
+        "largest_child_peak_rss_bytes": 7258112
+      },
+      "trial": 2
+    },
+    {
+      "kind": "control",
+      "version": "fixed",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 0.2814234999823384,
+      "stderr": "",
+      "measurement": {
+        "kind": "control",
+        "version": "fixed",
+        "source_sha256": "7666c0d113dd61db3d68f6b6e92ca7249e3f788d4e5be6814386699a40abf32a",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 0.668915978167206,
+            "close_ms": 0.0032500247471034527
+          },
+          {
+            "cycle": 1,
+            "load_ms": 0.30345801496878266,
+            "close_ms": 0.003541994374245405
+          },
+          {
+            "cycle": 2,
+            "load_ms": 0.26633404195308685,
+            "close_ms": 0.002500019036233425
+          },
+          {
+            "cycle": 3,
+            "load_ms": 0.26524998247623444,
+            "close_ms": 0.0020840088836848736
+          },
+          {
+            "cycle": 4,
+            "load_ms": 0.2561250003054738,
+            "close_ms": 0.005291018169373274
+          },
+          {
+            "cycle": 5,
+            "load_ms": 0.2800829824991524,
+            "close_ms": 0.0027090427465736866
+          },
+          {
+            "cycle": 6,
+            "load_ms": 0.27883396251127124,
+            "close_ms": 0.0024170149117708206
+          },
+          {
+            "cycle": 7,
+            "load_ms": 0.2667910302989185,
+            "close_ms": 0.002166023477911949
+          },
+          {
+            "cycle": 8,
+            "load_ms": 0.2539160195738077,
+            "close_ms": 0.0024999608285725117
+          },
+          {
+            "cycle": 9,
+            "load_ms": 0.2560830325819552,
+            "close_ms": 0.0018749851733446121
+          },
+          {
+            "cycle": 10,
+            "load_ms": 0.25895796716213226,
+            "close_ms": 0.002207991201430559
+          },
+          {
+            "cycle": 11,
+            "load_ms": 0.24579203454777598,
+            "close_ms": 0.0024170149117708206
+          },
+          {
+            "cycle": 12,
+            "load_ms": 0.2970420173369348,
+            "close_ms": 0.00304199056699872
+          },
+          {
+            "cycle": 13,
+            "load_ms": 0.2561669680289924,
+            "close_ms": 0.002167013008147478
+          },
+          {
+            "cycle": 14,
+            "load_ms": 0.2548749907873571,
+            "close_ms": 0.0019999570213258266
+          },
+          {
+            "cycle": 15,
+            "load_ms": 0.2477089874446392,
+            "close_ms": 0.0019579892978072166
+          }
+        ],
+        "closed_wrappers_alive": 0,
+        "control_models_alive": 0,
+        "traced_retained_bytes": 14416,
+        "traced_peak_bytes": 8416620,
+        "parent_before": {
+          "rss_bytes": 55607296,
+          "charged_bytes": 40190504
+        },
+        "parent_after": {
+          "rss_bytes": 64094208,
+          "charged_bytes": 48677416
+        },
+        "parent_peak_rss_bytes": 64094208,
+        "largest_child_peak_rss_bytes": 0
+      },
+      "trial": 2
+    },
+    {
+      "kind": "mlx",
+      "version": "baseline",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 5.566190625017043,
+      "stderr": "",
+      "measurement": {
+        "kind": "mlx",
+        "version": "baseline",
+        "source_sha256": "ba6a2802b5aa0511acafca34bf38c73221e612e520bc4a9b1524bb102a86e208",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 282.0357499876991,
+            "worker_ready_memory": {
+              "rss_bytes": 246857728,
+              "charged_bytes": 222921640
+            },
+            "audio": [
+              {
+                "ms": 1519.1752500250004,
+                "bytes": 111644,
+                "sha256": "33904d99831b1bd4e277caa89a9da6e8b99da099ec005996dcea0ff9a03fe9b4",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav"
+              },
+              {
+                "ms": 133.00191599410027,
+                "bytes": 111644,
+                "sha256": "6f9e3ad7e0c297affe3a8d16b45f943d5e090bc6694257a5c089b78b6820bafd",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-1.wav"
+              }
+            ],
+            "close_ms": 89.09970801323652,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 1,
+            "load_ms": 274.02416698168963,
+            "worker_ready_memory": {
+              "rss_bytes": 246726656,
+              "charged_bytes": 222806976
+            },
+            "audio": [
+              {
+                "ms": 1188.2110420265235,
+                "bytes": 111644,
+                "sha256": "e699a33b3dd596d65e4a3e67dcca53527e84754181abb4e2df10b0c7da5f57c6",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav"
+              },
+              {
+                "ms": 117.75854200823233,
+                "bytes": 111644,
+                "sha256": "cb59411ac33473fc34bf9811cf2fae902cb7de8834e01491b0e955454fd35e97",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-1.wav"
+              }
+            ],
+            "close_ms": 89.39529198687524,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 2,
+            "load_ms": 306.1421670136042,
+            "worker_ready_memory": {
+              "rss_bytes": 247103488,
+              "charged_bytes": 223167400
+            },
+            "audio": [
+              {
+                "ms": 1141.6218330268748,
+                "bytes": 111644,
+                "sha256": "17dbe88b4e9ccba2fe8f3c2614124feb5e330cb264a7b57bccfb9a3789a471a0",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav"
+              },
+              {
+                "ms": 118.61137498635799,
+                "bytes": 111644,
+                "sha256": "64330874437e20e3316ac33409c500f3a0f8169912131fdfd510cf0d6eaad90b",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-1.wav"
+              }
+            ],
+            "close_ms": 89.084500039462,
+            "worker_exited": true,
+            "handles_closed": true
+          }
+        ],
+        "closed_wrappers_alive": 3,
+        "control_models_alive": 0,
+        "traced_retained_bytes": null,
+        "traced_peak_bytes": null,
+        "parent_before": {
+          "rss_bytes": 55590912,
+          "charged_bytes": 40223296
+        },
+        "parent_after": {
+          "rss_bytes": 55984128,
+          "charged_bytes": 40616512
+        },
+        "parent_peak_rss_bytes": 56016896,
+        "largest_child_peak_rss_bytes": 483819520
+      },
+      "trial": 0
+    },
+    {
+      "kind": "mlx",
+      "version": "fixed",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 5.57828558399342,
+      "stderr": "",
+      "measurement": {
+        "kind": "mlx",
+        "version": "fixed",
+        "source_sha256": "7666c0d113dd61db3d68f6b6e92ca7249e3f788d4e5be6814386699a40abf32a",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 306.96212500333786,
+            "worker_ready_memory": {
+              "rss_bytes": 246890496,
+              "charged_bytes": 222970816
+            },
+            "audio": [
+              {
+                "ms": 1171.5122089954093,
+                "bytes": 111644,
+                "sha256": "1611379529b2c4f81696c31457aaf23974a97ea9f6abbadf4b1fbfd858ccfa19",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav"
+              },
+              {
+                "ms": 119.15729101747274,
+                "bytes": 111644,
+                "sha256": "256a0caf89584ddbc959f1304e3171e46cf71c97ae814bb881b16ab39fe7cd76",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-1.wav"
+              }
+            ],
+            "close_ms": 88.97237497149035,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 1,
+            "load_ms": 288.449292012956,
+            "worker_ready_memory": {
+              "rss_bytes": 246972416,
+              "charged_bytes": 223036328
+            },
+            "audio": [
+              {
+                "ms": 1323.1205000192858,
+                "bytes": 111644,
+                "sha256": "c2a7a05b5457b0d5d99b69bbb42ad05dda7696f0bc2d34a1a5140a81a8aa949f",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav"
+              },
+              {
+                "ms": 117.3928749631159,
+                "bytes": 111644,
+                "sha256": "99ebc45f890ed92d8151d001b99332d5371d70d10525a02a134bb1f72c69bc7e",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-1.wav"
+              }
+            ],
+            "close_ms": 98.85008400306106,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 2,
+            "load_ms": 288.2682919735089,
+            "worker_ready_memory": {
+              "rss_bytes": 246693888,
+              "charged_bytes": 222757800
+            },
+            "audio": [
+              {
+                "ms": 1333.5757500026375,
+                "bytes": 111644,
+                "sha256": "c581ea944e0150b4d7cf37c67fd805aced072d4a8db75913f514dab5d52dc7b6",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav"
+              },
+              {
+                "ms": 116.60116695566103,
+                "bytes": 111644,
+                "sha256": "f12408595d41ef5be8858e0ee25206e6686e28bdbe306854e03ad97a96080022",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-1.wav"
+              }
+            ],
+            "close_ms": 90.29320895206183,
+            "worker_exited": true,
+            "handles_closed": true
+          }
+        ],
+        "closed_wrappers_alive": 0,
+        "control_models_alive": 0,
+        "traced_retained_bytes": null,
+        "traced_peak_bytes": null,
+        "parent_before": {
+          "rss_bytes": 55574528,
+          "charged_bytes": 40157736
+        },
+        "parent_after": {
+          "rss_bytes": 55984128,
+          "charged_bytes": 40600104
+        },
+        "parent_peak_rss_bytes": 56016896,
+        "largest_child_peak_rss_bytes": 483901440
+      },
+      "trial": 0
+    },
+    {
+      "kind": "mlx",
+      "version": "fixed",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 5.838789458037354,
+      "stderr": "",
+      "measurement": {
+        "kind": "mlx",
+        "version": "fixed",
+        "source_sha256": "7666c0d113dd61db3d68f6b6e92ca7249e3f788d4e5be6814386699a40abf32a",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 280.60474997619167,
+            "worker_ready_memory": {
+              "rss_bytes": 246988800,
+              "charged_bytes": 223101912
+            },
+            "audio": [
+              {
+                "ms": 1638.1854159990326,
+                "bytes": 111644,
+                "sha256": "0f70add6880c994c44d19259cc6468a75c9db62ea22848ab526be93e239ade96",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav"
+              },
+              {
+                "ms": 119.40058297477663,
+                "bytes": 111644,
+                "sha256": "9f48caf9db1884d91ec25ec1dafc628832c6617847cd485c1ae7dda448a9f526",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-1.wav"
+              }
+            ],
+            "close_ms": 90.48125002300367,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 1,
+            "load_ms": 290.29774997616187,
+            "worker_ready_memory": {
+              "rss_bytes": 246956032,
+              "charged_bytes": 223019944
+            },
+            "audio": [
+              {
+                "ms": 1175.1224999898113,
+                "bytes": 111644,
+                "sha256": "78403a945a93661786248ed52edacb7c4fe265f1531b917297c6c5520e0aa737",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav"
+              },
+              {
+                "ms": 116.75699998158962,
+                "bytes": 111644,
+                "sha256": "6fc1ec6c0cdec5dced9b37bb8a3673011e66f7078c4f9903fe0478f9bf98a847",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-1.wav"
+              }
+            ],
+            "close_ms": 95.43795802164823,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 2,
+            "load_ms": 286.2335409736261,
+            "worker_ready_memory": {
+              "rss_bytes": 246906880,
+              "charged_bytes": 222987176
+            },
+            "audio": [
+              {
+                "ms": 1332.5380830210634,
+                "bytes": 111644,
+                "sha256": "188572e45c409636fe015858ac820a2bd8a26e06ff5d2786bdc39e2517c4cf17",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav"
+              },
+              {
+                "ms": 118.22699999902397,
+                "bytes": 111644,
+                "sha256": "60fec4fea66f3d2778437b91ad3ce91f72a4614ce755895ae0b7e662722fd957",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-1.wav"
+              }
+            ],
+            "close_ms": 88.12054200097919,
+            "worker_exited": true,
+            "handles_closed": true
+          }
+        ],
+        "closed_wrappers_alive": 0,
+        "control_models_alive": 0,
+        "traced_retained_bytes": null,
+        "traced_peak_bytes": null,
+        "parent_before": {
+          "rss_bytes": 55738368,
+          "charged_bytes": 40321576
+        },
+        "parent_after": {
+          "rss_bytes": 56147968,
+          "charged_bytes": 40763944
+        },
+        "parent_peak_rss_bytes": 56180736,
+        "largest_child_peak_rss_bytes": 483770368
+      },
+      "trial": 1
+    },
+    {
+      "kind": "mlx",
+      "version": "baseline",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 5.307955416967161,
+      "stderr": "",
+      "measurement": {
+        "kind": "mlx",
+        "version": "baseline",
+        "source_sha256": "ba6a2802b5aa0511acafca34bf38c73221e612e520bc4a9b1524bb102a86e208",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 288.9929169905372,
+            "worker_ready_memory": {
+              "rss_bytes": 247021568,
+              "charged_bytes": 223085480
+            },
+            "audio": [
+              {
+                "ms": 1171.3135840254836,
+                "bytes": 111644,
+                "sha256": "788d144127794ebe8ae7fe236501a3a2d49cf3c9a2bcee65e7cc2fab00bee3e2",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav"
+              },
+              {
+                "ms": 117.35379102174193,
+                "bytes": 111644,
+                "sha256": "1a05550c147353af49eda1dbd41b2bb4ebe2ffd30548a73fb2b93e67b0538837",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-1.wav"
+              }
+            ],
+            "close_ms": 92.78383303899318,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 1,
+            "load_ms": 291.48649994749576,
+            "worker_ready_memory": {
+              "rss_bytes": 247087104,
+              "charged_bytes": 223151016
+            },
+            "audio": [
+              {
+                "ms": 1168.2262920076028,
+                "bytes": 111644,
+                "sha256": "390d895586aca1d4ecb74247bf4b251eec30993d76c8760b31a8ebf63da0575f",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav"
+              },
+              {
+                "ms": 117.75279202265665,
+                "bytes": 111644,
+                "sha256": "0c4fd1becec93c617eafcde6ace776273eba47f559ac15d3027f50e890fbafd4",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-1.wav"
+              }
+            ],
+            "close_ms": 88.38558301795274,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 2,
+            "load_ms": 287.7855420229025,
+            "worker_ready_memory": {
+              "rss_bytes": 247021568,
+              "charged_bytes": 223085480
+            },
+            "audio": [
+              {
+                "ms": 1183.0355420242995,
+                "bytes": 111644,
+                "sha256": "25f83722207c196b0da9b66bbafaa8406782247fce4640cdf308b375c5a36a6a",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav"
+              },
+              {
+                "ms": 126.2588330428116,
+                "bytes": 111644,
+                "sha256": "caa7e8292b180610cf06171d426e38a50a4dc92b8c76076a02b38e7b7862c2f1",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-1.wav"
+              }
+            ],
+            "close_ms": 125.47804199857637,
+            "worker_exited": true,
+            "handles_closed": true
+          }
+        ],
+        "closed_wrappers_alive": 3,
+        "control_models_alive": 0,
+        "traced_retained_bytes": null,
+        "traced_peak_bytes": null,
+        "parent_before": {
+          "rss_bytes": 55443456,
+          "charged_bytes": 40059432
+        },
+        "parent_after": {
+          "rss_bytes": 56262656,
+          "charged_bytes": 40878632
+        },
+        "parent_peak_rss_bytes": 56295424,
+        "largest_child_peak_rss_bytes": 482000896
+      },
+      "trial": 1
+    },
+    {
+      "kind": "mlx",
+      "version": "baseline",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 5.216141625016462,
+      "stderr": "",
+      "measurement": {
+        "kind": "mlx",
+        "version": "baseline",
+        "source_sha256": "ba6a2802b5aa0511acafca34bf38c73221e612e520bc4a9b1524bb102a86e208",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 278.02429196890444,
+            "worker_ready_memory": {
+              "rss_bytes": 247250944,
+              "charged_bytes": 223347648
+            },
+            "audio": [
+              {
+                "ms": 1201.5812910394743,
+                "bytes": 111644,
+                "sha256": "b2751059634ef21ca4386e0d358b881aa1c07c1e8a3eb993154d69b75020d565",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav"
+              },
+              {
+                "ms": 115.4562090523541,
+                "bytes": 111644,
+                "sha256": "1ef0b785850350fe4c7b0bc6c16e2708f18fdd2d5216cf5a129b883d87215076",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-1.wav"
+              }
+            ],
+            "close_ms": 88.01512501668185,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 1,
+            "load_ms": 262.82633299706504,
+            "worker_ready_memory": {
+              "rss_bytes": 246906880,
+              "charged_bytes": 223003584
+            },
+            "audio": [
+              {
+                "ms": 1162.7656670170836,
+                "bytes": 111644,
+                "sha256": "4baff7df89bda126d2a96a8522e27650bba83fa6dd2108d80e35b8d63b31d88a",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav"
+              },
+              {
+                "ms": 116.3450829917565,
+                "bytes": 111644,
+                "sha256": "885a14920469366279bcd140e6e88e7cacc9cdad302bcd7adcf3ab498ddc3592",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-1.wav"
+              }
+            ],
+            "close_ms": 89.38037505140528,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 2,
+            "load_ms": 290.2833329862915,
+            "worker_ready_memory": {
+              "rss_bytes": 246906880,
+              "charged_bytes": 223003584
+            },
+            "audio": [
+              {
+                "ms": 1176.860542036593,
+                "bytes": 111644,
+                "sha256": "7268de6ff0641fdd5535b2cca1f511ede2f5abca26424735f38bcf9d653955af",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav"
+              },
+              {
+                "ms": 117.98333300976083,
+                "bytes": 111644,
+                "sha256": "8bb584579a606065f7c79698a3dea33ecd255ab9a075ada07c0f6a214cbb4d9d",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-1.wav"
+              }
+            ],
+            "close_ms": 89.78662500157952,
+            "worker_exited": true,
+            "handles_closed": true
+          }
+        ],
+        "closed_wrappers_alive": 3,
+        "control_models_alive": 0,
+        "traced_retained_bytes": null,
+        "traced_peak_bytes": null,
+        "parent_before": {
+          "rss_bytes": 55640064,
+          "charged_bytes": 40288856
+        },
+        "parent_after": {
+          "rss_bytes": 56066048,
+          "charged_bytes": 40714840
+        },
+        "parent_peak_rss_bytes": 56066048,
+        "largest_child_peak_rss_bytes": 483901440
+      },
+      "trial": 2
+    },
+    {
+      "kind": "mlx",
+      "version": "fixed",
+      "returncode": 0,
+      "swap_before": 2585198592,
+      "swap_peak": 2585198592,
+      "swap_after": 2585198592,
+      "guard_reason": null,
+      "elapsed_seconds": 5.230338374967687,
+      "stderr": "",
+      "measurement": {
+        "kind": "mlx",
+        "version": "fixed",
+        "source_sha256": "7666c0d113dd61db3d68f6b6e92ca7249e3f788d4e5be6814386699a40abf32a",
+        "rows": [
+          {
+            "cycle": 0,
+            "load_ms": 284.8109159967862,
+            "worker_ready_memory": {
+              "rss_bytes": 246890496,
+              "charged_bytes": 222970816
+            },
+            "audio": [
+              {
+                "ms": 1148.1729589868337,
+                "bytes": 111644,
+                "sha256": "7d6c7dfa2029f77e178ec1c7b8763dbc0642e69985a3375d5b52e627e862fe96",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav"
+              },
+              {
+                "ms": 117.96995799522847,
+                "bytes": 111644,
+                "sha256": "9754203766d4bd9038fa375842c3dcfc91354d23e876deee6613ae590d580d0f",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-1.wav"
+              }
+            ],
+            "close_ms": 95.08250001817942,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 1,
+            "load_ms": 280.2619590074755,
+            "worker_ready_memory": {
+              "rss_bytes": 247005184,
+              "charged_bytes": 223101912
+            },
+            "audio": [
+              {
+                "ms": 1149.0245839813724,
+                "bytes": 111644,
+                "sha256": "92e890ba8081015380059c23a3bd9840681d60c7fb65e382ccc9e8513efc0300",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav"
+              },
+              {
+                "ms": 117.38670797785744,
+                "bytes": 111644,
+                "sha256": "4b8fda03dec36e01a0cdf2cd019cd32bb1f723e33380ad3f251cbacfb395d1e8",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-1.wav"
+              }
+            ],
+            "close_ms": 89.08250002423301,
+            "worker_exited": true,
+            "handles_closed": true
+          },
+          {
+            "cycle": 2,
+            "load_ms": 289.3294999958016,
+            "worker_ready_memory": {
+              "rss_bytes": 246841344,
+              "charged_bytes": 222921664
+            },
+            "audio": [
+              {
+                "ms": 1213.8746659620665,
+                "bytes": 111644,
+                "sha256": "d4801f2c145ec29291ef78543ddcc28b536ae81155f4570bf05ed260fb659795",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav"
+              },
+              {
+                "ms": 116.99129198677838,
+                "bytes": 111644,
+                "sha256": "f2714613d3632d0703f567d0005ce80ddd3a169411bc719c9681aaa6e66e6522",
+                "wav_shape": [
+                  1,
+                  2,
+                  24000,
+                  55800
+                ],
+                "path": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-1.wav"
+              }
+            ],
+            "close_ms": 91.30758297396824,
+            "worker_exited": true,
+            "handles_closed": true
+          }
+        ],
+        "closed_wrappers_alive": 0,
+        "control_models_alive": 0,
+        "traced_retained_bytes": null,
+        "traced_peak_bytes": null,
+        "parent_before": {
+          "rss_bytes": 55607296,
+          "charged_bytes": 40223320
+        },
+        "parent_after": {
+          "rss_bytes": 56033280,
+          "charged_bytes": 40682072
+        },
+        "parent_peak_rss_bytes": 56033280,
+        "largest_child_peak_rss_bytes": 485408768
+      },
+      "trial": 2
+    }
+  ],
+  "limits": "Three fresh processes per version/kind. Each control process makes16 8MiB synthetic ONNX allocations; not actual ONNX inference or Intel model memory. Each real process makes3 sequential MLX workers and2 identical synthesis calls per worker. No playback/download/model/profile change. Component memory and swap exclude whole-app/OS-service accounting; no energy or smaller-Mac qualification. Each owned process group has256MiB new-swap/600s guard; swap may overshoot.",
+  "controls_reused_from": "benchmarks/kokoro-lifecycle-exact-hash-failed.json",
+  "audio_hashes": [
+    "0c4fd1becec93c617eafcde6ace776273eba47f559ac15d3027f50e890fbafd4",
+    "0f70add6880c994c44d19259cc6468a75c9db62ea22848ab526be93e239ade96",
+    "1611379529b2c4f81696c31457aaf23974a97ea9f6abbadf4b1fbfd858ccfa19",
+    "17dbe88b4e9ccba2fe8f3c2614124feb5e330cb264a7b57bccfb9a3789a471a0",
+    "188572e45c409636fe015858ac820a2bd8a26e06ff5d2786bdc39e2517c4cf17",
+    "1a05550c147353af49eda1dbd41b2bb4ebe2ffd30548a73fb2b93e67b0538837",
+    "1ef0b785850350fe4c7b0bc6c16e2708f18fdd2d5216cf5a129b883d87215076",
+    "256a0caf89584ddbc959f1304e3171e46cf71c97ae814bb881b16ab39fe7cd76",
+    "25f83722207c196b0da9b66bbafaa8406782247fce4640cdf308b375c5a36a6a",
+    "33904d99831b1bd4e277caa89a9da6e8b99da099ec005996dcea0ff9a03fe9b4",
+    "390d895586aca1d4ecb74247bf4b251eec30993d76c8760b31a8ebf63da0575f",
+    "4b8fda03dec36e01a0cdf2cd019cd32bb1f723e33380ad3f251cbacfb395d1e8",
+    "4baff7df89bda126d2a96a8522e27650bba83fa6dd2108d80e35b8d63b31d88a",
+    "60fec4fea66f3d2778437b91ad3ce91f72a4614ce755895ae0b7e662722fd957",
+    "64330874437e20e3316ac33409c500f3a0f8169912131fdfd510cf0d6eaad90b",
+    "6f9e3ad7e0c297affe3a8d16b45f943d5e090bc6694257a5c089b78b6820bafd",
+    "6fc1ec6c0cdec5dced9b37bb8a3673011e66f7078c4f9903fe0478f9bf98a847",
+    "7268de6ff0641fdd5535b2cca1f511ede2f5abca26424735f38bcf9d653955af",
+    "78403a945a93661786248ed52edacb7c4fe265f1531b917297c6c5520e0aa737",
+    "788d144127794ebe8ae7fe236501a3a2d49cf3c9a2bcee65e7cc2fab00bee3e2",
+    "7d6c7dfa2029f77e178ec1c7b8763dbc0642e69985a3375d5b52e627e862fe96",
+    "885a14920469366279bcd140e6e88e7cacc9cdad302bcd7adcf3ab498ddc3592",
+    "8bb584579a606065f7c79698a3dea33ecd255ab9a075ada07c0f6a214cbb4d9d",
+    "92e890ba8081015380059c23a3bd9840681d60c7fb65e382ccc9e8513efc0300",
+    "9754203766d4bd9038fa375842c3dcfc91354d23e876deee6613ae590d580d0f",
+    "99ebc45f890ed92d8151d001b99332d5371d70d10525a02a134bb1f72c69bc7e",
+    "9f48caf9db1884d91ec25ec1dafc628832c6617847cd485c1ae7dda448a9f526",
+    "b2751059634ef21ca4386e0d358b881aa1c07c1e8a3eb993154d69b75020d565",
+    "c2a7a05b5457b0d5d99b69bbb42ad05dda7696f0bc2d34a1a5140a81a8aa949f",
+    "c581ea944e0150b4d7cf37c67fd805aced072d4a8db75913f514dab5d52dc7b6",
+    "caa7e8292b180610cf06171d426e38a50a4dc92b8c76076a02b38e7b7862c2f1",
+    "cb59411ac33473fc34bf9811cf2fae902cb7de8834e01491b0e955454fd35e97",
+    "d4801f2c145ec29291ef78543ddcc28b536ae81155f4570bf05ed260fb659795",
+    "e699a33b3dd596d65e4a3e67dcca53527e84754181abb4e2df10b0c7da5f57c6",
+    "f12408595d41ef5be8858e0ee25206e6686e28bdbe306854e03ad97a96080022",
+    "f2714613d3632d0703f567d0005ce80ddd3a169411bc719c9681aaa6e66e6522"
+  ],
+  "audio_byte_identical": false,
+  "pcm_comparison": {
+    "within_worker": {
+      "pairs": 18,
+      "max_abs_lsb": 3774,
+      "worst_rms_lsb": 102.98703288595283,
+      "rows": [
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-1.wav",
+          "max_abs_lsb": 2364,
+          "rms_lsb": 87.7860848004273
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-1.wav",
+          "max_abs_lsb": 1471,
+          "rms_lsb": 83.85434151788355
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-1.wav",
+          "max_abs_lsb": 3442,
+          "rms_lsb": 98.01675109196212
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-1.wav",
+          "max_abs_lsb": 1628,
+          "rms_lsb": 78.65424017945813
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-1.wav",
+          "max_abs_lsb": 1761,
+          "rms_lsb": 85.80923505537461
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-1.wav",
+          "max_abs_lsb": 1180,
+          "rms_lsb": 92.77725000386447
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-1.wav",
+          "max_abs_lsb": 3774,
+          "rms_lsb": 89.33707011523376
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-1.wav",
+          "max_abs_lsb": 2316,
+          "rms_lsb": 89.18679292506297
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-1.wav",
+          "max_abs_lsb": 1707,
+          "rms_lsb": 97.5118628937932
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-1.wav",
+          "max_abs_lsb": 1942,
+          "rms_lsb": 97.24616392356802
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-1.wav",
+          "max_abs_lsb": 1945,
+          "rms_lsb": 95.2239031879667
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-1.wav",
+          "max_abs_lsb": 1920,
+          "rms_lsb": 91.66979975095357
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-1.wav",
+          "max_abs_lsb": 2105,
+          "rms_lsb": 88.07807417591302
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-1.wav",
+          "max_abs_lsb": 3110,
+          "rms_lsb": 102.98703288595283
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-1.wav",
+          "max_abs_lsb": 1547,
+          "rms_lsb": 89.21734626490507
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-1.wav",
+          "max_abs_lsb": 1318,
+          "rms_lsb": 86.8315010229149
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-1.wav",
+          "max_abs_lsb": 2294,
+          "rms_lsb": 95.39799258499788
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-1.wav",
+          "max_abs_lsb": 2753,
+          "rms_lsb": 95.79387939607156
+        }
+      ]
+    },
+    "between_fresh_workers": {
+      "pairs": 16,
+      "max_abs_lsb": 4080,
+      "worst_rms_lsb": 106.15558583992612,
+      "rows": [
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "max_abs_lsb": 1310,
+          "rms_lsb": 85.67618770571521
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "max_abs_lsb": 2603,
+          "rms_lsb": 86.52683260039414
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "max_abs_lsb": 2407,
+          "rms_lsb": 94.80187111563299
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "max_abs_lsb": 1386,
+          "rms_lsb": 88.85221893704086
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "max_abs_lsb": 1769,
+          "rms_lsb": 81.06451123690843
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "max_abs_lsb": 1397,
+          "rms_lsb": 84.39084527971674
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "max_abs_lsb": 3291,
+          "rms_lsb": 100.51593892758811
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav",
+          "max_abs_lsb": 2179,
+          "rms_lsb": 91.94992238064397
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "max_abs_lsb": 1527,
+          "rms_lsb": 82.69597577030063
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "max_abs_lsb": 1832,
+          "rms_lsb": 106.15558583992612
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "max_abs_lsb": 3539,
+          "rms_lsb": 96.1391782520637
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "max_abs_lsb": 3939,
+          "rms_lsb": 97.67204744985432
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "max_abs_lsb": 2138,
+          "rms_lsb": 104.48472569340366
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "max_abs_lsb": 1431,
+          "rms_lsb": 92.96509721973763
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "max_abs_lsb": 2621,
+          "rms_lsb": 88.43752437085674
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav",
+          "max_abs_lsb": 4080,
+          "rms_lsb": 103.83332548024617
+        }
+      ]
+    },
+    "between_versions": {
+      "pairs": 9,
+      "max_abs_lsb": 3432,
+      "worst_rms_lsb": 98.92311331367533,
+      "rows": [
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav",
+          "max_abs_lsb": 1341,
+          "rms_lsb": 83.73983135186451
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "max_abs_lsb": 1374,
+          "rms_lsb": 87.343877718535
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "max_abs_lsb": 3289,
+          "rms_lsb": 92.1919614709256
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "max_abs_lsb": 2645,
+          "rms_lsb": 98.427410437581
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "max_abs_lsb": 1870,
+          "rms_lsb": 92.94469141958801
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "max_abs_lsb": 1458,
+          "rms_lsb": 94.2479193651483
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "max_abs_lsb": 1417,
+          "rms_lsb": 85.51600952631419
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "max_abs_lsb": 3432,
+          "rms_lsb": 98.92311331367533
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav",
+          "max_abs_lsb": 2550,
+          "rms_lsb": 95.37387747898448
+        }
+      ]
+    },
+    "limits": "PCM numerical differences, not independent pronunciation or listening qualification."
+  },
+  "synthesis_source_unchanged": true,
+  "pcm_limits": {
+    "max_abs_lsb": 32,
+    "rms_lsb": 3.3
+  },
+  "error": "RuntimeError('PCM numerical tolerance exceeded: within_worker')"
+}

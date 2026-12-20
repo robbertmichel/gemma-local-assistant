@@ -601,3 +601,29 @@ Evidence: [pilot](inference-cancel-pilot.json), [switch baseline](inference-swit
 Every ARM installer profile, including `--core-only`, and Intel small/medium/large now runs `runtime_smoke.py` after profile selection. Intel uses the launcher's native CPU binary path and `GEMMA_CPU_ONLY=1`. Banner explicitly says **Expected wait:1–3 minutes; slower computers may take longer**, and explains validation does not train/change weights. It checks observed generation→Stop→READY, vision-mode readiness→text→READY, previous-process exits and final shutdown; no image inference, microphone, FLUX, downloads or compilation. Existing managed app causes an actionable failure rather than a second model load. Failures stop installation and save diagnostics. Results overwrite `.native-runtime/install-smoke.json`; archive them before rerunning if needed.
 
 Actual current-Mac smoke:6.636s, Stop client14.67ms/observed idle211.32ms, no stale chunks/watchers or swap growth, final PID absent. [Saved evidence](install-smoke-results.json). The1–3minute estimate allows slower/cold machines; this one fast run does not qualify8GB/Intel hardware. Regression checks:318 Python tests(one skip), all six Node scripts, installer syntax and diff checks pass. A tripped guard also prevents replacement-model loading. No model learning, app restart or push.
+
+## Kokoro closed-engine ownership — 2026-12-20
+
+**Select the small Python cleanup fix:** unregister bound interpreter-exit hooks when a voice closes or its native worker handles are released; drop the ONNX engine reference before closing its voice archive. Previously the registered bound method retained every closed wrapper, and therefore an attached ONNX session. Repeated ONNX close is now idempotent and a failing archive close does not retain the model/callback. Active engines retain their normal exit hook. No worker reuse, language/backend/model/voice/synthesis change.
+
+Baselineac2eff1 versus corrected code, three fresh processes per version/kind. Ownership control:16 sequential8MiB touched bytearray engines per process through the real ONNX wrapper branch, substituting only engine creation. This is a **synthetic allocation control**, not actual ONNX inference or Intel model memory; ONNX assets are absent here. Actual MLX: three sequential workers per fresh process, two identical Bella/1.2 requests each. Eighteen real workers/36 syntheses per run, repeated once to investigate output variation; no playback, download or running app restart. Fixed final analysis reuses the already-passed six allocation controls rather than repeating them.
+
+| Median measured boundary | Baseline | **Selected cleanup** |
+| --- | ---: | ---: |
+| Closed wrappers retained,16-cycle control | 16 | **0** |
+| Traced control allocations retained | 134,250,584bytes | **14,416bytes** |
+| Synthetic control process peak RSS | 181.55MiB | **61.13MiB** |
+| Closed MLX wrappers retained,3 workers/process | 3 | **0** |
+| Actual MLX parent peak RSS | 53.47MiB | **53.44MiB** |
+| Largest actual child peak RSS | 461.41MiB | **461.48MiB** |
+| Actual worker load | 287.79ms | **288.27ms** |
+| First / second synthesis | 1,176.86 /117.76ms | **1,213.88 /117.39ms** |
+| Actual worker close | 89.38ms | **90.48ms** |
+
+This establishes ownership release, not a measured native MLX speed or model-memory gain. Native model children already exited before this fix; they still all exit with pipes/logs closed. ONNX can benefit from releasing retained sessions, but its actual allocator/session memory must be measured on Intel. RSS/high-water/tracemalloc are component views, not whole-app physical memory. All measured groups show no new host swap; owned process groups have256MiB new-swap/600s guards, with possible asynchronous overshoot. M5/24GiB/macOS27.2.1, cached local FP16 model from source revisiona71e4d38b236d968966a2002c4c895dbd12b1c3c; no energy/8GB/Intel qualification.
+
+Audio fidelity limits are explicit. The first exact-hash criterion failed: all36 WAV hashes differed, even unchanged same-worker repetitions. The PCM rerun preserved identical mono/16bit/24kHz/55,800-frame shape but failed its predeclared32-LSB peak/3.3-LSB RMS tolerances **within unchanged synthesis too**. Worst within-worker peak3,774LSB/RMS102.99; cross-version3,432/RMS98.92; same-version fresh-worker4,080/RMS106.16. Both failed checks remain failed; no looser threshold, byte/numerical equivalence or independent pronunciation claim. The actual synthesis/encoding/ONNX-create methods are AST-identical: production edits affect post-use ownership only, so no changed audio implementation is adopted.
+
+[Initial exact-hash failure](kokoro-lifecycle-exact-hash-failed.json), [PCM failure with individual private WAV paths/hashes](kokoro-lifecycle-pcm-failed.json), [ownership-only summary preserving both limits](kokoro-lifecycle-summary.json). Reproduce with `python -m benchmarks.kokoro_lifecycle` after archiving existing results; it deliberately returns failure if strict audio criteria fail. Offline summary: `python -m benchmarks.kokoro_fidelity benchmarks/kokoro-lifecycle-pcm-failed.json` after archiving the prior summary. Allocation control reuse checks system/source identity. Synthetic WAVs stay in ignored `.native-runtime/kokoro-lifecycle/`; no recorded personal speech is used.
+
+Four ownership regressions reproduce the old retention and verify collection/idempotency/archive failure/native termination; a PCM scoring/shape regression verifies the numeric comparison. Full323 Python tests(one skip) pass, including existing readiness/response timeout, Stop, queue and stale-audio checks. Actual ONNX synthesis cancellation remains non-preemptive and its cancelled-queue cleanup requires separate qualification; this change qualifies explicit ONNX close and native termination, not a new Intel Stop guarantee. Keep that and real hearing/whole-app acceptance visible. Restart Gemma to load changed imported modules.

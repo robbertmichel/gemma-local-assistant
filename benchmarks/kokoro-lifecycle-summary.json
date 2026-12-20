@@ -1,0 +1,344 @@
+{
+  "status": "ownership_passed_audio_fidelity_unqualified",
+  "raw_status": "failed",
+  "raw_error": "RuntimeError('PCM numerical tolerance exceeded: within_worker')",
+  "synthesis_methods_identical": true,
+  "pcm_comparison": {
+    "within_worker": {
+      "pairs": 18,
+      "max_abs_lsb": 3774,
+      "worst_rms_lsb": 102.98703288595283,
+      "rows": [
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-1.wav",
+          "max_abs_lsb": 2364,
+          "rms_lsb": 87.7860848004273
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-1.wav",
+          "max_abs_lsb": 1471,
+          "rms_lsb": 83.85434151788355
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-1.wav",
+          "max_abs_lsb": 3442,
+          "rms_lsb": 98.01675109196212
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-1.wav",
+          "max_abs_lsb": 1628,
+          "rms_lsb": 78.65424017945813
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-1.wav",
+          "max_abs_lsb": 1761,
+          "rms_lsb": 85.80923505537461
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-1.wav",
+          "max_abs_lsb": 1180,
+          "rms_lsb": 92.77725000386447
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-1.wav",
+          "max_abs_lsb": 3774,
+          "rms_lsb": 89.33707011523376
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-1.wav",
+          "max_abs_lsb": 2316,
+          "rms_lsb": 89.18679292506297
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-1.wav",
+          "max_abs_lsb": 1707,
+          "rms_lsb": 97.5118628937932
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-1.wav",
+          "max_abs_lsb": 1942,
+          "rms_lsb": 97.24616392356802
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-1.wav",
+          "max_abs_lsb": 1945,
+          "rms_lsb": 95.2239031879667
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-1.wav",
+          "max_abs_lsb": 1920,
+          "rms_lsb": 91.66979975095357
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-1.wav",
+          "max_abs_lsb": 2105,
+          "rms_lsb": 88.07807417591302
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-1.wav",
+          "max_abs_lsb": 3110,
+          "rms_lsb": 102.98703288595283
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-1.wav",
+          "max_abs_lsb": 1547,
+          "rms_lsb": 89.21734626490507
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-1.wav",
+          "max_abs_lsb": 1318,
+          "rms_lsb": 86.8315010229149
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-1.wav",
+          "max_abs_lsb": 2294,
+          "rms_lsb": 95.39799258499788
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-1.wav",
+          "max_abs_lsb": 2753,
+          "rms_lsb": 95.79387939607156
+        }
+      ]
+    },
+    "between_fresh_workers": {
+      "pairs": 16,
+      "max_abs_lsb": 4080,
+      "worst_rms_lsb": 106.15558583992612,
+      "rows": [
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "max_abs_lsb": 1310,
+          "rms_lsb": 85.67618770571521
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "max_abs_lsb": 2603,
+          "rms_lsb": 86.52683260039414
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "max_abs_lsb": 2407,
+          "rms_lsb": 94.80187111563299
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "max_abs_lsb": 1386,
+          "rms_lsb": 88.85221893704086
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "max_abs_lsb": 1769,
+          "rms_lsb": 81.06451123690843
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "max_abs_lsb": 1397,
+          "rms_lsb": 84.39084527971674
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "max_abs_lsb": 3291,
+          "rms_lsb": 100.51593892758811
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav",
+          "max_abs_lsb": 2179,
+          "rms_lsb": 91.94992238064397
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "max_abs_lsb": 1527,
+          "rms_lsb": 82.69597577030063
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "max_abs_lsb": 1832,
+          "rms_lsb": 106.15558583992612
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "max_abs_lsb": 3539,
+          "rms_lsb": 96.1391782520637
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "max_abs_lsb": 3939,
+          "rms_lsb": 97.67204744985432
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "max_abs_lsb": 2138,
+          "rms_lsb": 104.48472569340366
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "max_abs_lsb": 1431,
+          "rms_lsb": 92.96509721973763
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "max_abs_lsb": 2621,
+          "rms_lsb": 88.43752437085674
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav",
+          "max_abs_lsb": 4080,
+          "rms_lsb": 103.83332548024617
+        }
+      ]
+    },
+    "between_versions": {
+      "pairs": 9,
+      "max_abs_lsb": 3432,
+      "worst_rms_lsb": 98.92311331367533,
+      "rows": [
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/0-0.wav",
+          "max_abs_lsb": 1341,
+          "rms_lsb": 83.73983135186451
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/1-0.wav",
+          "max_abs_lsb": 1374,
+          "rms_lsb": 87.343877718535
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/a0684d5d460d48c29442b30b197d9b43/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/e502778277ac499ba0e8db7882c676b8/2-0.wav",
+          "max_abs_lsb": 3289,
+          "rms_lsb": 92.1919614709256
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/0-0.wav",
+          "max_abs_lsb": 2645,
+          "rms_lsb": 98.427410437581
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/1-0.wav",
+          "max_abs_lsb": 1870,
+          "rms_lsb": 92.94469141958801
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/06f361cb14a24b208ad653845498d437/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/a30f5b97f81441f1b2ae513874b43724/2-0.wav",
+          "max_abs_lsb": 1458,
+          "rms_lsb": 94.2479193651483
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/0-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/0-0.wav",
+          "max_abs_lsb": 1417,
+          "rms_lsb": 85.51600952631419
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/1-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/1-0.wav",
+          "max_abs_lsb": 3432,
+          "rms_lsb": 98.92311331367533
+        },
+        {
+          "first": ".native-runtime/kokoro-lifecycle/42c744d3a50b423594451df2afedabe3/2-0.wav",
+          "second": ".native-runtime/kokoro-lifecycle/358f599a9bc3439a8b7ca85d2c53c9ac/2-0.wav",
+          "max_abs_lsb": 2550,
+          "rms_lsb": 95.37387747898448
+        }
+      ]
+    },
+    "limits": "PCM numerical differences, not independent pronunciation or listening qualification."
+  },
+  "pcm_limits": {
+    "max_abs_lsb": 32,
+    "rms_lsb": 3.3
+  },
+  "groups": {
+    "control_baseline": {
+      "closed_wrappers_alive": 16,
+      "median_load_ms": 0.6325835129246116,
+      "median_close_ms": 0.0011045194696635008,
+      "median_parent_peak_rss_bytes": 190365696,
+      "median_largest_child_peak_rss_bytes": 7258112,
+      "max_observed_swap_growth": 0,
+      "median_retained_bytes": 134250584,
+      "median_traced_peak_bytes": 134263171
+    },
+    "control_fixed": {
+      "closed_wrappers_alive": 0,
+      "median_load_ms": 0.2625000197440386,
+      "median_close_ms": 0.002249988028779626,
+      "median_parent_peak_rss_bytes": 64094208,
+      "median_largest_child_peak_rss_bytes": 0,
+      "max_observed_swap_growth": 0,
+      "median_retained_bytes": 14416,
+      "median_traced_peak_bytes": 8416620
+    },
+    "mlx_baseline": {
+      "closed_wrappers_alive": 3,
+      "median_load_ms": 287.7855420229025,
+      "median_close_ms": 89.38037505140528,
+      "median_parent_peak_rss_bytes": 56066048,
+      "median_largest_child_peak_rss_bytes": 483819520,
+      "max_observed_swap_growth": 0,
+      "median_first_synthesis_ms": 1176.860542036593,
+      "median_second_synthesis_ms": 117.75854200823233
+    },
+    "mlx_fixed": {
+      "closed_wrappers_alive": 0,
+      "median_load_ms": 288.2682919735089,
+      "median_close_ms": 90.48125002300367,
+      "median_parent_peak_rss_bytes": 56033280,
+      "median_largest_child_peak_rss_bytes": 483901440,
+      "max_observed_swap_growth": 0,
+      "median_first_synthesis_ms": 1213.8746659620665,
+      "median_second_synthesis_ms": 117.3928749631159
+    }
+  },
+  "evidence": "benchmarks/kokoro-lifecycle-pcm-failed.json",
+  "limits": "Ownership-only acceptance. Exact/numerical audio checks failed, including unchanged baseline repeats. Synthetic ONNX allocation is not actual Intel model memory. MLX synthesis unchanged; no speed/whole-app memory or pronunciation claim.",
+  "model_build_info": {
+    "source_repo": "mlx-community/Kokoro-82M-bf16",
+    "source_revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "precision": "float16",
+    "runtime": "MLX/Metal",
+    "model_tensors": 548,
+    "voice_tensors": 3
+  }
+}

@@ -69,8 +69,11 @@ class KokoroVoice:
         return wav_audio([audio], sample_rate)
 
     def close(self) -> None:
+        # Bound exit callbacks retain self, including a closed ONNX session.
+        atexit.unregister(self.close)
         if self.onnx:
-            voices = getattr(self.engine, "voices", None)
+            engine, self.engine = self.engine, None
+            voices = getattr(engine, "voices", None)
             close = getattr(voices, "close", None)
             if close:
                 close()
@@ -86,6 +89,7 @@ class KokoroVoice:
         self._release_worker_handles()
 
     def _release_worker_handles(self) -> None:
+        atexit.unregister(self.close)
         for stream in (self.worker.stdin, self.worker.stdout):
             if stream is not None:
                 stream.close()
