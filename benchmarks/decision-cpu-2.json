@@ -1,0 +1,40 @@
+{
+  "command": [
+    "/usr/bin/sandbox-exec",
+    "-p",
+    "(version 1)(allow default)(deny network*)",
+    ".native-runtime/decision-maker/venv/bin/python",
+    "-m",
+    "benchmarks.decision_trial",
+    "--output",
+    "benchmarks/decision-cpu-2-measurement.json"
+  ],
+  "elapsed_s": 3.9064090420142747,
+  "exitcode": 0,
+  "stop_reason": null,
+  "sampled_process_tree_peak_rss_bytes": 702627840,
+  "sampled_process_tree_peak_physical_bytes": 561776056,
+  "whole_host_before": {
+    "total": 25769803776,
+    "available": 11381997568,
+    "percent": 55.8,
+    "used": 11509628928,
+    "free": 3110141952,
+    "active": 8306360320,
+    "inactive": 8240070656,
+    "wired": 3203268608
+  },
+  "whole_host_min_available": 11372085248,
+  "whole_host_after": {
+    "total": 25769803776,
+    "available": 11407310848,
+    "percent": 55.7,
+    "used": 11484332032,
+    "free": 3103866880,
+    "active": 8315338752,
+    "inactive": 8271314944,
+    "wired": 3168993280
+  },
+  "host_swap_start_bytes": 2629435392,
+  "host_swap_end_bytes": 2629435392
+}

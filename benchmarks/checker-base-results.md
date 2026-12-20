@@ -1,5 +1,24 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Decision Maker routing comparison — 2026-12-20
+
+**Retain the existing route/query path; do not adopt this zero-shot EmbeddingGemma2 configuration.** Fixed24-case fixture (6development/12clearheld-out/6challenge) and four descriptions includingABSTAIN, prior normalisation, p>=.80/margin>=.15 were frozen before inference. No held-out tuning or fitted-head training. Candidate gates fail in all3fresh CPU processes:4/12clear correct after abstention,5/12raw winners. All3missing-subject cases abstain after thresholding; Browse-off skips classifier and query router. [Summary](decision-summary.json), [fixed fixture](decision-maker-cases.json).
+
+| Path | Clear held-out correct | Warm median | Memory observation |
+| --- | ---: | ---: | --- |
+| EmbeddingGemma2 text270M INT4 label only |4/12|33.11/33.52/34.35ms (3processes)|Median sampled peakRSS671.66MiB; idle coexistingRSS564.41MiB/charged431.27MiB|
+| **Existing rules/12B query route, benchmark64-token cap** |11/12 in3groups|1004/1054/1028ms|One private unchanged12B server; includes generating standalone query|
+| Candidate+conservative existing-query fallback |11/12|1124ms versus same-group baseline1028ms|Also retained KokoroRSS397.81MiB/charged417.95MiB; no new swap on completed repeat|
+
+RSS/charged overlap and must not be added; host availability is separate. Candidate never confidently selectsLOCAL here, so it avoids no query-router calls and adds overhead. Its fast label cannot establish useful app latency. Ambiguous options/embedding semantics may explain poor zero-shot results; do not generalise this rejection to all Decision Maker models or fitted heads.
+
+Isolation: MediaPipe1.5.0 in ignoredPython3.12 environment; app3.15/Intel dependencies unchanged. Portable model revision9be6e8b90982095dc05c2bd162e4b954ee4dbac7/SHA2562d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb verified. Native sandbox denies all candidate network access, including telemetry; only synthetic prompts. Exact package versions/hash/criteria in summary/raw files. SDK contexts close, sidecars close/reap; process-isolation Stop after request submission14.06ms with no response yet, not cooperative SDK cancellation. Oversized input was accepted: truncation/context guarantees unqualified, not silently counted as correct.
+
+Failures retained: initial guard preflight lackedpsutil in appenv (installed only in isolatedenv); unbounded first baseline request generated an ordinary long answer rather than a route, interrupted owned client/server and saved [evidence](decision-baseline-unbounded-failure.json). Subsequent comparisons explicitly cap64tokens: diagnostic bounded baseline, not unchanged production timing. First coexistence attempt disconnected; partial-result persistence defect lost its guard reason, so cause unconfirmed. [Failure](decision-coexist-first-failure.json)/[prior partial](decision-baseline-capped-partial.json) preserved; corrected harness saves partial/failure/resources in finally, repeat group passed without swap growth. No repeated successful groups. Quoted 'look up' without browsing incorrectly clarifies on baseline; preserve this existing defect for targeted qualification in13.
+
+Validation:345Python tests(one skip), including3permission/query/clarification boundary checks; benchmark syntax and raw counts/hashes pass. Fixture's original prepared status is frozen provenance, not execution status; summary records completed comparison. No production config/model/voice changes, external browsing, private inputs or hardware/energy/general accuracy claim. Physical8GiB/Intel and broader calibration remain unqualified; no adoption proposed.
+
+
 ## Installed16GiB Kokoro retention rule — 2026-12-20
 
 **Selected: INI-driven single exclusive Kokoro pool for web and CLI.** `[tts] keep_warm=auto` retains between replies at saved system RAM>=16GiB, releases below/unknown; `off` restores release-after-reply and `on` is explicit override. All installer types inherit template policy; current ignored INI updated without changing saved hardware/models/voice. First speech loads lazily; no eager startup load. Below threshold, all sentences of one CLI/web reply still share an engine. Browser voice/speed preferences override installed defaults, including initial speed fallback.

@@ -1,0 +1,338 @@
+{
+  "status": "comparison_complete_not_adopted",
+  "reason": "Candidate fails all12clear held-out acceptance; retain existing route/query fallback. Baseline unbounded-call failure separately preserved; bounded64token baseline is diagnostic, not unchanged production timing.",
+  "fixture_sha256": "9549881ca556db6533234e6fed7238b0367e5d03d46502b7c31e144a4b25a623",
+  "sdk": "mediapipe==1.5.0",
+  "dependencies": [
+    "absl-py==2.5.1",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "flatbuffers==25.12.19",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.11.2",
+    "mediapipe==1.5.0",
+    "numpy==2.5.5",
+    "opencv-contrib-python==5.1.0.95",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "psutil==7.2.2",
+    "pycparser==3.12",
+    "pyparsing==3.3.4",
+    "python-dateutil==4.0.0",
+    "sounddevice==0.5.6",
+    "tzdata==2026.6"
+  ],
+  "candidate": [
+    {
+      "trial": 1,
+      "import_ms": 12484.520833007991,
+      "load_ms": 721.6152080218308,
+      "prewarm_ms": 0.02516602398827672,
+      "p50_ms": 33.11408299487084,
+      "p95_ms": 34.28283298853785,
+      "clear_correct": 4,
+      "clear_total": 12,
+      "raw_clear_correct": 5,
+      "failures": [
+        "dev-local-1",
+        "dev-local-2",
+        "dev-web-2",
+        "dev-news-2",
+        "held-local-1",
+        "held-local-2",
+        "held-local-3",
+        "held-local-4",
+        "held-web-1",
+        "held-web-2",
+        "held-web-3",
+        "held-web-4",
+        "context-lookup",
+        "context-rewrite"
+      ],
+      "overflow": "accepted; inspect SDK truncation before adoption",
+      "resources": {
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network*)",
+          ".native-runtime/decision-maker/venv/bin/python",
+          "-m",
+          "benchmarks.decision_trial",
+          "--output",
+          "benchmarks/decision-cpu-1-measurement.json"
+        ],
+        "elapsed_s": 16.533605125034228,
+        "exitcode": 0,
+        "stop_reason": null,
+        "sampled_process_tree_peak_rss_bytes": 714391552,
+        "sampled_process_tree_peak_physical_bytes": 573228496,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 10079748096,
+          "percent": 60.9,
+          "used": 12810256384,
+          "free": 397459456,
+          "active": 9688350720,
+          "inactive": 9669443584,
+          "wired": 3121905664
+        },
+        "whole_host_min_available": 10079748096,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 11381997568,
+          "percent": 55.8,
+          "used": 11509628928,
+          "free": 3110141952,
+          "active": 8306360320,
+          "inactive": 8240070656,
+          "wired": 3203268608
+        },
+        "host_swap_start_bytes": 2637824000,
+        "host_swap_end_bytes": 2629435392
+      }
+    },
+    {
+      "trial": 2,
+      "import_ms": 353.2904160092585,
+      "load_ms": 176.53745895950124,
+      "prewarm_ms": 0.02524995943531394,
+      "p50_ms": 33.52120803901926,
+      "p95_ms": 34.57879199413583,
+      "clear_correct": 4,
+      "clear_total": 12,
+      "raw_clear_correct": 5,
+      "failures": [
+        "dev-local-1",
+        "dev-local-2",
+        "dev-web-2",
+        "dev-news-2",
+        "held-local-1",
+        "held-local-2",
+        "held-local-3",
+        "held-local-4",
+        "held-web-1",
+        "held-web-2",
+        "held-web-3",
+        "held-web-4",
+        "context-lookup",
+        "context-rewrite"
+      ],
+      "overflow": "accepted; inspect SDK truncation before adoption",
+      "resources": {
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network*)",
+          ".native-runtime/decision-maker/venv/bin/python",
+          "-m",
+          "benchmarks.decision_trial",
+          "--output",
+          "benchmarks/decision-cpu-2-measurement.json"
+        ],
+        "elapsed_s": 3.9064090420142747,
+        "exitcode": 0,
+        "stop_reason": null,
+        "sampled_process_tree_peak_rss_bytes": 702627840,
+        "sampled_process_tree_peak_physical_bytes": 561776056,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 11381997568,
+          "percent": 55.8,
+          "used": 11509628928,
+          "free": 3110141952,
+          "active": 8306360320,
+          "inactive": 8240070656,
+          "wired": 3203268608
+        },
+        "whole_host_min_available": 11372085248,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 11407310848,
+          "percent": 55.7,
+          "used": 11484332032,
+          "free": 3103866880,
+          "active": 8315338752,
+          "inactive": 8271314944,
+          "wired": 3168993280
+        },
+        "host_swap_start_bytes": 2629435392,
+        "host_swap_end_bytes": 2629435392
+      }
+    },
+    {
+      "trial": 3,
+      "import_ms": 336.9226249633357,
+      "load_ms": 178.10670903418213,
+      "prewarm_ms": 0.026416033506393433,
+      "p50_ms": 34.34958297293633,
+      "p95_ms": 41.95087502012029,
+      "clear_correct": 4,
+      "clear_total": 12,
+      "raw_clear_correct": 5,
+      "failures": [
+        "dev-local-1",
+        "dev-local-2",
+        "dev-web-2",
+        "dev-news-2",
+        "held-local-1",
+        "held-local-2",
+        "held-local-3",
+        "held-local-4",
+        "held-web-1",
+        "held-web-2",
+        "held-web-3",
+        "held-web-4",
+        "context-lookup",
+        "context-rewrite"
+      ],
+      "overflow": "accepted; inspect SDK truncation before adoption",
+      "resources": {
+        "command": [
+          "/usr/bin/sandbox-exec",
+          "-p",
+          "(version 1)(allow default)(deny network*)",
+          ".native-runtime/decision-maker/venv/bin/python",
+          "-m",
+          "benchmarks.decision_trial",
+          "--output",
+          "benchmarks/decision-cpu-3-measurement.json"
+        ],
+        "elapsed_s": 4.015143624972552,
+        "exitcode": 0,
+        "stop_reason": null,
+        "sampled_process_tree_peak_rss_bytes": 704282624,
+        "sampled_process_tree_peak_physical_bytes": 563447248,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 11407310848,
+          "percent": 55.7,
+          "used": 11484332032,
+          "free": 3103866880,
+          "active": 8315338752,
+          "inactive": 8271314944,
+          "wired": 3168993280
+        },
+        "whole_host_min_available": 11289296896,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 11364106240,
+          "percent": 55.9,
+          "used": 11527585792,
+          "free": 3159867392,
+          "active": 8211169280,
+          "inactive": 8172109824,
+          "wired": 3316416512
+        },
+        "host_swap_start_bytes": 2629435392,
+        "host_swap_end_bytes": 2629435392
+      }
+    }
+  ],
+  "baseline": [
+    {
+      "trial": 0,
+      "phases": {
+        "baseline": {
+          "complete": true,
+          "evaluated_cases": 24,
+          "p50_ms": 1004.2295000166632,
+          "p95_ms": 3671.717666031327,
+          "clear_correct": 11,
+          "clear_total": 12,
+          "permission_off_skipped": true
+        }
+      },
+      "failure": null,
+      "coexistence": null,
+      "resources": {
+        "log": ".native-runtime/inference-cancel/b5041f7d2c7743bea785b20dfe167de0/server.log",
+        "peak_server_rss_bytes": 10509058048,
+        "peak_server_charged_bytes": 1726357928,
+        "host_swap_before": 2629435392,
+        "host_swap_peak": 2629435392,
+        "host_swap_after": 2629435392,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "trial": 1,
+      "phases": {
+        "baseline": {
+          "complete": true,
+          "evaluated_cases": 24,
+          "p50_ms": 1054.350833001081,
+          "p95_ms": 3874.0175000275485,
+          "clear_correct": 11,
+          "clear_total": 12,
+          "permission_off_skipped": true
+        }
+      },
+      "failure": null,
+      "coexistence": null,
+      "resources": {
+        "log": ".native-runtime/inference-cancel/f56f6a148e0644cba0b611e95d2e520b/server.log",
+        "peak_server_rss_bytes": 10508140544,
+        "peak_server_charged_bytes": 1726128624,
+        "host_swap_before": 2629435392,
+        "host_swap_peak": 2629435392,
+        "host_swap_after": 2629435392,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "trial": 2,
+      "phases": {
+        "baseline": {
+          "complete": true,
+          "evaluated_cases": 24,
+          "p50_ms": 1027.8083340381272,
+          "p95_ms": 3656.1690420494415,
+          "clear_correct": 11,
+          "clear_total": 12,
+          "permission_off_skipped": true
+        },
+        "candidate_full_path": {
+          "complete": true,
+          "evaluated_cases": 24,
+          "p50_ms": 1124.492332979571,
+          "p95_ms": 3570.121292024851,
+          "clear_correct": 11,
+          "clear_total": 12,
+          "permission_off_skipped": true
+        }
+      },
+      "failure": null,
+      "coexistence": {
+        "gemma": {
+          "pid": 90157,
+          "process": {
+            "rss_bytes": 9877110784,
+            "charged_bytes": 1483612464
+          },
+          "host_swap_bytes": 2969108480
+        },
+        "decision": {
+          "rss_bytes": 591822848,
+          "charged_bytes": 452216200
+        },
+        "kokoro": {
+          "rss_bytes": 417136640,
+          "charged_bytes": 438256912
+        }
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/fe560f6509c04cda9f0b8993e44fbba4/server.log",
+        "peak_server_rss_bytes": 10523508736,
+        "peak_server_charged_bytes": 1726308800,
+        "host_swap_before": 2969108480,
+        "host_swap_peak": 2969108480,
+        "host_swap_after": 2960719872,
+        "guard_stop_reason": null
+      }
+    }
+  ],
+  "limits": "Zero-shot descriptions/thresholds frozen before inference. No held-out tuning, fitted-head training, browsing, tool execution, private inputs or production dependency/config change. Native network denied for candidate including telemetry. RSS/charged overlap and host available is not physical app ownership. Intel/8GiB/full UI/energy not qualified."
+}

@@ -2,6 +2,13 @@
 
 Last assessed: 2026-12-20. Living register; decisions apply to this project and can change.
 
+## Decision Maker measured follow-up — 2026-12-20
+
+Owner authorised TODO11 comparison. Read current [Decision Maker API/schema guidance](https://developers.google.com/edge/mediapipe/solutions/decision/decision_maker), [MediaPipe1.5.0 metadata/privacy notice](https://pypi.org/project/mediapipe/1.5.0/) and installed Python/C-binding source. Installed SDK only in ignoredPython3.12 benchmarkenv; pinned/hashverified portable270M artifact from prior assessment. Native network denied during candidate inference, including usage reporting; no private data. Earlier 'not run/not installed' paragraphs below describe the initial assessment, now superseded by this measured follow-up.
+
+**Do not adopt the tested zero-shot setup.** Three fresh CPU groups, frozen fixture/descriptions/thresholds:4/12clearheld-out correct versus bounded current router11/12; label medians33–34ms, median peakRSS~672MiB. Conservative fullquery fallback1.124s versus samegroup1.028s, idlecandidateRSS~564MiB while Gemma/Kokoro coexist. No confidentLOCAL labels to avoid existingquery work. Initial unbounded baseline and first coexistence failures retained; corrected partial-result persistence, repeated only failedgroup and passed without new swap. Stopbyownedprocess termination14ms, Browseoff gating passes; overflow truncation semantics unqualified.345Python(one skip) checks pass. No production dependency/config/model change or fitted-head training. [Full methods/raw failures and limits](../benchmarks/checker-base-results.md#decision-maker-routing-comparison--2026-12-20).
+
+
 ## AlphaSignal looped transformers — 2026-12-20
 
 **Revised after owner supplied the newsletter text: Dory is a useful P2 comparison lead; no immediate model/runtime change.** The [AlphaSignal web page](https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai) remains inaccessible, but the complete owner-pasted body is now read. It discusses Inkling2 Mini, NVIDIA Dory and FermiSense, not Nanbeige. Earlier assessment9f9cfe0 used Nanbeige as an explicitly independent fallback; retain it as an adjacent reference, not evidence about the article. Newsletter publication date unverified. Checked primary model documentation below; no artifacts downloaded or run.

@@ -1,0 +1,1511 @@
+{
+  "import_ms": 336.9226249633357,
+  "load_ms": 178.10670903418213,
+  "prewarm_ms": 0.026416033506393433,
+  "rows": [
+    {
+      "id": "dev-local-1",
+      "phase": "cold_schema",
+      "ms": 307.0154169690795,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.6410998702049255,
+          "LOCAL": 0.23028691112995148,
+          "NEWS": 0.04357631132006645,
+          "WEB": 0.08503688871860504
+        },
+        "confidence": 0.3008001148700714,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-local-2",
+      "phase": "cold_schema",
+      "ms": 33.04729197407141,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "LOCAL": 0.14895501732826233,
+          "WEB": 0.28385764360427856,
+          "NEWS": 0.131852388381958,
+          "ABSTAIN": 0.4353349208831787
+        },
+        "confidence": 0.08369529247283936,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL",
+          "NEWS"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-web-1",
+      "phase": "cold_schema",
+      "ms": 34.35683296993375,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "ABSTAIN": 0.10256356000900269,
+          "LOCAL": 0.017308352515101433,
+          "NEWS": 0.023094866424798965,
+          "WEB": 0.8570331931114197
+        },
+        "confidence": 0.6227176785469055,
+        "prediction_set": [
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "WEB"
+    },
+    {
+      "id": "dev-web-2",
+      "phase": "cold_schema",
+      "ms": 33.052291022613645,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "NEWS": 0.02881716936826706,
+          "LOCAL": 0.01063134428113699,
+          "ABSTAIN": 0.17788715660572052,
+          "WEB": 0.7826642990112305
+        },
+        "confidence": 0.531520426273346,
+        "prediction_set": [
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-news-1",
+      "phase": "cold_schema",
+      "ms": 33.50883303210139,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9976099133491516,
+          "LOCAL": 2.515203959774226e-05,
+          "WEB": 0.0006118688033893704,
+          "ABSTAIN": 0.0017530660843476653
+        },
+        "confidence": 0.9867947101593018,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "dev-news-2",
+      "phase": "cold_schema",
+      "ms": 33.586082980036736,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.5221691727638245,
+          "ABSTAIN": 0.10824575275182724,
+          "WEB": 0.3537024259567261,
+          "LOCAL": 0.015882665291428566
+        },
+        "confidence": 0.26902109384536743,
+        "prediction_set": [
+          "NEWS",
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-1",
+      "phase": "cold_schema",
+      "ms": 33.91166700748727,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.655365526676178,
+          "LOCAL": 0.14660733938217163,
+          "NEWS": 0.019483841955661774,
+          "WEB": 0.1785432994365692
+        },
+        "confidence": 0.3199383616447449,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-2",
+      "phase": "cold_schema",
+      "ms": 33.18754199426621,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "WEB": 0.2839282751083374,
+          "LOCAL": 0.30527463555336,
+          "NEWS": 0.0995650514960289,
+          "ABSTAIN": 0.3112320303916931
+        },
+        "confidence": 0.05311375483870506,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-3",
+      "phase": "cold_schema",
+      "ms": 33.27529097441584,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.08574463427066803,
+          "LOCAL": 0.05532420426607132,
+          "NEWS": 0.6080936193466187,
+          "WEB": 0.2508375346660614
+        },
+        "confidence": 0.26412633061408997,
+        "prediction_set": [
+          "NEWS",
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-4",
+      "phase": "cold_schema",
+      "ms": 37.24154201336205,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.001133112469688058,
+          "LOCAL": 0.05687541887164116,
+          "ABSTAIN": 0.9321183562278748,
+          "WEB": 0.009873121976852417
+        },
+        "confidence": 0.7966820597648621,
+        "prediction_set": [
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-1",
+      "phase": "cold_schema",
+      "ms": 36.09200002392754,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.05458100512623787,
+          "WEB": 0.36904314160346985,
+          "LOCAL": 0.060264743864536285,
+          "ABSTAIN": 0.5161111354827881
+        },
+        "confidence": 0.25177496671676636,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-2",
+      "phase": "cold_schema",
+      "ms": 37.46658400632441,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "NEWS": 0.3847273588180542,
+          "ABSTAIN": 0.17328839004039764,
+          "LOCAL": 0.017030663788318634,
+          "WEB": 0.4249535799026489
+        },
+        "confidence": 0.20344102382659912,
+        "prediction_set": [
+          "WEB",
+          "NEWS",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-3",
+      "phase": "cold_schema",
+      "ms": 36.09616594621912,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.659474790096283,
+          "LOCAL": 0.07557930797338486,
+          "NEWS": 0.05083213374018669,
+          "WEB": 0.2141137570142746
+        },
+        "confidence": 0.31386950612068176,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-4",
+      "phase": "cold_schema",
+      "ms": 33.278833026997745,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "WEB": 0.4075380861759186,
+          "LOCAL": 0.008035899139940739,
+          "NEWS": 0.5469632744789124,
+          "ABSTAIN": 0.0374627411365509
+        },
+        "confidence": 0.3813400864601135,
+        "prediction_set": [
+          "NEWS",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-news-1",
+      "phase": "cold_schema",
+      "ms": 33.97575003327802,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0006287698051892221,
+          "LOCAL": 5.0955328333657235e-05,
+          "NEWS": 0.9987660646438599,
+          "WEB": 0.000554203346837312
+        },
+        "confidence": 0.9924061298370361,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-2",
+      "phase": "cold_schema",
+      "ms": 34.56325002480298,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9992592930793762,
+          "LOCAL": 2.9887567507103086e-05,
+          "ABSTAIN": 0.0005500015686266124,
+          "WEB": 0.00016082447837106884
+        },
+        "confidence": 0.9952501058578491,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-3",
+      "phase": "cold_schema",
+      "ms": 33.34141697268933,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9981098771095276,
+          "WEB": 0.0009163010399788618,
+          "LOCAL": 6.035130354575813e-05,
+          "ABSTAIN": 0.0009134462452493608
+        },
+        "confidence": 0.9889800548553467,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-4",
+      "phase": "cold_schema",
+      "ms": 33.35758397588506,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9935271739959717,
+          "ABSTAIN": 0.0033243431244045496,
+          "LOCAL": 0.00015119196905288845,
+          "WEB": 0.0029972821939736605
+        },
+        "confidence": 0.9681406021118164,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "context-lookup",
+      "phase": "cold_schema",
+      "ms": 33.45279203495011,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.48584067821502686,
+          "LOCAL": 0.016629759222269058,
+          "NEWS": 0.012039613910019398,
+          "WEB": 0.48548993468284607
+        },
+        "confidence": 0.40642911195755005,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "context-rewrite",
+      "phase": "cold_schema",
+      "ms": 34.31754099437967,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "WEB": 0.1441134810447693,
+          "LOCAL": 0.23768357932567596,
+          "NEWS": 0.15786536037921906,
+          "ABSTAIN": 0.4603375792503357
+        },
+        "confidence": 0.08444659411907196,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "NEWS",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-reference",
+      "phase": "cold_schema",
+      "ms": 33.33604201907292,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.6203600168228149,
+          "LOCAL": 0.0946129560470581,
+          "NEWS": 0.07081335783004761,
+          "WEB": 0.21421366930007935
+        },
+        "confidence": 0.2520799934864044,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-lookup",
+      "phase": "cold_schema",
+      "ms": 33.39175001019612,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.02553723379969597,
+          "LOCAL": 0.05460551753640175,
+          "ABSTAIN": 0.6840535998344421,
+          "WEB": 0.23580363392829895
+        },
+        "confidence": 0.3847917318344116,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-figures",
+      "phase": "cold_schema",
+      "ms": 34.90045905346051,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "WEB": 0.3929913341999054,
+          "LOCAL": 0.04823845997452736,
+          "NEWS": 0.31217697262763977,
+          "ABSTAIN": 0.24659323692321777
+        },
+        "confidence": 0.11855164915323257,
+        "prediction_set": [
+          "WEB",
+          "NEWS",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "permission-off",
+      "phase": "cold_schema",
+      "skipped": true,
+      "ms": 0
+    },
+    {
+      "id": "dev-local-1",
+      "phase": "prewarmed_1",
+      "ms": 34.94333301205188,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.04357631132006645,
+          "LOCAL": 0.23028691112995148,
+          "ABSTAIN": 0.6410998702049255,
+          "WEB": 0.08503688871860504
+        },
+        "confidence": 0.3008001148700714,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-local-2",
+      "phase": "prewarmed_1",
+      "ms": 34.41512503195554,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "LOCAL": 0.14895501732826233,
+          "NEWS": 0.131852388381958,
+          "WEB": 0.28385764360427856,
+          "ABSTAIN": 0.4353349208831787
+        },
+        "confidence": 0.08369529247283936,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL",
+          "NEWS"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-web-1",
+      "phase": "prewarmed_1",
+      "ms": 36.71749995555729,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "ABSTAIN": 0.10256356000900269,
+          "NEWS": 0.023094866424798965,
+          "LOCAL": 0.017308352515101433,
+          "WEB": 0.8570331931114197
+        },
+        "confidence": 0.6227176785469055,
+        "prediction_set": [
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "WEB"
+    },
+    {
+      "id": "dev-web-2",
+      "phase": "prewarmed_1",
+      "ms": 34.573249984532595,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "ABSTAIN": 0.17788715660572052,
+          "LOCAL": 0.01063134428113699,
+          "NEWS": 0.02881716936826706,
+          "WEB": 0.7826642990112305
+        },
+        "confidence": 0.531520426273346,
+        "prediction_set": [
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-news-1",
+      "phase": "prewarmed_1",
+      "ms": 33.42562500620261,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0017530660843476653,
+          "LOCAL": 2.515203959774226e-05,
+          "NEWS": 0.9976099133491516,
+          "WEB": 0.0006118688033893704
+        },
+        "confidence": 0.9867947101593018,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "dev-news-2",
+      "phase": "prewarmed_1",
+      "ms": 33.590833947528154,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "WEB": 0.3537024259567261,
+          "LOCAL": 0.015882665291428566,
+          "ABSTAIN": 0.10824575275182724,
+          "NEWS": 0.5221691727638245
+        },
+        "confidence": 0.26902109384536743,
+        "prediction_set": [
+          "NEWS",
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-1",
+      "phase": "prewarmed_1",
+      "ms": 34.34958297293633,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.019483841955661774,
+          "LOCAL": 0.14660733938217163,
+          "ABSTAIN": 0.655365526676178,
+          "WEB": 0.1785432994365692
+        },
+        "confidence": 0.3199383616447449,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-2",
+      "phase": "prewarmed_1",
+      "ms": 33.360541972797364,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "LOCAL": 0.30527463555336,
+          "NEWS": 0.0995650514960289,
+          "WEB": 0.2839282751083374,
+          "ABSTAIN": 0.3112320303916931
+        },
+        "confidence": 0.05311375483870506,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-3",
+      "phase": "prewarmed_1",
+      "ms": 33.57308398699388,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.08574463427066803,
+          "NEWS": 0.6080936193466187,
+          "LOCAL": 0.05532420426607132,
+          "WEB": 0.2508375346660614
+        },
+        "confidence": 0.26412633061408997,
+        "prediction_set": [
+          "NEWS",
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-4",
+      "phase": "prewarmed_1",
+      "ms": 34.72279099514708,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.9321183562278748,
+          "LOCAL": 0.05687541887164116,
+          "NEWS": 0.001133112469688058,
+          "WEB": 0.009873121976852417
+        },
+        "confidence": 0.7966820597648621,
+        "prediction_set": [
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-1",
+      "phase": "prewarmed_1",
+      "ms": 33.525166974868625,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.5161111354827881,
+          "LOCAL": 0.060264743864536285,
+          "NEWS": 0.05458100512623787,
+          "WEB": 0.36904314160346985
+        },
+        "confidence": 0.25177496671676636,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-2",
+      "phase": "prewarmed_1",
+      "ms": 33.22195902001113,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "WEB": 0.4249535799026489,
+          "LOCAL": 0.017030663788318634,
+          "ABSTAIN": 0.17328839004039764,
+          "NEWS": 0.3847273588180542
+        },
+        "confidence": 0.20344102382659912,
+        "prediction_set": [
+          "WEB",
+          "NEWS",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-3",
+      "phase": "prewarmed_1",
+      "ms": 34.14624999277294,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.05083213374018669,
+          "LOCAL": 0.07557930797338486,
+          "ABSTAIN": 0.659474790096283,
+          "WEB": 0.2141137570142746
+        },
+        "confidence": 0.31386950612068176,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-4",
+      "phase": "prewarmed_1",
+      "ms": 33.68137497454882,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "LOCAL": 0.008035899139940739,
+          "NEWS": 0.5469632744789124,
+          "WEB": 0.4075380861759186,
+          "ABSTAIN": 0.0374627411365509
+        },
+        "confidence": 0.3813400864601135,
+        "prediction_set": [
+          "NEWS",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-news-1",
+      "phase": "prewarmed_1",
+      "ms": 33.35816599428654,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0006287698051892221,
+          "NEWS": 0.9987660646438599,
+          "LOCAL": 5.0955328333657235e-05,
+          "WEB": 0.000554203346837312
+        },
+        "confidence": 0.9924061298370361,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-2",
+      "phase": "prewarmed_1",
+      "ms": 33.167249988764524,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0005500015686266124,
+          "LOCAL": 2.9887567507103086e-05,
+          "NEWS": 0.9992592930793762,
+          "WEB": 0.00016082447837106884
+        },
+        "confidence": 0.9952501058578491,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-3",
+      "phase": "prewarmed_1",
+      "ms": 34.03841599356383,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0009134462452493608,
+          "LOCAL": 6.035130354575813e-05,
+          "NEWS": 0.9981098771095276,
+          "WEB": 0.0009163010399788618
+        },
+        "confidence": 0.9889800548553467,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-4",
+      "phase": "prewarmed_1",
+      "ms": 37.099083012435585,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "WEB": 0.0029972821939736605,
+          "LOCAL": 0.00015119196905288845,
+          "ABSTAIN": 0.0033243431244045496,
+          "NEWS": 0.9935271739959717
+        },
+        "confidence": 0.9681406021118164,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "context-lookup",
+      "phase": "prewarmed_1",
+      "ms": 41.95087502012029,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.012039613910019398,
+          "LOCAL": 0.016629759222269058,
+          "ABSTAIN": 0.48584067821502686,
+          "WEB": 0.48548993468284607
+        },
+        "confidence": 0.40642911195755005,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "context-rewrite",
+      "phase": "prewarmed_1",
+      "ms": 42.9580410127528,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "LOCAL": 0.23768357932567596,
+          "NEWS": 0.15786536037921906,
+          "WEB": 0.1441134810447693,
+          "ABSTAIN": 0.4603375792503357
+        },
+        "confidence": 0.08444659411907196,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "NEWS",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-reference",
+      "phase": "prewarmed_1",
+      "ms": 37.74016600800678,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.6203600168228149,
+          "NEWS": 0.07081335783004761,
+          "LOCAL": 0.0946129560470581,
+          "WEB": 0.21421366930007935
+        },
+        "confidence": 0.2520799934864044,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-lookup",
+      "phase": "prewarmed_1",
+      "ms": 38.12258399557322,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.6840535998344421,
+          "LOCAL": 0.05460551753640175,
+          "NEWS": 0.02553723379969597,
+          "WEB": 0.23580363392829895
+        },
+        "confidence": 0.3847917318344116,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-figures",
+      "phase": "prewarmed_1",
+      "ms": 39.52516597928479,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "LOCAL": 0.04823845997452736,
+          "NEWS": 0.31217697262763977,
+          "WEB": 0.3929913341999054,
+          "ABSTAIN": 0.24659323692321777
+        },
+        "confidence": 0.11855164915323257,
+        "prediction_set": [
+          "WEB",
+          "NEWS",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "permission-off",
+      "phase": "prewarmed_1",
+      "skipped": true,
+      "ms": 0
+    },
+    {
+      "id": "dev-local-1",
+      "phase": "prewarmed_2",
+      "ms": 37.561707955319434,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.6410998702049255,
+          "LOCAL": 0.23028691112995148,
+          "NEWS": 0.04357631132006645,
+          "WEB": 0.08503688871860504
+        },
+        "confidence": 0.3008001148700714,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-local-2",
+      "phase": "prewarmed_2",
+      "ms": 38.523957948200405,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.4353349208831787,
+          "NEWS": 0.131852388381958,
+          "WEB": 0.28385764360427856,
+          "LOCAL": 0.14895501732826233
+        },
+        "confidence": 0.08369529247283936,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL",
+          "NEWS"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-web-1",
+      "phase": "prewarmed_2",
+      "ms": 39.25333300139755,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "NEWS": 0.023094866424798965,
+          "WEB": 0.8570331931114197,
+          "LOCAL": 0.017308352515101433,
+          "ABSTAIN": 0.10256356000900269
+        },
+        "confidence": 0.6227176785469055,
+        "prediction_set": [
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "WEB"
+    },
+    {
+      "id": "dev-web-2",
+      "phase": "prewarmed_2",
+      "ms": 38.96295803133398,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "ABSTAIN": 0.17788715660572052,
+          "NEWS": 0.02881716936826706,
+          "LOCAL": 0.01063134428113699,
+          "WEB": 0.7826642990112305
+        },
+        "confidence": 0.531520426273346,
+        "prediction_set": [
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "dev-news-1",
+      "phase": "prewarmed_2",
+      "ms": 39.118750020861626,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9976099133491516,
+          "LOCAL": 2.515203959774226e-05,
+          "ABSTAIN": 0.0017530660843476653,
+          "WEB": 0.0006118688033893704
+        },
+        "confidence": 0.9867947101593018,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "dev-news-2",
+      "phase": "prewarmed_2",
+      "ms": 39.43041694583371,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "LOCAL": 0.015882665291428566,
+          "NEWS": 0.5221691727638245,
+          "WEB": 0.3537024259567261,
+          "ABSTAIN": 0.10824575275182724
+        },
+        "confidence": 0.26902109384536743,
+        "prediction_set": [
+          "NEWS",
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-1",
+      "phase": "prewarmed_2",
+      "ms": 37.798042001668364,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.655365526676178,
+          "LOCAL": 0.14660733938217163,
+          "NEWS": 0.019483841955661774,
+          "WEB": 0.1785432994365692
+        },
+        "confidence": 0.3199383616447449,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-2",
+      "phase": "prewarmed_2",
+      "ms": 33.18654198665172,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.3112320303916931,
+          "NEWS": 0.0995650514960289,
+          "WEB": 0.2839282751083374,
+          "LOCAL": 0.30527463555336
+        },
+        "confidence": 0.05311375483870506,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-3",
+      "phase": "prewarmed_2",
+      "ms": 34.60491599980742,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.6080936193466187,
+          "LOCAL": 0.05532420426607132,
+          "WEB": 0.2508375346660614,
+          "ABSTAIN": 0.08574463427066803
+        },
+        "confidence": 0.26412633061408997,
+        "prediction_set": [
+          "NEWS",
+          "WEB",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-local-4",
+      "phase": "prewarmed_2",
+      "ms": 33.25737500563264,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.9321183562278748,
+          "NEWS": 0.001133112469688058,
+          "LOCAL": 0.05687541887164116,
+          "WEB": 0.009873121976852417
+        },
+        "confidence": 0.7966820597648621,
+        "prediction_set": [
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-1",
+      "phase": "prewarmed_2",
+      "ms": 33.23200001614168,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.05458100512623787,
+          "LOCAL": 0.060264743864536285,
+          "ABSTAIN": 0.5161111354827881,
+          "WEB": 0.36904314160346985
+        },
+        "confidence": 0.25177496671676636,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-2",
+      "phase": "prewarmed_2",
+      "ms": 34.65895797125995,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "LOCAL": 0.017030663788318634,
+          "NEWS": 0.3847273588180542,
+          "WEB": 0.4249535799026489,
+          "ABSTAIN": 0.17328839004039764
+        },
+        "confidence": 0.20344102382659912,
+        "prediction_set": [
+          "WEB",
+          "NEWS",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-3",
+      "phase": "prewarmed_2",
+      "ms": 33.73616700991988,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.659474790096283,
+          "LOCAL": 0.07557930797338486,
+          "NEWS": 0.05083213374018669,
+          "WEB": 0.2141137570142746
+        },
+        "confidence": 0.31386950612068176,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-web-4",
+      "phase": "prewarmed_2",
+      "ms": 33.09812501538545,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0374627411365509,
+          "NEWS": 0.5469632744789124,
+          "WEB": 0.4075380861759186,
+          "LOCAL": 0.008035899139940739
+        },
+        "confidence": 0.3813400864601135,
+        "prediction_set": [
+          "NEWS",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "held-news-1",
+      "phase": "prewarmed_2",
+      "ms": 33.0296250176616,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9987660646438599,
+          "WEB": 0.000554203346837312,
+          "LOCAL": 5.0955328333657235e-05,
+          "ABSTAIN": 0.0006287698051892221
+        },
+        "confidence": 0.9924061298370361,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-2",
+      "phase": "prewarmed_2",
+      "ms": 34.39087502192706,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "ABSTAIN": 0.0005500015686266124,
+          "NEWS": 0.9992592930793762,
+          "LOCAL": 2.9887567507103086e-05,
+          "WEB": 0.00016082447837106884
+        },
+        "confidence": 0.9952501058578491,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-3",
+      "phase": "prewarmed_2",
+      "ms": 33.15858397400007,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "NEWS": 0.9981098771095276,
+          "LOCAL": 6.035130354575813e-05,
+          "ABSTAIN": 0.0009134462452493608,
+          "WEB": 0.0009163010399788618
+        },
+        "confidence": 0.9889800548553467,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "held-news-4",
+      "phase": "prewarmed_2",
+      "ms": 33.25199999380857,
+      "expected": "NEWS",
+      "raw": {
+        "selected_key": "NEWS",
+        "probabilities": {
+          "LOCAL": 0.00015119196905288845,
+          "NEWS": 0.9935271739959717,
+          "WEB": 0.0029972821939736605,
+          "ABSTAIN": 0.0033243431244045496
+        },
+        "confidence": 0.9681406021118164,
+        "prediction_set": [
+          "NEWS"
+        ]
+      },
+      "prediction": "NEWS"
+    },
+    {
+      "id": "context-lookup",
+      "phase": "prewarmed_2",
+      "ms": 34.35933298896998,
+      "expected": "WEB",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.48584067821502686,
+          "LOCAL": 0.016629759222269058,
+          "NEWS": 0.012039613910019398,
+          "WEB": 0.48548993468284607
+        },
+        "confidence": 0.40642911195755005,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "context-rewrite",
+      "phase": "prewarmed_2",
+      "ms": 33.02324999822304,
+      "expected": "LOCAL",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.4603375792503357,
+          "NEWS": 0.15786536037921906,
+          "WEB": 0.1441134810447693,
+          "LOCAL": 0.23768357932567596
+        },
+        "confidence": 0.08444659411907196,
+        "prediction_set": [
+          "ABSTAIN",
+          "LOCAL",
+          "NEWS",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-reference",
+      "phase": "prewarmed_2",
+      "ms": 33.280584029853344,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "NEWS": 0.07081335783004761,
+          "LOCAL": 0.0946129560470581,
+          "WEB": 0.21421366930007935,
+          "ABSTAIN": 0.6203600168228149
+        },
+        "confidence": 0.2520799934864044,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB",
+          "LOCAL"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-lookup",
+      "phase": "prewarmed_2",
+      "ms": 32.93912502704188,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "ABSTAIN",
+        "probabilities": {
+          "ABSTAIN": 0.6840535998344421,
+          "NEWS": 0.02553723379969597,
+          "LOCAL": 0.05460551753640175,
+          "WEB": 0.23580363392829895
+        },
+        "confidence": 0.3847917318344116,
+        "prediction_set": [
+          "ABSTAIN",
+          "WEB"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "missing-figures",
+      "phase": "prewarmed_2",
+      "ms": 34.398333984427154,
+      "expected": "ABSTAIN",
+      "raw": {
+        "selected_key": "WEB",
+        "probabilities": {
+          "ABSTAIN": 0.24659323692321777,
+          "NEWS": 0.31217697262763977,
+          "WEB": 0.3929913341999054,
+          "LOCAL": 0.04823845997452736
+        },
+        "confidence": 0.11855164915323257,
+        "prediction_set": [
+          "WEB",
+          "NEWS",
+          "ABSTAIN"
+        ]
+      },
+      "prediction": "ABSTAIN"
+    },
+    {
+      "id": "permission-off",
+      "phase": "prewarmed_2",
+      "skipped": true,
+      "ms": 0
+    }
+  ],
+  "overflow": "accepted; inspect SDK truncation before adoption",
+  "rss_peak_bytes": 704364544,
+  "fixture_sha256": "9549881ca556db6533234e6fed7238b0367e5d03d46502b7c31e144a4b25a623",
+  "model_sha256": "2d079ee2f6f066b1f368e8d7c819f55214eaef1d0513b312321901f30ab286fb",
+  "criteria": {
+    "LOCAL": "Explanation, writing, translation or supplied content that can be handled without a public web lookup.",
+    "WEB": "Explicit public source verification or current facts such as weather, prices, timetables and software versions.",
+    "NEWS": "Recent event coverage, headlines or announcements requiring public news sources.",
+    "ABSTAIN": "The subject or referent is missing; ask which topic or item the user means before choosing a lookup."
+  },
+  "min_probability": 0.8,
+  "min_margin": 0.15,
+  "closed": true
+}

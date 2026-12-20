@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "termination_ms": 14.064249990042299,
+  "response_available_at_stop": false,
+  "exitcode": -15,
+  "limits": "Owned process-isolation Stop after submission, not cooperative SDK cancellation or per-token timing."
+}

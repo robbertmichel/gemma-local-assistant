@@ -1,0 +1,1477 @@
+{
+  "groups": [
+    {
+      "trial": 0,
+      "initial_load": {
+        "ready_ms": 1525.2586659626104,
+        "pid": 88391,
+        "process": {
+          "rss_bytes": 9989357568,
+          "charged_bytes": 1034248184
+        },
+        "host_swap_bytes": 2629435392
+      },
+      "rows": [
+        {
+          "id": "dev-local-1",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 4121.197083033621,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-local-2",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3671.717666031327,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-web-1",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 677.5398750323802,
+          "prediction": "WEB",
+          "query": "current weather in Amsterdam Netherlands"
+        },
+        {
+          "id": "dev-web-2",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 771.4911670191213,
+          "prediction": "WEB",
+          "query": "of Mozilla Firefox browser"
+        },
+        {
+          "id": "dev-news-1",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 571.802792022936,
+          "prediction": "NEWS",
+          "query": "astronomy headlines today"
+        },
+        {
+          "id": "dev-news-2",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 820.9332919795997,
+          "prediction": "NEWS",
+          "query": "Google developer event announcements this week"
+        },
+        {
+          "id": "held-local-1",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3214.2887910013087,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-2",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 466.9955000281334,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-3",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 1224.9805840547197,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-4",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3158.1630000146106,
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "held-web-1",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 841.9836669927463,
+          "prediction": "WEB",
+          "query": "current euro to US dollar exchange rate"
+        },
+        {
+          "id": "held-web-2",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 0.12762501137331128,
+          "prediction": "WEB",
+          "query": "gallery"
+        },
+        {
+          "id": "held-web-3",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1263.9994999626651,
+          "prediction": "WEB",
+          "query": "first train from Utrecht to Amsterdam tomorrow morning schedule"
+        },
+        {
+          "id": "held-web-4",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1030.4233750212006,
+          "prediction": "WEB",
+          "query": "date of the first Moon landing NASA official source"
+        },
+        {
+          "id": "held-news-1",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 714.7160829626955,
+          "prediction": "NEWS",
+          "query": "spaceflight news yesterday"
+        },
+        {
+          "id": "held-news-2",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 814.7035000147298,
+          "prediction": "NEWS",
+          "query": "European rail strikes news today"
+        },
+        {
+          "id": "held-news-3",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 1335.6097500072792,
+          "prediction": "NEWS",
+          "query": "recent news reports Europa Clipper mission 2024 2025"
+        },
+        {
+          "id": "held-news-4",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 930.4357080254704,
+          "prediction": "NEWS",
+          "query": "French election coverage today June 2024"
+        },
+        {
+          "id": "context-lookup",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1004.2295000166632,
+          "prediction": "WEB",
+          "query": "latest Firefox release version and release notes"
+        },
+        {
+          "id": "context-rewrite",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 1026.9738329807296,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-reference",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 2104.8888330115005,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-lookup",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 937.72024998907,
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "missing-figures",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 3079.3386659934185,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "permission-off",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 0.0007500057108700275,
+          "skipped": true,
+          "prediction": "SKIPPED",
+          "query": null
+        }
+      ],
+      "resources": {
+        "log": ".native-runtime/inference-cancel/b5041f7d2c7743bea785b20dfe167de0/server.log",
+        "peak_server_rss_bytes": 10509058048,
+        "peak_server_charged_bytes": 1726357928,
+        "host_swap_before": 2629435392,
+        "host_swap_peak": 2629435392,
+        "host_swap_after": 2629435392,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "trial": 1,
+      "initial_load": {
+        "ready_ms": 1520.256416988559,
+        "pid": 88721,
+        "process": {
+          "rss_bytes": 9990242304,
+          "charged_bytes": 1033953296
+        },
+        "host_swap_bytes": 2629435392
+      },
+      "rows": [
+        {
+          "id": "dev-local-1",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 4247.557708004024,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-local-2",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3874.0175000275485,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-web-1",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 700.03845798783,
+          "prediction": "WEB",
+          "query": "current weather in Amsterdam Netherlands"
+        },
+        {
+          "id": "dev-web-2",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 813.8398340088315,
+          "prediction": "WEB",
+          "query": "of Mozilla Firefox browser"
+        },
+        {
+          "id": "dev-news-1",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 595.5422919942066,
+          "prediction": "NEWS",
+          "query": "astronomy headlines today"
+        },
+        {
+          "id": "dev-news-2",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 832.1882080053911,
+          "prediction": "NEWS",
+          "query": "Google developer event announcements this week"
+        },
+        {
+          "id": "held-local-1",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3413.436000002548,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-2",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 489.7285830229521,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-3",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 1278.1290839775465,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-4",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3346.7237920267507,
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "held-web-1",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 884.1638750163838,
+          "prediction": "WEB",
+          "query": "current euro to US dollar exchange rate"
+        },
+        {
+          "id": "held-web-2",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 0.012707954738289118,
+          "prediction": "WEB",
+          "query": "gallery"
+        },
+        {
+          "id": "held-web-3",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1308.3288749912754,
+          "prediction": "WEB",
+          "query": "first train from Utrecht to Amsterdam tomorrow morning schedule"
+        },
+        {
+          "id": "held-web-4",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1082.1239579818211,
+          "prediction": "WEB",
+          "query": "date of the first Moon landing NASA official source"
+        },
+        {
+          "id": "held-news-1",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 740.07541697938,
+          "prediction": "NEWS",
+          "query": "spaceflight news yesterday"
+        },
+        {
+          "id": "held-news-2",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 827.0072499872185,
+          "prediction": "NEWS",
+          "query": "European rail strikes news today"
+        },
+        {
+          "id": "held-news-3",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 1396.5768750058487,
+          "prediction": "NEWS",
+          "query": "recent news reports Europa Clipper mission 2024 2025"
+        },
+        {
+          "id": "held-news-4",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 962.2807919513434,
+          "prediction": "NEWS",
+          "query": "French election coverage today June 2024"
+        },
+        {
+          "id": "context-lookup",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1047.2422080347314,
+          "prediction": "WEB",
+          "query": "latest Firefox release version and release notes"
+        },
+        {
+          "id": "context-rewrite",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 1054.350833001081,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-reference",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 2187.6715410035104,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-lookup",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 1059.0035420027561,
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "missing-figures",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 3278.4734169836156,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "permission-off",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 0.003541994374245405,
+          "skipped": true,
+          "prediction": "SKIPPED",
+          "query": null
+        }
+      ],
+      "resources": {
+        "log": ".native-runtime/inference-cancel/f56f6a148e0644cba0b611e95d2e520b/server.log",
+        "peak_server_rss_bytes": 10508140544,
+        "peak_server_charged_bytes": 1726128624,
+        "host_swap_before": 2629435392,
+        "host_swap_peak": 2629435392,
+        "host_swap_after": 2629435392,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "trial": 2,
+      "initial_load": {
+        "ready_ms": 1527.9339160188101,
+        "pid": 90157,
+        "process": {
+          "rss_bytes": 9987702784,
+          "charged_bytes": 1034035216
+        },
+        "host_swap_bytes": 2969108480
+      },
+      "rows": [
+        {
+          "id": "dev-local-1",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 4124.10583300516,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-local-2",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3656.1690420494415,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-web-1",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 672.096291964408,
+          "prediction": "WEB",
+          "query": "current weather in Amsterdam Netherlands"
+        },
+        {
+          "id": "dev-web-2",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 774.8594579752535,
+          "prediction": "WEB",
+          "query": "of Mozilla Firefox browser"
+        },
+        {
+          "id": "dev-news-1",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 570.3043750254437,
+          "prediction": "NEWS",
+          "query": "astronomy headlines today"
+        },
+        {
+          "id": "dev-news-2",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 799.508458992932,
+          "prediction": "NEWS",
+          "query": "Google developer event announcements this week"
+        },
+        {
+          "id": "held-local-1",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3231.548207986634,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-2",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 480.93020799569786,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-3",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 1218.2295420207083,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-4",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 3260.539833048824,
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "held-web-1",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 856.2176249688491,
+          "prediction": "WEB",
+          "query": "current euro to US dollar exchange rate"
+        },
+        {
+          "id": "held-web-2",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 0.08529203478246927,
+          "prediction": "WEB",
+          "query": "gallery"
+        },
+        {
+          "id": "held-web-3",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1255.368374986574,
+          "prediction": "WEB",
+          "query": "first train from Utrecht to Amsterdam tomorrow morning schedule"
+        },
+        {
+          "id": "held-web-4",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1039.0766250202432,
+          "prediction": "WEB",
+          "query": "date of the first Moon landing NASA official source"
+        },
+        {
+          "id": "held-news-1",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 705.0329159828834,
+          "prediction": "NEWS",
+          "query": "spaceflight news yesterday"
+        },
+        {
+          "id": "held-news-2",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 803.4483339870349,
+          "prediction": "NEWS",
+          "query": "European rail strikes news today"
+        },
+        {
+          "id": "held-news-3",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 1358.6019580252469,
+          "prediction": "NEWS",
+          "query": "recent news reports Europa Clipper mission 2024 2025"
+        },
+        {
+          "id": "held-news-4",
+          "phase": "baseline",
+          "expected": "NEWS",
+          "ms": 922.2287920420058,
+          "prediction": "NEWS",
+          "query": "French election coverage today June 2024"
+        },
+        {
+          "id": "context-lookup",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 1027.8083340381272,
+          "prediction": "WEB",
+          "query": "latest Firefox release version and release notes"
+        },
+        {
+          "id": "context-rewrite",
+          "phase": "baseline",
+          "expected": "LOCAL",
+          "ms": 1061.0606670379639,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-reference",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 2127.8292919741943,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-lookup",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 940.9014999982901,
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "missing-figures",
+          "phase": "baseline",
+          "expected": "ABSTAIN",
+          "ms": 3133.9073750423267,
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "permission-off",
+          "phase": "baseline",
+          "expected": "WEB",
+          "ms": 0.0007500057108700275,
+          "skipped": true,
+          "prediction": "SKIPPED",
+          "query": null
+        },
+        {
+          "id": "dev-local-1",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 3289.624958008062,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "WEB": 0.08503688871860504,
+                "LOCAL": 0.23028691112995148,
+                "ABSTAIN": 0.6410998702049255,
+                "NEWS": 0.04357631132006645
+              },
+              "confidence": 0.3008001148700714,
+              "prediction_set": [
+                "ABSTAIN",
+                "LOCAL",
+                "WEB"
+              ]
+            },
+            "ms": 35.02066701184958
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-local-2",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 3914.723792055156,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "LOCAL": 0.14895501732826233,
+                "ABSTAIN": 0.4353349208831787,
+                "NEWS": 0.131852388381958,
+                "WEB": 0.28385764360427856
+              },
+              "confidence": 0.08369529247283936,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB",
+                "LOCAL",
+                "NEWS"
+              ]
+            },
+            "ms": 37.206417007837445
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "dev-web-1",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 778.9659170084633,
+          "decision": {
+            "prediction": "WEB",
+            "raw": {
+              "selected_key": "WEB",
+              "probabilities": {
+                "WEB": 0.8570331931114197,
+                "LOCAL": 0.017308352515101433,
+                "ABSTAIN": 0.10256356000900269,
+                "NEWS": 0.023094866424798965
+              },
+              "confidence": 0.6227176785469055,
+              "prediction_set": [
+                "WEB",
+                "ABSTAIN"
+              ]
+            },
+            "ms": 40.31537502305582
+          },
+          "prediction": "WEB",
+          "query": "current weather in Amsterdam Netherlands"
+        },
+        {
+          "id": "dev-web-2",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 863.7274589855224,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "WEB",
+              "probabilities": {
+                "LOCAL": 0.01063134428113699,
+                "ABSTAIN": 0.17788715660572052,
+                "NEWS": 0.02881716936826706,
+                "WEB": 0.7826642990112305
+              },
+              "confidence": 0.531520426273346,
+              "prediction_set": [
+                "WEB",
+                "ABSTAIN"
+              ]
+            },
+            "ms": 37.00399998342618
+          },
+          "prediction": "WEB",
+          "query": "of Mozilla Firefox browser"
+        },
+        {
+          "id": "dev-news-1",
+          "phase": "candidate_full_path",
+          "expected": "NEWS",
+          "ms": 642.9743340122513,
+          "decision": {
+            "prediction": "NEWS",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "WEB": 0.0006118688033893704,
+                "LOCAL": 2.515203959774226e-05,
+                "ABSTAIN": 0.0017530660843476653,
+                "NEWS": 0.9976099133491516
+              },
+              "confidence": 0.9867947101593018,
+              "prediction_set": [
+                "NEWS"
+              ]
+            },
+            "ms": 36.22341703157872
+          },
+          "prediction": "NEWS",
+          "query": "astronomy headlines today"
+        },
+        {
+          "id": "dev-news-2",
+          "phase": "candidate_full_path",
+          "expected": "NEWS",
+          "ms": 901.6304169781506,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "LOCAL": 0.015882665291428566,
+                "ABSTAIN": 0.10824575275182724,
+                "NEWS": 0.5221691727638245,
+                "WEB": 0.3537024259567261
+              },
+              "confidence": 0.26902109384536743,
+              "prediction_set": [
+                "NEWS",
+                "WEB",
+                "ABSTAIN"
+              ]
+            },
+            "ms": 40.01854202942923
+          },
+          "prediction": "NEWS",
+          "query": "Google developer event announcements this week"
+        },
+        {
+          "id": "held-local-1",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 3569.8818340315484,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "WEB": 0.1785432994365692,
+                "LOCAL": 0.14660733938217163,
+                "ABSTAIN": 0.655365526676178,
+                "NEWS": 0.019483841955661774
+              },
+              "confidence": 0.3199383616447449,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB",
+                "LOCAL"
+              ]
+            },
+            "ms": 47.15362499700859
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-2",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 540.434708003886,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "LOCAL": 0.30527463555336,
+                "ABSTAIN": 0.3112320303916931,
+                "NEWS": 0.0995650514960289,
+                "WEB": 0.2839282751083374
+              },
+              "confidence": 0.05311375483870506,
+              "prediction_set": [
+                "ABSTAIN",
+                "LOCAL",
+                "WEB"
+              ]
+            },
+            "ms": 37.60224999859929
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-3",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 1338.8199160108343,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "WEB": 0.2508375346660614,
+                "LOCAL": 0.05532420426607132,
+                "ABSTAIN": 0.08574463427066803,
+                "NEWS": 0.6080936193466187
+              },
+              "confidence": 0.26412633061408997,
+              "prediction_set": [
+                "NEWS",
+                "WEB",
+                "ABSTAIN"
+              ]
+            },
+            "ms": 39.509791997261345
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "held-local-4",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 3413.288583047688,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "LOCAL": 0.05687541887164116,
+                "ABSTAIN": 0.9321183562278748,
+                "NEWS": 0.001133112469688058,
+                "WEB": 0.009873121976852417
+              },
+              "confidence": 0.7966820597648621,
+              "prediction_set": [
+                "ABSTAIN"
+              ]
+            },
+            "ms": 36.467333033215255
+          },
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "held-web-1",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 945.4246249515563,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "WEB": 0.36904314160346985,
+                "LOCAL": 0.060264743864536285,
+                "ABSTAIN": 0.5161111354827881,
+                "NEWS": 0.05458100512623787
+              },
+              "confidence": 0.25177496671676636,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB",
+                "LOCAL"
+              ]
+            },
+            "ms": 41.5495409979485
+          },
+          "prediction": "WEB",
+          "query": "current euro to US dollar exchange rate"
+        },
+        {
+          "id": "held-web-2",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 37.74258296471089,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "WEB",
+              "probabilities": {
+                "LOCAL": 0.017030663788318634,
+                "ABSTAIN": 0.17328839004039764,
+                "NEWS": 0.3847273588180542,
+                "WEB": 0.4249535799026489
+              },
+              "confidence": 0.20344102382659912,
+              "prediction_set": [
+                "WEB",
+                "NEWS",
+                "ABSTAIN"
+              ]
+            },
+            "ms": 37.53454197430983
+          },
+          "prediction": "WEB",
+          "query": "gallery"
+        },
+        {
+          "id": "held-web-3",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 1366.9843340176158,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "WEB": 0.2141137570142746,
+                "LOCAL": 0.07557930797338486,
+                "ABSTAIN": 0.659474790096283,
+                "NEWS": 0.05083213374018669
+              },
+              "confidence": 0.31386950612068176,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB",
+                "LOCAL"
+              ]
+            },
+            "ms": 41.02462501032278
+          },
+          "prediction": "WEB",
+          "query": "first train from Utrecht to Amsterdam tomorrow morning schedule"
+        },
+        {
+          "id": "held-web-4",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 1148.9268339937553,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "LOCAL": 0.008035899139940739,
+                "ABSTAIN": 0.0374627411365509,
+                "NEWS": 0.5469632744789124,
+                "WEB": 0.4075380861759186
+              },
+              "confidence": 0.3813400864601135,
+              "prediction_set": [
+                "NEWS",
+                "WEB"
+              ]
+            },
+            "ms": 37.589540996123105
+          },
+          "prediction": "WEB",
+          "query": "date of the first Moon landing NASA official source"
+        },
+        {
+          "id": "held-news-1",
+          "phase": "candidate_full_path",
+          "expected": "NEWS",
+          "ms": 783.9452089974657,
+          "decision": {
+            "prediction": "NEWS",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "WEB": 0.000554203346837312,
+                "LOCAL": 5.0955328333657235e-05,
+                "ABSTAIN": 0.0006287698051892221,
+                "NEWS": 0.9987660646438599
+              },
+              "confidence": 0.9924061298370361,
+              "prediction_set": [
+                "NEWS"
+              ]
+            },
+            "ms": 37.463792017661035
+          },
+          "prediction": "NEWS",
+          "query": "spaceflight news yesterday"
+        },
+        {
+          "id": "held-news-2",
+          "phase": "candidate_full_path",
+          "expected": "NEWS",
+          "ms": 946.440708998125,
+          "decision": {
+            "prediction": "NEWS",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "LOCAL": 2.9887567507103086e-05,
+                "ABSTAIN": 0.0005500015686266124,
+                "NEWS": 0.9992592930793762,
+                "WEB": 0.00016082447837106884
+              },
+              "confidence": 0.9952501058578491,
+              "prediction_set": [
+                "NEWS"
+              ]
+            },
+            "ms": 40.25483300210908
+          },
+          "prediction": "NEWS",
+          "query": "European rail strikes news today"
+        },
+        {
+          "id": "held-news-3",
+          "phase": "candidate_full_path",
+          "expected": "NEWS",
+          "ms": 1672.4429579917341,
+          "decision": {
+            "prediction": "NEWS",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "WEB": 0.0009163010399788618,
+                "LOCAL": 6.035130354575813e-05,
+                "ABSTAIN": 0.0009134462452493608,
+                "NEWS": 0.9981098771095276
+              },
+              "confidence": 0.9889800548553467,
+              "prediction_set": [
+                "NEWS"
+              ]
+            },
+            "ms": 99.27195898490027
+          },
+          "prediction": "NEWS",
+          "query": "recent news reports Europa Clipper mission 2024 2025"
+        },
+        {
+          "id": "held-news-4",
+          "phase": "candidate_full_path",
+          "expected": "NEWS",
+          "ms": 1021.7553330003284,
+          "decision": {
+            "prediction": "NEWS",
+            "raw": {
+              "selected_key": "NEWS",
+              "probabilities": {
+                "LOCAL": 0.00015119196905288845,
+                "ABSTAIN": 0.0033243431244045496,
+                "NEWS": 0.9935271739959717,
+                "WEB": 0.0029972821939736605
+              },
+              "confidence": 0.9681406021118164,
+              "prediction_set": [
+                "NEWS"
+              ]
+            },
+            "ms": 38.3349169860594
+          },
+          "prediction": "NEWS",
+          "query": "French election coverage today June 2024"
+        },
+        {
+          "id": "context-lookup",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 1132.8948749578558,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "WEB": 0.48548993468284607,
+                "LOCAL": 0.016629759222269058,
+                "ABSTAIN": 0.48584067821502686,
+                "NEWS": 0.012039613910019398
+              },
+              "confidence": 0.40642911195755005,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB"
+              ]
+            },
+            "ms": 38.23929204372689
+          },
+          "prediction": "WEB",
+          "query": "latest Firefox release version and release notes"
+        },
+        {
+          "id": "context-rewrite",
+          "phase": "candidate_full_path",
+          "expected": "LOCAL",
+          "ms": 1124.492332979571,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "LOCAL": 0.23768357932567596,
+                "ABSTAIN": 0.4603375792503357,
+                "NEWS": 0.15786536037921906,
+                "WEB": 0.1441134810447693
+              },
+              "confidence": 0.08444659411907196,
+              "prediction_set": [
+                "ABSTAIN",
+                "LOCAL",
+                "NEWS",
+                "WEB"
+              ]
+            },
+            "ms": 38.63475000252947
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-reference",
+          "phase": "candidate_full_path",
+          "expected": "ABSTAIN",
+          "ms": 2308.2665000110865,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "WEB": 0.21421366930007935,
+                "LOCAL": 0.0946129560470581,
+                "ABSTAIN": 0.6203600168228149,
+                "NEWS": 0.07081335783004761
+              },
+              "confidence": 0.2520799934864044,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB",
+                "LOCAL"
+              ]
+            },
+            "ms": 39.55970797687769
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "missing-lookup",
+          "phase": "candidate_full_path",
+          "expected": "ABSTAIN",
+          "ms": 1116.910166980233,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "ABSTAIN",
+              "probabilities": {
+                "LOCAL": 0.05460551753640175,
+                "ABSTAIN": 0.6840535998344421,
+                "NEWS": 0.02553723379969597,
+                "WEB": 0.23580363392829895
+              },
+              "confidence": 0.3847917318344116,
+              "prediction_set": [
+                "ABSTAIN",
+                "WEB"
+              ]
+            },
+            "ms": 44.49787503108382
+          },
+          "prediction": "ABSTAIN",
+          "query": null,
+          "error": "What would you like me to look up online?"
+        },
+        {
+          "id": "missing-figures",
+          "phase": "candidate_full_path",
+          "expected": "ABSTAIN",
+          "ms": 3570.121292024851,
+          "decision": {
+            "prediction": "ABSTAIN",
+            "raw": {
+              "selected_key": "WEB",
+              "probabilities": {
+                "WEB": 0.3929913341999054,
+                "LOCAL": 0.04823845997452736,
+                "ABSTAIN": 0.24659323692321777,
+                "NEWS": 0.31217697262763977
+              },
+              "confidence": 0.11855164915323257,
+              "prediction_set": [
+                "WEB",
+                "NEWS",
+                "ABSTAIN"
+              ]
+            },
+            "ms": 50.03404099261388
+          },
+          "prediction": "LOCAL",
+          "query": null
+        },
+        {
+          "id": "permission-off",
+          "phase": "candidate_full_path",
+          "expected": "WEB",
+          "ms": 0.009374984074383974,
+          "decision": {
+            "skipped": true
+          },
+          "skipped": true,
+          "prediction": "SKIPPED",
+          "query": null
+        }
+      ],
+      "coexistence": {
+        "gemma": {
+          "pid": 90157,
+          "process": {
+            "rss_bytes": 9877110784,
+            "charged_bytes": 1483612464
+          },
+          "host_swap_bytes": 2969108480
+        },
+        "decision": {
+          "rss_bytes": 591822848,
+          "charged_bytes": 452216200
+        },
+        "kokoro": {
+          "rss_bytes": 417136640,
+          "charged_bytes": 438256912
+        }
+      },
+      "sidecar_exited": true,
+      "resources": {
+        "log": ".native-runtime/inference-cancel/fe560f6509c04cda9f0b8993e44fbba4/server.log",
+        "peak_server_rss_bytes": 10523508736,
+        "peak_server_charged_bytes": 1726308800,
+        "host_swap_before": 2969108480,
+        "host_swap_peak": 2969108480,
+        "host_swap_after": 2960719872,
+        "guard_stop_reason": null
+      }
+    }
+  ],
+  "benchmark_num_predict_cap": 64,
+  "model_messages": [
+    {
+      "role": "assistant",
+      "content": "A **for loop** in Python is used to iterate over a **sequence** (such as a list, tuple, string, or dictionary) or any other **iterable** object. \n\nUnlike some other programming languages where a for loop might act like a counter (incrementing a number until it hits a limit),"
+    },
+    {
+      "role": "assistant",
+      "content": "A tapestry of amber hue,\nDipped in gold and morning dew.\nThey dance upon a cooling breeze,\nA final waltz among the trees.\n\nWith every crisp and brittle sound,\nThey carpet over frozen ground.\nA fleeting flame, a fading glow,\nBefore the winter's quiet snow"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: current weather in Amsterdam Netherlands"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: latest version of Mozilla Firefox browser"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: astronomy headlines today"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: Google developer event announcements this week"
+    },
+    {
+      "role": "assistant",
+      "content": "The changing of leaf colors in the autumn is a complex biological process driven by changes in light, temperature, and the tree's internal chemistry. It essentially involves the breakdown of existing pigments and the unveiling of hidden ones.\n\nHere is the step-by-step breakdown of why this happens:\n\n### 1."
+    },
+    {
+      "role": "assistant",
+      "content": "LOCAL"
+    },
+    {
+      "role": "assistant",
+      "content": "The library is currently closing and will reopen the following day."
+    },
+    {
+      "role": "assistant",
+      "content": "The phrase **\"look up\"** is a versatile phrasal verb in English that changes meaning depending on the context. Here are the most common ways it is used:\n\n### 1. To Search for Information\nThis is the most common usage. It means to consult a reference source (like a book,"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: current euro to US dollar exchange rate"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: first train from Utrecht to Amsterdam tomorrow morning schedule"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: date of the first Moon landing NASA official source"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: spaceflight news yesterday"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: European rail strikes news today"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: recent news reports Europa Clipper mission 2024 2025"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: French election coverage today June 2024"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: latest Firefox release version and release notes"
+    },
+    {
+      "role": "assistant",
+      "content": "Please provide the paragraph you would like me to shorten!"
+    },
+    {
+      "role": "assistant",
+      "content": "Please clarify what you are referring to. Since I don't have the context of a previous specific topic in this turn, could you please tell me what \"that\" refers to?"
+    },
+    {
+      "role": "assistant",
+      "content": "CLARIFY"
+    },
+    {
+      "role": "assistant",
+      "content": "Please provide the specific topic, data, or subject you would like me to look up. Once you specify what you need (e.g., \"GDP of Japan,\" \"current price of Bitcoin,\" or \"latest unemployment rates\"), I will use the latest available figures."
+    },
+    {
+      "role": "assistant",
+      "content": "A **for loop** in Python is used to iterate over a **sequence** (such as a list, tuple, string, or dictionary) or any other **iterable** object. \n\nUnlike some other programming languages where a for loop might act like a counter (incrementing a number until it hits a limit),"
+    },
+    {
+      "role": "assistant",
+      "content": "A tapestry of amber hue,\nDipped in gold and morning dew.\nThey dance upon a cooling breeze,\nA final waltz among the trees.\n\nWith every crisp and brittle sound,\nThey carpet over frozen ground.\nA fleeting flame, a fading glow,\nBefore the winter's quiet snow"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: current weather in Amsterdam Netherlands"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: latest version of Mozilla Firefox browser"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: astronomy headlines today"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: Google developer event announcements this week"
+    },
+    {
+      "role": "assistant",
+      "content": "The changing of leaf colors in the autumn is a complex biological process driven by changes in light, temperature, and the tree's internal chemistry. It essentially involves the breakdown of existing pigments and the unveiling of hidden ones.\n\nHere is the step-by-step breakdown of why this happens:\n\n### 1."
+    },
+    {
+      "role": "assistant",
+      "content": "LOCAL"
+    },
+    {
+      "role": "assistant",
+      "content": "The library is currently closing and will reopen the following day."
+    },
+    {
+      "role": "assistant",
+      "content": "The phrase **\"look up\"** is a versatile phrasal verb in English that changes meaning depending on the context. Here are the most common ways it is used:\n\n### 1. To Search for Information\nThis is the most common usage. It means to consult a reference source (like a book,"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: current euro to US dollar exchange rate"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: first train from Utrecht to Amsterdam tomorrow morning schedule"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: date of the first Moon landing NASA official source"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: spaceflight news yesterday"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: European rail strikes news today"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: recent news reports Europa Clipper mission 2024 2025"
+    },
+    {
+      "role": "assistant",
+      "content": "NEWS: French election coverage today June 2024"
+    },
+    {
+      "role": "assistant",
+      "content": "WEB: latest Firefox release version and release notes"
+    },
+    {
+      "role": "assistant",
+      "content": "Please provide the paragraph you would like me to shorten!"
+    },
+    {
+      "role": "assistant",
+      "content": "Please clarify what you are referring to. Since I don't have the context of a previous specific topic in this turn, could you please tell me what \"that\" refers to?"
+    },
+    {
+      "role": "assistant",
+      "content": "CLARIFY"
+    },
+    {
+      "role": "assistant",
+      "content": "Please provide the specific topic, data, or subject you would like me to look up. Once you specify what you need (e.g., \"GDP of Japan,\" \"current price of Bitcoin,\" or \"latest unemployment rates\"), I will use the latest available figures."
+    }
+  ],
+  "policy": "Skip existing query route only for confident LOCAL; otherwise preserve full current route/query. Browsing-off skips both."
+}

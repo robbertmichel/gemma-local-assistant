@@ -1,0 +1,33 @@
+{
+  "reason": "First existing route exceeded bounded short-decision expectations; no num_predict cap in production router. Interrupted owned benchmark before continuing.",
+  "server_pid": 87521,
+  "client_pid": 87504,
+  "log": ".native-runtime/inference-cancel/32c1ec40111c40aca292c1875ad05e20/server.log",
+  "tail": [
+    "0.42.309.438 I slot print_timing: id  0 | task 356 |       total time =     570.86 ms /    27 tokens",
+    "0.42.309.439 I slot print_timing: id  0 | task 356 |    graphs reused =        335",
+    "0.42.309.439 I slot print_timing: id  0 | task 356 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+    "0.42.309.440 I slot print_timing: id  0 | task 356 | draft acceptance = 1.00000 (    4 accepted /     4 generated), mean len =  3.00",
+    "0.42.309.471 I slot      release: id  0 | task 356 | stop processing: n_tokens = 323, truncated = 0",
+    "0.42.323.294 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.938 (> 0.100 thold), f_keep = 0.929",
+    "0.42.323.309 I slot launch_slot_: id  0 | task 362 | processing task, is_child = 0",
+    "0.43.124.408 I slot print_timing: id  0 | task 362 | prompt eval time =     485.50 ms /    24 tokens (   20.23 ms per token,    49.43 tokens per second)",
+    "0.43.124.410 I slot print_timing: id  0 | task 362 |        eval time =     315.59 ms /     9 tokens (   39.45 ms per token,    25.35 tokens per second)",
+    "0.43.124.411 I slot print_timing: id  0 | task 362 |       total time =     801.09 ms /    33 tokens",
+    "0.43.124.411 I slot print_timing: id  0 | task 362 |    graphs reused =        337",
+    "0.43.124.411 I slot print_timing: id  0 | task 362 |   graph reallocs =          0    /     0        (same size) / (changed size)",
+    "0.43.124.413 I slot print_timing: id  0 | task 362 | draft acceptance = 1.00000 (    6 accepted /     6 generated), mean len =  3.00",
+    "0.43.124.439 I slot      release: id  0 | task 362 | stop processing: n_tokens = 329, truncated = 0",
+    "0.43.137.134 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.952 (> 0.100 thold), f_keep = 0.912",
+    "0.43.137.149 I slot launch_slot_: id  0 | task 369 | processing task, is_child = 0",
+    "0.48.079.189 I slot print_timing: id  0 | task 369 | n_gen =    102, tg =  22.02 t/s, tg_3s =  22.24 t/s",
+    "0.51.183.372 I slot print_timing: id  0 | task 369 | n_gen =    172, tg =  22.23 t/s, tg_3s =  22.55 t/s",
+    "0.54.204.702 I slot print_timing: id  0 | task 369 | n_gen =    234, tg =  21.75 t/s, tg_3s =  20.52 t/s",
+    "0.57.229.950 I slot print_timing: id  0 | task 369 | n_gen =    291, tg =  21.11 t/s, tg_3s =  18.84 t/s",
+    "1.00.317.386 I slot print_timing: id  0 | task 369 | n_gen =    356, tg =  21.10 t/s, tg_3s =  21.05 t/s",
+    "1.03.376.814 I slot print_timing: id  0 | task 369 | n_gen =    418, tg =  20.97 t/s, tg_3s =  20.27 t/s",
+    "1.06.379.569 I slot print_timing: id  0 | task 369 | n_gen =    473, tg =  20.62 t/s, tg_3s =  18.32 t/s",
+    "1.09.483.053 I slot print_timing: id  0 | task 369 | n_gen =    535, tg =  20.55 t/s, tg_3s =  19.98 t/s",
+    "1.12.584.720 I slot print_timing: id  0 | task 369 | n_gen =    599, tg =  20.56 t/s, tg_3s =  20.63 t/s"
+  ]
+}
