@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Owner-pasted looped-transformer assessment corrected — 2026-12-20
+
+- Read attached newsletter body: actual subjects Inkling2 Mini, Dory4B and FermiSense. Prior Nanbeige fallback is explicitly adjacent research, not article summary. Revised same source-register section, verified Inkling announcement/model card and NVIDIA Dory card; FermiSense primary still inaccessible. P2 Dory proposal after existing priorities: documented ARM64/Metal pinned fork/Q5~3.67GB, test loop/cache settings only in later scoped trial. Inkling~20GB poor24GB headroom; FermiSense training narrow/unreproduced.83.1→85.9 implies16.6% relative total-error reduction, not6×; stronger newsletter claim needs different denominator/correction. No installation/training. Updated checked assessment entry, added one optional P2 item and renumberedTODO1–43;18 closed/43 total. Diff/count/source checks pass; commit/push assessment separately.
+- Kokoro source/testing complete but final documentation/closure commit pending:342 Python(one skip),6 Node; actual guarded production pool smoke passed, firstWAV7577.64ms including cold imports, repeatedsameWAV106.55ms/samePID, Stop5.37ms/discard and freshrecovery1470.36ms/newPID,2workers reaped/handlesclosed, no swapgrowth. Raw benchmarks/kokoro-pool-smoke.json, report updated; no acoustic/full-app/16GiB/Intel/energy qualification. GeneratedINI now explicitly auto with same24GiB saved hardware, diagnosticswarmtrue. Need finish SKILLS/sourceadvisory/TODO/checkpoint, thenwarmcommit/push. No running test sessions except exited96823 tocollect.
+
+
 ## Looped-transformer advisory saved; Kokoro integration in progress — 2026-12-20
 
 - Owner requested AlphaSignal assessment while warm rule underway. Original page inaccessible via clean/tracked/www URLs; explicitly unverified. Read Nanbeige4.2 model card, config/code docs and indexed community GGUF readme. Source register saves P3 watchlist decision:3B non-embedding/4B total,22layers×2passes, weight/compute/KV tradeoffs, thinking/scaffold comparison limits and fork-versus-stock support discrepancy. No download/build/trial. Added checked assessment to ignored TODO and renumbered1–42,18 closed/42 total. Current Kokoro item10, Decision Maker11, QAT/template12/13; priorities unchanged. Diff/count checks pass; commit/push this source assessment separately.
