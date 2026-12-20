@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Numbered checkbox/category workflow — complete 2026-12-20
+
+- Latest owner instructions: every task explicitly `[ ]`/`[x]`, including completed summaries/manual passes; every current TODO entry numbered sequentially across the file; announce closed/total; retain checked items until the whole category closes, then move that category as a unit to DONE.md. Updated all related SKILLS.md rules consistently. DONE remains the completed-category archive; detailed measurements/checks stay in living report/checkpoint. This supersedes individual-item removal/archival and earlier remaining-count rules below.
+- Converted six named completed modules and three passed manual checks to explicit boxes, plus compact already-completed workflow/source-preparation records. Numbered current TODO1–36 and verified14 checked/36 total, no unnumbered task bullets. Open hardware/whole-app/Decision Maker work remains open; no category was wholly complete, so none archived. TODO updated before commit **Keep numbered checklists until categories close**; diff/count/sequence checks pass. Warm comparison data/tests are already complete but its report/closure commit is still being finished separately; do not rerun heavy trials.
+
 ## Progress format corrected — complete 2026-12-20
 
 - Latest owner instruction supersedes the earlier remaining/total format: announce `(<closed>/<total>)`, checked/all current TODO checkboxes. Keep compact checked entries while moving completion details to DONE, resolving the old remove-completed/counting conflict. Updated SKILLS.md/ignored TODO/DONE before commit **Count closed TODO items in progress announcements**; verified(2/24), diff check passes. Earlier22/24 figures below are historical remaining counts, not closed tasks.
