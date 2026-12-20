@@ -91,6 +91,7 @@ def gates(report: dict) -> dict:
 def main() -> None:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', default='benchmarks/helper-smoke.json')
+    parser.add_argument('--phase', choices=('lookup','controls'), default='lookup')
     args=parser.parse_args()
     result=ROOT/args.output
     if result.exists(): raise RuntimeError('Preserve the previous result; select a new output file')
@@ -122,8 +123,12 @@ def main() -> None:
                 raise RuntimeError('Owned helper host failed to become ready; inspect local host-smoke.log')
             time.sleep(.1)
         report['host_ready_ms']=(time.monotonic()-began)*1000
-        asyncio.run(trial(config,report))
-        report['gates']=gates(report)
+        if args.phase=='lookup':
+            asyncio.run(trial(config,report))
+            report['gates']=gates(report)
+        else:
+            from benchmarks.helper_controls import trial as control_trial
+            asyncio.run(control_trial(config,report))
         if not all(report['gates'].values()):raise RuntimeError('Synthetic content gates failed')
         report['status']='passed'
     except BaseException as exc:

@@ -119,6 +119,14 @@ caffeinate -i .venv-app/bin/python helper_host.py
 
 Restart the Codex extension/thread after setup to discover **Gemma Helper**. It offers cited document lookup and bounded excerpt review; suggestions do not execute edits/tests. Model HTTP stays on loopback; SSH carries MCP stdio. Clients need no local model for this connection. The right-hand **Available servers** card checks known peers in the background and distinguishes Gemma-ready from online-but-inactive machines. Laptops/desktops may disappear or sleep; no peer is assumed always present. Actual cross-machine SSH/local-model acceptance remains pending until installed and tested on each machine.
 
+After installation on each client, run:
+
+```bash
+.venv-app/bin/python helper_check.py --exercise
+```
+
+This verifies the configured connection and runs a synthetic MCP review; it reads no private documents. Results stay in ignored `.native-runtime/gemma-helper/connection-check.json`. A reachable computer with an inactive model is reported separately from an SSH/authentication failure. For16/17qualification, also run the installed profile's existing `runtime_smoke.py` locally and record cold/warm timing, memory/swap and speech behaviour; a shared-host pass does not establish local model fit. Keep unrun small/Intel/VM checks pending.
+
 ### Full profile
 
 ```bash

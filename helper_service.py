@@ -27,6 +27,31 @@ def request(path: str, payload, cancelled):
         return json.load(response)
 
 
+def generate(payload: dict, cancelled) -> dict:
+    message = {'content':'', 'reasoning_content':'', 'tool_calls':[]}
+    result = {'choices':[{'message':message, 'finish_reason':None}]}
+    with gemma._request('/v1/chat/completions',payload,
+                        timeout=int(setting('helper','timeout_seconds')),cancelled=cancelled) as response, \
+         cancellable_response(response,cancelled):
+        for line in response:
+            if cancelled.is_set(): raise InterruptedError('Helper request cancelled')
+            if not line.startswith(b'data: '): continue
+            if line.strip()==b'data: [DONE]': break
+            frame=json.loads(line[6:])
+            if frame.get('error'): raise RuntimeError('Model stream failed')
+            for key in ('usage','timings'):
+                if key in frame: result[key]=frame[key]
+            for choice in frame.get('choices',[]):
+                delta=choice.get('delta',{})
+                message['content']+=delta.get('content') or ''
+                message['reasoning_content']+=delta.get('reasoning_content') or delta.get('reasoning') or ''
+                message['tool_calls']+=delta.get('tool_calls') or []
+                if choice.get('finish_reason'): result['choices'][0]['finish_reason']=choice['finish_reason']
+    if result['choices'][0]['finish_reason'] is None:
+        raise RuntimeError('Incomplete helper stream; result withheld')
+    return result
+
+
 def infer(question: str, evidence: list[dict], cancelled) -> dict:
     checked(question, 500, 'Question')
     body = json.dumps({'question': question, 'evidence': evidence}, ensure_ascii=False)
@@ -45,8 +70,8 @@ def infer(question: str, evidence: list[dict], cancelled) -> dict:
             raise ValueError('helper.max_output_tokens must be32–512')
         if len(tokens)+output+128 > gemma.PROFILE.context:
             raise ValueError('Helper request exceeds this installed model context; no inference or silent truncation')
-        response = request('/v1/chat/completions', {
-            'model': gemma.TARGET.stem, 'messages': messages, 'stream': False,
+        response = generate({
+            'model': gemma.TARGET.stem, 'messages': messages, 'stream': True,
             'temperature': 0, 'max_tokens': output, 'cache_prompt': True,
             'chat_template_kwargs': {'enable_thinking': False}}, cancelled)
     choice = response['choices'][0]

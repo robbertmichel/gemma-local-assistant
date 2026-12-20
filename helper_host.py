@@ -8,6 +8,10 @@ import local_gemma as gemma
 
 def main() -> None:
     stopped = threading.Event()
+    original = gemma._server_command
+    def monitored(*, vision=False):
+        return original(vision=vision) + ['--slots']
+    gemma._server_command = monitored
     for signum in (signal.SIGINT, signal.SIGTERM):
         signal.signal(signum, lambda *_: stopped.set())
     owned = None

@@ -1,0 +1,276 @@
+{
+  "status": "passed",
+  "scope": "One synthetic current-Mac stdio MCP/selected-model smoke. No SSH/private documents/cloud token measurement or other-machine qualification.",
+  "peak_model_rss": 9009676288,
+  "peak_model_charged": 1838882208,
+  "swap_before": 2616786944,
+  "host_ready_ms": 2301.673165988177,
+  "slot_before_stop": [
+    {
+      "id": 0,
+      "n_ctx": 16384,
+      "speculative": true,
+      "is_processing": true,
+      "id_task": 4,
+      "n_prompt_tokens": 76,
+      "n_prompt_tokens_processed": 0,
+      "n_prompt_tokens_cache": 0,
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.0,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 64,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": 192,
+        "n_predict": 192,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "peg-gemma4",
+        "reasoning_format": "deepseek",
+        "reasoning_in_content": false,
+        "generation_prompt": "<|turn>model\n<|channel>thought\n<channel|>",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none,draft-mtp",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      },
+      "next_token": [
+        {
+          "has_next_token": true,
+          "has_new_line": false,
+          "n_remain": 192,
+          "n_decoded": 0
+        }
+      ]
+    }
+  ],
+  "client_stop_ms": 0.08895801147446036,
+  "slot_after_stop": [
+    {
+      "id": 0,
+      "n_ctx": 16384,
+      "speculative": true,
+      "is_processing": false,
+      "id_task": 4,
+      "n_prompt_tokens": 1766,
+      "n_prompt_tokens_processed": 0,
+      "n_prompt_tokens_cache": 0,
+      "params": {
+        "seed": 4294967295,
+        "temperature": 0.0,
+        "dynatemp_range": 0.0,
+        "dynatemp_exponent": 1.0,
+        "top_k": 64,
+        "top_p": 0.949999988079071,
+        "min_p": 0.05000000074505806,
+        "top_n_sigma": -1.0,
+        "xtc_probability": 0.0,
+        "xtc_threshold": 0.10000000149011612,
+        "typical_p": 1.0,
+        "repeat_last_n": 64,
+        "repeat_penalty": 1.0,
+        "presence_penalty": 0.0,
+        "frequency_penalty": 0.0,
+        "dry_multiplier": 0.0,
+        "dry_base": 1.75,
+        "dry_allowed_length": 2,
+        "dry_penalty_last_n": 64,
+        "mirostat": 0,
+        "mirostat_tau": 5.0,
+        "mirostat_eta": 0.10000000149011612,
+        "adaptive_target": -1.0,
+        "adaptive_decay": 0.8999999761581421,
+        "max_tokens": 192,
+        "n_predict": 192,
+        "n_keep": 0,
+        "n_discard": 0,
+        "ignore_eos": false,
+        "stream": false,
+        "n_probs": 0,
+        "min_keep": 0,
+        "chat_format": "peg-gemma4",
+        "reasoning_format": "deepseek",
+        "reasoning_in_content": false,
+        "generation_prompt": "<|turn>model\n<|channel>thought\n<channel|>",
+        "samplers": [
+          "penalties",
+          "dry",
+          "top_n_sigma",
+          "top_k",
+          "typ_p",
+          "top_p",
+          "min_p",
+          "xtc",
+          "temperature"
+        ],
+        "speculative.types": "none,draft-mtp",
+        "timings_per_token": false,
+        "post_sampling_probs": false,
+        "backend_sampling": false,
+        "lora": []
+      },
+      "next_token": [
+        {
+          "has_next_token": false,
+          "has_new_line": false,
+          "n_remain": -1,
+          "n_decoded": 0
+        }
+      ]
+    }
+  ],
+  "native_idle_after_stop_ms": 10134.937666996848,
+  "stop_recovery": {
+    "answer": "Nora paid 13 euros for invoicealpha [S1].",
+    "sources": [
+      {
+        "file": "facts.md",
+        "page": null,
+        "location": "Lines 1\u20132",
+        "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+        "id": "S1",
+        "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+      },
+      {
+        "file": "dispute.md",
+        "page": null,
+        "location": "Lines 1\u20131",
+        "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+        "id": "S2",
+        "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 368,
+    "queue_ms": 0.05,
+    "elapsed_ms": 1561.74,
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 369,
+      "total_tokens": 384,
+      "prompt_tokens_details": {
+        "cached_tokens": 75
+      }
+    },
+    "timings": {
+      "cache_n": 75,
+      "prompt_n": 294,
+      "prompt_ms": 1045.995,
+      "prompt_per_token_ms": 3.557806122448979,
+      "prompt_per_second": 281.0720892547288,
+      "predicted_n": 15,
+      "predicted_ms": 492.23,
+      "predicted_per_token_ms": 35.159285714285716,
+      "predicted_per_second": 28.441988501310362,
+      "draft_n": 12,
+      "draft_n_accepted": 8
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice"
+  },
+  "voice_overlap_answer": {
+    "answer": "Nora paid 13 euros for invoicealpha [S1].",
+    "sources": [
+      {
+        "file": "facts.md",
+        "page": null,
+        "location": "Lines 1\u20132",
+        "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+        "id": "S1",
+        "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+      },
+      {
+        "file": "dispute.md",
+        "page": null,
+        "location": "Lines 1\u20131",
+        "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+        "id": "S2",
+        "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 368,
+    "queue_ms": 0.15,
+    "elapsed_ms": 845.7,
+    "usage": {
+      "completion_tokens": 15,
+      "prompt_tokens": 369,
+      "total_tokens": 384,
+      "prompt_tokens_details": {
+        "cached_tokens": 364
+      }
+    },
+    "timings": {
+      "cache_n": 364,
+      "prompt_n": 5,
+      "prompt_ms": 228.881,
+      "prompt_per_token_ms": 45.7762,
+      "prompt_per_second": 21.845413118607485,
+      "predicted_n": 15,
+      "predicted_ms": 590.052,
+      "predicted_per_token_ms": 42.14657142857143,
+      "predicted_per_second": 23.726722390568966,
+      "draft_n": 12,
+      "draft_n_accepted": 8
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice"
+  },
+  "voice_shape": [
+    1,
+    2,
+    24000,
+    112800
+  ],
+  "voice_memory": {
+    "rss_bytes": 246874112,
+    "charged_bytes": 480445808
+  },
+  "voice_worker_reaped": true,
+  "voice_handles_closed": true,
+  "gates": {
+    "native_stop_idle": true,
+    "recovery_amount": true,
+    "voice_answer": true,
+    "valid_voice": true,
+    "voice_cleanup": true
+  },
+  "host_reaped": true,
+  "model_exited": true,
+  "swap_after": 2616786944
+}

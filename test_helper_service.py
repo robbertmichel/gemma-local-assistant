@@ -21,16 +21,18 @@ class HelperServiceTest(unittest.TestCase):
              patch.object(helper.gemma, '_healthy', return_value=True), \
              patch.object(helper.gemma, '_managed_pid', return_value=123), \
              patch.object(helper.gemma, 'ensure_server') as start, \
-             patch.object(helper, 'request') as request:
+             patch.object(helper, 'request') as request, \
+             patch.object(helper, 'generate') as generate:
             request.side_effect = [{'prompt': 'formatted'}, {'tokens': [0]*helper.gemma.PROFILE.context}]
             with self.assertRaisesRegex(ValueError, 'context'):
                 helper.infer('Question', [], cancelled)
             self.assertEqual(request.call_count, 2)
+            generate.assert_not_called()
             for message, reason in (({'content': 'answer'}, 'length'),
                                     ({'content': 'answer', 'reasoning_content': 'hidden'}, 'stop'),
                                     ({'content': '', 'tool_calls': [{}]}, 'stop')):
-                request.side_effect = [{'prompt': 'formatted'}, {'tokens': [1]},
-                                       {'choices': [{'message': message, 'finish_reason': reason}]}]
+                request.side_effect = [{'prompt': 'formatted'}, {'tokens': [1]}]
+                generate.return_value = {'choices': [{'message': message, 'finish_reason': reason}]}
                 with self.assertRaises(RuntimeError):
                     helper.infer('Question', [], cancelled)
             start.assert_not_called()
@@ -57,6 +59,18 @@ class HelperServiceTest(unittest.TestCase):
                 infer.side_effect=change
                 with self.assertRaisesRegex(RuntimeError, 'changed'):
                     helper.ask_documents('Nora euros', threading.Event())
+
+    def test_stream_requires_finish_and_preserves_fragmented_content(self):
+        import io
+        def frame(delta, reason=None):
+            return b'data: '+json.dumps({'choices':[{'delta':delta,'finish_reason':reason}]}).encode()+b'\n'
+        data=frame({'content':'1'})+frame({'content':'3'},'stop')+b'data: [DONE]\n'
+        with patch.object(helper.gemma,'_request',return_value=io.BytesIO(data)):
+            result=helper.generate({'stream':True},threading.Event())
+            self.assertEqual(result['choices'][0]['message']['content'],'13')
+        with patch.object(helper.gemma,'_request',return_value=io.BytesIO(frame({'content':'partial'}))):
+            with self.assertRaisesRegex(RuntimeError,'Incomplete'):
+                helper.generate({'stream':True},threading.Event())
 
     def test_oversize_excerpt_is_not_silently_truncated(self):
         with patch.object(helper, 'infer') as infer:
