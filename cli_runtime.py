@@ -86,7 +86,7 @@ def run(no_listen, wake_word, model_name, persona_prompt, stream_reply, browser_
     try:
         while True:
             try:
-                user_input = input("You: ").strip() if no_listen else listen_for_speech()
+                user_input = input("You: ").strip() if no_listen else listen_for_speech(wake=wake_word)
             except EOFError:
                 break
 

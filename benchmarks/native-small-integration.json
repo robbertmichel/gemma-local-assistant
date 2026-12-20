@@ -1,0 +1,320 @@
+{
+  "status": "complete",
+  "short_controls": [
+    {
+      "case": "name_nora",
+      "score": {
+        "literal": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "format_normalized": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "selected_tokens_preserved": true,
+        "selected_tokens_heard": [
+          "nora",
+          "bennett",
+          "not",
+          "laura",
+          "bennett"
+        ]
+      },
+      "wake_nonempty": true
+    },
+    {
+      "case": "name_laura",
+      "score": {
+        "literal": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "format_normalized": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "selected_tokens_preserved": true,
+        "selected_tokens_heard": [
+          "laura",
+          "bennett",
+          "not",
+          "nora",
+          "bennett"
+        ]
+      },
+      "wake_nonempty": true
+    },
+    {
+      "case": "negation_keep",
+      "score": {
+        "literal": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "format_normalized": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "selected_tokens_preserved": true,
+        "selected_tokens_heard": [
+          "not",
+          "cancel",
+          "monday",
+          "keep",
+          "reservation"
+        ]
+      },
+      "wake_nonempty": true
+    },
+    {
+      "case": "negation_cancel",
+      "score": {
+        "literal": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "format_normalized": {
+          "reference_words": 10,
+          "hypothesis_words": 10,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "selected_tokens_preserved": true,
+        "selected_tokens_heard": [
+          "cancel",
+          "monday",
+          "not",
+          "keep",
+          "reservation"
+        ]
+      },
+      "wake_nonempty": true
+    },
+    {
+      "case": "amount_thirteen",
+      "score": {
+        "literal": {
+          "reference_words": 11,
+          "hypothesis_words": 10,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 0,
+          "word_errors": 4,
+          "wer": 0.363636
+        },
+        "format_normalized": {
+          "reference_words": 11,
+          "hypothesis_words": 11,
+          "substitutions": 0,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 0,
+          "wer": 0.0
+        },
+        "selected_tokens_preserved": true,
+        "selected_tokens_heard": [
+          "13",
+          "euros",
+          "not",
+          "30",
+          "euros",
+          "15",
+          "percent"
+        ]
+      },
+      "wake_nonempty": true
+    },
+    {
+      "case": "amount_thirty",
+      "score": {
+        "literal": {
+          "reference_words": 11,
+          "hypothesis_words": 10,
+          "substitutions": 4,
+          "deletions": 1,
+          "insertions": 0,
+          "word_errors": 5,
+          "wer": 0.454545
+        },
+        "format_normalized": {
+          "reference_words": 11,
+          "hypothesis_words": 11,
+          "substitutions": 1,
+          "deletions": 0,
+          "insertions": 0,
+          "word_errors": 1,
+          "wer": 0.090909
+        },
+        "selected_tokens_preserved": true,
+        "selected_tokens_heard": [
+          "30",
+          "euros",
+          "not",
+          "13",
+          "euros",
+          "50",
+          "percent"
+        ]
+      },
+      "wake_nonempty": true
+    }
+  ],
+  "limits": "Real native recognizers and Flask/CLI replay; only microphone input/duplicate wrapper creation substituted. Synthetic English saved voices, no independent hearing or hardware microphone. No model downloads. Functional guard tests are not latency samples.",
+  "dictation": {
+    "browser": [
+      {
+        "status": 200,
+        "signature": "f6d450fe2ce096bcd3fa25b4c83c59b746cff2be6c0a742a3642b27b2f292196",
+        "timings": {
+          "cold_model": true,
+          "model_load_ms": 158.51,
+          "native_stages": {
+            "decode_ms": 1199.04,
+            "helper_ms": 1390.872375050094,
+            "model_load_ms": 158.508,
+            "normalize_ms": 144.8446669965051,
+            "total_ms": 1535.7172079966404
+          },
+          "prepare_and_queue_ms": 2.19,
+          "total_ms": 1538.03,
+          "transcribe_ms": 1377.29
+        },
+        "engine": "whisper.cpp-small",
+        "wake_prefix_accepted": false
+      },
+      {
+        "status": 200,
+        "signature": "f6d450fe2ce096bcd3fa25b4c83c59b746cff2be6c0a742a3642b27b2f292196",
+        "timings": {
+          "cold_model": true,
+          "model_load_ms": 122.84,
+          "native_stages": {
+            "decode_ms": 1205.31,
+            "helper_ms": 1351.5570829622447,
+            "model_load_ms": 122.836,
+            "normalize_ms": 38.70608302531764,
+            "total_ms": 1390.2632080134936
+          },
+          "prepare_and_queue_ms": 0.96,
+          "total_ms": 1391.25,
+          "transcribe_ms": 1267.45
+        },
+        "engine": "whisper.cpp-small",
+        "wake_prefix_accepted": false
+      }
+    ],
+    "limits": "Functional real recognizer/API/CLI checks with recorded input; only microphone InputStream and duplicate model construction substituted. Native reloads/releases model per request; Python retains it. No hardware capture or defaults changed by the probe.",
+    "cli": {
+      "nonempty": true,
+      "signature": "f6d450fe2ce096bcd3fa25b4c83c59b746cff2be6c0a742a3642b27b2f292196",
+      "wake_prefix_accepted": false,
+      "matches_browser": true
+    },
+    "backend": "cpp",
+    "wake": false
+  },
+  "wake": {
+    "browser": [
+      {
+        "status": 200,
+        "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+        "timings": {
+          "cold_model": true,
+          "model_load_ms": 121.16,
+          "native_stages": {
+            "decode_ms": 1362.86,
+            "helper_ms": 1504.413167014718,
+            "model_load_ms": 121.162,
+            "normalize_ms": 35.203374980483204,
+            "total_ms": 1539.6165419952013
+          },
+          "prepare_and_queue_ms": 1.1,
+          "total_ms": 1540.78,
+          "transcribe_ms": 1418.49
+        },
+        "engine": "whisper.cpp-small",
+        "wake_prefix_accepted": true
+      },
+      {
+        "status": 200,
+        "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+        "timings": {
+          "cold_model": true,
+          "model_load_ms": 119.12,
+          "native_stages": {
+            "decode_ms": 1375.55,
+            "helper_ms": 1511.751167010516,
+            "model_load_ms": 119.121,
+            "normalize_ms": 39.407124975696206,
+            "total_ms": 1551.1583749903366
+          },
+          "prepare_and_queue_ms": 4.87,
+          "total_ms": 1556.06,
+          "transcribe_ms": 1432.07
+        },
+        "engine": "whisper.cpp-small",
+        "wake_prefix_accepted": true
+      }
+    ],
+    "limits": "Functional real recognizer/API/CLI checks with recorded input; only microphone InputStream and duplicate model construction substituted. Native reloads/releases model per request; Python retains it. No hardware capture or defaults changed by the probe.",
+    "cli": {
+      "nonempty": true,
+      "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+      "wake_prefix_accepted": true,
+      "matches_browser": true
+    },
+    "backend": "cpp",
+    "wake": true
+  },
+  "guards": {
+    "invalid_empty_nan_pcm_rejected": true,
+    "base_weights_rejected": true
+  },
+  "base_checker_unchanged": true,
+  "status_route": {
+    "backend": "whisper",
+    "engine": "whisper.cpp-small",
+    "model_loaded": false,
+    "native_ready": true
+  },
+  "inference_frameworks_imported": []
+}

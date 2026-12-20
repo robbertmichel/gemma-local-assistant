@@ -1,4 +1,5 @@
-import whisper
+from voice.small_transcription import load_transcriber
+from voice.transcription import wake_text
 import sounddevice as sd
 import numpy as np
 from collections import deque
@@ -6,10 +7,10 @@ from collections import deque
 class EarsEngine:
     def __init__(self, model_size="small"):
         print(f"--- Initializing Ears (Whisper {model_size} model) ---")
-        self.model = whisper.load_model(model_size)
+        self.model = load_transcriber(model_size)
         self.fs = 16000  # Whisper expects 16kHz audio
 
-    def listen(self, max_duration: float = 30, silence_seconds: float = 1.2) -> str:
+    def listen(self, max_duration: float = 30, silence_seconds: float = 1.2, *, wake: bool = False) -> str:
         """Capture speech until a pause, then transcribe the completed utterance."""
         print("🎤 Listening... speak now (pause to finish)")
         try:
@@ -44,8 +45,12 @@ class EarsEngine:
                 return ""
             recording = np.concatenate(blocks)
             print("👂 Transcribing...")
-            result = self.model.transcribe(recording, fp16=False)
-            return result["text"].strip()
+            options = {"fp16": False}
+            if wake:
+                options.update(initial_prompt="Hey Gemma. Bye Gemma.",
+                               condition_on_previous_text=False, temperature=0.0)
+            result = self.model.transcribe(recording, **options)
+            return wake_text(result) if wake else result["text"].strip()
         except Exception as e:
             print(f"Error during listening: {e}")
             return ""

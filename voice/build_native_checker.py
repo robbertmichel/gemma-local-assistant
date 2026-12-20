@@ -12,10 +12,14 @@ REVISION = "c331e9ca30b539cb5104150cabd654b6d6cd011c"
 LIBRARIES = SOURCE / "build-cpu/bin"
 MODEL = SOURCE / "models/gemma-base/ggml-model.bin"
 EXECUTABLE = ROOT / ".native-runtime/whisper-checker/GemmaWhisperCheck"
+SMALL_MODEL = SOURCE / "models/gemma-small/ggml-model.bin"
+SMALL_EXECUTABLE = ROOT / ".native-runtime/whisper-small/GemmaWhisperSmall"
 
 
-def prepare_dependencies() -> None:
+def prepare_dependencies(model_size: str = "base") -> None:
     """Explicit installer operation; never called during transcription."""
+    if model_size not in {"base", "small"}:
+        raise ValueError("Prepare only the qualified base or small model")
     import importlib.util
     import sys
     if not SOURCE.exists():
@@ -36,20 +40,24 @@ def prepare_dependencies() -> None:
                     "-DWHISPER_BUILD_TESTS=OFF", "-DWHISPER_BUILD_EXAMPLES=OFF",
                     "-DWHISPER_BUILD_SERVER=OFF", "-DWHISPER_CURL=OFF"], check=True)
     subprocess.run(["cmake", "--build", str(SOURCE/"build-cpu"), "--target", "whisper", "-j", "2"], check=True)
-    weights = Path.home()/".cache/whisper/base.pt"
+    weights = Path.home()/f".cache/whisper/{model_size}.pt"
+    destination = MODEL if model_size == "base" else SMALL_MODEL
     spec = importlib.util.find_spec("whisper")
     if not weights.is_file() or spec is None or spec.origin is None:
-        raise RuntimeError("Cache multilingual Whisper base and install openai-whisper before preparing native weights")
-    MODEL.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".convert-", dir=MODEL.parent) as temporary:
+        raise RuntimeError(f"Cache multilingual Whisper {model_size} and install openai-whisper before preparing native weights")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".convert-", dir=destination.parent) as temporary:
         subprocess.run([sys.executable, str(SOURCE/"models/convert-pt-to-ggml.py"), str(weights),
                         str(Path(spec.origin).parent.parent), temporary], check=True)
-        os.replace(Path(temporary)/"ggml-model.bin", MODEL)
+        os.replace(Path(temporary)/"ggml-model.bin", destination)
 
 
-def build(prepare: bool = False) -> Path:
+def build(prepare: bool = False, *, model_size: str = "base") -> Path:
+    if model_size not in {"base", "small"}:
+        raise ValueError("Build the multilingual base checker or small transcriber")
+    executable = EXECUTABLE if model_size == "base" else SMALL_EXECUTABLE
     if prepare:
-        prepare_dependencies()
+        prepare_dependencies(model_size)
     revision = subprocess.check_output(["git", "-C", str(SOURCE), "rev-parse", "HEAD"], text=True).strip()
     if revision != REVISION:
         raise RuntimeError("Whisper source differs from the assessed pin; preserve it and check installation")
@@ -59,19 +67,21 @@ def build(prepare: bool = False) -> Path:
     compiler = subprocess.check_output(["xcrun", "--find", "clang++"], text=True, timeout=15).strip()
     sdk = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True, timeout=15).strip()
     source = ROOT / "native/whisper_check/main.cpp"
-    EXECUTABLE.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".building-", dir=EXECUTABLE.parent) as temporary:
-        staged = Path(temporary)/EXECUTABLE.name
+    executable.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".building-", dir=executable.parent) as temporary:
+        staged = Path(temporary)/executable.name
         subprocess.run([compiler, "-isysroot", sdk, "-O3", "-std=c++17", "-Wall", "-Wextra", "-Werror",
+                        *(["-DGEMMA_WHISPER_SMALL"] if model_size == "small" else []),
                         "-I", str(SOURCE/"include"), "-I", str(SOURCE/"ggml/include"), str(source),
                         "-L", str(LIBRARIES), "-lwhisper", f"-Wl,-rpath,{LIBRARIES}",
                         "-o", str(staged)], check=True)
         architectures = subprocess.check_output(["lipo", "-archs", str(staged)], text=True, timeout=15).split()
         if platform.machine() not in architectures:
             raise RuntimeError("Native checker has the wrong architecture")
-        os.replace(staged, EXECUTABLE)
+        os.replace(staged, executable)
     from native_build import record
     version = subprocess.check_output([compiler, "--version"], text=True, timeout=15).strip()
-    record("whisper-checker", EXECUTABLE, [source, Path(__file__)],
-           compiler=version, upstream_revision=revision, threads=2, device="cpu")
-    return EXECUTABLE
+    record("whisper-checker" if model_size == "base" else "whisper-small", executable, [source, Path(__file__)],
+           compiler=version, upstream_revision=revision, model=model_size,
+           threads=2 if model_size == "base" else 4, device="cpu")
+    return executable

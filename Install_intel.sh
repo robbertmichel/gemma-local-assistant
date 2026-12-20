@@ -26,7 +26,7 @@ Not installed on Intel:
 
 Start the app after installation with:
   bash Run_intel.sh
-C++ Whisper checking is the default and is compiled locally during installation.
+C++ Whisper base checking and small transcription are compiled locally during installation.
 --with-native-whisper is retained for compatibility; it is no longer needed.
 EOF
 }
@@ -155,8 +155,15 @@ fi
 
 if [[ "$with_native_whisper" -eq 1 ]]; then
   printf '%s\n' 'Building the default C++ Whisper checker from pinned source on this Mac...'
-  .venv-app/bin/python -c 'from pathlib import Path; import whisper; None if (Path.home()/".cache/whisper/base.pt").is_file() else whisper.load_model("base")'
-  .venv-app/bin/python -m native_build --whisper-checker --prepare-whisper
+  .venv-app/bin/python - <<'CACHE_WHISPER'
+from pathlib import Path
+import whisper
+for name in ("base", "small"):
+    if not (Path.home()/f".cache/whisper/{name}.pt").is_file():
+        model = whisper.load_model(name, device="cpu")
+        del model
+CACHE_WHISPER
+  .venv-app/bin/python -m native_build --whisper-checker --whisper-small --prepare-whisper
 fi
 
 printf '%s\n' 'Installing CPU Kokoro through ONNX Runtime...'

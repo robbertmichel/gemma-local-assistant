@@ -82,8 +82,18 @@ def snapshot() -> dict:
         sections["transcription"].append(asset("Apple speech helper", apple_helper, True,
             "Build Apple speech during installation and explicitly prepare the chosen locale.", executable=True))
     elif backend == "whisper":
-        sections["transcription"].append(asset("Whisper small checkpoint", Path.home()/".cache/whisper/small.pt",
-            True, "Prepare the selected legacy transcription model explicitly."))
+        from voice.small_transcription import configured_backend as small_backend
+        from voice.build_native_checker import SMALL_EXECUTABLE, SMALL_MODEL
+        try:
+            if small_backend() == "cpp":
+                for name, path in (("C++ small transcriber", SMALL_EXECUTABLE), ("Native small weights", SMALL_MODEL)):
+                    sections["transcription"].append(asset(name, path, True,
+                        "Rerun voice installation to build native small locally.", executable=path == SMALL_EXECUTABLE))
+            else:
+                sections["transcription"].append(asset("Whisper small checkpoint", Path.home()/".cache/whisper/small.pt",
+                    True, "Prepare the explicit Python small override during installation."))
+        except ValueError:
+            errors.append("GEMMA_WHISPER_SMALL_BACKEND must be cpp or python.")
     else:
         errors.append("GEMMA_STT_BACKEND must be apple or whisper.")
     checking = os.getenv("GEMMA_TRANSCRIPTION_CHECK", "1") != "0" and backend == "apple"

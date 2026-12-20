@@ -1,0 +1,3315 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "native_build": {
+    "architecture": "arm64",
+    "macos": "27.2.1",
+    "artifact": ".native-runtime/whisper-small/GemmaWhisperSmall",
+    "artifact_sha256": "7a345d5d46925df8ebc4b867cd8e757f87816155a7993355e5d2bf28f4710a87",
+    "source_sha256": "ecea53edd28a51d489d29ffb3b654f7392824945f09321de4e0b48528ca43054",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)\nTarget: arm64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin",
+    "upstream_revision": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+    "model": "small",
+    "threads": 4,
+    "device": "cpu"
+  },
+  "runs": [
+    {
+      "backend": "cpp",
+      "ready_ms": 0.25220797397196293,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2749.004207958933,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": {
+            "model_load_ms": 107.575,
+            "decode_ms": 2562.29,
+            "normalize_ms": 55.46987499110401,
+            "helper_ms": 2693.4902080101892,
+            "total_ms": 2748.960291966796
+          },
+          "helper_peak_rss_bytes": 686424064,
+          "confidence": [
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.118005,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0498104,
+              "compression_ratio": 0.9154929577464789
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.149209,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0473364,
+              "compression_ratio": 0.8627450980392157
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0297211,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0358226,
+              "compression_ratio": 0.5555555555555556
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.570129,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0865326,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0842294,
+              "compression_ratio": 0.9558823529411765
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2656.120874977205,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": {
+            "model_load_ms": 117.991,
+            "decode_ms": 2455.69,
+            "normalize_ms": 60.491541982628405,
+            "helper_ms": 2595.6147499964572,
+            "total_ms": 2656.1064579873346
+          },
+          "helper_peak_rss_bytes": 686473216,
+          "confidence": [
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.118005,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0498104,
+              "compression_ratio": 0.9154929577464789
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.149209,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0473364,
+              "compression_ratio": 0.8627450980392157
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0297211,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0358226,
+              "compression_ratio": 0.5555555555555556
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.570129,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0865326,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0842294,
+              "compression_ratio": 0.9558823529411765
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        }
+      ],
+      "total_work_ms": 5414.434666978195,
+      "process_peak_rss_mib": 23.0,
+      "largest_child_peak_rss_mib": 654.671875,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 0,
+      "case": "owner",
+      "full_process_ms": 5460.057249991223
+    },
+    {
+      "backend": "python",
+      "ready_ms": 3729.167957964819,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2832.401000021491,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.3197725713253021,
+              "avg_logprob": -0.33583694345810833,
+              "compression_ratio": 1.25
+            },
+            {
+              "no_speech_prob": 0.3197725713253021,
+              "avg_logprob": -0.33583694345810833,
+              "compression_ratio": 1.25
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2615.4146250337362,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.05575021728873253,
+              "avg_logprob": -0.26111996801275955,
+              "compression_ratio": 1.2877697841726619
+            },
+            {
+              "no_speech_prob": 0.05575021728873253,
+              "avg_logprob": -0.26111996801275955,
+              "compression_ratio": 1.2877697841726619
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        }
+      ],
+      "total_work_ms": 9185.98683300661,
+      "process_peak_rss_mib": 1796.203125,
+      "largest_child_peak_rss_mib": 14.796875,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 0,
+      "case": "owner",
+      "full_process_ms": 9419.080207997467
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6135419826023281,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 3077.3174169589765,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": {
+            "model_load_ms": 114.006,
+            "decode_ms": 2905.66,
+            "normalize_ms": 35.039625014178455,
+            "helper_ms": 3042.241749993991,
+            "total_ms": 3077.2815420059487
+          },
+          "helper_peak_rss_bytes": 690913280,
+          "confidence": [
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0539964,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0221306,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0720354,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0364093,
+              "compression_ratio": 1.072289156626506
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0130715,
+              "compression_ratio": 0.6521739130434783
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.112489,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0170123,
+              "compression_ratio": 0.7714285714285715
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0570935,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.189995,
+              "compression_ratio": 0.9848484848484849
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0760229,
+              "compression_ratio": 0.8867924528301887
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.060491,
+              "compression_ratio": 1.0574712643678161
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.158027,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0553532,
+              "compression_ratio": 0.7037037037037037
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0225842,
+              "compression_ratio": 1.125
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0639935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3166.137166961562,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": {
+            "model_load_ms": 112.66,
+            "decode_ms": 2988.84,
+            "normalize_ms": 37.57799998857081,
+            "helper_ms": 3128.538250050042,
+            "total_ms": 3166.116415988654
+          },
+          "helper_peak_rss_bytes": 690962432,
+          "confidence": [
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0539964,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0221306,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0720354,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0364093,
+              "compression_ratio": 1.072289156626506
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0130715,
+              "compression_ratio": 0.6521739130434783
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.112489,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0170123,
+              "compression_ratio": 0.7714285714285715
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0570935,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.189995,
+              "compression_ratio": 0.9848484848484849
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0760229,
+              "compression_ratio": 0.8867924528301887
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.060491,
+              "compression_ratio": 1.0574712643678161
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.158027,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0553532,
+              "compression_ratio": 0.7037037037037037
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0225842,
+              "compression_ratio": 1.125
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0639935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "total_work_ms": 6263.965624966659,
+      "process_peak_rss_mib": 23.234375,
+      "largest_child_peak_rss_mib": 658.953125,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 0,
+      "case": "kokoro",
+      "full_process_ms": 6316.486291994806
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1288.5205000056885,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 3618.053707992658,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3444.70191700384,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "total_work_ms": 8369.501792010851,
+      "process_peak_rss_mib": 1813.40625,
+      "largest_child_peak_rss_mib": 14.765625,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 0,
+      "case": "kokoro",
+      "full_process_ms": 8554.208166955505
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6467080092988908,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 1504.6055000275373,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+          "timings": {
+            "model_load_ms": 111.244,
+            "decode_ms": 1351.24,
+            "normalize_ms": 27.09366596536711,
+            "helper_ms": 1477.4735000100918,
+            "total_ms": 1504.567332973238
+          },
+          "helper_peak_rss_bytes": 681590784,
+          "confidence": [
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.0675439,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.212475,
+              "compression_ratio": 0.92
+            }
+          ]
+        },
+        {
+          "mode": "wake",
+          "request_ms": 1500.4450000124052,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+          "timings": {
+            "model_load_ms": 119.892,
+            "decode_ms": 1338.34,
+            "normalize_ms": 27.94829197227955,
+            "helper_ms": 1472.4831249914132,
+            "total_ms": 1500.431583961472
+          },
+          "helper_peak_rss_bytes": 681672704,
+          "confidence": [
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.0675439,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.212475,
+              "compression_ratio": 0.92
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3005.8140410110354,
+      "process_peak_rss_mib": 22.859375,
+      "largest_child_peak_rss_mib": 650.09375,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 0,
+      "case": "wake",
+      "full_process_ms": 3057.931582967285
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1333.2227910286747,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 1267.8191249724478,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "44714c01112cb1ce2267bfc88b6bd422bb8563354e80757b197fabfc3003aa4e",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.26445910334587097,
+              "avg_logprob": -0.2298099869175961,
+              "compression_ratio": 1.1327433628318584
+            },
+            {
+              "no_speech_prob": 0.26445910334587097,
+              "avg_logprob": -0.2298099869175961,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        },
+        {
+          "mode": "wake",
+          "request_ms": 1221.8025419861078,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "44714c01112cb1ce2267bfc88b6bd422bb8563354e80757b197fabfc3003aa4e",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.064786896109581,
+              "avg_logprob": -0.2584121854681718,
+              "compression_ratio": 1.1327433628318584
+            },
+            {
+              "no_speech_prob": 0.064786896109581,
+              "avg_logprob": -0.2584121854681718,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3823.068833036814,
+      "process_peak_rss_mib": 1765.265625,
+      "largest_child_peak_rss_mib": 14.34375,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 0,
+      "case": "wake",
+      "full_process_ms": 4058.9627089793794
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6384169682860374,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 42.846707976423204,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "normalize_ms": 28.428166988305748,
+            "helper_ms": 14.370542019605637,
+            "total_ms": 42.79879201203585
+          },
+          "helper_peak_rss_bytes": 6356992,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 38.076500000897795,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "normalize_ms": 25.36133397370577,
+            "helper_ms": 12.696458026766777,
+            "total_ms": 38.057958998251706
+          },
+          "helper_peak_rss_bytes": 6373376,
+          "confidence": []
+        }
+      ],
+      "total_work_ms": 81.73020899994299,
+      "process_peak_rss_mib": 22.921875,
+      "largest_child_peak_rss_mib": 14.671875,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 0,
+      "case": "silence",
+      "full_process_ms": 130.78333297744393
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1298.311083985027,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 903.0242500011809,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 832.2710419888608,
+          "nonempty": true,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.8913993239402771,
+              "avg_logprob": -0.720508873462677,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3033.778333978262,
+      "process_peak_rss_mib": 1762.734375,
+      "largest_child_peak_rss_mib": 14.328125,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 0,
+      "case": "silence",
+      "full_process_ms": 3254.909667011816
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6181659991852939,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2625.664792023599,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "model_load_ms": 122.651,
+            "decode_ms": 2451.78,
+            "normalize_ms": 29.62062502047047,
+            "helper_ms": 2596.003499988001,
+            "total_ms": 2625.6243330426514
+          },
+          "helper_peak_rss_bytes": 683294720,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2563.112790987361,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "model_load_ms": 115.542,
+            "decode_ms": 2399.18,
+            "normalize_ms": 27.21658395603299,
+            "helper_ms": 2535.8803330454975,
+            "total_ms": 2563.097167003434
+          },
+          "helper_peak_rss_bytes": 683409408,
+          "confidence": []
+        }
+      ],
+      "total_work_ms": 5189.5457079517655,
+      "process_peak_rss_mib": 23.0,
+      "largest_child_peak_rss_mib": 651.75,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 0,
+      "case": "noise",
+      "full_process_ms": 5245.762709004339
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1322.7650410262868,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 12728.759834019002,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3231.593166012317,
+          "nonempty": true,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.9433320164680481,
+              "avg_logprob": -0.2872063869900174,
+              "compression_ratio": 17.526315789473685
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 17283.309666032437,
+      "process_peak_rss_mib": 1767.40625,
+      "largest_child_peak_rss_mib": 14.3125,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 0,
+      "case": "noise",
+      "full_process_ms": 17464.499916008208
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1316.7287500109524,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2786.494166997727,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.3197725713253021,
+              "avg_logprob": -0.33583694345810833,
+              "compression_ratio": 1.25
+            },
+            {
+              "no_speech_prob": 0.3197725713253021,
+              "avg_logprob": -0.33583694345810833,
+              "compression_ratio": 1.25
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2657.5939580216072,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.05575021728873253,
+              "avg_logprob": -0.26111996801275955,
+              "compression_ratio": 1.2877697841726619
+            },
+            {
+              "no_speech_prob": 0.05575021728873253,
+              "avg_logprob": -0.26111996801275955,
+              "compression_ratio": 1.2877697841726619
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        }
+      ],
+      "total_work_ms": 6769.981749996077,
+      "process_peak_rss_mib": 1794.421875,
+      "largest_child_peak_rss_mib": 14.796875,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 1,
+      "case": "owner",
+      "full_process_ms": 7020.2469999785535
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.59795897686854,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2655.645666993223,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": {
+            "model_load_ms": 110.314,
+            "decode_ms": 2473.65,
+            "normalize_ms": 56.75399996107444,
+            "helper_ms": 2598.853334027808,
+            "total_ms": 2655.6074999971315
+          },
+          "helper_peak_rss_bytes": 686358528,
+          "confidence": [
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.118005,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0498104,
+              "compression_ratio": 0.9154929577464789
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.149209,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0473364,
+              "compression_ratio": 0.8627450980392157
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0297211,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0358226,
+              "compression_ratio": 0.5555555555555556
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.570129,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0865326,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0842294,
+              "compression_ratio": 0.9558823529411765
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2711.4581250352785,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": {
+            "model_load_ms": 120.763,
+            "decode_ms": 2509.05,
+            "normalize_ms": 57.942166982684284,
+            "helper_ms": 2653.4984579775482,
+            "total_ms": 2711.440749990288
+          },
+          "helper_peak_rss_bytes": 686424064,
+          "confidence": [
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.118005,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0498104,
+              "compression_ratio": 0.9154929577464789
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.149209,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0473364,
+              "compression_ratio": 0.8627450980392157
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0297211,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0358226,
+              "compression_ratio": 0.5555555555555556
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.570129,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0865326,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0842294,
+              "compression_ratio": 0.9558823529411765
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        }
+      ],
+      "total_work_ms": 5376.736499951221,
+      "process_peak_rss_mib": 23.265625,
+      "largest_child_peak_rss_mib": 654.625,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 1,
+      "case": "owner",
+      "full_process_ms": 5429.55845897086
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1337.419499992393,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 3703.748582978733,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3446.2031250004657,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "total_work_ms": 8505.485166970175,
+      "process_peak_rss_mib": 1813.46875,
+      "largest_child_peak_rss_mib": 14.75,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 1,
+      "case": "kokoro",
+      "full_process_ms": 8694.655166997109
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.542541965842247,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 3098.273500043433,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": {
+            "model_load_ms": 109.82,
+            "decode_ms": 2928.98,
+            "normalize_ms": 33.941124973353,
+            "helper_ms": 3064.2969580367208,
+            "total_ms": 3098.2382079819217
+          },
+          "helper_peak_rss_bytes": 690847744,
+          "confidence": [
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0539964,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0221306,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0720354,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0364093,
+              "compression_ratio": 1.072289156626506
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0130715,
+              "compression_ratio": 0.6521739130434783
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.112489,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0170123,
+              "compression_ratio": 0.7714285714285715
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0570935,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.189995,
+              "compression_ratio": 0.9848484848484849
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0760229,
+              "compression_ratio": 0.8867924528301887
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.060491,
+              "compression_ratio": 1.0574712643678161
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.158027,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0553532,
+              "compression_ratio": 0.7037037037037037
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0225842,
+              "compression_ratio": 1.125
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0639935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3168.2992910500616,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": {
+            "model_load_ms": 125.615,
+            "decode_ms": 2975.96,
+            "normalize_ms": 40.222124953288585,
+            "helper_ms": 3128.061500028707,
+            "total_ms": 3168.283791979775
+          },
+          "helper_peak_rss_bytes": 690946048,
+          "confidence": [
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0539964,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0221306,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0720354,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0364093,
+              "compression_ratio": 1.072289156626506
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0130715,
+              "compression_ratio": 0.6521739130434783
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.112489,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0170123,
+              "compression_ratio": 0.7714285714285715
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0570935,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.189995,
+              "compression_ratio": 0.9848484848484849
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0760229,
+              "compression_ratio": 0.8867924528301887
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.060491,
+              "compression_ratio": 1.0574712643678161
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.158027,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0553532,
+              "compression_ratio": 0.7037037037037037
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0225842,
+              "compression_ratio": 1.125
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0639935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "total_work_ms": 6294.593375001568,
+      "process_peak_rss_mib": 23.03125,
+      "largest_child_peak_rss_mib": 658.9375,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 1,
+      "case": "kokoro",
+      "full_process_ms": 6346.046749968082
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1428.3456670236774,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 1257.8447910491377,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "44714c01112cb1ce2267bfc88b6bd422bb8563354e80757b197fabfc3003aa4e",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.26445910334587097,
+              "avg_logprob": -0.2298099869175961,
+              "compression_ratio": 1.1327433628318584
+            },
+            {
+              "no_speech_prob": 0.26445910334587097,
+              "avg_logprob": -0.2298099869175961,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        },
+        {
+          "mode": "wake",
+          "request_ms": 1214.7586669889279,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "44714c01112cb1ce2267bfc88b6bd422bb8563354e80757b197fabfc3003aa4e",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.064786896109581,
+              "avg_logprob": -0.2584121854681718,
+              "compression_ratio": 1.1327433628318584
+            },
+            {
+              "no_speech_prob": 0.064786896109581,
+              "avg_logprob": -0.2584121854681718,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3901.182333007455,
+      "process_peak_rss_mib": 1765.703125,
+      "largest_child_peak_rss_mib": 14.359375,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 1,
+      "case": "wake",
+      "full_process_ms": 4151.692332990933
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6351660122163594,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 1507.6395409996621,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+          "timings": {
+            "model_load_ms": 109.618,
+            "decode_ms": 1358.97,
+            "normalize_ms": 26.02554199984297,
+            "helper_ms": 1481.5694999997504,
+            "total_ms": 1507.595167029649
+          },
+          "helper_peak_rss_bytes": 681607168,
+          "confidence": [
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.0675439,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.212475,
+              "compression_ratio": 0.92
+            }
+          ]
+        },
+        {
+          "mode": "wake",
+          "request_ms": 1523.841625021305,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+          "timings": {
+            "model_load_ms": 119.249,
+            "decode_ms": 1353.62,
+            "normalize_ms": 28.825209010392427,
+            "helper_ms": 1495.0009579770267,
+            "total_ms": 1523.8263750215992
+          },
+          "helper_peak_rss_bytes": 681590784,
+          "confidence": [
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.0675439,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.212475,
+              "compression_ratio": 0.92
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3032.2209160076454,
+      "process_peak_rss_mib": 22.875,
+      "largest_child_peak_rss_mib": 650.03125,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 1,
+      "case": "wake",
+      "full_process_ms": 3084.9806669866666
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1305.5368749774061,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 927.8400840121321,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 822.1234590164386,
+          "nonempty": true,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.8913993239402771,
+              "avg_logprob": -0.720508873462677,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3055.6512500043027,
+      "process_peak_rss_mib": 1762.09375,
+      "largest_child_peak_rss_mib": 14.296875,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 1,
+      "case": "silence",
+      "full_process_ms": 3268.7718749511987
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.5866250139661133,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 40.527415985707194,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "normalize_ms": 27.004415984265506,
+            "helper_ms": 13.482749985996634,
+            "total_ms": 40.48729100031778
+          },
+          "helper_peak_rss_bytes": 6356992,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 46.204333018977195,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "normalize_ms": 26.19445900199935,
+            "helper_ms": 19.995708018541336,
+            "total_ms": 46.19037499651313
+          },
+          "helper_peak_rss_bytes": 6356992,
+          "confidence": []
+        }
+      ],
+      "total_work_ms": 87.4499169876799,
+      "process_peak_rss_mib": 22.90625,
+      "largest_child_peak_rss_mib": 14.609375,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 1,
+      "case": "silence",
+      "full_process_ms": 141.953292011749
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1341.0375839448534,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 9951.442582998425,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3196.0943750455044,
+          "nonempty": true,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.9433320164680481,
+              "avg_logprob": -0.2872063869900174,
+              "compression_ratio": 17.526315789473685
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 14488.769083982334,
+      "process_peak_rss_mib": 1766.984375,
+      "largest_child_peak_rss_mib": 14.296875,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 1,
+      "case": "noise",
+      "full_process_ms": 14670.425083022565
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6359580438584089,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2557.753250002861,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "model_load_ms": 108.918,
+            "decode_ms": 2410.39,
+            "normalize_ms": 25.29270900413394,
+            "helper_ms": 2532.4239159817807,
+            "total_ms": 2557.716834009625
+          },
+          "helper_peak_rss_bytes": 683311104,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2589.376874966547,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "model_load_ms": 113.498,
+            "decode_ms": 2425.85,
+            "normalize_ms": 28.41308299684897,
+            "helper_ms": 2560.9462920110673,
+            "total_ms": 2589.3595830420963
+          },
+          "helper_peak_rss_bytes": 683425792,
+          "confidence": []
+        }
+      ],
+      "total_work_ms": 5147.907500038855,
+      "process_peak_rss_mib": 22.9375,
+      "largest_child_peak_rss_mib": 651.765625,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 1,
+      "case": "noise",
+      "full_process_ms": 5199.020207975991
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.2872080076485872,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2730.8794579585083,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": {
+            "model_load_ms": 113.025,
+            "decode_ms": 2539.44,
+            "normalize_ms": 57.19866702565923,
+            "helper_ms": 2673.6309159896336,
+            "total_ms": 2730.829750013072
+          },
+          "helper_peak_rss_bytes": 686358528,
+          "confidence": [
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.118005,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0498104,
+              "compression_ratio": 0.9154929577464789
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.149209,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0473364,
+              "compression_ratio": 0.8627450980392157
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0297211,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0358226,
+              "compression_ratio": 0.5555555555555556
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.570129,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0865326,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0842294,
+              "compression_ratio": 0.9558823529411765
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2804.528084001504,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": {
+            "model_load_ms": 120.091,
+            "decode_ms": 2602.44,
+            "normalize_ms": 57.880082982592285,
+            "helper_ms": 2746.6307079885155,
+            "total_ms": 2804.5109160011634
+          },
+          "helper_peak_rss_bytes": 686440448,
+          "confidence": [
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.118005,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0498104,
+              "compression_ratio": 0.9154929577464789
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.149209,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0473364,
+              "compression_ratio": 0.8627450980392157
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0297211,
+              "compression_ratio": 1.0941176470588236
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.0358226,
+              "compression_ratio": 0.5555555555555556
+            },
+            {
+              "no_speech_prob": 0.278942,
+              "avg_logprob": -0.570129,
+              "compression_ratio": 0.8888888888888888
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0865326,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.1231e-06,
+              "avg_logprob": -0.0842294,
+              "compression_ratio": 0.9558823529411765
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        }
+      ],
+      "total_work_ms": 5544.933166005649,
+      "process_peak_rss_mib": 23.25,
+      "largest_child_peak_rss_mib": 654.640625,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 2,
+      "case": "owner",
+      "full_process_ms": 5591.287042014301
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1367.389916034881,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2766.954332997557,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "ee1f89688291db1166efd96edfaf652557d1ace3f99410338f30d07c566e2a09",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.2799260914325714,
+              "avg_logprob": -0.2646668191049613,
+              "compression_ratio": 1.4396887159533074
+            },
+            {
+              "no_speech_prob": 0.3197725713253021,
+              "avg_logprob": -0.33583694345810833,
+              "compression_ratio": 1.25
+            },
+            {
+              "no_speech_prob": 0.3197725713253021,
+              "avg_logprob": -0.33583694345810833,
+              "compression_ratio": 1.25
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 6,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.094737
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 92,
+              "substitutions": 2,
+              "deletions": 3,
+              "insertions": 0,
+              "word_errors": 5,
+              "wer": 0.052632
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2644.313625001814,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "e6baffc7fb76746d53492d2f054d57eb9bff9496457bd5dd218a86bc8ff38126",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.0799143835902214,
+              "avg_logprob": -0.15176900573398755,
+              "compression_ratio": 1.4377510040160641
+            },
+            {
+              "no_speech_prob": 0.05575021728873253,
+              "avg_logprob": -0.26111996801275955,
+              "compression_ratio": 1.2877697841726619
+            },
+            {
+              "no_speech_prob": 0.05575021728873253,
+              "avg_logprob": -0.26111996801275955,
+              "compression_ratio": 1.2877697841726619
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 5,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 7,
+              "wer": 0.073684
+            },
+            "script_format_normalized": {
+              "reference_words": 95,
+              "hypothesis_words": 93,
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 0,
+              "word_errors": 3,
+              "wer": 0.031579
+            }
+          }
+        }
+      ],
+      "total_work_ms": 6787.876415997744,
+      "process_peak_rss_mib": 1794.546875,
+      "largest_child_peak_rss_mib": 14.828125,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 2,
+      "case": "owner",
+      "full_process_ms": 7027.310458011925
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.678708020132035,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 3153.4066250314936,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": {
+            "model_load_ms": 109.731,
+            "decode_ms": 2985.52,
+            "normalize_ms": 34.5797500340268,
+            "helper_ms": 3118.791415996384,
+            "total_ms": 3153.37133302819
+          },
+          "helper_peak_rss_bytes": 690814976,
+          "confidence": [
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0539964,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0221306,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0720354,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0364093,
+              "compression_ratio": 1.072289156626506
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0130715,
+              "compression_ratio": 0.6521739130434783
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.112489,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0170123,
+              "compression_ratio": 0.7714285714285715
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0570935,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.189995,
+              "compression_ratio": 0.9848484848484849
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0760229,
+              "compression_ratio": 0.8867924528301887
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.060491,
+              "compression_ratio": 1.0574712643678161
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.158027,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0553532,
+              "compression_ratio": 0.7037037037037037
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0225842,
+              "compression_ratio": 1.125
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0639935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3310.7193330070004,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": {
+            "model_load_ms": 120.248,
+            "decode_ms": 3126.87,
+            "normalize_ms": 38.41562499292195,
+            "helper_ms": 3272.2848749835975,
+            "total_ms": 3310.700582980644
+          },
+          "helper_peak_rss_bytes": 690913280,
+          "confidence": [
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0539964,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0221306,
+              "compression_ratio": 0.9166666666666666
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0720354,
+              "compression_ratio": 1.0481927710843373
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0364093,
+              "compression_ratio": 1.072289156626506
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0130715,
+              "compression_ratio": 0.6521739130434783
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.112489,
+              "compression_ratio": 0.8297872340425532
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0170123,
+              "compression_ratio": 0.7714285714285715
+            },
+            {
+              "no_speech_prob": 0.124821,
+              "avg_logprob": -0.0570935,
+              "compression_ratio": 1.1162790697674418
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.189995,
+              "compression_ratio": 0.9848484848484849
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0760229,
+              "compression_ratio": 0.8867924528301887
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.060491,
+              "compression_ratio": 1.0574712643678161
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.158027,
+              "compression_ratio": 0.7241379310344828
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0553532,
+              "compression_ratio": 0.7037037037037037
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0225842,
+              "compression_ratio": 1.125
+            },
+            {
+              "no_speech_prob": 4.07083e-08,
+              "avg_logprob": -0.0639935,
+              "compression_ratio": 0.42857142857142855
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "total_work_ms": 6485.614333010744,
+      "process_peak_rss_mib": 23.203125,
+      "largest_child_peak_rss_mib": 658.90625,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 2,
+      "case": "kokoro",
+      "full_process_ms": 6542.1707080095075
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1417.3410420189612,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 3614.9912090040743,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.12201973050832748,
+              "avg_logprob": -0.12391361236572265,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1542138308286667,
+              "avg_logprob": -0.17723018472844904,
+              "compression_ratio": 1.4184100418410042
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3434.918791987002,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "5436aa8020f8255e8cdc118c1f32cf55b293f931ea03c5192bad371975e16251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.03983131796121597,
+              "avg_logprob": -0.2084352911972418,
+              "compression_ratio": 1.5109717868338557
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            },
+            {
+              "no_speech_prob": 0.1080019623041153,
+              "avg_logprob": -0.2580168133690244,
+              "compression_ratio": 1.4184100418410042
+            }
+          ],
+          "script_distance": {
+            "literal": {
+              "reference_words": 142,
+              "hypothesis_words": 141,
+              "substitutions": 8,
+              "deletions": 1,
+              "insertions": 0,
+              "word_errors": 9,
+              "wer": 0.06338
+            },
+            "script_format_normalized": {
+              "reference_words": 142,
+              "hypothesis_words": 142,
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "word_errors": 1,
+              "wer": 0.007042
+            }
+          }
+        }
+      ],
+      "total_work_ms": 8485.222375020385,
+      "process_peak_rss_mib": 1812.890625,
+      "largest_child_peak_rss_mib": 14.765625,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 2,
+      "case": "kokoro",
+      "full_process_ms": 8668.866624997463
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.5801249644719064,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 1524.6349159860983,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+          "timings": {
+            "model_load_ms": 108.809,
+            "decode_ms": 1368.87,
+            "normalize_ms": 25.67433298099786,
+            "helper_ms": 1498.9206669852138,
+            "total_ms": 1524.5951249962673
+          },
+          "helper_peak_rss_bytes": 681590784,
+          "confidence": [
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.0675439,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.212475,
+              "compression_ratio": 0.92
+            }
+          ]
+        },
+        {
+          "mode": "wake",
+          "request_ms": 1539.8601660272107,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "077badb9eabb4a8bb753297cf3be4ad538126c57b188d980660940c0027a720f",
+          "timings": {
+            "model_load_ms": 124.289,
+            "decode_ms": 1366.6,
+            "normalize_ms": 27.95120800146833,
+            "helper_ms": 1511.8893340113573,
+            "total_ms": 1539.8406669846736
+          },
+          "helper_peak_rss_bytes": 681623552,
+          "confidence": [
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.0675439,
+              "compression_ratio": 0.927536231884058
+            },
+            {
+              "no_speech_prob": 0.275714,
+              "avg_logprob": -0.212475,
+              "compression_ratio": 0.92
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3065.1909159496427,
+      "process_peak_rss_mib": 23.1875,
+      "largest_child_peak_rss_mib": 650.046875,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 2,
+      "case": "wake",
+      "full_process_ms": 3117.2004169784486
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1346.6787920333445,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 1262.8371249884367,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "44714c01112cb1ce2267bfc88b6bd422bb8563354e80757b197fabfc3003aa4e",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.26445910334587097,
+              "avg_logprob": -0.2298099869175961,
+              "compression_ratio": 1.1327433628318584
+            },
+            {
+              "no_speech_prob": 0.26445910334587097,
+              "avg_logprob": -0.2298099869175961,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        },
+        {
+          "mode": "wake",
+          "request_ms": 1238.9388750307262,
+          "nonempty": true,
+          "wake_nonempty": true,
+          "wake_prefix_accepted": true,
+          "signature": "44714c01112cb1ce2267bfc88b6bd422bb8563354e80757b197fabfc3003aa4e",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.064786896109581,
+              "avg_logprob": -0.2584121854681718,
+              "compression_ratio": 1.1327433628318584
+            },
+            {
+              "no_speech_prob": 0.064786896109581,
+              "avg_logprob": -0.2584121854681718,
+              "compression_ratio": 1.1327433628318584
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3848.6828340101056,
+      "process_peak_rss_mib": 1765.5,
+      "largest_child_peak_rss_mib": 14.359375,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 2,
+      "case": "wake",
+      "full_process_ms": 4081.6404579672962
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6064160261303186,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 40.9420839860104,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "normalize_ms": 25.435457995627075,
+            "helper_ms": 15.471999999135733,
+            "total_ms": 40.90762499254197
+          },
+          "helper_peak_rss_bytes": 6373376,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 43.15358301391825,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "normalize_ms": 24.395166023168713,
+            "helper_ms": 18.746166955679655,
+            "total_ms": 43.14154101302847
+          },
+          "helper_peak_rss_bytes": 6373376,
+          "confidence": []
+        }
+      ],
+      "total_work_ms": 84.81500000925735,
+      "process_peak_rss_mib": 22.984375,
+      "largest_child_peak_rss_mib": 14.671875,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 2,
+      "case": "silence",
+      "full_process_ms": 137.61545903980732
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1346.4389169821516,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 902.0322500145994,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 831.9618339883164,
+          "nonempty": true,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "bb0347a468d97e98a9c00e37cebec1ab930f6f1221cae0f1fbb92b07e1900ba2",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.8913993239402771,
+              "avg_logprob": -0.720508873462677,
+              "compression_ratio": 0.2727272727272727
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 3080.596500018146,
+      "process_peak_rss_mib": 1762.640625,
+      "largest_child_peak_rss_mib": 14.3125,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 2,
+      "case": "silence",
+      "full_process_ms": 3292.6946250372566
+    },
+    {
+      "backend": "cpp",
+      "ready_ms": 0.6353749777190387,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 2597.0835000043735,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "model_load_ms": 121.81,
+            "decode_ms": 2422.11,
+            "normalize_ms": 28.100333001930267,
+            "helper_ms": 2568.9444589661434,
+            "total_ms": 2597.044999944046
+          },
+          "helper_peak_rss_bytes": 683311104,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 2625.8107079775073,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": {
+            "model_load_ms": 120.808,
+            "decode_ms": 2457.95,
+            "normalize_ms": 28.432999970391393,
+            "helper_ms": 2597.362333035562,
+            "total_ms": 2625.795540981926
+          },
+          "helper_peak_rss_bytes": 683343872,
+          "confidence": []
+        }
+      ],
+      "total_work_ms": 5223.679292015731,
+      "process_peak_rss_mib": 22.796875,
+      "largest_child_peak_rss_mib": 651.6875,
+      "torch_imported": false,
+      "whisper_imported": false,
+      "trial": 2,
+      "case": "noise",
+      "full_process_ms": 5281.102417036891
+    },
+    {
+      "backend": "python",
+      "ready_ms": 1332.7411249629222,
+      "requests": [
+        {
+          "mode": "dictation",
+          "request_ms": 12586.866291996557,
+          "nonempty": false,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": []
+        },
+        {
+          "mode": "wake",
+          "request_ms": 3211.3060830160975,
+          "nonempty": true,
+          "wake_nonempty": false,
+          "wake_prefix_accepted": false,
+          "signature": "6e38f7a471767c17e04190910f7a99901e4a45862007de6ec5eb2f46c5a31251",
+          "timings": null,
+          "helper_peak_rss_bytes": null,
+          "confidence": [
+            {
+              "no_speech_prob": 0.9433320164680481,
+              "avg_logprob": -0.2872063869900174,
+              "compression_ratio": 17.526315789473685
+            }
+          ]
+        }
+      ],
+      "total_work_ms": 17131.110332964454,
+      "process_peak_rss_mib": 1767.28125,
+      "largest_child_peak_rss_mib": 14.328125,
+      "torch_imported": true,
+      "whisper_imported": true,
+      "trial": 2,
+      "case": "noise",
+      "full_process_ms": 17318.429875012953
+    }
+  ],
+  "status": "complete",
+  "limits": "Three fresh processes per backend/case, one reviewed dictation then one wake request. Python retains model/default dictation fallback; native reloads and releases model each request, greedy CPU/no previous context. Four CPU threads. Native F16 vs Python FP32; native text-token logprob is not identical to Python avg_logprob. Scripts are not independently heard references. Component RSS peaks are not summed or whole-app physical memory. No capture/playback/download.",
+  "inputs": [
+    {
+      "case": "owner",
+      "audio_sha256": "7a5ea2014e0a420fbb3b0f76461ce6b6bf8d5f2769c1d4f102a9101ef425ebf9"
+    },
+    {
+      "case": "kokoro",
+      "audio_sha256": "61b18c92cc264439f526eb8d81c4adf3f5045c6efa36ab21f1118c149cf46349"
+    },
+    {
+      "case": "wake",
+      "audio_sha256": "b6436fc39cad86df106de989eacac8accfd5ca070ec2ba47a280c22c61133d8a"
+    },
+    {
+      "case": "silence",
+      "audio_sha256": "d303811b8c84619667cd0501342f84ec6cbe69f7aa3856dcf52fabda374c92b8"
+    },
+    {
+      "case": "noise",
+      "audio_sha256": "2a100d122f9bb03c77d2238b5619bb474b6574325864626229f1cfacc3d69e5d"
+    }
+  ],
+  "assets_sha256": {
+    "native_weights": "80345e749f165c908a4790f13191894c57bae4681872495cf0f4c302639c8076",
+    "python_weights": "9ecf779972d90ba49c06d968637d720dd632c55bbf19d441fb42bf17a411e794"
+  }
+}

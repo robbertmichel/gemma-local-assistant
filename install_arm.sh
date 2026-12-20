@@ -13,7 +13,7 @@ The installer sets up core chat, voice, image and browser dependencies, download
 the Gemma and Kokoro models, and builds the local app wrapper. FLUX downloads its
 model on first use. --core-only stops after the core chat setup. The monthly
 browser hosts refresh is installed and activated only with --with-launch-agent.
-Voice installation builds the default C++ Whisper checker locally.
+Voice installation builds the C++ base checker and small transcriber locally.
 --with-native-whisper is retained for compatibility; it is no longer needed.
 EOF
 }
@@ -110,8 +110,15 @@ if [[ "$core_only" -eq 0 ]]; then
     ".native-runtime/Gemma Speech.app/Contents/MacOS/GemmaSpeech" prepare en-US auto
   fi
   printf '%s\n' 'Building the default C++ Whisper checker from pinned source on this Mac...'
-  .venv-app/bin/python -c 'from pathlib import Path; import whisper; None if (Path.home()/".cache/whisper/base.pt").is_file() else whisper.load_model("base")'
-  .venv-app/bin/python -m native_build --whisper-checker --prepare-whisper
+  .venv-app/bin/python - <<'CACHE_WHISPER'
+from pathlib import Path
+import whisper
+for name in ("base", "small"):
+    if not (Path.home()/f".cache/whisper/{name}.pt").is_file():
+        model = whisper.load_model(name, device="cpu")
+        del model
+CACHE_WHISPER
+  .venv-app/bin/python -m native_build --whisper-checker --whisper-small --prepare-whisper
   printf '%s\n' 'Installing speech packages and building Kokoro...'
   create_venv .venv-mlx315
   .venv-mlx315/bin/python -m pip install --ignore-requires-python -r voice/requirements-mlx.txt

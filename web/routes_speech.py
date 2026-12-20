@@ -5,6 +5,7 @@ import threading
 import os
 import re
 import shutil
+import subprocess
 import time
 from pathlib import Path
 
@@ -25,7 +26,14 @@ FORMATS = {".webm", ".ogg", ".mp4", ".m4a", ".wav"}
 def speech_status():
     backend = configured_backend()
     if backend == "whisper":
-        return {"backend": backend, "model_loaded": _model is not None}
+        from voice.small_transcription import available, configured_backend as small_backend
+        try:
+            native = small_backend() == "cpp"
+        except ValueError as exc:
+            return {"error": str(exc)}, 503
+        return {"backend": backend, "engine": "whisper.cpp-small" if native else "whisper-python",
+                "model_loaded": False if native else _model is not None,
+                **({"native_ready": available()} if native else {})}
     if backend != "apple":
         return {"error": "GEMMA_STT_BACKEND must be whisper or apple"}, 503
     arguments = ["status"]
@@ -97,13 +105,13 @@ def transcribe():
             return result
         with _lock:
             acquired = time.perf_counter()
-            cold = _model is None
-            if _model is None:
-                import whisper
-
-                _model = whisper.load_model("small")
-            loaded = time.perf_counter()
+            cold = _model is None or getattr(_model, "loads_per_request", False) is True
             try:
+                if _model is None:
+                    from voice.small_transcription import load_transcriber
+                    _model = load_transcriber()
+                native = getattr(_model, "loads_per_request", False) is True
+                loaded = time.perf_counter()
                 options = {"fp16": False}
                 if request.form.get("wake") == "1":
                     options.update(initial_prompt="Hey Gemma. Bye Gemma.",
@@ -118,11 +126,17 @@ def transcribe():
                 if exc.filename == "ffmpeg":
                     return {"error": "FFmpeg could not be started. Restart Gemma and try again."}, 503
                 raise
-        return {"text": text, **({"test_recording": saved} if saved else {}), "timings": {
+            except (RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+                return {"error": str(exc)}, 503
+            native_times = result.get("timings", {}) if native else {}
+            model_ms = native_times.get("model_load_ms", 0) if native else (loaded-acquired)*1000
+        return {"text": text, "backend": result.get("backend", "whisper-python"),
+            **({"test_recording": saved} if saved else {}), "timings": {
             "cold_model": cold,
             "prepare_and_queue_ms": round((acquired - started) * 1000, 2),
-            "model_load_ms": round((loaded - acquired) * 1000, 2),
-            "transcribe_ms": round((finished - loaded) * 1000, 2),
+            "model_load_ms": round(model_ms, 2),
+            "transcribe_ms": round((finished-loaded)*1000-(model_ms if native else 0), 2),
+            **({"native_stages": native_times} if native else {}),
             "total_ms": round((finished - started) * 1000, 2)}}
     finally:
         path.unlink(missing_ok=True)

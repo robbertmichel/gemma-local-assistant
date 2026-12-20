@@ -105,13 +105,14 @@ def main() -> None:
     parser.add_argument("--apple-speech", action="store_true", help="Compile the Swift helper on this Mac")
     parser.add_argument("--pcm-backend", choices=["c", "rust"], help="Compile a PCM candidate locally")
     parser.add_argument("--whisper-checker", action="store_true", help="Compile the native confidence checker")
-    parser.add_argument("--prepare-whisper", action="store_true", help="Installer: fetch/build pinned source and convert cached base weights")
+    parser.add_argument("--whisper-small", action="store_true", help="Compile native small transcription with confidence")
+    parser.add_argument("--prepare-whisper", action="store_true", help="Installer: prepare pinned source and cached selected Whisper weights")
     args = parser.parse_args()
     if platform.system() != "Darwin" or platform.machine() not in {"arm64", "x86_64"}:
         parser.error("Build locally on the destination Apple Silicon or Intel Mac")
-    if args.prepare_whisper and not args.whisper_checker:
-        parser.error("--prepare-whisper requires --whisper-checker")
-    if not args.apple_speech and not args.pcm_backend and not args.whisper_checker:
+    if args.prepare_whisper and not (args.whisper_checker or args.whisper_small):
+        parser.error("--prepare-whisper requires --whisper-checker or --whisper-small")
+    if not args.apple_speech and not args.pcm_backend and not args.whisper_checker and not args.whisper_small:
         parser.error("Choose a native component to build")
     if args.apple_speech:
         print(build_apple())
@@ -120,6 +121,9 @@ def main() -> None:
     if args.whisper_checker:
         from voice.build_native_checker import build
         print(build(prepare=args.prepare_whisper))
+    if args.whisper_small:
+        from voice.build_native_checker import build
+        print(build(prepare=args.prepare_whisper, model_size="small"))
 
 
 if __name__ == "__main__":

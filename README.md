@@ -54,7 +54,7 @@ For a repeatable transcription test, select **Keep next recording for ASR tests 
 
 On macOS 26+, Apple speech transcribes first and multilingual Whisper `base` checks the recording through the **C++ whisper.cpp checker**, compiled locally during installation. It exits after each check; production checking does not load PyTorch. Press Send whenever the Apple text is ready. **🤬 Whisper heard:** shows only differing words in the composer and chat; missing words use `[omitted: …]`. Full alternatives remain available to Gemma and the transcript-choice buttons. Gemma favours a coherent Apple reading when the checker is garbled, and can clarify plausible meaning changes. Edited drafts are kept, with an explicit choice to use Apple text. New Chat stops/discards the old recording. Automatic follow-ups cannot repeat tool actions; a failed/empty check does not restart a reply.
 
-See [Apple speech and transcription checking](docs/APPLE_SPEECH.md) for language setup, recording-cache settings and the explicit Whisper fallback. Older macOS versions retain Whisper `small` as their primary transcriber. See the [measured results](benchmarks/apple_speech-results.md) for speed and memory limits.
+See [Apple speech and transcription checking](docs/APPLE_SPEECH.md) for language setup, recording-cache settings and the explicit Whisper fallback. Older macOS versions use Whisper `small` through a locally compiled C++ helper; the CLI uses that helper too. It supplies wake-confidence data and exits after each request. Set `GEMMA_WHISPER_SMALL_BACKEND=python` for the explicit cached-checkpoint Python override. See the [measured results](benchmarks/apple_speech-results.md) for speed and memory limits.
 
 ## Install
 
@@ -94,7 +94,7 @@ Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS a
 
 ### Intel Mac installation
 
-Tested on a 2019 iMac with an Intel Core i5-9600K (six cores), 32 GB RAM, and Radeon Pro 580X. Start with `small`: larger profiles require substantially more CPU time even when they fit in RAM. Intel runs Gemma on the CPU and Kokoro through ONNX Runtime. Recording selects Apple speech on macOS 26+, with Whisper base checking; older macOS uses PyTorch Whisper small. FLUX generation is unavailable in this version; online image search remains available.
+Tested on a 2019 iMac with an Intel Core i5-9600K (six cores), 32 GB RAM, and Radeon Pro 580X. Start with `small`: larger profiles require substantially more CPU time even when they fit in RAM. Intel runs Gemma on the CPU and Kokoro through ONNX Runtime. Recording selects Apple speech on macOS 26+, with Whisper base checking; older macOS uses native C++ Whisper small. Fresh small-backend performance measurements are Apple silicon; Intel hardware qualification remains pending. FLUX generation is unavailable in this version; online image search remains available.
 
 Install MacPorts and Apple's Command Line Tools first (`xcode-select --install`), and install Google Chrome for Stagehand browsing. Then run:
 
@@ -193,7 +193,7 @@ python3.15 -m venv .venv-mlx315
 .venv-app/bin/python -m native_build --pcm-backend c
 ```
 
-The `--ignore-requires-python` flag is needed because Misaki 0.9.4 declares an older Python range; this combination has been tested here on Python 3.15. Whisper is installed with the main environment. Full installers on macOS 26+ build Apple speech, prepare English assets and cache the base checker; the older-macOS small fallback downloads its model on first use. macOS will ask for microphone permission when you record.
+The `--ignore-requires-python` flag is needed because Misaki 0.9.4 declares an older Python range; this combination has been tested here on Python 3.15. Whisper remains installed for weight conversion and explicit Python comparisons. Full voice installers cache and convert base/small checkpoints sequentially and build both native helpers locally; recording requests never compile or download models. On macOS26+ installers also build Apple speech and prepare English assets. See [native small setup](docs/APPLE_SPEECH.md#native-whisper-small-for-fallback-and-cli) when updating an existing checkout. macOS will ask for microphone permission when you record.
 
 For all model profiles, Kokoro streams spoken replies to the Gemma window and clears its MLX cache to limit memory use. **Speak replies in this window** starts on by default; switch it off under **Her voice** if you prefer silent replies.
 
@@ -280,7 +280,7 @@ See the [source assessment register](docs/SOURCE_ASSESSMENTS.md) for what we lea
 This project connects existing open-source tools; it does not include their source or model weights. Thanks to the teams behind:
 
 - [Google DeepMind's Gemma repository](https://github.com/google-deepmind/gemma) for the reference implementation and tool-use guidance. Both profiles run Unsloth’s Gemma 4 GGUF builds through [llama.cpp](https://github.com/ggml-org/llama.cpp).
-- [OpenAI Whisper](https://github.com/openai/whisper) for transcription, [MLX Audio](https://github.com/Neywa-Labs/mlx-audio) for Kokoro speech, and the [Kokoro model files](https://huggingface.co/mlx-community/Kokoro-82M-bf16).
+- [OpenAI Whisper](https://github.com/openai/whisper) for model weights/conversion and [pinned whisper.cpp](https://github.com/ggml-org/whisper.cpp/tree/c331e9ca30b539cb5104150cabd654b6d6cd011c) for native transcription; [MLX Audio](https://github.com/Neywa-Labs/mlx-audio) and the [Kokoro model files](https://huggingface.co/mlx-community/Kokoro-82M-bf16) for speech output.
 - [MFLUX](https://github.com/mflux-community/mflux) for local image generation with the [FLUX.2 Klein MLX model](https://huggingface.co/mlx-community/flux2-klein-4b-4bit).
 - [Stagehand](https://github.com/browserbase/stagehand) for browser work and [StevenBlack/hosts](https://github.com/StevenBlack/hosts) for the optional page filter, following the [Pi-hole Docker project's default-list source](https://github.com/pi-hole/docker-pi-hole). [Vane](https://github.com/ItzCrazyKns/Vane) informed the search flow and source attribution; this app does not embed Vane.
 - The [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) for the local Excel and document servers.
