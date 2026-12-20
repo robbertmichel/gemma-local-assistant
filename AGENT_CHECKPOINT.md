@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Dory explanation follow-up — 2026-12-20
+
+- Owner asks more about Dory. Read NVIDIA BF16 card and technical-report abstractv1/Nov2; source register now records8+20R+8=36/56/96executions, repeatedweights not independent96layers, token reduction not proven latency gain, and startup-only documented overrides. Added verification of per-request loop changes without reload to existing optionalDory TODO14;19/43 unchanged, no trial/install or reprioritisation. Diff/numbering checks pass; short documentation commit/push.
+- Kokoro complete3ebd2c0 pushed, unifiedINI017084b pushed;342Python(one skip)/6browser and realpoolreuse/Stopcleanup pass. No pending source changes other than this documentation. DecisionMaker11 remains next; no active sessions/subagents.
+
+
 ##16GiB Kokoro rule complete — 2026-12-20
 
 - Completed TODO10;19 closed/43 total after Dory proposal insertion. No category wholly complete, so none archived. Shared voice/retention.py pool/leases for web/CLI; defaultauto uses saved INI RAM>=16GiB, releases below/unknown; on/off explicit overrides. All installers share template. Lazy first load, within-reply reuse on small systems, request-specific native reader rebinding, voice/speed/runtime/path keys and dead-worker replacement. Stop/failure discard with stale-owner isolation; ONNX non-preemptive active call keeps ownership until return then disposes. Idle speech released before FLUX, active speech marked for disposal (no false claim its memory already gone). CLI/exiting process cleanup retained. Browser installed-speed fallback/API default centralised, browser preferences preserved; readonly diagnostics exposes policy. Current ignored INI hasauto,24GiB,M5,unchangedmedium12B/Bella1.2.
