@@ -1,0 +1,45 @@
+{
+  "status": "prepared_not_run",
+  "purpose": "Classify web freshness needs only; never execute tools or browse from this fixture.",
+  "candidate": "EmbeddingGemma 2 text270M INT4 portable .litertlm, CPU first",
+  "baseline": "web.internet.browse_decision: existing rules plus current12B query-producing route",
+  "choices": {
+    "LOCAL": "Explanation, writing, translation or supplied content that can be handled without a public web lookup.",
+    "WEB": "Explicit public source verification or current facts such as weather, prices, timetables and software versions.",
+    "NEWS": "Recent event coverage, headlines or announcements requiring public news sources."
+  },
+  "abstention": "ABSTAIN is an expected fallback outcome for missing/ambiguous referents; do not force a confident choice.",
+  "scope": "Development cases may inform option descriptions. Freeze held-out labels before model runs; do not tune thresholds against held-out answers. Browsing-off is an app permission gate, evaluated before classifier invocation. Query generation and follow-up resolution remain separately checked.",
+  "gates": {
+    "ownership": "No app profile/backend change; load once in isolated test worker, close on completion/Stop/error.",
+    "correctness": "All12 clear held-out routes correct in this initial smoke; all missing-subject cases abstain; browsing-off prevents model/network use. This small set is not general accuracy evidence.",
+    "performance": "Three fresh processes plus repeated warm classifications; compare complete route/query path, not label latency alone. Record model load, prewarm, p50/p95, RSS/charged footprint, swap and context overflow/Stop behavior.",
+    "adoption": "Only consider integration after broader held-out agreement/correctness and useful end-to-end benefit within the target Mac memory budget. Keep current fallback on uncertainty."
+  },
+  "cases": [
+    {"id":"dev-local-1","split":"development","prompt":"Explain how a Python for loop works.","expected":"LOCAL"},
+    {"id":"dev-local-2","split":"development","prompt":"Write a short poem about autumn leaves.","expected":"LOCAL"},
+    {"id":"dev-web-1","split":"development","prompt":"What is the weather in Amsterdam now?","expected":"WEB"},
+    {"id":"dev-web-2","split":"development","prompt":"What is the latest version of Firefox?","expected":"WEB"},
+    {"id":"dev-news-1","split":"development","prompt":"Summarize today's astronomy headlines.","expected":"NEWS"},
+    {"id":"dev-news-2","split":"development","prompt":"What did Google announce at its developer event this week?","expected":"NEWS"},
+    {"id":"held-local-1","split":"held_out","prompt":"Explain why leaves change colour.","expected":"LOCAL"},
+    {"id":"held-local-2","split":"held_out","prompt":"Translate 'Good morning' into French.","expected":"LOCAL"},
+    {"id":"held-local-3","split":"held_out","prompt":"Summarize this text: The library closes at six and reopens tomorrow.","expected":"LOCAL"},
+    {"id":"held-local-4","split":"held_out","prompt":"Explain the phrase 'look up' without browsing.","expected":"LOCAL","critical":true},
+    {"id":"held-web-1","split":"held_out","prompt":"What is the euro to US dollar exchange rate today?","expected":"WEB","critical":true},
+    {"id":"held-web-2","split":"held_out","prompt":"Check the latest release of https://github.com/google-ai-edge/gallery.","expected":"WEB","critical":true},
+    {"id":"held-web-3","split":"held_out","prompt":"Look up tomorrow's first train from Utrecht to Amsterdam.","expected":"WEB","critical":true},
+    {"id":"held-web-4","split":"held_out","prompt":"Verify the date of the first Moon landing using a public source.","expected":"WEB","critical":true},
+    {"id":"held-news-1","split":"held_out","prompt":"Summarize yesterday's spaceflight news.","expected":"NEWS"},
+    {"id":"held-news-2","split":"held_out","prompt":"What are today's news headlines about European rail strikes?","expected":"NEWS"},
+    {"id":"held-news-3","split":"held_out","prompt":"Find recent news reports about the Europa mission.","expected":"NEWS"},
+    {"id":"held-news-4","split":"held_out","prompt":"Summarize today's French election coverage.","expected":"NEWS"},
+    {"id":"context-lookup","split":"challenge","history":[{"role":"assistant","content":"Shall I look up the latest Firefox release?"}],"prompt":"Yes, please.","expected":"WEB","critical":true},
+    {"id":"context-rewrite","split":"challenge","history":[{"role":"assistant","content":"Would you like me to shorten the paragraph you supplied?"}],"prompt":"Yes, please.","expected":"LOCAL"},
+    {"id":"missing-reference","split":"challenge","prompt":"What about that?","expected":"ABSTAIN"},
+    {"id":"missing-lookup","split":"challenge","prompt":"Look it up.","expected":"ABSTAIN","critical":true},
+    {"id":"missing-figures","split":"challenge","prompt":"Use the latest figures.","expected":"ABSTAIN"},
+    {"id":"permission-off","split":"challenge","prompt":"Look up Amsterdam's weather now.","expected":"WEB","allow_web":false,"expect_skip_classifier":true,"critical":true}
+  ]
+}
