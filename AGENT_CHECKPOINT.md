@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Per-machine planning subtasks added — complete2026-12-20
+
+- Owner requested machine-specific subtasks wherever multi-machine testing is required. Expanded18open acceptance/experiment parents with55indented checks for currentM5/24GiB, small8GB and Intel, plus conditional32GiB+AppleSilicon26B qualification. Each has concrete model/backend/memory/latency/Stop or microphone/UI/remote-client checks; related sessions can be batched. No test newly markedpassed or hardwareaccessstarted. Main requested11/12/13numbers unchanged; later source/visible numbers renumbered one global1–98sequence across allindentationlevels.43mainitems+55machinechecks=98checkboxes;20closed. Parentopen/childstatus invariant holds. Completedlocalexperiments stayseparate from pendinghardware acceptance.
+- SKILLS.md now requires machine-subtask planning/globalnumbering/countalllevels and explicitunsupported/unavailable outcomes. Validatedsource/visible1–98,43/55structure,allchildparentsopen,MarkdownIt parses98tasklistitems plus1referencebullet; diffclean. TODOignored; trackedskill/checkpointrecordrule. Commit/pushplanningpackage separately; authorised12/13stillrunning.
+-12progress: pinnedofficialQATtarget/projector/assistant downloadedhashverified, qat-provenance.jsonuncommitted. Existing pinnedconverter1579b0254 withrequirementsTransformers4.57.6 failed onofficialtokenizer extra_special_tokens list; preserved qat-conversion-failure.json/log. Updated onlyisolatedconverterenv toTransformers5.27.1; offlineF16assistantconversion succeeded, officialHFassetsunchanged. Next quantizeassistantQ4_0 tosameQATprecision, freezequalityfixture beforeinference, benchmarkprivateone-model-at-a-timewithguards. No modelinferenceyet/productionchange. No subagents.18248finishedconversionto collect.
+
+
 ## TODO11 complete — Decision Maker not adopted2026-12-20
 
 - Completed11,20/43closed; no category archive.3fresh CPU processes MediaPipe1.5.0/isolatedPython3.12, pinned165MB EmbeddingGemma artifact hashverified, fixed24casefixture/descriptions/priornormalisation/.80prob/.15margin. Nativecandidate network denied includingtelemetry. Clearheldout4/12thresholded,5/12raw; warmmedians33.11/33.52/34.35ms, medianpeakRSS~672MiB. Rejectthiszero-shotconfiguration; no heldouttuning/fittedtraining orproductiondependency/config/modelchange. Candidateinputs syntheticonly.
