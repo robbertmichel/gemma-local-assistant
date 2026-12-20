@@ -53,7 +53,7 @@ def _matches(path: Path, checksum: str) -> bool:
         return False
 
 
-def install_gemma(profile: ModelProfile, *, before_replace=None) -> None:
+def install_gemma(profile: ModelProfile, *, before_replace=None, prepare_draft=False) -> None:
     """Install model files, publishing each pinned file after verification."""
     profile.directory.mkdir(parents=True, exist_ok=True)
     if not profile.checksums:
@@ -82,6 +82,13 @@ def install_gemma(profile: ModelProfile, *, before_replace=None) -> None:
             if before_replace is not None:
                 before_replace()
             partial.replace(target)
+        if profile.draft_build and not _matches(profile.directory / profile.draft, profile.draft_checksum):
+            if not prepare_draft:
+                raise RuntimeError('QAT draft needs explicit installation-time preparation; rerun the installer')
+            from prepare_qat import prepare
+            if before_replace is not None:
+                before_replace()
+            prepare(profile)
 
 
 def _gemma_status(api) -> "UpdateStatus":
@@ -89,6 +96,8 @@ def _gemma_status(api) -> "UpdateStatus":
     if profile.checksums:
         invalid = tuple(name for name, checksum in zip(profile.files, profile.checksums, strict=True)
                         if not _matches(profile.directory / name, checksum))
+        if profile.draft_build and not _matches(profile.directory / profile.draft, profile.draft_checksum):
+            invalid += (profile.draft,)
         revision = profile.revision
         return UpdateStatus(profile.repo, profile.files, "" if invalid else revision, revision, invalid)
     info = api.model_info(profile.repo, revision="main", files_metadata=True)

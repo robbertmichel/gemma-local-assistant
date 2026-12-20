@@ -2,9 +2,11 @@
 
 ## Official QAT12B comparison — 2026-12-20
 
-**Retain current Q5 production selection; QAT is a promising unadopted candidate.** Three fresh processes per stack in Q5/QAT, QAT/Q5, Q5/QAT order, warm filesystem, current16K context/batch512/cache0/Metal and matching assistants. Official QAT target/projector pinned29d097773436b69ff9feafd636ab4cf873786537; QAT assistant source18934064dd4c5c6cc3621f6381e7d377fc8cb7bd. Hashes/sizes in[official provenance](qat-provenance.json)/[derived and baseline provenance](qat-derived-provenance.json). Assistant converted from official checkpoint toF16 thenQ4_0, target/assistant file-type2 and3840backbone output match; native load, MTP generation, vision switching, Stop/recovery pass. Existing non-QAT assistant was not paired with QAT. This compares complete stacks with different assistants, not quantization in isolation.
+**Selected after owner approval: official QAT12B with matching Q4 MTP.** Initial comparison recommended retaining Q5 pending broader checks; owner chose QAT's measured speed/RSS tradeoff despite the shared strict-format failures below. Active medium configuration and fresh-install template now select the exact measured assets. Q5 configuration/weights retained for rollback; existing installations keep their own INI choices. Shared ARM/core/Intel installer explicitly prepares/validates the draft in an isolated conversion environment; no startup/chat conversion. Other-machine fresh conversion and local8GB/Intel fit remain pending for the RAG/VM rollout. [Adoption smoke](qat-adoption-smoke.json): current M5 load/Stop/recovery/text→vision→text passes in6.9s, owned workers exit without new swap;352Python tests(one skip) pass. Earlier held-out outcomes below are unchanged.
 
-| Observation | Current Q5/current MTP | Official QAT/matching Q4 MTP |
+Three fresh processes per stack in Q5/QAT, QAT/Q5, Q5/QAT order, warm filesystem, current16K context/batch512/cache0/Metal and matching assistants. Official QAT target/projector pinned29d097773436b69ff9feafd636ab4cf873786537; QAT assistant source18934064dd4c5c6cc3621f6381e7d377fc8cb7bd. Hashes/sizes in[official provenance](qat-provenance.json)/[derived and baseline provenance](qat-derived-provenance.json). Assistant converted from official checkpoint toF16 thenQ4_0, target/assistant file-type2 and3840backbone output match; native load, MTP generation, vision switching, Stop/recovery pass. Existing non-QAT assistant was not paired with QAT. This compares complete stacks with different assistants, not quantization in isolation.
+
+| Observation | Previous Q5/current MTP | **Official QAT/matching Q4 MTP** |
 | --- | ---: | ---: |
 | Target file |8,413,576,000bytes|6,975,879,296bytes|
 | Fresh server ready, median |3045ms|2524ms|

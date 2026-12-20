@@ -97,12 +97,16 @@ printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
 .venv-app/bin/python configure_install.py --profile "$profile" "$config_mode" --check-runtime
 
 printf 'Downloading Gemma model files for %s (this can take a while)...\n' "$profile"
+if [[ "$(.venv-app/bin/python -c 'from model_profiles import active_profile; print(active_profile().draft_build)')" == qat12b ]]; then
+  if ! command -v python3.12 >/dev/null 2>&1; then brew install python@3.12; fi
+  printf '%s\n' 'Preparing the pinned QAT draft during installation; conversion dependencies stay in an isolated environment.'
+fi
 .venv-app/bin/python - "$profile" <<'DOWNLOAD'
 import sys
 from model_updates import install_gemma
 from model_profiles import PROFILES
 
-install_gemma(PROFILES[sys.argv[1]])
+install_gemma(PROFILES[sys.argv[1]], prepare_draft=True)
 DOWNLOAD
 
 if [[ "$core_only" -eq 0 ]]; then

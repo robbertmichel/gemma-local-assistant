@@ -11,8 +11,7 @@ import wave
 import local_gemma as gemma
 from benchmarks.inference_runtime import Runtime, footprint
 from benchmarks.model_probe import FIXTURE, probe
-from benchmarks.qat_compare import QAT
-from model_profiles import MEDIUM
+from benchmarks.qat_compare import MEDIUM, QAT
 from voice.retention import acquire_voice, release_idle
 
 

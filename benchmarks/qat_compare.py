@@ -10,7 +10,13 @@ import local_gemma as gemma
 from benchmarks.inference_cases import Job, recover, stop_job, wait_busy
 from benchmarks.inference_runtime import Runtime
 from benchmarks.model_probe import FIXTURE, ROOT, assess, probe
-from model_profiles import MEDIUM
+from model_profiles import MEDIUM as CONFIGURED_MEDIUM
+
+# Keep the historical baseline reproducible after changing installation defaults.
+MEDIUM=dataclasses.replace(CONFIGURED_MEDIUM,repo='unsloth/gemma-4-12b-it-GGUF',
+ directory=ROOT/'models/12b',files=('gemma-4-12b-it-Q5_K_M.gguf',
+ 'mtp-gemma-4-12b-it.gguf','mmproj-BF16.gguf'),draft='mtp-gemma-4-12b-it.gguf',
+ projector='mmproj-BF16.gguf',checksums=(),revision='main',draft_build='',draft_checksum='')
 
 STORE=ROOT/'.native-runtime/qat12b'
 RESULT=ROOT/'benchmarks/qat-comparison.json'

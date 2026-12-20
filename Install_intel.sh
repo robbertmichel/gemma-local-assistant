@@ -207,7 +207,7 @@ import sys
 from model_profiles import PROFILES
 from model_updates import install_gemma
 
-install_gemma(PROFILES[sys.argv[1]])
+install_gemma(PROFILES[sys.argv[1]], prepare_draft=True)
 PY
 
 printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'

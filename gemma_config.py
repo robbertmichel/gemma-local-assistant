@@ -53,7 +53,14 @@ def validate(config: configparser.ConfigParser) -> None:
             raise ValueError(f'Invalid model.{name} repository filenames')
         if not row['repo'].strip() or not row['directory'].strip():
             raise ValueError(f'Invalid model.{name} repository/directory')
-        if any(row[key] and row[key] not in files for key in ('draft', 'projector')):
+        derived = row['draft'] and row['draft'] not in files
+        if derived and (row.get('draft_build') != 'qat12b'
+                        or row['repo'] != 'google/gemma-4-12B-it-qat-q4_0-gguf'
+                        or Path(row['draft']).name != row['draft']
+                        or len(row.get('draft_checksum', '')) != 64
+                        or any(c not in '0123456789abcdef' for c in row['draft_checksum'])):
+            raise ValueError(f'Invalid model.{name} derived draft recipe')
+        if row['projector'] and row['projector'] not in files:
             raise ValueError(f'Invalid model.{name} draft/projector filename')
         if checksums and len(checksums) != len(files):
             raise ValueError(f'Invalid model.{name} checksum count')

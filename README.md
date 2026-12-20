@@ -63,7 +63,7 @@ Apple Silicon uses [Homebrew](https://brew.sh/) and `install_arm.sh`. Intel Macs
 | Profile | Model | Context | Model directory |
 | --- | --- | --- | --- |
 | `small` | [Gemma 4 E2B Q4_K_M](https://huggingface.co/unsloth/gemma-4-E2B-it-GGUF/tree/e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a) | 8,192 tokens | `models/e2b/` |
-| `medium` (default) | [Gemma 4 12B Q5_K_M](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF) with an MTP draft model for text | 16,384 tokens | `models/12b/` |
+| `medium` (default) | [Gemma 4 12B QAT Q4_0](https://huggingface.co/google/gemma-4-12B-it-qat-q4_0-gguf/tree/29d097773436b69ff9feafd636ab4cf873786537) with a matching QAT MTP draft for text | 16,384 tokens | `models/12b/` |
 | `full` | [Gemma 4 26B A4B](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) with an MTP draft model for text | 16,384 tokens | `benchmarks/gemma_mtp/models/` |
 
 ### Small profile on an 8 GB Mac
@@ -80,7 +80,9 @@ The installer verifies the pinned E2B weights and vision projector, about 4.1 GB
 bash install_arm.sh --profile medium
 ```
 
-This installs the 12B Q5_K_M weights (about 8.4 GB), its MTP draft model, and its vision projector. The 12B profile has more memory headroom for Kokoro and other apps than `full`. A fresh `bash install_arm.sh` selects `medium`; reinstalling preserves an existing INI selection.
+Fresh configurations install the pinned12B QAT Q4_0 target (about7.0GB), its175MB image projector and matching323MB QAT draft. Installation verifies hashes and prepares the draft from Google's matching checkpoint using pinned conversion sources in an isolated Python3.12 environment. This may download substantial conversion dependencies on first installation; the app never converts weights during startup or chat. A verified cached draft is reused. ARM full/core and Intel use the same preparation entry point; fresh conversion on Intel remains unqualified and may lack compatible dependencies. A hash/dependency failure stops installation rather than substituting an incompatible draft. Other-machine qualification is scheduled with the RAG/VM rollout.
+
+A fresh `bash install_arm.sh` selects `medium`; reinstalling preserves existing INI model choices, including legacy Q5. To opt an existing installation into QAT, back up `gemma.ini`, copy the `[model.medium]` section from `gemma.ini.example` while retaining your directory/context, then rerun the installer. To roll back, restore that section from the backup and restart Gemma. This Mac's pre-adoption backup is `.native-runtime/qat12b/rollback-gemma.ini`; Q5 files are retained. The owner selected QAT after the [measured comparison](benchmarks/checker-base-results.md#official-qat12b-comparison--2026-12-20). Its8.51GiB peak serverRSS is not evidence of8GB fit: keep the small profile on8GB machines until separately tested.
 
 ### Full profile
 

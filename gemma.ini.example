@@ -49,14 +49,16 @@ revision = main
 checksums =
 
 [model.medium]
-repo = unsloth/gemma-4-12b-it-GGUF
+repo = google/gemma-4-12B-it-qat-q4_0-gguf
 directory = models/12b
-files = gemma-4-12b-it-Q5_K_M.gguf mtp-gemma-4-12b-it.gguf mmproj-BF16.gguf
+files = gemma-4-12b-it-qat-q4_0.gguf mmproj-gemma-4-12b-it-qat-q4_0.gguf
 context = 16384
-draft = mtp-gemma-4-12b-it.gguf
-projector = mmproj-BF16.gguf
-revision = main
-checksums =
+draft = mtp-qat-q4_0.gguf
+draft_build = qat12b
+draft_checksum = 17259cea28396b3dab40066eb546a69cbea2a61d4024b1175ea4bea59a3920c3
+projector = mmproj-gemma-4-12b-it-qat-q4_0.gguf
+revision = 29d097773436b69ff9feafd636ab4cf873786537
+checksums = 93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7
 
 [model.small]
 repo = unsloth/gemma-4-E2B-it-GGUF

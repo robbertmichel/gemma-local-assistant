@@ -19,6 +19,8 @@ class ModelProfile:
     projector: str | None = None
     checksums: tuple[str, ...] = ()
     revision: str = "main"
+    draft_build: str = ""
+    draft_checksum: str = ""
 
     @property
     def target(self) -> Path:
@@ -27,11 +29,14 @@ class ModelProfile:
 
 def _profile(name: str) -> ModelProfile:
     row = load(config_path())[f"model.{name}"]
+    derived = bool(row["draft"] and row["draft"] not in row["files"].split())
     return ModelProfile(
         row["repo"], resolve_path(row["directory"]), tuple(row["files"].split()),
         int(row["context"]), draft=row["draft"] or None,
         projector=row["projector"] or None,
         checksums=tuple(row["checksums"].split()), revision=row["revision"],
+        draft_build=row.get("draft_build", "") if derived else "",
+        draft_checksum=row.get("draft_checksum", "") if derived else "",
     )
 
 

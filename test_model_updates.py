@@ -53,7 +53,8 @@ class ModelUpdateTest(unittest.TestCase):
             api = SimpleNamespace(model_info=lambda *args, **kwargs: SimpleNamespace(sha="new", siblings=siblings))
             for profile in (FULL, MEDIUM):
                 from dataclasses import replace
-                installed = replace(profile, directory=Path(directory), files=files)
+                installed = replace(profile, directory=Path(directory), files=files,
+                                    checksums=(), draft_build='', draft_checksum='')
                 with self.subTest(profile=profile.repo), \
                      patch.object(model_updates, "active_profile", return_value=installed):
                     self.assertFalse(model_updates._gemma_status(api).needs_update)
@@ -75,17 +76,20 @@ class ModelUpdateTest(unittest.TestCase):
                 self.assertFalse(partial.exists())
                 self.assertFalse(model_updates._gemma_status(None).needs_update)
 
-    def test_medium_install_downloads_its_three_files(self):
+    def test_legacy_medium_install_downloads_its_three_files(self):
         with tempfile.TemporaryDirectory() as directory:
-            profile = replace(MEDIUM, directory=Path(directory))
+            files = ('gemma-4-12b-it-Q5_K_M.gguf', 'mtp-gemma-4-12b-it.gguf', 'mmproj-BF16.gguf')
+            profile = replace(MEDIUM, directory=Path(directory),
+                              repo='unsloth/gemma-4-12b-it-GGUF', files=files,
+                              checksums=(), draft_build='', draft_checksum='')
             with patch.object(model_updates, "hf_hub_download") as download:
                 model_updates.install_gemma(profile)
             self.assertEqual(download.call_count, 3)
             self.assertEqual(
                 [call.kwargs["filename"] for call in download.call_args_list],
-                list(MEDIUM.files),
+                list(files),
             )
-            self.assertTrue(all(call.kwargs["repo_id"] == MEDIUM.repo
+            self.assertTrue(all(call.kwargs["repo_id"] == profile.repo
                                 for call in download.call_args_list))
 
     def test_flux_uses_its_separate_cache(self):
