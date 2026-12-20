@@ -1,5 +1,31 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Official QAT12B comparison — 2026-12-20
+
+**Retain current Q5 production selection; QAT is a promising unadopted candidate.** Three fresh processes per stack in Q5/QAT, QAT/Q5, Q5/QAT order, warm filesystem, current16K context/batch512/cache0/Metal and matching assistants. Official QAT target/projector pinned29d097773436b69ff9feafd636ab4cf873786537; QAT assistant source18934064dd4c5c6cc3621f6381e7d377fc8cb7bd. Hashes/sizes in[official provenance](qat-provenance.json)/[derived and baseline provenance](qat-derived-provenance.json). Assistant converted from official checkpoint toF16 thenQ4_0, target/assistant file-type2 and3840backbone output match; native load, MTP generation, vision switching, Stop/recovery pass. Existing non-QAT assistant was not paired with QAT. This compares complete stacks with different assistants, not quantization in isolation.
+
+| Observation | Current Q5/current MTP | Official QAT/matching Q4 MTP |
+| --- | ---: | ---: |
+| Target file |8,413,576,000bytes|6,975,879,296bytes|
+| Fresh server ready, median |3045ms|2524ms|
+| Amount/negation reply, median |2165ms|1805ms|
+|11,928-token long-context reply, median |55.69s|41.78s|
+| Card OCR reply, median |5498ms|4009ms|
+| Peak server RSS across groups |9.81GiB|8.51GiB|
+| Peak server charged footprint |1.73GiB|1.71GiB|
+| Stop→observed slot idle, one control |203ms|149ms|
+| Strict primary cases |3/33|3/33|
+| Content diagnostic after exact fence removal |30/33|30/33|
+
+RSS/charged overlap and cannot be added; charged peak barely changes despite lower mapped weight residency. Target file reduction~1.44GB is disk storage, not proven whole-app physical RAM saving. Host swap never grew in completed primary groups; desktop/thermal effects are uncontrolled (later Q5 runs slower). No general speedup, energy or cross-machine fit claim. Native timing/prefill/first-content/tool/usage fields and all answers retained in[raw comparison](qat-comparison.json)/[summary](qat-summary.json).
+
+Strict11-case fixture includes names/amounts/negation, arithmetic, exact source/quotes, history, tool arguments/results, long context and syntheticOCR/shape count. Only READY passes strict formatting; JSON cases include Markdown fences and both stacks omit terminal punctuation in the exact tool note. Removing one enclosing fence is a separately labelled content diagnostic, not relaxed adoption criteria. Same observed content outcomes do not establish broad quality equivalence. No hidden reasoning or truncated answer accepted as a pass. No tools execute;[fixture](model-qualification-cases.json)/[synthetic card](model-qualification-card.png) are fixed before inference. Image order initially matches existing app (text first), to qualify separately in13.
+
+One additional[model/speech overlap smoke](qat-coexist.json) per stack uses the same retained Bella1.2 worker, valid24kHz WAVs, no playback/new swap, owned models/speech reaped and handles closed. This is not full browser/app/16GiB/Intel/8GiB qualification. All test assets ignored; selected profile/INI/voices unchanged.
+
+Preserved[conversion failure](qat-conversion-failure.json): pinned converter1579b0254 requirements/Transformers4.57.6 cannot read official tokenizer configuration. Offline conversion succeeds with5.27.1 only in isolated benchmarkenv; source assets unchanged, exact dependencies/derived hashes recorded. No native runtime rebuild or appenv changes.349Python tests(one skip),4new stream/parser/strict-failure/fixture checks, syntax/raw validation pass. Physical deployment checks remain in machine subtasks; no automatic replacement based on this small suite.
+
+
 ## Decision Maker routing comparison — 2026-12-20
 
 **Retain the existing route/query path; do not adopt this zero-shot EmbeddingGemma2 configuration.** Fixed24-case fixture (6development/12clearheld-out/6challenge) and four descriptions includingABSTAIN, prior normalisation, p>=.80/margin>=.15 were frozen before inference. No held-out tuning or fitted-head training. Candidate gates fail in all3fresh CPU processes:4/12clear correct after abstention,5/12raw winners. All3missing-subject cases abstain after thresholding; Browse-off skips classifier and query router. [Summary](decision-summary.json), [fixed fixture](decision-maker-cases.json).

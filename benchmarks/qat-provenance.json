@@ -1,0 +1,83 @@
+[
+  {
+    "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
+    "revision": "29d097773436b69ff9feafd636ab4cf873786537",
+    "files": [
+      {
+        "rfilename": "gemma-4-12b-it-qat-q4_0.gguf",
+        "blobId": "66249953aa5def165c094b17c26e19a77b008346",
+        "size": 6975879296,
+        "lfs": {
+          "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+          "size": 6975879296,
+          "pointerSize": 135
+        },
+        "verified_sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+        "local_bytes": 6975879296
+      },
+      {
+        "rfilename": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+        "blobId": "81f00794d919891c9795a43b4e2eeae3090fd113",
+        "size": 175115616,
+        "lfs": {
+          "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+          "size": 175115616,
+          "pointerSize": 134
+        },
+        "verified_sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+        "local_bytes": 175115616
+      }
+    ]
+  },
+  {
+    "repo": "google/gemma-4-12B-it-qat-q4_0-unquantized-assistant",
+    "revision": "18934064dd4c5c6cc3621f6381e7d377fc8cb7bd",
+    "files": [
+      {
+        "rfilename": "config.json",
+        "blobId": "587af6d873ff8d44dbab9ad3f8944f91623c061f",
+        "size": 2386,
+        "verified_sha256": "7638c1d42f9fa73fe44b1a10604766b928b8985263f15775cd1a286a5a12799c",
+        "local_bytes": 2386
+      },
+      {
+        "rfilename": "generation_config.json",
+        "blobId": "d09dccf1b9aee197ef72a6e88a1ceff74b842ff3",
+        "size": 260,
+        "verified_sha256": "a8349d9bd64cc5841297fcb5002f0fdc4749c473c8f1b10ea337f9ce4ee7014e",
+        "local_bytes": 260
+      },
+      {
+        "rfilename": "model.safetensors",
+        "blobId": "63f768e22d4f2c2e9bb22b1261ac56e02b940531",
+        "size": 845719296,
+        "lfs": {
+          "sha256": "67f1420cf24aa5065089aaed175223f7c245ccfda16111b6c56765afd7280db6",
+          "size": 845719296,
+          "pointerSize": 134
+        },
+        "verified_sha256": "67f1420cf24aa5065089aaed175223f7c245ccfda16111b6c56765afd7280db6",
+        "local_bytes": 845719296
+      },
+      {
+        "rfilename": "tokenizer.json",
+        "blobId": "24aa4244652e010036db5fdd29ed39b9428e6e19",
+        "size": 32169440,
+        "lfs": {
+          "sha256": "75a6583c1a418e2bbd79c60d95d28e0f5bf549ad3f2990b5bdb5238c6c2bf70c",
+          "size": 32169440,
+          "pointerSize": 133
+        },
+        "verified_sha256": "75a6583c1a418e2bbd79c60d95d28e0f5bf549ad3f2990b5bdb5238c6c2bf70c",
+        "local_bytes": 32169440
+      },
+      {
+        "rfilename": "tokenizer_config.json",
+        "blobId": "0672fbe45a4922b10e6ccd13947ecdb166bead28",
+        "size": 3023,
+        "verified_sha256": "01f2ff1c21ef2e722891380323edcaecd9c86a776aeb9b40148e2f35e3cee4d3",
+        "local_bytes": 3023
+      }
+    ]
+  }
+]

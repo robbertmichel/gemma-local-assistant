@@ -2,6 +2,19 @@
 
 Last assessed: 2026-12-20. Living register; decisions apply to this project and can change.
 
+## QAT12B measured follow-up — 2026-12-20
+
+Owner-authorised comparison complete: official target/projector pinned29d097773436b69ff9feafd636ab4cf873786537 and matching assistant source18934064dd4c5c6cc3621f6381e7d377fc8cb7bd, hashes verified. QAT means quantization-aware training: upstream training compensates for low precision. We used Google's prepared target; did not retrain or quantize the owner's selected Q5. Only the separate official assistant checkpoint was converted offline to matchingQ4_0 in an isolated benchmark environment. Initial tokenizer/converter failure and exact dependency provenance are preserved.
+
+**Retain current Q5.** Three fresh processes per stack: QAT median long-context41.78s versus55.69s, OCR4009ms versus5498ms; peak serverRSS8.51versus9.81GiB, overlapping charged footprint1.71versus1.73GiB. No new swap; Stop/recovery, vision switching and one Kokoro-overlap smoke per stack pass. Strict3/33 and separately labelled fence-removal content diagnostic30/33 for both; shared formatting/punctuation failures prevent claiming broad equivalence. Different matching assistants and uncontrolled desktop/thermal effects limit attribution.349Python tests(one skip) pass. No production model/profile/voice replacement or other-machine qualification. [Results, provenance and raw failures](../benchmarks/checker-base-results.md#official-qat12b-comparison--2026-12-20).
+
+## Reusable personal/style/project files across assistants — 2026-12-20
+
+Owner supplied an infographic claiming three Claude files replace500+prompts. The reusable-context approach applies across assistants; those filenames and the numeric improvement are not established universal mechanisms. Verified [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt), [Codex AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [GitHub Copilot instructions](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions), [Microsoft365 Copilot custom instructions](https://support.microsoft.com/en-us/microsoft-365-copilot/customize-how-microsoft-365-copilot-responds-to-you), and [Claude project context](https://support.claude.com/en/articles/14553240-give-claude-context-claude-md-and-better-prompts). Loading/scope depends on product/surface; customMarkdown filenames are not automatic persistent memory, nor model training. Do not equate ClaudeCode CLAUDE.md discovery with every Claude chat/Cowork attachment.
+
+For this project, coding guidance/checkpoints and Gemma's inference persona are separate. A future short owner/style profile could be included in system context, with company/project details retrieved only when relevant to limit prefill/context cost. Application must explicitly implement/loading and preserve existing instruction/action boundaries; no reader, profile files, tool settings or new TODO implementation added by this advisory. Current11–13 execution continues unchanged.
+
+
 ## Decision Maker measured follow-up — 2026-12-20
 
 Owner authorised TODO11 comparison. Read current [Decision Maker API/schema guidance](https://developers.google.com/edge/mediapipe/solutions/decision/decision_maker), [MediaPipe1.5.0 metadata/privacy notice](https://pypi.org/project/mediapipe/1.5.0/) and installed Python/C-binding source. Installed SDK only in ignoredPython3.12 benchmarkenv; pinned/hashverified portable270M artifact from prior assessment. Native network denied during candidate inference, including usage reporting; no private data. Earlier 'not run/not installed' paragraphs below describe the initial assessment, now superseded by this measured follow-up.

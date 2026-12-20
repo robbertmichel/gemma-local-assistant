@@ -1,0 +1,136 @@
+{
+  "groups": [
+    {
+      "model": "q5",
+      "load": {
+        "ready_ms": 2526.5649579814635,
+        "pid": 419,
+        "process": {
+          "rss_bytes": 9913860096,
+          "charged_bytes": 1034018808
+        },
+        "host_swap_bytes": 2901999616
+      },
+      "chat": {
+        "id": "arithmetic",
+        "wall_ms": 1700.5700419540517,
+        "first_content_or_tool_ms": 702.5494579575025,
+        "answer": "```json\n{\n  \"total\": 391\n}\n```",
+        "hidden_reasoning": "",
+        "tool_calls": [],
+        "native": {
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 31,
+            "prompt_ms": 700.248,
+            "prompt_per_token_ms": 22.588645161290323,
+            "prompt_per_second": 44.270030046497816,
+            "predicted_n": 18,
+            "predicted_ms": 998.01,
+            "predicted_per_token_ms": 58.70647058823529,
+            "predicted_per_second": 17.033897455937314,
+            "draft_n": 12,
+            "draft_n_accepted": 12
+          }
+        },
+        "finish_reason": "stop",
+        "image_first": false
+      },
+      "audio_shape": [
+        1,
+        2,
+        24000,
+        112800
+      ],
+      "speech_worker": {
+        "pid": 332,
+        "rss_bytes": 251133952,
+        "charged_bytes": 448234840
+      },
+      "shutdown": {
+        "stop_ms": 148.48645904567093,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2901999616
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/f0e784b0069440ab81497d501584ee77/server.log",
+        "peak_server_rss_bytes": 9916874752,
+        "peak_server_charged_bytes": 1130586152,
+        "host_swap_before": 2901999616,
+        "host_swap_peak": 2901999616,
+        "host_swap_after": 2901999616,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "model": "qat",
+      "load": {
+        "ready_ms": 3023.556333966553,
+        "pid": 461,
+        "process": {
+          "rss_bytes": 7280721920,
+          "charged_bytes": 1109367720
+        },
+        "host_swap_bytes": 2901999616
+      },
+      "chat": {
+        "id": "arithmetic",
+        "wall_ms": 1087.3464169562794,
+        "first_content_or_tool_ms": 589.3394169979729,
+        "answer": "```json\n{\n  \"total\": 391\n}\n```",
+        "hidden_reasoning": "",
+        "tool_calls": [],
+        "native": {
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 31,
+            "prompt_ms": 585.141,
+            "prompt_per_token_ms": 18.875516129032256,
+            "prompt_per_second": 52.97868377023658,
+            "predicted_n": 18,
+            "predicted_ms": 497.752,
+            "predicted_per_token_ms": 29.279529411764706,
+            "predicted_per_second": 34.1535543804947,
+            "draft_n": 12,
+            "draft_n_accepted": 12
+          }
+        },
+        "finish_reason": "stop",
+        "image_first": false
+      },
+      "audio_shape": [
+        1,
+        2,
+        24000,
+        112800
+      ],
+      "speech_worker": {
+        "pid": 332,
+        "rss_bytes": 145539072,
+        "charged_bytes": 482133336
+      },
+      "shutdown": {
+        "stop_ms": 180.8656249777414,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2901999616
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/26d1990516824c6185367765c7278693/server.log",
+        "peak_server_rss_bytes": 7291060224,
+        "peak_server_charged_bytes": 1129536424,
+        "host_swap_before": 2901999616,
+        "host_swap_peak": 2901999616,
+        "host_swap_after": 2901999616,
+        "guard_stop_reason": null
+      }
+    }
+  ],
+  "limits": "One overlap smoke per stack, same retained Bella1.2 worker; not controlled full-app/browser/energy or audible-onset measurement.",
+  "status": "passed",
+  "speech_worker_reaped": true,
+  "speech_handles_closed": true
+}

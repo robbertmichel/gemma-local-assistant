@@ -1,0 +1,2687 @@
+{
+  "status": "complete",
+  "fixture_sha256": "61793db8cbf5b467ad5ee7f3a9adfb3285291288d875b1bc572a9b0e9e791ed6",
+  "context": 16384,
+  "max_output": 160,
+  "seed": 42,
+  "temperature": 0,
+  "groups": [
+    {
+      "model": "q5",
+      "trial": 0,
+      "status": "complete",
+      "rows": [
+        {
+          "id": "system-ready",
+          "wall_ms": 524.3820829782635,
+          "first_content_or_tool_ms": 421.1370829725638,
+          "answer": "READY",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 28,
+              "prompt_ms": 418.606,
+              "prompt_per_token_ms": 14.950214285714285,
+              "prompt_per_second": 66.88867335871917,
+              "predicted_n": 2,
+              "predicted_ms": 103.255,
+              "predicted_per_token_ms": 103.255,
+              "predicted_per_second": 9.684761028521622,
+              "draft_n": 2,
+              "draft_n_accepted": 0
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": true,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9780985856,
+              "charged_bytes": 1132339264
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "amount-negation",
+          "wall_ms": 2096.592875022907,
+          "first_content_or_tool_ms": 672.4457500386052,
+          "answer": "```json\n{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 58,
+              "prompt_ms": 670.695,
+              "prompt_per_token_ms": 11.563706896551725,
+              "prompt_per_second": 86.47745994826262,
+              "predicted_n": 41,
+              "predicted_ms": 1424.125,
+              "predicted_per_token_ms": 35.603125,
+              "predicted_per_second": 28.087422101290265,
+              "draft_n": 28,
+              "draft_n_accepted": 26
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9801515008,
+              "charged_bytes": 1143758912
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "arithmetic",
+          "wall_ms": 1083.3623330108821,
+          "first_content_or_tool_ms": 449.25866601988673,
+          "answer": "```json\n{\n  \"total\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 31,
+              "prompt_ms": 448.031,
+              "prompt_per_token_ms": 14.452612903225807,
+              "prompt_per_second": 69.19164075700118,
+              "predicted_n": 18,
+              "predicted_ms": 634.044,
+              "predicted_per_token_ms": 37.29670588235294,
+              "predicted_per_second": 26.81201935512362,
+              "draft_n": 12,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9789112320,
+              "charged_bytes": 1129783360
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "exact-source",
+          "wall_ms": 2098.40791701572,
+          "first_content_or_tool_ms": 467.94083301210776,
+          "answer": "```json\n{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 57,
+              "prompt_ms": 465.345,
+              "prompt_per_token_ms": 8.163947368421054,
+              "prompt_per_second": 122.48976565773779,
+              "predicted_n": 48,
+              "predicted_ms": 1630.361,
+              "predicted_per_token_ms": 34.688531914893616,
+              "predicted_per_second": 28.82797122845799,
+              "draft_n": 32,
+              "draft_n_accepted": 32
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9804103680,
+              "charged_bytes": 1138794560
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "history-correction",
+          "wall_ms": 1789.0536669874564,
+          "first_content_or_tool_ms": 742.1402920153923,
+          "answer": "```json\n{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 67,
+              "prompt_ms": 740.767,
+              "prompt_per_token_ms": 11.056223880597015,
+              "prompt_per_second": 90.4467936611647,
+              "predicted_n": 29,
+              "predicted_ms": 1046.923,
+              "predicted_per_token_ms": 37.39010714285714,
+              "predicted_per_second": 26.745042376564466,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9821372416,
+              "charged_bytes": 1153916992
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "quotation-literal",
+          "wall_ms": 1748.0182910221629,
+          "first_content_or_tool_ms": 477.4980830261484,
+          "answer": "```json\n{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 51,
+              "prompt_ms": 475.903,
+              "prompt_per_token_ms": 9.33143137254902,
+              "prompt_per_second": 107.16469532656865,
+              "predicted_n": 35,
+              "predicted_ms": 1269.852,
+              "predicted_per_token_ms": 37.34858823529412,
+              "predicted_per_second": 26.774773753161785,
+              "draft_n": 24,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9806807040,
+              "charged_bytes": 1136844864
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-arguments",
+          "wall_ms": 1888.346416002605,
+          "first_content_or_tool_ms": 952.8442500159144,
+          "answer": "",
+          "hidden_reasoning": "",
+          "tool_calls": [
+            {
+              "id": "K6lAirD67w8Ukuj1JSeqocSZ0Y6PGve8",
+              "name": "record_amount",
+              "arguments": "{\"euros\":13,\"name\":\"Nora\",\"note\":\"She said \\\"not30\\\"\"}"
+            }
+          ],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 122,
+              "prompt_ms": 739.718,
+              "prompt_per_token_ms": 6.063262295081967,
+              "prompt_per_second": 164.92771569706295,
+              "predicted_n": 33,
+              "predicted_ms": 1144.749,
+              "predicted_per_token_ms": 35.77340625,
+              "predicted_per_second": 27.953726100656127,
+              "draft_n": 22,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "tool_calls",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9883287552,
+              "charged_bytes": 1206804640
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-result",
+          "wall_ms": 1498.3842500369065,
+          "first_content_or_tool_ms": 764.7299590171315,
+          "answer": "```json\n{\n  \"total_eur\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 77,
+              "prompt_ms": 763.179,
+              "prompt_per_token_ms": 9.911415584415584,
+              "prompt_per_second": 100.89376148976847,
+              "predicted_n": 20,
+              "predicted_ms": 733.634,
+              "predicted_per_token_ms": 38.61231578947368,
+              "predicted_per_second": 25.898472535351413,
+              "draft_n": 14,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 9861595136,
+              "charged_bytes": 1183588488
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "long-context",
+          "wall_ms": 41702.57204101654,
+          "first_content_or_tool_ms": 40817.91729101678,
+          "answer": "```json\n{\n  \"receipt\": \"NORA-13\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 11928,
+              "prompt_ms": 40812.725,
+              "prompt_per_token_ms": 3.4215899564050973,
+              "prompt_per_second": 292.2617884495583,
+              "predicted_n": 21,
+              "predicted_ms": 884.546,
+              "predicted_per_token_ms": 44.2273,
+              "predicted_per_second": 22.610469099402405,
+              "draft_n": 14,
+              "draft_n_accepted": 14
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 96608,
+            "process": {
+              "rss_bytes": 10449764352,
+              "charged_bytes": 1857512016
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-ocr",
+          "wall_ms": 4079.737332998775,
+          "first_content_or_tool_ms": 1250.2386249834672,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 219,
+              "prompt_ms": 1241.045,
+              "prompt_per_token_ms": 5.666872146118722,
+              "prompt_per_second": 176.46418945324302,
+              "predicted_n": 41,
+              "predicted_ms": 2829.534,
+              "predicted_per_token_ms": 70.73835,
+              "predicted_per_second": 14.136603412434695
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97056,
+            "process": {
+              "rss_bytes": 9990733824,
+              "charged_bytes": 1500045352
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-count",
+          "wall_ms": 3205.7318330043927,
+          "first_content_or_tool_ms": 1285.7542079873383,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 217,
+              "prompt_ms": 1281.201,
+              "prompt_per_token_ms": 5.904152073732719,
+              "prompt_per_second": 169.3723311174437,
+              "predicted_n": 28,
+              "predicted_ms": 1919.994,
+              "predicted_per_token_ms": 71.11088888888888,
+              "predicted_per_second": 14.06254394544983
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97056,
+            "process": {
+              "rss_bytes": 9995272192,
+              "charged_bytes": 1504600128
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        }
+      ],
+      "load": {
+        "ready_ms": 3044.7966249776073,
+        "pid": 96608,
+        "process": {
+          "rss_bytes": 9750511616,
+          "charged_bytes": 1109647400
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "vision_load": {
+        "ready_ms": 1669.8770410148427,
+        "pid": 97056,
+        "process": {
+          "rss_bytes": 9877291008,
+          "charged_bytes": 1387978696
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "stop": {
+        "client_return_ms": 16.154417011421174,
+        "native_slot_idle_ms": 202.60679197963327,
+        "chunks_at_stop": 1,
+        "chunks_after_stop": 1,
+        "slot_before": [
+          {
+            "id": 0,
+            "id_task": 4,
+            "is_processing": true,
+            "n_prompt_tokens": 41,
+            "n_prompt_tokens_processed": 38,
+            "next_token": [
+              {
+                "has_next_token": true,
+                "has_new_line": false,
+                "n_remain": 511,
+                "n_decoded": 1
+              }
+            ]
+          }
+        ],
+        "slot_after": [
+          {
+            "id": 0,
+            "id_task": 4,
+            "is_processing": false,
+            "n_prompt_tokens": 44,
+            "n_prompt_tokens_processed": 0,
+            "next_token": [
+              {
+                "has_next_token": true,
+                "has_new_line": false,
+                "n_remain": -1,
+                "n_decoded": 0
+              }
+            ]
+          }
+        ],
+        "error": "InterruptedError",
+        "watcher_left": false,
+        "memory": {
+          "pid": 97123,
+          "process": {
+            "rss_bytes": 10013245440,
+            "charged_bytes": 1056759824
+          },
+          "host_swap_bytes": 2927165440
+        }
+      },
+      "recovery": {
+        "ms": 378.7235000054352,
+        "answer": "READY"
+      },
+      "shutdown": {
+        "stop_ms": 113.08049998478964,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2927165440
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/c44a24de557f41adbb56ff1670d0d60c/server.log",
+        "peak_server_rss_bytes": 10449584128,
+        "peak_server_charged_bytes": 1857512016,
+        "host_swap_before": 2927165440,
+        "host_swap_peak": 2927165440,
+        "host_swap_after": 2927165440,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "model": "qat",
+      "trial": 0,
+      "status": "complete",
+      "rows": [
+        {
+          "id": "system-ready",
+          "wall_ms": 570.9304169868119,
+          "first_content_or_tool_ms": 490.26933300774544,
+          "answer": "READY",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 28,
+              "prompt_ms": 487.796,
+              "prompt_per_token_ms": 17.421285714285712,
+              "prompt_per_second": 57.401044699013525,
+              "predicted_n": 2,
+              "predicted_ms": 80.627,
+              "predicted_per_token_ms": 80.627,
+              "predicted_per_second": 12.40279310900815,
+              "draft_n": 2,
+              "draft_n_accepted": 0
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": true,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8192622592,
+              "charged_bytes": 1132567440
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "amount-negation",
+          "wall_ms": 1805.304417037405,
+          "first_content_or_tool_ms": 684.5109999994747,
+          "answer": "```json\n{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 58,
+              "prompt_ms": 682.448,
+              "prompt_per_token_ms": 11.766344827586206,
+              "prompt_per_second": 84.98816027008652,
+              "predicted_n": 41,
+              "predicted_ms": 1120.786,
+              "predicted_per_token_ms": 28.019650000000002,
+              "predicted_per_second": 35.68923951583977,
+              "draft_n": 28,
+              "draft_n_accepted": 26
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8213446656,
+              "charged_bytes": 1144069032
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "arithmetic",
+          "wall_ms": 870.9709160029888,
+          "first_content_or_tool_ms": 390.3529579984024,
+          "answer": "```json\n{\n  \"total\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 31,
+              "prompt_ms": 389.268,
+              "prompt_per_token_ms": 12.557032258064515,
+              "prompt_per_second": 79.63665135587821,
+              "predicted_n": 18,
+              "predicted_ms": 480.471,
+              "predicted_per_token_ms": 28.263,
+              "predicted_per_second": 35.381948130064046,
+              "draft_n": 12,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8201158656,
+              "charged_bytes": 1130109840
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "exact-source",
+          "wall_ms": 1725.4026249866001,
+          "first_content_or_tool_ms": 416.7976669850759,
+          "answer": "```json\n{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 57,
+              "prompt_ms": 415.083,
+              "prompt_per_token_ms": 7.282157894736843,
+              "prompt_per_second": 137.3219332037207,
+              "predicted_n": 48,
+              "predicted_ms": 1308.401,
+              "predicted_per_token_ms": 27.838319148936172,
+              "predicted_per_second": 35.92170901734254,
+              "draft_n": 32,
+              "draft_n_accepted": 32
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8211464192,
+              "charged_bytes": 1139137448
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "history-correction",
+          "wall_ms": 1488.6095420224592,
+          "first_content_or_tool_ms": 670.62041698955,
+          "answer": "```json\n{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 67,
+              "prompt_ms": 667.715,
+              "prompt_per_token_ms": 9.96589552238806,
+              "prompt_per_second": 100.34221187183154,
+              "predicted_n": 29,
+              "predicted_ms": 817.994,
+              "predicted_per_token_ms": 29.21407142857143,
+              "predicted_per_second": 34.23007992723663,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8229404672,
+              "charged_bytes": 1154259880
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "quotation-literal",
+          "wall_ms": 1503.288333013188,
+          "first_content_or_tool_ms": 434.24674996640533,
+          "answer": "```json\n{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 51,
+              "prompt_ms": 432.543,
+              "prompt_per_token_ms": 8.481235294117647,
+              "prompt_per_second": 117.90735256379133,
+              "predicted_n": 35,
+              "predicted_ms": 1068.851,
+              "predicted_per_token_ms": 31.43679411764706,
+              "predicted_per_second": 31.809859372354047,
+              "draft_n": 24,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8214216704,
+              "charged_bytes": 1137220520
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-arguments",
+          "wall_ms": 1656.8479160196148,
+          "first_content_or_tool_ms": 840.1891249814071,
+          "answer": "",
+          "hidden_reasoning": "",
+          "tool_calls": [
+            {
+              "id": "tku0caaOQhiPPVTV9tkdRoG4N0GlMXCQ",
+              "name": "record_amount",
+              "arguments": "{\"euros\":13,\"name\":\"Nora\",\"note\":\"She said \\\"not30\\\"\"}"
+            }
+          ],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 122,
+              "prompt_ms": 673.899,
+              "prompt_per_token_ms": 5.523762295081967,
+              "prompt_per_second": 181.03603062179943,
+              "predicted_n": 33,
+              "predicted_ms": 979.602,
+              "predicted_per_token_ms": 30.6125625,
+              "predicted_per_second": 32.66632775351623,
+              "draft_n": 24,
+              "draft_n_accepted": 20
+            }
+          },
+          "finish_reason": "tool_calls",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8271347712,
+              "charged_bytes": 1186765808
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-result",
+          "wall_ms": 1286.0572090139613,
+          "first_content_or_tool_ms": 707.42066699313,
+          "answer": "```json\n{\n  \"total_eur\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 77,
+              "prompt_ms": 705.231,
+              "prompt_per_token_ms": 9.158844155844156,
+              "prompt_per_second": 109.18408294587165,
+              "predicted_n": 20,
+              "predicted_ms": 578.633,
+              "predicted_per_token_ms": 30.454368421052635,
+              "predicted_per_second": 32.836011772574324,
+              "draft_n": 14,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8250130432,
+              "charged_bytes": 1163549656
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "long-context",
+          "wall_ms": 41228.793291025795,
+          "first_content_or_tool_ms": 40458.8267080253,
+          "answer": "```json\n{\n  \"receipt\": \"NORA-13\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 11928,
+              "prompt_ms": 40453.723,
+              "prompt_per_token_ms": 3.3914925385647217,
+              "prompt_per_second": 294.85543271258376,
+              "predicted_n": 21,
+              "predicted_ms": 769.918,
+              "predicted_per_token_ms": 38.4959,
+              "predicted_per_second": 25.976792333729044,
+              "draft_n": 14,
+              "draft_n_accepted": 14
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97145,
+            "process": {
+              "rss_bytes": 8926134272,
+              "charged_bytes": 1836408200
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-ocr",
+          "wall_ms": 3621.5998330153525,
+          "first_content_or_tool_ms": 1071.7817079857923,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 219,
+              "prompt_ms": 1060.27,
+              "prompt_per_token_ms": 4.841415525114155,
+              "prompt_per_second": 206.55116149659992,
+              "predicted_n": 41,
+              "predicted_ms": 2549.82,
+              "predicted_per_token_ms": 63.74550000000001,
+              "predicted_per_second": 15.687381854405409
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97564,
+            "process": {
+              "rss_bytes": 8549384192,
+              "charged_bytes": 1496161336
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-count",
+          "wall_ms": 2825.0310409930535,
+          "first_content_or_tool_ms": 1080.5295829777606,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 217,
+              "prompt_ms": 1075.499,
+              "prompt_per_token_ms": 4.956216589861751,
+              "prompt_per_second": 201.76680777945865,
+              "predicted_n": 28,
+              "predicted_ms": 1744.51,
+              "predicted_per_token_ms": 64.61148148148148,
+              "predicted_per_second": 15.4771253819124
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97564,
+            "process": {
+              "rss_bytes": 8559181824,
+              "charged_bytes": 1505975376
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        }
+      ],
+      "load": {
+        "ready_ms": 3027.294083032757,
+        "pid": 97145,
+        "process": {
+          "rss_bytes": 8159854592,
+          "charged_bytes": 1109531536
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "vision_load": {
+        "ready_ms": 1672.8165000095032,
+        "pid": 97564,
+        "process": {
+          "rss_bytes": 8439332864,
+          "charged_bytes": 1387387864
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "stop": {
+        "client_return_ms": 12.979458959307522,
+        "native_slot_idle_ms": 148.62220897339284,
+        "chunks_at_stop": 1,
+        "chunks_after_stop": 1,
+        "slot_before": [
+          {
+            "id": 0,
+            "id_task": 4,
+            "is_processing": true,
+            "n_prompt_tokens": 41,
+            "n_prompt_tokens_processed": 38,
+            "next_token": [
+              {
+                "has_next_token": true,
+                "has_new_line": false,
+                "n_remain": 511,
+                "n_decoded": 1
+              }
+            ]
+          }
+        ],
+        "slot_after": [
+          {
+            "id": 0,
+            "id_task": 4,
+            "is_processing": false,
+            "n_prompt_tokens": 42,
+            "n_prompt_tokens_processed": 0,
+            "next_token": [
+              {
+                "has_next_token": true,
+                "has_new_line": false,
+                "n_remain": -1,
+                "n_decoded": 0
+              }
+            ]
+          }
+        ],
+        "error": "InterruptedError",
+        "watcher_left": false,
+        "memory": {
+          "pid": 97622,
+          "process": {
+            "rss_bytes": 8432828416,
+            "charged_bytes": 1056234432
+          },
+          "host_swap_bytes": 2927165440
+        }
+      },
+      "recovery": {
+        "ms": 299.2975839879364,
+        "answer": "READY"
+      },
+      "shutdown": {
+        "stop_ms": 106.17870901478454,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2927165440
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/f60fc35e7193498da4554cf8850df3c3/server.log",
+        "peak_server_rss_bytes": 8926068736,
+        "peak_server_charged_bytes": 1836408200,
+        "host_swap_before": 2927165440,
+        "host_swap_peak": 2927165440,
+        "host_swap_after": 2927165440,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "model": "qat",
+      "trial": 1,
+      "status": "complete",
+      "rows": [
+        {
+          "id": "system-ready",
+          "wall_ms": 443.1876669987105,
+          "first_content_or_tool_ms": 352.2482080152258,
+          "answer": "READY",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 28,
+              "prompt_ms": 349.053,
+              "prompt_per_token_ms": 12.466178571428571,
+              "prompt_per_second": 80.21704440299897,
+              "predicted_n": 2,
+              "predicted_ms": 91.179,
+              "predicted_per_token_ms": 91.179,
+              "predicted_per_second": 10.967437677535397,
+              "draft_n": 2,
+              "draft_n_accepted": 0
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": true,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8433549312,
+              "charged_bytes": 1056398272
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "amount-negation",
+          "wall_ms": 1779.677750018891,
+          "first_content_or_tool_ms": 621.0452080122195,
+          "answer": "```json\n{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 58,
+              "prompt_ms": 618.046,
+              "prompt_per_token_ms": 10.65596551724138,
+              "prompt_per_second": 93.8441475229999,
+              "predicted_n": 41,
+              "predicted_ms": 1158.944,
+              "predicted_per_token_ms": 28.973599999999998,
+              "predicted_per_second": 34.514178424496784,
+              "draft_n": 28,
+              "draft_n_accepted": 26
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8445280256,
+              "charged_bytes": 1067899840
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "arithmetic",
+          "wall_ms": 866.7922090389766,
+          "first_content_or_tool_ms": 390.17745899036527,
+          "answer": "```json\n{\n  \"total\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 31,
+              "prompt_ms": 389.413,
+              "prompt_per_token_ms": 12.561709677419355,
+              "prompt_per_second": 79.60699822553433,
+              "predicted_n": 18,
+              "predicted_ms": 476.528,
+              "predicted_per_token_ms": 28.031058823529413,
+              "predicted_per_second": 35.67471376288487,
+              "draft_n": 12,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8431271936,
+              "charged_bytes": 1053760448
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "exact-source",
+          "wall_ms": 1699.5686659938656,
+          "first_content_or_tool_ms": 409.11629097536206,
+          "answer": "```json\n{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 57,
+              "prompt_ms": 407.932,
+              "prompt_per_token_ms": 7.156701754385965,
+              "prompt_per_second": 139.7291705480325,
+              "predicted_n": 48,
+              "predicted_ms": 1290.357,
+              "predicted_per_token_ms": 27.454404255319147,
+              "predicted_per_second": 36.424028389042725,
+              "draft_n": 32,
+              "draft_n_accepted": 32
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8440168448,
+              "charged_bytes": 1062656960
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "history-correction",
+          "wall_ms": 1485.3474590345286,
+          "first_content_or_tool_ms": 673.0835839989595,
+          "answer": "```json\n{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 67,
+              "prompt_ms": 671.955,
+              "prompt_per_token_ms": 10.029179104477613,
+              "prompt_per_second": 99.70905789822234,
+              "predicted_n": 29,
+              "predicted_ms": 812.221,
+              "predicted_per_token_ms": 29.007892857142856,
+              "predicted_per_second": 34.47337608852763,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8455323648,
+              "charged_bytes": 1077844976
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "quotation-literal",
+          "wall_ms": 1427.0074170199223,
+          "first_content_or_tool_ms": 423.19145903456956,
+          "answer": "```json\n{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 51,
+              "prompt_ms": 421.907,
+              "prompt_per_token_ms": 8.272686274509804,
+              "prompt_per_second": 120.87971993828025,
+              "predicted_n": 35,
+              "predicted_ms": 1003.684,
+              "predicted_per_token_ms": 29.52011764705882,
+              "predicted_per_second": 33.87520374938726,
+              "draft_n": 24,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8438267904,
+              "charged_bytes": 1060756416
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-arguments",
+          "wall_ms": 1926.1616669828072,
+          "first_content_or_tool_ms": 868.3712919591926,
+          "answer": "",
+          "hidden_reasoning": "",
+          "tool_calls": [
+            {
+              "id": "A78kq6fsPYSnJMqE83L1UOdqcAL8wPHS",
+              "name": "record_amount",
+              "arguments": "{\"euros\":13,\"name\":\"Nora\",\"note\":\"She said \\\"not30\\\"\"}"
+            }
+          ],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 122,
+              "prompt_ms": 693.235,
+              "prompt_per_token_ms": 5.682254098360656,
+              "prompt_per_second": 175.98649808506497,
+              "predicted_n": 33,
+              "predicted_ms": 1231.247,
+              "predicted_per_token_ms": 38.47646875,
+              "predicted_per_second": 25.989911041407613,
+              "draft_n": 24,
+              "draft_n_accepted": 20
+            }
+          },
+          "finish_reason": "tool_calls",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8487944192,
+              "charged_bytes": 1110334472
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-result",
+          "wall_ms": 1487.3647080385126,
+          "first_content_or_tool_ms": 848.0060830479488,
+          "answer": "```json\n{\n  \"total_eur\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 77,
+              "prompt_ms": 846.657,
+              "prompt_per_token_ms": 10.995545454545455,
+              "prompt_per_second": 90.94592024869576,
+              "predicted_n": 20,
+              "predicted_ms": 639.277,
+              "predicted_per_token_ms": 33.646157894736845,
+              "predicted_per_second": 29.72107552750998,
+              "draft_n": 14,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 8464728064,
+              "charged_bytes": 1087101936
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "long-context",
+          "wall_ms": 41781.46458300762,
+          "first_content_or_tool_ms": 40921.15233297227,
+          "answer": "```json\n{\n  \"receipt\": \"NORA-13\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 11928,
+              "prompt_ms": 40915.338,
+              "prompt_per_token_ms": 3.430192655935614,
+              "prompt_per_second": 291.52881493976656,
+              "predicted_n": 21,
+              "predicted_ms": 859.976,
+              "predicted_per_token_ms": 42.9988,
+              "predicted_per_second": 23.25646297105966,
+              "draft_n": 14,
+              "draft_n_accepted": 14
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 97647,
+            "process": {
+              "rss_bytes": 9138192384,
+              "charged_bytes": 1760255392
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-ocr",
+          "wall_ms": 4008.6076669977047,
+          "first_content_or_tool_ms": 1104.6665420290083,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 219,
+              "prompt_ms": 1098.526,
+              "prompt_per_token_ms": 5.016100456621005,
+              "prompt_per_second": 199.35804887640347,
+              "predicted_n": 41,
+              "predicted_ms": 2903.801,
+              "predicted_per_token_ms": 72.59502499999999,
+              "predicted_per_second": 13.775048634531085
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98032,
+            "process": {
+              "rss_bytes": 8551825408,
+              "charged_bytes": 1499405344
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-count",
+          "wall_ms": 3195.779291971121,
+          "first_content_or_tool_ms": 1470.4054999747314,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 217,
+              "prompt_ms": 1462.513,
+              "prompt_per_token_ms": 6.739691244239631,
+              "prompt_per_second": 148.37474948940627,
+              "predicted_n": 28,
+              "predicted_ms": 1725.472,
+              "predicted_per_token_ms": 63.90637037037037,
+              "predicted_per_second": 15.647892286864117
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98032,
+            "process": {
+              "rss_bytes": 8556232704,
+              "charged_bytes": 1503829048
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        }
+      ],
+      "load": {
+        "ready_ms": 1520.7772919675335,
+        "pid": 97647,
+        "process": {
+          "rss_bytes": 8410054656,
+          "charged_bytes": 1033477032
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "vision_load": {
+        "ready_ms": 1697.674166993238,
+        "pid": 98032,
+        "process": {
+          "rss_bytes": 8438480896,
+          "charged_bytes": 1387338712
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "shutdown": {
+        "stop_ms": 115.91762496391311,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2927165440
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/58dc9462a69f4c3cb763ca69f4150129/server.log",
+        "peak_server_rss_bytes": 9138192384,
+        "peak_server_charged_bytes": 1760255392,
+        "host_swap_before": 2927165440,
+        "host_swap_peak": 2927165440,
+        "host_swap_after": 2927165440,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "model": "q5",
+      "trial": 1,
+      "status": "complete",
+      "rows": [
+        {
+          "id": "system-ready",
+          "wall_ms": 517.1662080101669,
+          "first_content_or_tool_ms": 414.0912500442937,
+          "answer": "READY",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 28,
+              "prompt_ms": 411.835,
+              "prompt_per_token_ms": 14.708392857142856,
+              "prompt_per_second": 67.98839340998215,
+              "predicted_n": 2,
+              "predicted_ms": 103.052,
+              "predicted_per_token_ms": 103.052,
+              "predicted_per_second": 9.703838838644566,
+              "draft_n": 2,
+              "draft_n_accepted": 0
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": true,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 7969488896,
+              "charged_bytes": 1132847168
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "amount-negation",
+          "wall_ms": 2164.888624974992,
+          "first_content_or_tool_ms": 678.8143329904415,
+          "answer": "```json\n{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 58,
+              "prompt_ms": 676.948,
+              "prompt_per_token_ms": 11.67151724137931,
+              "prompt_per_second": 85.67866364920201,
+              "predicted_n": 41,
+              "predicted_ms": 1485.992,
+              "predicted_per_token_ms": 37.1498,
+              "predicted_per_second": 26.9180453192211,
+              "draft_n": 28,
+              "draft_n_accepted": 26
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 7990755328,
+              "charged_bytes": 1144348736
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "arithmetic",
+          "wall_ms": 1108.9016659534536,
+          "first_content_or_tool_ms": 462.9888329654932,
+          "answer": "```json\n{\n  \"total\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 31,
+              "prompt_ms": 461.926,
+              "prompt_per_token_ms": 14.90083870967742,
+              "prompt_per_second": 67.11031637102046,
+              "predicted_n": 18,
+              "predicted_ms": 645.47,
+              "predicted_per_token_ms": 37.968823529411765,
+              "predicted_per_second": 26.337397555269803,
+              "draft_n": 12,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 7978500096,
+              "charged_bytes": 1130356800
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "exact-source",
+          "wall_ms": 2855.2424579975195,
+          "first_content_or_tool_ms": 572.7147499565035,
+          "answer": "```json\n{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 57,
+              "prompt_ms": 570.716,
+              "prompt_per_token_ms": 10.012561403508773,
+              "prompt_per_second": 99.8745435558141,
+              "predicted_n": 48,
+              "predicted_ms": 2282.444,
+              "predicted_per_token_ms": 48.56263829787234,
+              "predicted_per_second": 20.59196194955933,
+              "draft_n": 32,
+              "draft_n_accepted": 32
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 7993933824,
+              "charged_bytes": 1139384384
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "history-correction",
+          "wall_ms": 2361.956749984529,
+          "first_content_or_tool_ms": 1067.1562919742428,
+          "answer": "```json\n{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 67,
+              "prompt_ms": 1065.655,
+              "prompt_per_token_ms": 15.905298507462685,
+              "prompt_per_second": 62.8721302860682,
+              "predicted_n": 29,
+              "predicted_ms": 1294.774,
+              "predicted_per_token_ms": 46.241928571428566,
+              "predicted_per_second": 21.625395628889677,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 8011350016,
+              "charged_bytes": 1154490432
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "quotation-literal",
+          "wall_ms": 2327.5083750486374,
+          "first_content_or_tool_ms": 585.1584170013666,
+          "answer": "```json\n{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 51,
+              "prompt_ms": 583.674,
+              "prompt_per_token_ms": 11.444588235294118,
+              "prompt_per_second": 87.37754294349243,
+              "predicted_n": 35,
+              "predicted_ms": 1742.243,
+              "predicted_per_token_ms": 51.242441176470585,
+              "predicted_per_second": 19.51507338528552,
+              "draft_n": 24,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 7997177856,
+              "charged_bytes": 1137418304
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-arguments",
+          "wall_ms": 2492.3572500119917,
+          "first_content_or_tool_ms": 1301.2395840487443,
+          "answer": "",
+          "hidden_reasoning": "",
+          "tool_calls": [
+            {
+              "id": "BKpgPwKRIj0mNTXCkMoklmKg9Q2fUHhU",
+              "name": "record_amount",
+              "arguments": "{\"euros\":13,\"name\":\"Nora\",\"note\":\"She said \\\"not30\\\"\"}"
+            }
+          ],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 122,
+              "prompt_ms": 1042.391,
+              "prompt_per_token_ms": 8.544188524590165,
+              "prompt_per_second": 117.0386160279588,
+              "predicted_n": 33,
+              "predicted_ms": 1447.121,
+              "predicted_per_token_ms": 45.22253125,
+              "predicted_per_second": 22.11287100387597,
+              "draft_n": 22,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "tool_calls",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 8079015936,
+              "charged_bytes": 1206902944
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-result",
+          "wall_ms": 1890.7883339561522,
+          "first_content_or_tool_ms": 961.9502499699593,
+          "answer": "```json\n{\n  \"total_eur\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 77,
+              "prompt_ms": 960.335,
+              "prompt_per_token_ms": 12.471883116883117,
+              "prompt_per_second": 80.18035373072937,
+              "predicted_n": 20,
+              "predicted_ms": 928.815,
+              "predicted_per_token_ms": 48.885000000000005,
+              "predicted_per_second": 20.456172650097166,
+              "draft_n": 14,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 8057667584,
+              "charged_bytes": 1183703176
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "long-context",
+          "wall_ms": 55690.56087505305,
+          "first_content_or_tool_ms": 54573.180708044674,
+          "answer": "```json\n{\n  \"receipt\": \"NORA-13\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 11928,
+              "prompt_ms": 54567.893,
+              "prompt_per_token_ms": 4.574773054996646,
+              "prompt_per_second": 218.5900782351996,
+              "predicted_n": 21,
+              "predicted_ms": 1117.188,
+              "predicted_per_token_ms": 55.85940000000001,
+              "predicted_per_second": 17.90208988997375,
+              "draft_n": 14,
+              "draft_n_accepted": 14
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98110,
+            "process": {
+              "rss_bytes": 8678408192,
+              "charged_bytes": 1857577552
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-ocr",
+          "wall_ms": 5497.5321250385605,
+          "first_content_or_tool_ms": 1585.7416670187376,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 219,
+              "prompt_ms": 1573.408,
+              "prompt_per_token_ms": 7.1845114155251135,
+              "prompt_per_second": 139.18830970733592,
+              "predicted_n": 41,
+              "predicted_ms": 3911.794,
+              "predicted_per_token_ms": 97.79485,
+              "predicted_per_second": 10.225487333944477
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98647,
+            "process": {
+              "rss_bytes": 9987915776,
+              "charged_bytes": 1497505880
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-count",
+          "wall_ms": 4666.005291044712,
+          "first_content_or_tool_ms": 1963.314041029662,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 217,
+              "prompt_ms": 1958.194,
+              "prompt_per_token_ms": 9.023935483870968,
+              "prompt_per_second": 110.81639510691996,
+              "predicted_n": 28,
+              "predicted_ms": 2702.573,
+              "predicted_per_token_ms": 100.0952962962963,
+              "predicted_per_second": 9.990479443108475
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98647,
+            "process": {
+              "rss_bytes": 9997778944,
+              "charged_bytes": 1507369048
+            },
+            "host_swap_bytes": 2927165440
+          },
+          "phase": "primary"
+        }
+      ],
+      "load": {
+        "ready_ms": 3533.723625005223,
+        "pid": 98110,
+        "process": {
+          "rss_bytes": 7938736128,
+          "charged_bytes": 1110024232
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "vision_load": {
+        "ready_ms": 1684.773416025564,
+        "pid": 98647,
+        "process": {
+          "rss_bytes": 9876930560,
+          "charged_bytes": 1387913208
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "shutdown": {
+        "stop_ms": 137.67537503736094,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2927165440
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/68686f1092a74b7e85284127f7b6cca4/server.log",
+        "peak_server_rss_bytes": 9997778944,
+        "peak_server_charged_bytes": 1857577552,
+        "host_swap_before": 2927165440,
+        "host_swap_peak": 2927165440,
+        "host_swap_after": 2927165440,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "model": "q5",
+      "trial": 2,
+      "status": "complete",
+      "rows": [
+        {
+          "id": "system-ready",
+          "wall_ms": 642.3044999828562,
+          "first_content_or_tool_ms": 477.5293339625932,
+          "answer": "READY",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 28,
+              "prompt_ms": 475.403,
+              "prompt_per_token_ms": 16.97867857142857,
+              "prompt_per_second": 58.897398628111304,
+              "predicted_n": 2,
+              "predicted_ms": 164.452,
+              "predicted_per_token_ms": 164.452,
+              "predicted_per_second": 6.080801692895191,
+              "draft_n": 2,
+              "draft_n_accepted": 0
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": true,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10013163520,
+              "charged_bytes": 1056858152
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "amount-negation",
+          "wall_ms": 3111.083999974653,
+          "first_content_or_tool_ms": 1104.3925000121817,
+          "answer": "```json\n{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 58,
+              "prompt_ms": 1100.954,
+              "prompt_per_token_ms": 18.981965517241377,
+              "prompt_per_second": 52.68158342673718,
+              "predicted_n": 41,
+              "predicted_ms": 2007.69,
+              "predicted_per_token_ms": 50.19225,
+              "predicted_per_second": 19.92339454796308,
+              "draft_n": 28,
+              "draft_n_accepted": 26
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10024665088,
+              "charged_bytes": 1068081192
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "arithmetic",
+          "wall_ms": 1816.3107080035843,
+          "first_content_or_tool_ms": 716.8471660115756,
+          "answer": "```json\n{\n  \"total\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 31,
+              "prompt_ms": 715.74,
+              "prompt_per_token_ms": 23.088387096774195,
+              "prompt_per_second": 43.311817140302345,
+              "predicted_n": 18,
+              "predicted_ms": 1099.337,
+              "predicted_per_token_ms": 64.66688235294117,
+              "predicted_per_second": 15.46386594829429,
+              "draft_n": 12,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10010836992,
+              "charged_bytes": 1054138432
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "exact-source",
+          "wall_ms": 3538.847249990795,
+          "first_content_or_tool_ms": 864.8738749907352,
+          "answer": "```json\n{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 57,
+              "prompt_ms": 863.353,
+              "prompt_per_token_ms": 15.146543859649121,
+              "prompt_per_second": 66.02166205480262,
+              "predicted_n": 48,
+              "predicted_ms": 2673.722,
+              "predicted_per_token_ms": 56.88770212765958,
+              "predicted_per_second": 17.578491705569988,
+              "draft_n": 32,
+              "draft_n_accepted": 32
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10019880960,
+              "charged_bytes": 1063182400
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "history-correction",
+          "wall_ms": 2883.3473330014385,
+          "first_content_or_tool_ms": 1250.1623330172151,
+          "answer": "```json\n{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 67,
+              "prompt_ms": 1248.751,
+              "prompt_per_token_ms": 18.63807462686567,
+              "prompt_per_second": 53.65361068779925,
+              "predicted_n": 29,
+              "predicted_ms": 1633.245,
+              "predicted_per_token_ms": 58.33017857142857,
+              "predicted_per_second": 17.1437843067023,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10035019776,
+              "charged_bytes": 1078321216
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "quotation-literal",
+          "wall_ms": 2626.3496670289896,
+          "first_content_or_tool_ms": 801.1537920101546,
+          "answer": "```json\n{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 51,
+              "prompt_ms": 799.919,
+              "prompt_per_token_ms": 15.684686274509804,
+              "prompt_per_second": 63.75645534110328,
+              "predicted_n": 35,
+              "predicted_ms": 1825.092,
+              "predicted_per_token_ms": 53.67917647058824,
+              "predicted_per_second": 18.6291978705731,
+              "draft_n": 24,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10017980416,
+              "charged_bytes": 1061281856
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-arguments",
+          "wall_ms": 3102.8830829891376,
+          "first_content_or_tool_ms": 1729.8762909485959,
+          "answer": "",
+          "hidden_reasoning": "",
+          "tool_calls": [
+            {
+              "id": "tJgbN6xYeUxLGCE6RNUods7WFGEcpweq",
+              "name": "record_amount",
+              "arguments": "{\"euros\":13,\"name\":\"Nora\",\"note\":\"She said \\\"not30\\\"\"}"
+            }
+          ],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 122,
+              "prompt_ms": 1340.079,
+              "prompt_per_token_ms": 10.984254098360655,
+              "prompt_per_second": 91.03940887067107,
+              "predicted_n": 33,
+              "predicted_ms": 1760.894,
+              "predicted_per_token_ms": 55.0279375,
+              "predicted_per_second": 18.17258733347947,
+              "draft_n": 22,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "tool_calls",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10088005632,
+              "charged_bytes": 1131192432
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-result",
+          "wall_ms": 2187.0488750282675,
+          "first_content_or_tool_ms": 1152.2584999911487,
+          "answer": "```json\n{\n  \"total_eur\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 77,
+              "prompt_ms": 1150.89,
+              "prompt_per_token_ms": 14.946623376623378,
+              "prompt_per_second": 66.90474328563111,
+              "predicted_n": 20,
+              "predicted_ms": 1034.702,
+              "predicted_per_token_ms": 54.458,
+              "predicted_per_second": 18.362774982555365,
+              "draft_n": 14,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10064805888,
+              "charged_bytes": 1107992688
+            },
+            "host_swap_bytes": 2918776832
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "long-context",
+          "wall_ms": 63110.42304197326,
+          "first_content_or_tool_ms": 61932.226667006034,
+          "answer": "```json\n{\n  \"receipt\": \"NORA-13\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 11928,
+              "prompt_ms": 61926.541,
+              "prompt_per_token_ms": 5.191695254862508,
+              "prompt_per_second": 192.61531174492694,
+              "predicted_n": 21,
+              "predicted_ms": 1178.155,
+              "predicted_per_token_ms": 58.90775,
+              "predicted_per_second": 16.97569504861415,
+              "draft_n": 14,
+              "draft_n_accepted": 14
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 98729,
+            "process": {
+              "rss_bytes": 10536927232,
+              "charged_bytes": 1858953784
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-ocr",
+          "wall_ms": 6043.437583022751,
+          "first_content_or_tool_ms": 1856.2457080115564,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 219,
+              "prompt_ms": 1849.555,
+              "prompt_per_token_ms": 8.445456621004567,
+              "prompt_per_second": 118.40686002849333,
+              "predicted_n": 41,
+              "predicted_ms": 4187.17,
+              "predicted_per_token_ms": 104.67925,
+              "predicted_per_second": 9.552991638744068
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99332,
+            "process": {
+              "rss_bytes": 9991110656,
+              "charged_bytes": 1500061736
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-count",
+          "wall_ms": 4664.069916994777,
+          "first_content_or_tool_ms": 1962.9670419963077,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 217,
+              "prompt_ms": 1958.006,
+              "prompt_per_token_ms": 9.023069124423964,
+              "prompt_per_second": 110.82703525934038,
+              "predicted_n": 28,
+              "predicted_ms": 2701.054,
+              "predicted_per_token_ms": 100.03903703703703,
+              "predicted_per_second": 9.996097819591906
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99332,
+            "process": {
+              "rss_bytes": 9995632640,
+              "charged_bytes": 1504518184
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        }
+      ],
+      "load": {
+        "ready_ms": 1518.5587090090849,
+        "pid": 98729,
+        "process": {
+          "rss_bytes": 9989619712,
+          "charged_bytes": 1033953296
+        },
+        "host_swap_bytes": 2927165440
+      },
+      "vision_load": {
+        "ready_ms": 1683.1672089756466,
+        "pid": 99332,
+        "process": {
+          "rss_bytes": 9877716992,
+          "charged_bytes": 1387995104
+        },
+        "host_swap_bytes": 2901999616
+      },
+      "shutdown": {
+        "stop_ms": 138.92275001853704,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2901999616
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/f7b4e60809db49cc894857d6fc5c11e0/server.log",
+        "peak_server_rss_bytes": 10536910848,
+        "peak_server_charged_bytes": 1858953784,
+        "host_swap_before": 2927165440,
+        "host_swap_peak": 2927165440,
+        "host_swap_after": 2901999616,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "model": "qat",
+      "trial": 2,
+      "status": "complete",
+      "rows": [
+        {
+          "id": "system-ready",
+          "wall_ms": 424.04612503014505,
+          "first_content_or_tool_ms": 331.7497919779271,
+          "answer": "READY",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 28,
+              "prompt_ms": 330.098,
+              "prompt_per_token_ms": 11.789214285714285,
+              "prompt_per_second": 84.82329490030233,
+              "predicted_n": 2,
+              "predicted_ms": 92.329,
+              "predicted_per_token_ms": 92.329,
+              "predicted_per_second": 10.830833215999307,
+              "draft_n": 2,
+              "draft_n_accepted": 0
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": true,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8183595008,
+              "charged_bytes": 1132321704
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "amount-negation",
+          "wall_ms": 2991.592666017823,
+          "first_content_or_tool_ms": 836.8323750328273,
+          "answer": "```json\n{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 58,
+              "prompt_ms": 834.234,
+              "prompt_per_token_ms": 14.383344827586207,
+              "prompt_per_second": 69.52485753397727,
+              "predicted_n": 41,
+              "predicted_ms": 2154.584,
+              "predicted_per_token_ms": 53.864599999999996,
+              "predicted_per_second": 18.565068709319295,
+              "draft_n": 28,
+              "draft_n_accepted": 26
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8168505344,
+              "charged_bytes": 1143643048
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "arithmetic",
+          "wall_ms": 1365.127500030212,
+          "first_content_or_tool_ms": 637.36458303174,
+          "answer": "```json\n{\n  \"total\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 31,
+              "prompt_ms": 635.238,
+              "prompt_per_token_ms": 20.491548387096778,
+              "prompt_per_second": 48.80060701658276,
+              "predicted_n": 18,
+              "predicted_ms": 727.627,
+              "predicted_per_token_ms": 42.80158823529411,
+              "predicted_per_second": 23.36361899709604,
+              "draft_n": 12,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8164065280,
+              "charged_bytes": 1129634704
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "exact-source",
+          "wall_ms": 2728.421666950453,
+          "first_content_or_tool_ms": 627.7734999894165,
+          "answer": "```json\n{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 57,
+              "prompt_ms": 624.316,
+              "prompt_per_token_ms": 10.952912280701755,
+              "prompt_per_second": 91.2999186309497,
+              "predicted_n": 48,
+              "predicted_ms": 2100.485,
+              "predicted_per_token_ms": 44.69117021276596,
+              "predicted_per_second": 22.375784640214047,
+              "draft_n": 32,
+              "draft_n_accepted": 32
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8177516544,
+              "charged_bytes": 1138695080
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "history-correction",
+          "wall_ms": 2352.9223339864984,
+          "first_content_or_tool_ms": 1101.1977920425124,
+          "answer": "```json\n{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 67,
+              "prompt_ms": 1099.272,
+              "prompt_per_token_ms": 16.407044776119402,
+              "prompt_per_second": 60.94942834894367,
+              "predicted_n": 29,
+              "predicted_ms": 1251.556,
+              "predicted_per_token_ms": 44.69842857142857,
+              "predicted_per_second": 22.372151146253145,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8195604480,
+              "charged_bytes": 1153784744
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "quotation-literal",
+          "wall_ms": 2504.6067910152487,
+          "first_content_or_tool_ms": 816.2679580273107,
+          "answer": "```json\n{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 51,
+              "prompt_ms": 814.172,
+              "prompt_per_token_ms": 15.9641568627451,
+              "prompt_per_second": 62.64032661403242,
+              "predicted_n": 35,
+              "predicted_ms": 1688.355,
+              "predicted_per_token_ms": 49.6575,
+              "predicted_per_second": 20.137944922720635,
+              "draft_n": 24,
+              "draft_n_accepted": 22
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8182562816,
+              "charged_bytes": 1136729000
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-arguments",
+          "wall_ms": 2579.475458012894,
+          "first_content_or_tool_ms": 1333.457458007615,
+          "answer": "",
+          "hidden_reasoning": "",
+          "tool_calls": [
+            {
+              "id": "qYnyLWZRLvUI8xno9GniWfHwL3oj6gel",
+              "name": "record_amount",
+              "arguments": "{\"euros\":13,\"name\":\"Nora\",\"note\":\"She said \\\"not30\\\"\"}"
+            }
+          ],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 122,
+              "prompt_ms": 1065.893,
+              "prompt_per_token_ms": 8.73682786885246,
+              "prompt_per_second": 114.45801783105809,
+              "predicted_n": 33,
+              "predicted_ms": 1509.88,
+              "predicted_per_token_ms": 47.18375,
+              "predicted_per_second": 21.193737250642435,
+              "draft_n": 24,
+              "draft_n_accepted": 20
+            }
+          },
+          "finish_reason": "tool_calls",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8240398336,
+              "charged_bytes": 1186307032
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "tool-result",
+          "wall_ms": 1753.3688750118017,
+          "first_content_or_tool_ms": 1043.9913750160486,
+          "answer": "```json\n{\n  \"total_eur\": 391\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 77,
+              "prompt_ms": 1040.376,
+              "prompt_per_token_ms": 13.511376623376623,
+              "prompt_per_second": 74.01170346105638,
+              "predicted_n": 20,
+              "predicted_ms": 709.689,
+              "predicted_per_token_ms": 37.35205263157894,
+              "predicted_per_second": 26.77229039762488,
+              "draft_n": 14,
+              "draft_n_accepted": 12
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8219721728,
+              "charged_bytes": 1163303872
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "long-context",
+          "wall_ms": 55762.542042008135,
+          "first_content_or_tool_ms": 54851.14116698969,
+          "answer": "```json\n{\n  \"receipt\": \"NORA-13\"\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 11928,
+              "prompt_ms": 54845.891,
+              "prompt_per_token_ms": 4.598079393024816,
+              "prompt_per_second": 217.48210818564328,
+              "predicted_n": 21,
+              "predicted_ms": 911.198,
+              "predicted_per_token_ms": 45.5599,
+              "predicted_per_second": 21.94912631502703,
+              "draft_n": 14,
+              "draft_n_accepted": 14
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99434,
+            "process": {
+              "rss_bytes": 8896757760,
+              "charged_bytes": 1836457352
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-ocr",
+          "wall_ms": 4650.866541021969,
+          "first_content_or_tool_ms": 1727.5875000050291,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 219,
+              "prompt_ms": 1717.446,
+              "prompt_per_token_ms": 7.842219178082192,
+              "prompt_per_second": 127.51492623348857,
+              "predicted_n": 41,
+              "predicted_ms": 2923.26,
+              "predicted_per_token_ms": 73.0815,
+              "predicted_per_second": 13.683353516279768
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99994,
+            "process": {
+              "rss_bytes": 8553562112,
+              "charged_bytes": 1500666936
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        },
+        {
+          "id": "vision-count",
+          "wall_ms": 3818.1043750373647,
+          "first_content_or_tool_ms": 1763.8994580483995,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+          "hidden_reasoning": "",
+          "tool_calls": [],
+          "native": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 217,
+              "prompt_ms": 1758.29,
+              "prompt_per_token_ms": 8.102718894009216,
+              "prompt_per_second": 123.41536379095598,
+              "predicted_n": 28,
+              "predicted_ms": 2054.206,
+              "predicted_per_token_ms": 76.08170370370371,
+              "predicted_per_second": 13.143764549417146
+            }
+          },
+          "finish_reason": "stop",
+          "image_first": false,
+          "passed": false,
+          "memory": {
+            "pid": 99994,
+            "process": {
+              "rss_bytes": 8559607808,
+              "charged_bytes": 1506712632
+            },
+            "host_swap_bytes": 2901999616
+          },
+          "phase": "primary"
+        }
+      ],
+      "load": {
+        "ready_ms": 2523.884791007731,
+        "pid": 99434,
+        "process": {
+          "rss_bytes": 8149893120,
+          "charged_bytes": 1109351312
+        },
+        "host_swap_bytes": 2901999616
+      },
+      "vision_load": {
+        "ready_ms": 1202.0367499790154,
+        "pid": 99994,
+        "process": {
+          "rss_bytes": 8439005184,
+          "charged_bytes": 1387355072
+        },
+        "host_swap_bytes": 2901999616
+      },
+      "shutdown": {
+        "stop_ms": 132.24108301801607,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2901999616
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/a28c3d399d334ed18f0dfe7f27051ab6/server.log",
+        "peak_server_rss_bytes": 8896757760,
+        "peak_server_charged_bytes": 1836457352,
+        "host_swap_before": 2901999616,
+        "host_swap_peak": 2901999616,
+        "host_swap_after": 2901999616,
+        "guard_stop_reason": null
+      }
+    }
+  ],
+  "limits": "Three fresh processes per stack, warm filesystem not disk-cold. Same fixtures/no held-out tuning. Existing Q5/currentMTP versus officialQAT/Q4matchingassistant; image mode disables MTP. Native timings/childRSS/charged and whole-hostswap are distinct. No external tools execute or app config change."
+}
