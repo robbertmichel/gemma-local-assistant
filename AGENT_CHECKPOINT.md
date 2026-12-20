@@ -3,7 +3,7 @@
 ## Commit workflow and publication — 2026-12-20
 
 - Inference/install package committedafd2275,318 Python tests(one skip)/six Node scripts/local smoke passed; TODO updated before committing. Owner then required that ordering in the skillset: SKILLS.md now explicitly says checks→TODO/DONE update→short scoped commit; ignored TODO and DONE updated before the workflow documentation commit. Diff check passes; no runtime change.
-- Owner authorised GitHub push. First normal push rejected non-fast-forward (not approval review); fetched origin/mainf8492ed. Four remote commits touch only KV benchmark documentation/probe and gitignore; preserve them by normal merge, never force push. Local history remains intact. Next: commit workflow documentation, merge remote, validate combined tree and push origin main. No app restart.
+- Workflow documentation committedb68cf70. Owner authorised GitHub push. First normal push rejected non-fast-forward (not approval review); fetched origin/mainf8492ed. Four remote commits touch only KV benchmark documentation/probe and gitignore; clean normal merge preserves both histories. App/runtime/install files byte-identical to testedafd2275; combined diff check passes. TODO/DONE updated before merge commit **Merge remote KV cache benchmark updates**. Next: normal push origin main and verify remote/local heads match. No force push or app restart. Publication result is reported to the owner after the push rather than creating another status-only commit.
 
 ## Actual inference cancellation and switching — complete 2026-12-20
 

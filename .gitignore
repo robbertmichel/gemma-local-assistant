@@ -30,3 +30,5 @@ __pycache__/
 /*.wav
 *.log
 .DS_Store
+
+/docs/running-gemma-on-a-mac.md
