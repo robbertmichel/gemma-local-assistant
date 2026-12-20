@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Dory experiment queued at owner request — 2026-12-20
+
+- Updated existing TODO14, preserving P2 position after Decision Maker and Gemma QAT/template qualification. Concrete comparison: same Dory checkpoint at1/2/4loops for routine/balanced/harder text tasks versus current Gemma, fixed held-out English with Kokoro active; correctness, first-token/full latency, output tokens, cold/warm startup, whole-app memory/KV/swap, Stop/recovery and both cache policies. Check backend support and per-request depth changes without reload before integration. Keep current defaults; no download/build/model trial started by this queue update.
+- Verified single Dory open entry, sequential numbering1–43 and unchanged19/43 closed/total; no category archival. TODO is intentionally ignored; this tracked checkpoint records the queued plan. Documentation-only diff check passes. Commit/push short queue update per owner workflow.
+
 ## Dory explanation follow-up — 2026-12-20
 
 - Owner asks more about Dory. Read NVIDIA BF16 card and technical-report abstractv1/Nov2; source register now records8+20R+8=36/56/96executions, repeatedweights not independent96layers, token reduction not proven latency gain, and startup-only documented overrides. Added verification of per-request loop changes without reload to existing optionalDory TODO14;19/43 unchanged, no trial/install or reprioritisation. Diff/numbering checks pass; short documentation commit/push.
