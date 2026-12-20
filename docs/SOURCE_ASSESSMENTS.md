@@ -41,6 +41,8 @@ Priority for our project: **1)** finish model/worker ownership cleanup and verif
 
 Defer wholesale app/framework copies, medical/robotic products and specialised adapters. Pin source/licence and inspect actual code before reuse. No benchmark saving or quality claim from a prize alone. Our native speech helpers already release weights; keep prior measured gains distinct from new ideas. Use held-out gates before any fine-tune; never “correct” speech from conversational expectations alone. Next check: when an experiment is authorised, fix its pass criteria first and compare against our current pipeline on the actual target Mac.
 
+Owner follow-up: added the useful leads to the relevant existing TODO sections, with P1 ownership/hardware policy and typed evidence-backed tools, P2 accessible visual controls and held-out gates, P3 native-audio comparison. Cheap event gating extends the existing hands-free/VAD task. Existing completed work stays distinct; no specialised project install, fine-tune, model switch or ambient capture started by this queue update. Kokoro ownership cleanup remains the active implementation.
+
 ### OpenAI Intelligent UI — borrow interaction principles, extend current renderer
 
 Assessed 2026-12-19: [engineering article, published December18](https://openai.com/index/how-we-built-intelligent-ui/). Evidence: article plus local `web/visualizations.py`, `web/static/visualizations.js`, and chat event/render paths. Architectural assessment only; no implementation or performance experiment.

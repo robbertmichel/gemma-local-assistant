@@ -1,5 +1,9 @@
 # Gemma agent checkpoint
 
+## Gemma4Good queue update — complete 2026-12-20
+
+- Assessment committed3b5249f. Owner then requested useful ideas at relevant TODO locations: enriched P1 ownership and smaller-Mac MTP/thinking policy plus deterministic typed tools/receipts; added P2 accessible visual controls and held-out gates, P3 native-audio comparison; extended existing hands-free/VAD task with cheap event gating. No duplicate completed implementation or specialised training/clinical/robotics scope. TODO updated before commit **Queue useful Gemma Good Challenge ideas**, with DONE/source register and diff validation. Kokoro cleanup remains active, no new experiment begun.
+
 ## Gemma4Good source assessment — complete 2026-12-20
 
 - Owner requested the Google winners article and linked-page assessment while Kokoro cleanup was active. Followed all14 project links; direct Kaggle mostly empty/error, indexed writeups/repository text used with explicit limits. Source register gives each project's fit, priorities, conflicting cloud/offline and Whisper/native-audio versions, reported-versus-unverified metrics and next acceptance checks. No code cloning/execution/model training/downloads or new implementation scope. Existing release/thinking-off choices already cover part of the advice. TODO/DONE updated before commit **Assess Gemma Good Challenge engineering ideas**; diff check passes. Resume Kokoro cleanup after this separate assessment commit.
