@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Commit workflow and publication — 2026-12-20
+
+- Inference/install package committedafd2275,318 Python tests(one skip)/six Node scripts/local smoke passed; TODO updated before committing. Owner then required that ordering in the skillset: SKILLS.md now explicitly says checks→TODO/DONE update→short scoped commit; ignored TODO and DONE updated before the workflow documentation commit. Diff check passes; no runtime change.
+- Owner authorised GitHub push. First normal push rejected non-fast-forward (not approval review); fetched origin/mainf8492ed. Four remote commits touch only KV benchmark documentation/probe and gitignore; preserve them by normal merge, never force push. Local history remains intact. Next: commit workflow documentation, merge remote, validate combined tree and push origin main. No app restart.
+
 ## Actual inference cancellation and switching — complete 2026-12-20
 
 - Owner's latest instruction: commit each completed TODO with a short summary (already required in SKILLS.md), then push to GitHub. Destination verified as origin `https://github.com/robbertmichel/gemma-local-assistant.git`, branch main. This supersedes this package's earlier no-push limit; push only after tested local commit. The validation notes below describe the pre-publication state.
