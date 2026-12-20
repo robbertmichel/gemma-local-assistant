@@ -17,9 +17,10 @@ from benchmarks.kokoro_fidelity import compare, synthesis_source_unchanged
 RESULT = ROOT/'benchmarks/kokoro-lifecycle-results.json'
 
 
-def sample(kind: str, version: str) -> dict:
+def sample(kind: str, version: str | None, *, module='benchmarks.kokoro_lifecycle_worker') -> dict:
     before=swap_bytes();peak=before;started=time.monotonic();reason=None
-    process=subprocess.Popen([sys.executable,'-m','benchmarks.kokoro_lifecycle_worker',kind,version],
+    command=[sys.executable,'-m',module,kind]+([version] if version else [])
+    process=subprocess.Popen(command,
         cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,start_new_session=True)
     try:
         while True:

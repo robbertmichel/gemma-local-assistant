@@ -1,0 +1,1435 @@
+{
+  "status": "complete",
+  "samples": [
+    {
+      "kind": "release",
+      "version": null,
+      "returncode": 0,
+      "swap_before": 2889482240,
+      "swap_peak": 2889482240,
+      "swap_after": 2889482240,
+      "guard_reason": null,
+      "elapsed_seconds": 27.304242542013526,
+      "stderr": "",
+      "measurement": {
+        "mode": "release",
+        "voice": "af_bella",
+        "speed": 1.2,
+        "turns": [
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 430.7994580012746,
+            "synthesis_ms": 1530.772500031162,
+            "first_audio_ready_ms": 1961.5719580324367,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "b42187bf8e949d459f7fa96c119fa7f3d079a9161d429397753780785a0d2aee",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 479477760,
+                "charged_bytes": 475694400
+              },
+              "parent": {
+                "rss_bytes": 38600704,
+                "charged_bytes": 39961128
+              },
+              "pid": 53526
+            },
+            "release_ms": 98.29579200595617
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 300.1600839779712,
+            "synthesis_ms": 1463.947249983903,
+            "first_audio_ready_ms": 1764.1073339618742,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "6f5734420f41b6a08d2557ee4e2093157daebc007cf5c3cb3210bb0d6449149f",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 365297664,
+                "charged_bytes": 527484272
+              },
+              "parent": {
+                "rss_bytes": 39731200,
+                "charged_bytes": 41189928
+              },
+              "pid": 53542
+            },
+            "release_ms": 99.20120798051357
+          },
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 269.79329204186797,
+            "synthesis_ms": 1192.3459999961779,
+            "first_audio_ready_ms": 1462.1392920380458,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "599342c4b55505ae4f686871758c6fd46f5d3ba99750a7494b859bc9828d1ccf",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480313344,
+                "charged_bytes": 474613032
+              },
+              "parent": {
+                "rss_bytes": 40222720,
+                "charged_bytes": 41189928
+              },
+              "pid": 53561
+            },
+            "release_ms": 90.85654199589044
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 280.69850004976615,
+            "synthesis_ms": 1455.1210419740528,
+            "first_audio_ready_ms": 1735.819542023819,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "80f5421d0b676bb9ceb0faa36ac3553fd22291ff171980a7f990f2b25ca9c5c5",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493060096,
+                "charged_bytes": 547915168
+              },
+              "parent": {
+                "rss_bytes": 40271872,
+                "charged_bytes": 41206312
+              },
+              "pid": 53562
+            },
+            "release_ms": 109.16362499119714
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 5.875015631318092e-06,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 40271872,
+              "charged_bytes": 41206312
+            },
+            "pid": null
+          },
+          {
+            "seconds": 1.0050355829880573,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 40271872,
+              "charged_bytes": 41206312
+            },
+            "pid": null
+          },
+          {
+            "seconds": 5.005034625006374,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 40271872,
+              "charged_bytes": 41206312
+            },
+            "pid": null
+          },
+          {
+            "seconds": 15.005033791996539,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 40271872,
+              "charged_bytes": 41206312
+            },
+            "pid": null
+          }
+        ],
+        "after_idle": {
+          "text": "Please keep the meeting at three thirty.",
+          "load_ms": 354.3262080056593,
+          "synthesis_ms": 1260.4995839647017,
+          "first_audio_ready_ms": 1614.825791970361,
+          "shape": [
+            1,
+            2,
+            24000,
+            55800
+          ],
+          "sha256": "bdc5537bc0596f94c2c83961ecccf0243f60847ef56c0d0a9b94df13544b353e",
+          "after_synthesis": {
+            "worker": {
+              "rss_bytes": 481476608,
+              "charged_bytes": 479855912
+            },
+            "parent": {
+              "rss_bytes": 40468480,
+              "charged_bytes": 41304616
+            },
+            "pid": 53698
+          },
+          "release_ms": 96.59558301791549
+        },
+        "cancellation": {
+          "client_inflight_observed": true,
+          "stop_and_join_ms": 11.003500025253743,
+          "error": {
+            "type": "RuntimeError",
+            "message": "MLX Kokoro worker exited unexpectedly",
+            "cancelled_when_raised": true
+          },
+          "recovery": {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 269.7139590163715,
+            "synthesis_ms": 1157.547415990848,
+            "first_audio_ready_ms": 1427.2613750072196,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "8df1890ebe61b1bc9c37f3fe2cf51e7a35cc50168deb41dc9b45c6f20bc7b0d1",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480444416,
+                "charged_bytes": 474776920
+              },
+              "parent": {
+                "rss_bytes": 40681472,
+                "charged_bytes": 41337384
+              },
+              "pid": 53719
+            },
+            "release_ms": 90.71270801359788
+          }
+        },
+        "owned_processes": 7,
+        "all_owned_exited": true,
+        "parent_after": {
+          "rss_bytes": 40714240,
+          "charged_bytes": 41337384
+        },
+        "parent_peak_rss_bytes": 55508992,
+        "largest_child_peak_rss_bytes": 522420224,
+        "child_cpu_seconds": 8.334818,
+        "limits": "First audio ready measures complete WAV availability for one sentence; not audible onset or chat generation. Idle intervals are15 seconds total, not hours. Process/charged memory excludes whole-app/OS-service accounting. Stop observes an in-flight client and process exit, not native kernel acknowledgement. Recovery recreates a stopped worker. No production cache policy is installed."
+      },
+      "trial": 0
+    },
+    {
+      "kind": "retain",
+      "version": null,
+      "returncode": 0,
+      "swap_before": 2889482240,
+      "swap_peak": 2889482240,
+      "swap_after": 2889482240,
+      "guard_reason": null,
+      "elapsed_seconds": 19.49244354199618,
+      "stderr": "",
+      "measurement": {
+        "mode": "retain",
+        "voice": "af_bella",
+        "speed": 1.2,
+        "turns": [
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 299.43420802010223,
+            "synthesis_ms": 1152.4072079919279,
+            "first_audio_ready_ms": 1451.84141601203,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "727d8374f302d8b0b218f80ef406f38fae52bc914fec8b9690da3829311139b4",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 481165312,
+                "charged_bytes": 480363840
+              },
+              "parent": {
+                "rss_bytes": 55394304,
+                "charged_bytes": 40026664
+              },
+              "pid": 53734
+            },
+            "release_ms": 0.0012090313248336315
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 0.0005420297384262085,
+            "synthesis_ms": 389.25374997779727,
+            "first_audio_ready_ms": 389.2542920075357,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "c7fca5334bc8179217392f9df9ad6f3d790890413b33206dcf286a441c217bdf",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493436928,
+                "charged_bytes": 759563584
+              },
+              "parent": {
+                "rss_bytes": 56639488,
+                "charged_bytes": 41271848
+              },
+              "pid": 53734
+            },
+            "release_ms": 0.0004169996827840805
+          },
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 0.001208973117172718,
+            "synthesis_ms": 120.12537498958409,
+            "first_audio_ready_ms": 120.12658396270126,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "4ec0ca25ba4e15c0421b5e5e9408ef065edc5731f48ce6a4dcc14b22a27c2df7",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493109248,
+                "charged_bytes": 618644800
+              },
+              "parent": {
+                "rss_bytes": 56639488,
+                "charged_bytes": 41271848
+              },
+              "pid": 53734
+            },
+            "release_ms": 0.000208965502679348
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 0.000292027834802866,
+            "synthesis_ms": 379.2942920117639,
+            "first_audio_ready_ms": 379.2945840395987,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "af27545e0e6557b1696e13ec6de115dce4cd73cac174ab5be07823cc54d03881",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493617152,
+                "charged_bytes": 802030912
+              },
+              "parent": {
+                "rss_bytes": 56655872,
+                "charged_bytes": 41288232
+              },
+              "pid": 53734
+            },
+            "release_ms": 0.0002500019036233425
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 4.999979864805937e-06,
+            "worker": {
+              "rss_bytes": 493617152,
+              "charged_bytes": 802030912
+            },
+            "parent": {
+              "rss_bytes": 56655872,
+              "charged_bytes": 41288232
+            },
+            "pid": 53734
+          },
+          {
+            "seconds": 1.0050363329937682,
+            "worker": {
+              "rss_bytes": 492601344,
+              "charged_bytes": 486737216
+            },
+            "parent": {
+              "rss_bytes": 56655872,
+              "charged_bytes": 41288232
+            },
+            "pid": 53734
+          },
+          {
+            "seconds": 5.005033416964579,
+            "worker": {
+              "rss_bytes": 492568576,
+              "charged_bytes": 448709952
+            },
+            "parent": {
+              "rss_bytes": 56639488,
+              "charged_bytes": 41271848
+            },
+            "pid": 53734
+          },
+          {
+            "seconds": 15.00503087497782,
+            "worker": {
+              "rss_bytes": 492568576,
+              "charged_bytes": 448709952
+            },
+            "parent": {
+              "rss_bytes": 56655872,
+              "charged_bytes": 41288232
+            },
+            "pid": 53734
+          }
+        ],
+        "after_idle": {
+          "text": "Please keep the meeting at three thirty.",
+          "load_ms": 0.0012090313248336315,
+          "synthesis_ms": 144.39487498020753,
+          "first_audio_ready_ms": 144.39608401153237,
+          "shape": [
+            1,
+            2,
+            24000,
+            55800
+          ],
+          "sha256": "a58db045744d482a46ff85addf53a7a53e53b26b092cbf653b8af7739d73b680",
+          "after_synthesis": {
+            "worker": {
+              "rss_bytes": 492355584,
+              "charged_bytes": 634783040
+            },
+            "parent": {
+              "rss_bytes": 56672256,
+              "charged_bytes": 41304616
+            },
+            "pid": 53734
+          },
+          "release_ms": 0.000166997779160738
+        },
+        "cancellation": {
+          "client_inflight_observed": true,
+          "stop_and_join_ms": 13.042874983511865,
+          "error": {
+            "type": "RuntimeError",
+            "message": "MLX Kokoro worker exited unexpectedly",
+            "cancelled_when_raised": true
+          },
+          "recovery": {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 283.8765830383636,
+            "synthesis_ms": 1208.8107919553295,
+            "first_audio_ready_ms": 1492.687374993693,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "5cafef2a38ce993cbb15533bab20865f99d6f230139619651230224b2a05dac7",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 482312192,
+                "charged_bytes": 476644696
+              },
+              "parent": {
+                "rss_bytes": 56688640,
+                "charged_bytes": 41321000
+              },
+              "pid": 53867
+            },
+            "release_ms": 0.001167005393654108
+          }
+        },
+        "owned_processes": 2,
+        "all_owned_exited": true,
+        "parent_after": {
+          "rss_bytes": 56688640,
+          "charged_bytes": 41321000
+        },
+        "parent_peak_rss_bytes": 56705024,
+        "largest_child_peak_rss_bytes": 524255232,
+        "child_cpu_seconds": 3.2660139999999998,
+        "limits": "First audio ready measures complete WAV availability for one sentence; not audible onset or chat generation. Idle intervals are15 seconds total, not hours. Process/charged memory excludes whole-app/OS-service accounting. Stop observes an in-flight client and process exit, not native kernel acknowledgement. Recovery recreates a stopped worker. No production cache policy is installed."
+      },
+      "trial": 0
+    },
+    {
+      "kind": "retain",
+      "version": null,
+      "returncode": 0,
+      "swap_before": 2889482240,
+      "swap_peak": 2889482240,
+      "swap_after": 2889482240,
+      "guard_reason": null,
+      "elapsed_seconds": 19.449921583000105,
+      "stderr": "",
+      "measurement": {
+        "mode": "retain",
+        "voice": "af_bella",
+        "speed": 1.2,
+        "turns": [
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 288.77774998545647,
+            "synthesis_ms": 1167.5149999791756,
+            "first_audio_ready_ms": 1456.292749964632,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "92b7bd447e7f6aa3c73c740719e384057b2e118426d08f846caa705a1304a825",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480641024,
+                "charged_bytes": 479937832
+              },
+              "parent": {
+                "rss_bytes": 55197696,
+                "charged_bytes": 39862872
+              },
+              "pid": 53896
+            },
+            "release_ms": 0.0014999532140791416
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 0.0015409896150231361,
+            "synthesis_ms": 381.54745899373665,
+            "first_audio_ready_ms": 381.5489999833517,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "a5201443757f0e8bf3a477379a754c341e2aa907776aee0be2a29d7d259b101b",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493010944,
+                "charged_bytes": 780256552
+              },
+              "parent": {
+                "rss_bytes": 56377344,
+                "charged_bytes": 41042520
+              },
+              "pid": 53896
+            },
+            "release_ms": 0.000333995558321476
+          },
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 0.001125037670135498,
+            "synthesis_ms": 122.30970797827467,
+            "first_audio_ready_ms": 122.31083301594481,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "6d7ce7e6427671ebbaae982993837844b6f0a73796492fa95a4b30dc00b0d817",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 492552192,
+                "charged_bytes": 623805736
+              },
+              "parent": {
+                "rss_bytes": 56410112,
+                "charged_bytes": 41075288
+              },
+              "pid": 53896
+            },
+            "release_ms": 0.00012497184798121452
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 0.0002919696271419525,
+            "synthesis_ms": 387.8924160380848,
+            "first_audio_ready_ms": 387.8927080077119,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "1cd7bc8f4eabc1b43ff5bcec6f75f6e927a4b091db5e30ea3eabd1bf6f5f77b9",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493273088,
+                "charged_bytes": 759383336
+              },
+              "parent": {
+                "rss_bytes": 56426496,
+                "charged_bytes": 41091672
+              },
+              "pid": 53896
+            },
+            "release_ms": 0.00020797597244381905
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 5.499983672052622e-06,
+            "worker": {
+              "rss_bytes": 493273088,
+              "charged_bytes": 759383336
+            },
+            "parent": {
+              "rss_bytes": 56426496,
+              "charged_bytes": 41091672
+            },
+            "pid": 53896
+          },
+          {
+            "seconds": 1.0050344159826636,
+            "worker": {
+              "rss_bytes": 492257280,
+              "charged_bytes": 486393128
+            },
+            "parent": {
+              "rss_bytes": 56426496,
+              "charged_bytes": 41091672
+            },
+            "pid": 53896
+          },
+          {
+            "seconds": 5.00123670801986,
+            "worker": {
+              "rss_bytes": 492257280,
+              "charged_bytes": 448398632
+            },
+            "parent": {
+              "rss_bytes": 56410112,
+              "charged_bytes": 41075288
+            },
+            "pid": 53896
+          },
+          {
+            "seconds": 15.005030040978454,
+            "worker": {
+              "rss_bytes": 492224512,
+              "charged_bytes": 448365864
+            },
+            "parent": {
+              "rss_bytes": 56426496,
+              "charged_bytes": 41091672
+            },
+            "pid": 53896
+          }
+        ],
+        "after_idle": {
+          "text": "Please keep the meeting at three thirty.",
+          "load_ms": 0.0010420335456728935,
+          "synthesis_ms": 152.64524996746331,
+          "first_audio_ready_ms": 152.646292001009,
+          "shape": [
+            1,
+            2,
+            24000,
+            55800
+          ],
+          "sha256": "af2588b656f61417357f569e38692ee3328de3ab6f0069a63dae4c392195bc94",
+          "after_synthesis": {
+            "worker": {
+              "rss_bytes": 492109824,
+              "charged_bytes": 600491304
+            },
+            "parent": {
+              "rss_bytes": 56459264,
+              "charged_bytes": 41124440
+            },
+            "pid": 53896
+          },
+          "release_ms": 0.000166997779160738
+        },
+        "cancellation": {
+          "client_inflight_observed": true,
+          "stop_and_join_ms": 16.23112498782575,
+          "error": {
+            "type": "RuntimeError",
+            "message": "MLX Kokoro worker exited unexpectedly",
+            "cancelled_when_raised": true
+          },
+          "recovery": {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 280.4484170046635,
+            "synthesis_ms": 1173.5249999910593,
+            "first_audio_ready_ms": 1453.9734169957228,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "ad28c76978b6f3c2307030a4591a10f9ca5133f2094fc3bdcd684bb03d606f78",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480444416,
+                "charged_bytes": 474727696
+              },
+              "parent": {
+                "rss_bytes": 56459264,
+                "charged_bytes": 41124440
+              },
+              "pid": 54008
+            },
+            "release_ms": 0.001207983586937189
+          }
+        },
+        "owned_processes": 2,
+        "all_owned_exited": true,
+        "parent_after": {
+          "rss_bytes": 56459264,
+          "charged_bytes": 41124440
+        },
+        "parent_peak_rss_bytes": 56492032,
+        "largest_child_peak_rss_bytes": 524206080,
+        "child_cpu_seconds": 3.27607,
+        "limits": "First audio ready measures complete WAV availability for one sentence; not audible onset or chat generation. Idle intervals are15 seconds total, not hours. Process/charged memory excludes whole-app/OS-service accounting. Stop observes an in-flight client and process exit, not native kernel acknowledgement. Recovery recreates a stopped worker. No production cache policy is installed."
+      },
+      "trial": 1
+    },
+    {
+      "kind": "release",
+      "version": null,
+      "returncode": 0,
+      "swap_before": 2889482240,
+      "swap_peak": 2889482240,
+      "swap_after": 2872705024,
+      "guard_reason": null,
+      "elapsed_seconds": 27.01071674999548,
+      "stderr": "",
+      "measurement": {
+        "mode": "release",
+        "voice": "af_bella",
+        "speed": 1.2,
+        "turns": [
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 266.7320829932578,
+            "synthesis_ms": 1151.0144170024432,
+            "first_audio_ready_ms": 1417.746499995701,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "d1b451fbd834544589029250455f0abe09a6b8e641cabd8fcace650b65992769",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480346112,
+                "charged_bytes": 474547496
+              },
+              "parent": {
+                "rss_bytes": 55394304,
+                "charged_bytes": 40043072
+              },
+              "pid": 54028
+            },
+            "release_ms": 93.01166696241125
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 287.4484169878997,
+            "synthesis_ms": 1671.2303750100546,
+            "first_audio_ready_ms": 1958.6787919979542,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "d988ecdeb6324b3be23eb23c78120c49c5706a92d02c70cd492f113102dae074",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 452624384,
+                "charged_bytes": 548521352
+              },
+              "parent": {
+                "rss_bytes": 47120384,
+                "charged_bytes": 41255488
+              },
+              "pid": 54042
+            },
+            "release_ms": 122.30479199206457
+          },
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 290.57637497317046,
+            "synthesis_ms": 1291.7615830083378,
+            "first_audio_ready_ms": 1582.3379579815082,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "549c94d4ee3d203a67415b4cb0482dd217363c511a114c2840044d951b23e3f4",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 481198080,
+                "charged_bytes": 475383080
+              },
+              "parent": {
+                "rss_bytes": 30507008,
+                "charged_bytes": 41288256
+              },
+              "pid": 54057
+            },
+            "release_ms": 135.5692080105655
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 264.49349999893457,
+            "synthesis_ms": 1359.6534159732983,
+            "first_audio_ready_ms": 1624.1469159722328,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "65d0886544be85a88d61d9840e31d18b5ede86ab9cba3ce399bf570988df9dc9",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 392380416,
+                "charged_bytes": 574801312
+              },
+              "parent": {
+                "rss_bytes": 30408704,
+                "charged_bytes": 41288256
+              },
+              "pid": 54075
+            },
+            "release_ms": 109.72991702146828
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 7.125025149434805e-06,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 30441472,
+              "charged_bytes": 41288256
+            },
+            "pid": null
+          },
+          {
+            "seconds": 1.0050208330503665,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 30441472,
+              "charged_bytes": 41288256
+            },
+            "pid": null
+          },
+          {
+            "seconds": 5.002074166026432,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 30441472,
+              "charged_bytes": 41288256
+            },
+            "pid": null
+          },
+          {
+            "seconds": 15.005040166026447,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 30441472,
+              "charged_bytes": 41288256
+            },
+            "pid": null
+          }
+        ],
+        "after_idle": {
+          "text": "Please keep the meeting at three thirty.",
+          "load_ms": 351.66549996938556,
+          "synthesis_ms": 1169.6910840109922,
+          "first_audio_ready_ms": 1521.3565839803778,
+          "shape": [
+            1,
+            2,
+            24000,
+            55800
+          ],
+          "sha256": "68d8b7318244656ade217aa3894f02114e964e35d2beffa374e3ea4149994054",
+          "after_synthesis": {
+            "worker": {
+              "rss_bytes": 481329152,
+              "charged_bytes": 475497744
+            },
+            "parent": {
+              "rss_bytes": 31031296,
+              "charged_bytes": 41386560
+            },
+            "pid": 54194
+          },
+          "release_ms": 90.5717079876922
+        },
+        "cancellation": {
+          "client_inflight_observed": true,
+          "stop_and_join_ms": 6.615958001930267,
+          "error": {
+            "type": "RuntimeError",
+            "message": "MLX Kokoro worker exited unexpectedly",
+            "cancelled_when_raised": true
+          },
+          "recovery": {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 293.7697080196813,
+            "synthesis_ms": 1193.8615840044804,
+            "first_audio_ready_ms": 1487.6312920241617,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "8ab360873c9f8cd35f1f7b6778ff03cff0bb87c8eecda15029035f6e69f83eaa",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480231424,
+                "charged_bytes": 474449216
+              },
+              "parent": {
+                "rss_bytes": 31555584,
+                "charged_bytes": 41402944
+              },
+              "pid": 54227
+            },
+            "release_ms": 88.31287495559081
+          }
+        },
+        "owned_processes": 7,
+        "all_owned_exited": true,
+        "parent_after": {
+          "rss_bytes": 31588352,
+          "charged_bytes": 41402944
+        },
+        "parent_peak_rss_bytes": 55558144,
+        "largest_child_peak_rss_bytes": 522977280,
+        "child_cpu_seconds": 8.622494,
+        "limits": "First audio ready measures complete WAV availability for one sentence; not audible onset or chat generation. Idle intervals are15 seconds total, not hours. Process/charged memory excludes whole-app/OS-service accounting. Stop observes an in-flight client and process exit, not native kernel acknowledgement. Recovery recreates a stopped worker. No production cache policy is installed."
+      },
+      "trial": 1
+    },
+    {
+      "kind": "release",
+      "version": null,
+      "returncode": 0,
+      "swap_before": 2872705024,
+      "swap_peak": 2872705024,
+      "swap_after": 2872705024,
+      "guard_reason": null,
+      "elapsed_seconds": 26.63755637500435,
+      "stderr": "",
+      "measurement": {
+        "mode": "release",
+        "voice": "af_bella",
+        "speed": 1.2,
+        "turns": [
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 261.39550004154444,
+            "synthesis_ms": 1164.8226249963045,
+            "first_audio_ready_ms": 1426.218125037849,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "0ec031107276ed8647454287e7326d5717451f01bc8e4215fda9504039c764f0",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480608256,
+                "charged_bytes": 474809664
+              },
+              "parent": {
+                "rss_bytes": 55640064,
+                "charged_bytes": 40288832
+              },
+              "pid": 54241
+            },
+            "release_ms": 95.08583298884332
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 288.9543329947628,
+            "synthesis_ms": 1442.9334999877028,
+            "first_audio_ready_ms": 1731.8878329824656,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "ecf74c06358c0e173998af8701ceb5f22e6728fc6173681b8a5e5c93533b9a75",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 493387776,
+                "charged_bytes": 527091104
+              },
+              "parent": {
+                "rss_bytes": 56852480,
+                "charged_bytes": 41501248
+              },
+              "pid": 54243
+            },
+            "release_ms": 90.37016599904746
+          },
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 290.5624160193838,
+            "synthesis_ms": 1166.4003749610856,
+            "first_audio_ready_ms": 1456.9627909804694,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "bf6ab85e555258aeeea013cabefbce6348df9cb92717d97b6af8bc448e6da0db",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 480788480,
+                "charged_bytes": 475120960
+              },
+              "parent": {
+                "rss_bytes": 56868864,
+                "charged_bytes": 41517632
+              },
+              "pid": 54264
+            },
+            "release_ms": 89.2609580187127
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 287.31770801823586,
+            "synthesis_ms": 1451.2822920223698,
+            "first_audio_ready_ms": 1738.6000000406057,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "80168d291bb2dd29705f516577753c3cb2cd46a802b273e315aec283c81568c0",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 497991680,
+                "charged_bytes": 808535432
+              },
+              "parent": {
+                "rss_bytes": 56852480,
+                "charged_bytes": 41501248
+              },
+              "pid": 54277
+            },
+            "release_ms": 108.89858403243124
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 5.292007699608803e-06,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 56852480,
+              "charged_bytes": 41501248
+            },
+            "pid": null
+          },
+          {
+            "seconds": 1.0050377920269966,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 56852480,
+              "charged_bytes": 41501248
+            },
+            "pid": null
+          },
+          {
+            "seconds": 5.002909625007305,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 56852480,
+              "charged_bytes": 41501248
+            },
+            "pid": null
+          },
+          {
+            "seconds": 15.002888250048272,
+            "worker": {},
+            "parent": {
+              "rss_bytes": 56852480,
+              "charged_bytes": 41501248
+            },
+            "pid": null
+          }
+        ],
+        "after_idle": {
+          "text": "Please keep the meeting at three thirty.",
+          "load_ms": 354.6677920385264,
+          "synthesis_ms": 1202.3289579665288,
+          "first_audio_ready_ms": 1556.9967500050552,
+          "shape": [
+            1,
+            2,
+            24000,
+            55800
+          ],
+          "sha256": "d8dac369a144b9cc40a0aa908e79c9922c128aea9d79f3a96086f6fee27e51a1",
+          "after_synthesis": {
+            "worker": {
+              "rss_bytes": 480919552,
+              "charged_bytes": 475219240
+            },
+            "parent": {
+              "rss_bytes": 56918016,
+              "charged_bytes": 41566784
+            },
+            "pid": 54398
+          },
+          "release_ms": 89.66970804613084
+        },
+        "cancellation": {
+          "client_inflight_observed": true,
+          "stop_and_join_ms": 10.51049999659881,
+          "error": {
+            "type": "RuntimeError",
+            "message": "MLX Kokoro worker exited unexpectedly",
+            "cancelled_when_raised": true
+          },
+          "recovery": {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 302.3722079815343,
+            "synthesis_ms": 1171.2628329987638,
+            "first_audio_ready_ms": 1473.635040980298,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "e453fd606593f3065df421a879950424c40023d67eb3005c29bd006361df9dda",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 481509376,
+                "charged_bytes": 482886976
+              },
+              "parent": {
+                "rss_bytes": 56934400,
+                "charged_bytes": 41583168
+              },
+              "pid": 54429
+            },
+            "release_ms": 89.9686660268344
+          }
+        },
+        "owned_processes": 7,
+        "all_owned_exited": true,
+        "parent_after": {
+          "rss_bytes": 56950784,
+          "charged_bytes": 41599552
+        },
+        "parent_peak_rss_bytes": 56950784,
+        "largest_child_peak_rss_bytes": 522403840,
+        "child_cpu_seconds": 8.141599,
+        "limits": "First audio ready measures complete WAV availability for one sentence; not audible onset or chat generation. Idle intervals are15 seconds total, not hours. Process/charged memory excludes whole-app/OS-service accounting. Stop observes an in-flight client and process exit, not native kernel acknowledgement. Recovery recreates a stopped worker. No production cache policy is installed."
+      },
+      "trial": 2
+    },
+    {
+      "kind": "retain",
+      "version": null,
+      "returncode": 0,
+      "swap_before": 2872705024,
+      "swap_peak": 2872705024,
+      "swap_after": 2872705024,
+      "guard_reason": null,
+      "elapsed_seconds": 19.43153420899762,
+      "stderr": "",
+      "measurement": {
+        "mode": "retain",
+        "voice": "af_bella",
+        "speed": 1.2,
+        "turns": [
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 278.2157500041649,
+            "synthesis_ms": 1176.5724170254543,
+            "first_audio_ready_ms": 1454.7881670296192,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "079cf1dff479f686bf7cdf28f38bb4884e83a66a214c8be0e400aec66038afb3",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 482443264,
+                "charged_bytes": 476775744
+              },
+              "parent": {
+                "rss_bytes": 55214080,
+                "charged_bytes": 39846440
+              },
+              "pid": 54444
+            },
+            "release_ms": 0.00100000761449337
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 0.000500003807246685,
+            "synthesis_ms": 381.99408299988136,
+            "first_audio_ready_ms": 381.9945830036886,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "1cafa45d3136bcbf8de8a6e20567fcf958612631c691ae8eb2fbf46496c61513",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 495108096,
+                "charged_bytes": 866960680
+              },
+              "parent": {
+                "rss_bytes": 56393728,
+                "charged_bytes": 41026088
+              },
+              "pid": 54444
+            },
+            "release_ms": 0.00037497375160455704
+          },
+          {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 0.0003750319592654705,
+            "synthesis_ms": 118.52683400502428,
+            "first_audio_ready_ms": 118.52720903698355,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "a29c8b3838de5432212bb619590896f915f4c998803021c96bf46368c247f7c4",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 494829568,
+                "charged_bytes": 626050344
+              },
+              "parent": {
+                "rss_bytes": 56410112,
+                "charged_bytes": 41042472
+              },
+              "pid": 54444
+            },
+            "release_ms": 0.0002080341801047325
+          },
+          {
+            "text": "The meeting begins at three thirty. Nora will bring the agenda, and Laura will take notes. Please keep the amount at thirteen euros rather than thirty.",
+            "load_ms": 0.0002500019036233425,
+            "synthesis_ms": 379.17770800413564,
+            "first_audio_ready_ms": 379.17795800603926,
+            "shape": [
+              1,
+              2,
+              24000,
+              206400
+            ],
+            "sha256": "9b2b1a7c9c162914eeb54aa5addf9cca235a330e4405a4b5d4fcf719607f94c8",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 495452160,
+                "charged_bytes": 846136616
+              },
+              "parent": {
+                "rss_bytes": 56442880,
+                "charged_bytes": 41075240
+              },
+              "pid": 54444
+            },
+            "release_ms": 0.00020797597244381905
+          }
+        ],
+        "idle": [
+          {
+            "seconds": 4.375004209578037e-06,
+            "worker": {
+              "rss_bytes": 495452160,
+              "charged_bytes": 846136616
+            },
+            "parent": {
+              "rss_bytes": 56442880,
+              "charged_bytes": 41075240
+            },
+            "pid": 54444
+          },
+          {
+            "seconds": 1.0050435000448488,
+            "worker": {
+              "rss_bytes": 494436352,
+              "charged_bytes": 488408360
+            },
+            "parent": {
+              "rss_bytes": 56442880,
+              "charged_bytes": 41075240
+            },
+            "pid": 54444
+          },
+          {
+            "seconds": 5.000692083034664,
+            "worker": {
+              "rss_bytes": 494387200,
+              "charged_bytes": 450528552
+            },
+            "parent": {
+              "rss_bytes": 56426496,
+              "charged_bytes": 41058856
+            },
+            "pid": 54444
+          },
+          {
+            "seconds": 15.003227083012462,
+            "worker": {
+              "rss_bytes": 494387200,
+              "charged_bytes": 450528552
+            },
+            "parent": {
+              "rss_bytes": 56459264,
+              "charged_bytes": 41091624
+            },
+            "pid": 54444
+          }
+        ],
+        "after_idle": {
+          "text": "Please keep the meeting at three thirty.",
+          "load_ms": 0.000333995558321476,
+          "synthesis_ms": 139.00633301818743,
+          "first_audio_ready_ms": 139.00666701374575,
+          "shape": [
+            1,
+            2,
+            24000,
+            55800
+          ],
+          "sha256": "8aabae06d8ba012a6f1be08b5951780c4daac518e144d0eae53188ed5fd150dd",
+          "after_synthesis": {
+            "worker": {
+              "rss_bytes": 494256128,
+              "charged_bytes": 636732712
+            },
+            "parent": {
+              "rss_bytes": 56475648,
+              "charged_bytes": 41108008
+            },
+            "pid": 54444
+          },
+          "release_ms": 0.000166997779160738
+        },
+        "cancellation": {
+          "client_inflight_observed": true,
+          "stop_and_join_ms": 11.353999958373606,
+          "error": {
+            "type": "RuntimeError",
+            "message": "MLX Kokoro worker exited unexpectedly",
+            "cancelled_when_raised": true
+          },
+          "recovery": {
+            "text": "Please keep the meeting at three thirty.",
+            "load_ms": 288.4092499734834,
+            "synthesis_ms": 1199.6578330290504,
+            "first_audio_ready_ms": 1488.0670830025338,
+            "shape": [
+              1,
+              2,
+              24000,
+              55800
+            ],
+            "sha256": "ef7d094729bd2eac611ba7c4cdb41951f361694715003f45737b25830bb0f46d",
+            "after_synthesis": {
+              "worker": {
+                "rss_bytes": 482492416,
+                "charged_bytes": 476792104
+              },
+              "parent": {
+                "rss_bytes": 56475648,
+                "charged_bytes": 41108008
+              },
+              "pid": 54556
+            },
+            "release_ms": 0.000959029421210289
+          }
+        },
+        "owned_processes": 2,
+        "all_owned_exited": true,
+        "parent_after": {
+          "rss_bytes": 56475648,
+          "charged_bytes": 41108008
+        },
+        "parent_peak_rss_bytes": 56508416,
+        "largest_child_peak_rss_bytes": 525926400,
+        "child_cpu_seconds": 3.2358149999999997,
+        "limits": "First audio ready measures complete WAV availability for one sentence; not audible onset or chat generation. Idle intervals are15 seconds total, not hours. Process/charged memory excludes whole-app/OS-service accounting. Stop observes an in-flight client and process exit, not native kernel acknowledgement. Recovery recreates a stopped worker. No production cache policy is installed."
+      },
+      "trial": 2
+    }
+  ],
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "revision": "7e724a294368e405955a17c24a4b50a715d693fe",
+  "wrapper_sha256": "cbc998b9a309ed38771fcd10114ff6bc5c96c9712edcc6eea55e36486e072d72",
+  "model_build_info": {
+    "source_repo": "mlx-community/Kokoro-82M-bf16",
+    "source_revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "precision": "float16",
+    "runtime": "MLX/Metal",
+    "model_tensors": 548,
+    "voice_tensors": 3
+  },
+  "limits": "Three fresh processes per policy in alternating order; actual MLX Bella/1.2, four sequential turns,15s idle, resume, in-flight Stop/recreate/recover. No app cache installed, playback/download/chat-model load or claim of waveform equivalence. Component memory and client Stop/process exit only; no whole-app/energy/8GB/Intel qualification. Host may have the owner app open.256MiB new-swap/600s per owned process-group guard.",
+  "summary": {
+    "release": {
+      "median_first_audio_ready_ms": 1426.218125037849,
+      "median_later_audio_ready_ms": 1731.8878329824656,
+      "median_after_idle_audio_ready_ms": 1556.9967500050552,
+      "median_idle_worker_rss_bytes": 0,
+      "median_idle_worker_charged_bytes": 0,
+      "median_parent_peak_rss_bytes": 55558144,
+      "median_largest_child_peak_rss_bytes": 522420224,
+      "median_stop_and_join_ms": 10.51049999659881,
+      "median_recovery_audio_ready_ms": 1473.635040980298,
+      "median_child_cpu_seconds": 8.334818
+    },
+    "retain": {
+      "median_first_audio_ready_ms": 1454.7881670296192,
+      "median_later_audio_ready_ms": 379.2945840395987,
+      "median_after_idle_audio_ready_ms": 144.39608401153237,
+      "median_idle_worker_rss_bytes": 492568576,
+      "median_idle_worker_charged_bytes": 448709952,
+      "median_parent_peak_rss_bytes": 56508416,
+      "median_largest_child_peak_rss_bytes": 524255232,
+      "median_stop_and_join_ms": 13.042874983511865,
+      "median_recovery_audio_ready_ms": 1488.0670830025338,
+      "median_child_cpu_seconds": 3.2660139999999998
+    }
+  }
+}

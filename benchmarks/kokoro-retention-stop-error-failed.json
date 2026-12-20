@@ -1,0 +1,31 @@
+{
+  "status": "failed",
+  "samples": [
+    {
+      "kind": "release",
+      "version": null,
+      "returncode": 1,
+      "swap_before": 2923036672,
+      "swap_peak": 2923036672,
+      "swap_after": 2923036672,
+      "guard_reason": null,
+      "elapsed_seconds": 30.305682708974928,
+      "stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 201, in _run_module_as_main\n  File \"<frozen runpy>\", line 87, in _run_code\n  File \"/Users/robbertmichel/my_voice_project/benchmarks/kokoro_retention_worker.py\", line 103, in <module>\n    with contextlib.redirect_stdout(io.StringIO()): result=measure(sys.argv[1])\n                                                           ~~~~~~~^^^^^^^^^^^^^\n  File \"/Users/robbertmichel/my_voice_project/benchmarks/kokoro_retention_worker.py\", line 88, in measure\n    cancellation=trial.stop_and_recover()\n  File \"/Users/robbertmichel/my_voice_project/benchmarks/kokoro_retention_worker.py\", line 71, in stop_and_recover\n    assert inflight and done.is_set() and errors==['InterruptedError'],(inflight,errors)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (True, ['RuntimeError'])\n",
+      "failure_output": "",
+      "trial": 0
+    }
+  ],
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "revision": "8df26298bb59112287079ed8d6923065c9eed040",
+  "wrapper_sha256": "cbc998b9a309ed38771fcd10114ff6bc5c96c9712edcc6eea55e36486e072d72",
+  "model_build_info": {
+    "source_repo": "mlx-community/Kokoro-82M-bf16",
+    "source_revision": "a71e4d38b236d968966a2002c4c895dbd12b1c3c",
+    "precision": "float16",
+    "runtime": "MLX/Metal",
+    "model_tensors": 548,
+    "voice_tensors": 3
+  },
+  "limits": "Three fresh processes per policy in alternating order; actual MLX Bella/1.2, four sequential turns,15s idle, resume, in-flight Stop/recreate/recover. No app cache installed, playback/download/chat-model load or claim of waveform equivalence. Component memory and client Stop/process exit only; no whole-app/energy/8GB/Intel qualification. Host may have the owner app open.256MiB new-swap/600s per owned process-group guard.",
+  "error": "RuntimeError('{\\'kind\\': \\'release\\', \\'version\\': None, \\'returncode\\': 1, \\'swap_before\\': 2923036672, \\'swap_peak\\': 2923036672, \\'swap_after\\': 2923036672, \\'guard_reason\\': None, \\'elapsed_seconds\\': 30.305682708974928, \\'stderr\\': \\'Traceback (most recent call last):\\\\n  File \"<frozen runpy>\", line 201, in _run_module_as_main\\\\n  File \"<frozen runpy>\", line 87, in _run_code\\\\n  File \"/Users/robbertmichel/my_voice_project/benchmarks/kokoro_retention_worker.py\", line 103, in <module>\\\\n    with contextlib.redirect_stdout(io.StringIO()): result=measure(sys.argv[1])\\\\n                                                           ~~~~~~~^^^^^^^^^^^^^\\\\n  File \"/Users/robbertmichel/my_voice_project/benchmarks/kokoro_retention_worker.py\", line 88, in measure\\\\n    cancellation=trial.stop_and_recover()\\\\n  File \"/Users/robbertmichel/my_voice_project/benchmarks/kokoro_retention_worker.py\", line 71, in stop_and_recover\\\\n    assert inflight and done.is_set() and errors==[\\\\\\'InterruptedError\\\\\\'],(inflight,errors)\\\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\\\nAssertionError: (True, [\\\\\\'RuntimeError\\\\\\'])\\\\n\\', \\'failure_output\\': \\'\\', \\'trial\\': 0}')"
+}
