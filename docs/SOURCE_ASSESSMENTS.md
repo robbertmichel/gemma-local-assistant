@@ -2,6 +2,16 @@
 
 Last assessed: 2026-12-20. Living register; decisions apply to this project and can change.
 
+## AlphaSignal looped transformers — 2026-12-20
+
+**Decision: useful P3 model watchlist, no immediate change to Gemma/Kokoro.** The [requested AlphaSignal page](https://alphasignal.ai/deep_dive/how-looped-transformers-are-reshaping-local-ai) was inaccessible through browsing (clean/tracked/www URLs); its full text/date/linked studies remain unverified. Indexed AlphaSignal social summaries suggest Nanbeige4.2, but are not a substitute for the article. Independently inspected the author's [model card](https://huggingface.co/Nanbeige/Nanbeige4.2-3B), [actual configuration](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/raw/main/config.json), and [configuration-code documentation](https://huggingface.co/Nanbeige/Nanbeige4.2-3B/blob/main/configuration_nanbeige.py); current main, no locally pinned/downloaded artifact.
+
+Layer reuse trades stored weights for repeated computation. Nanbeige4.2 config declares22 physical layers/two passes, not22 unique layers of compute. Its card distinguishes3B non-embedding from4B total parameters. Ideal four-bit storage for4B is~2GB before format/quantization overhead; this arithmetic is not an available file size or total RAM. Loop-specific KV state can increase context memory; loop-sharing is a separate architectural choice, not a free cache optimisation for Gemma. Fewer text reasoning tokens need not mean lower latency. Cannot enable this architecture by looping our existing pretrained Gemma weights or by setting a thinking flag.
+
+The card reports promising office/tool benchmarks, but evaluations use thinking/preserved reasoning and some in-house scaffolds. They do not establish matched quality or latency for our concise non-thinking English speech path. This text model does not replace Gemma vision/audio capabilities. A [community GGUF README](https://huggingface.co/nicolasembleton/Nanbeige4.2-3B-GGUF/blob/main/README.md) lists~2.5GB Q4 and claims stock llama.cpp support, whereas the author card still instructs a dedicated fork; backend/Metal/Intel support must be verified, not assumed from either moving document. No runtime/model installed or executed.
+
+Potential later small/Intel text-only comparison: pin model/backend and validate two-pass execution, prompt/tool parser and cancellation, then held-out English instructions/Excel/document tools, first-token/prefill/generation/full reply latency, peak whole-app memory/KV/swap with Kokoro. Keep current8K/16K budgets. Prefer finishing INI,16GB Kokoro, Decision Maker and the already-queued Gemma QAT/template checks. No new training, backend fork build or replacement authorised by this assessment; revisit when compatible artifacts and a concrete benefit justify a bounded trial.
+
 ## Gemma QAT, model card, prompt formatting and 12B guide — 2026-12-20
 
 Owner supplied five links covering four distinct pages (one duplicated/mislabelled model-card link). Read the current page bodies, tables and integration notes; developer guide dated June 3, 2026. Advisory assessment only: no model download, replacement, tuning or runtime change.

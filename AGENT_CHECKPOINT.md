@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Looped-transformer advisory saved; Kokoro integration in progress — 2026-12-20
+
+- Owner requested AlphaSignal assessment while warm rule underway. Original page inaccessible via clean/tracked/www URLs; explicitly unverified. Read Nanbeige4.2 model card, config/code docs and indexed community GGUF readme. Source register saves P3 watchlist decision:3B non-embedding/4B total,22layers×2passes, weight/compute/KV tradeoffs, thinking/scaffold comparison limits and fork-versus-stock support discrepancy. No download/build/trial. Added checked assessment to ignored TODO and renumbered1–42,18 closed/42 total. Current Kokoro item10, Decision Maker11, QAT/template12/13; priorities unchanged. Diff/count checks pass; commit/push this source assessment separately.
+- Unified configuration017084b pushed. Warm rule source now uncommitted: voice/retention.py exclusive pool/leases with INI auto/on/off, web queue and CLI session integration, image idle release. Default>=16GiB retain; smaller/unknown release.9 new fake/threshold tests plus full338 Python(one skip) pass so far, no actual post-integration model run yet. Need high-level queue reuse/serialization tests, error/startup/Stop cleanup review, bounded real reuse/Stop recovery, final docs/TODO/checkpoint and scoped commit/push. Existing benchmark memory/latency evidence retained; do not claim new audio/whole-app qualification. No subagents or running exec sessions.
+
+
 ## Unified INI complete; next16GB Kokoro rule — 2026-12-20
 
 - Completed TODO8,17 closed/41 total; category remains open. Implemented gemma_config.py stdlib reader/validation, gemma.ini.example declarative catalogue and configure_install.py atomic hardware/install writer. ARM full/core and Intel all call shared configurator/capability check, preserve existing profile unless explicit flag; model paths/backends/voice/speed/ASR feed runtime/build/diagnostics. Thin legacy launch fallbacks and explicit env overrides retained. README explains migration/restart/precedence. Active gemma.ini ignored; generated current M5/Mac17,4/10cores/24GiB with unchanged medium12B/Bella1.2. Runtime reads cached facts, no repeated hardware probing.
