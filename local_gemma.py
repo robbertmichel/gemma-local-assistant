@@ -114,6 +114,9 @@ def _server_command(*, vision=False):
                     "0" if CPU_ONLY else "all"]
     command += ["--host", "127.0.0.1", "--port", "18082",
                 "--ctx-size", str(PROFILE.context), "--parallel", "1",
+                # Bound cancellation at a logical prompt batch boundary. Keep
+                # the single slot's live KV prefix, without extra RAM snapshots.
+                "--batch-size", "512", "--ubatch-size", "512", "--cache-ram", "0",
                 "--gpu-layers", "0" if CPU_ONLY else "all",
                 # Gemma's quantized KV cache requires Flash Attention even for
                 # CPU-only inference; gpu-layers=0 still keeps execution on CPU.
@@ -169,15 +172,34 @@ def ensure_server(*, vision=False, cancelled=None):
         with LOG_FILE.open("a") as log:
             _process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
                                         stdout=log, stderr=subprocess.STDOUT)
-        PID_FILE.write_text(str(_process.pid))
-        deadline = time.monotonic() + 180
-        while time.monotonic() < deadline:
-            if _process.poll() is not None:
-                raise RequestError(f"Gemma model server exited; see {LOG_FILE}")
-            if _healthy(cancelled=cancelled):
-                return
-            _startup_pause(cancelled)
-        raise RequestError(f"Gemma model server did not start; see {LOG_FILE}")
+        started_process = _process
+        try:
+            PID_FILE.write_text(str(started_process.pid))
+            deadline = time.monotonic() + 180
+            while time.monotonic() < deadline:
+                if started_process.poll() is not None:
+                    raise RequestError(f"Gemma model server exited; see {LOG_FILE}")
+                if _healthy(cancelled=cancelled):
+                    return
+                _startup_pause(cancelled)
+            raise RequestError(f"Gemma model server did not start; see {LOG_FILE}")
+        except BaseException:
+            # Only discard a process created by this request. A cancelled wait
+            # for an existing server must preserve that server and its users.
+            if _process is started_process:
+                try:
+                    if started_process.poll() is None:
+                        started_process.terminate()
+                    try:
+                        started_process.wait(timeout=1)
+                    except subprocess.TimeoutExpired:
+                        started_process.kill()
+                        started_process.wait(timeout=1)
+                finally:
+                    if PID_FILE.exists() and PID_FILE.read_text().strip() == str(started_process.pid):
+                        PID_FILE.unlink()
+                    _process = None
+            raise
 
 
 def stop_server(target=None):

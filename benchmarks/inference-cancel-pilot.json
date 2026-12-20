@@ -1,0 +1,234 @@
+{
+  "status": "complete",
+  "runs": [
+    {
+      "client_return_ms": 44.19074999168515,
+      "native_slot_idle_ms": 200.99433296127245,
+      "chunks_at_stop": 10,
+      "chunks_after_stop": 10,
+      "slot_before": [
+        {
+          "id": 0,
+          "id_task": 7,
+          "is_processing": true,
+          "n_prompt_tokens": 50,
+          "n_prompt_tokens_processed": 38,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": 502,
+              "n_decoded": 10
+            }
+          ]
+        }
+      ],
+      "slot_after": [
+        {
+          "id": 0,
+          "id_task": 7,
+          "is_processing": false,
+          "n_prompt_tokens": 51,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": -1,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "error": "InterruptedError",
+      "watcher_left": false,
+      "memory": {
+        "pid": 7615,
+        "process": {
+          "rss_bytes": 9780953088,
+          "charged_bytes": 1132830760
+        },
+        "host_swap_bytes": 2048065536
+      },
+      "phase": "stream",
+      "recovery": {
+        "ms": 374.1526249796152,
+        "answer": "READY"
+      }
+    },
+    {
+      "client_return_ms": 52.47783300001174,
+      "native_slot_idle_ms": 617.9498330457136,
+      "chunks_at_stop": 0,
+      "chunks_after_stop": 0,
+      "slot_before": [
+        {
+          "id": 0,
+          "id_task": 76,
+          "is_processing": true,
+          "n_prompt_tokens": 50,
+          "n_prompt_tokens_processed": 5,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": 502,
+              "n_decoded": 10
+            }
+          ]
+        }
+      ],
+      "slot_after": [
+        {
+          "id": 0,
+          "id_task": 76,
+          "is_processing": false,
+          "n_prompt_tokens": 61,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": -1,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "error": "InterruptedError",
+      "watcher_left": false,
+      "memory": {
+        "pid": 7615,
+        "process": {
+          "rss_bytes": 9779986432,
+          "charged_bytes": 1156653120
+        },
+        "host_swap_bytes": 2048065536
+      },
+      "phase": "nonstream",
+      "recovery": {
+        "ms": 285.70695797679946,
+        "answer": "READY"
+      }
+    },
+    {
+      "client_return_ms": 0.1492499723099172,
+      "native_slot_idle_ms": 6101.277958019637,
+      "chunks_at_stop": 0,
+      "chunks_after_stop": 0,
+      "slot_before": [
+        {
+          "id": 0,
+          "id_task": 181,
+          "is_processing": true,
+          "n_prompt_tokens": 21,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": false,
+              "has_new_line": false,
+              "n_remain": 512,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "slot_after": [
+        {
+          "id": 0,
+          "id_task": 181,
+          "is_processing": false,
+          "n_prompt_tokens": 2049,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": false,
+              "has_new_line": false,
+              "n_remain": -1,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "error": "InterruptedError",
+      "watcher_left": false,
+      "memory": {
+        "pid": 7615,
+        "process": {
+          "rss_bytes": 9837117440,
+          "charged_bytes": 1212440664
+        },
+        "host_swap_bytes": 2048065536
+      },
+      "phase": "prefill",
+      "recovery": {
+        "ms": 345.9631250007078,
+        "answer": "READY"
+      }
+    }
+  ],
+  "command": [
+    "llama-server",
+    "--model",
+    "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-model",
+    "/Users/robbertmichel/my_voice_project/models/12b/mtp-gemma-4-12b-it.gguf",
+    "--spec-draft-n-max",
+    "2",
+    "--spec-draft-ngl",
+    "all",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "59128",
+    "--ctx-size",
+    "16384",
+    "--parallel",
+    "1",
+    "--gpu-layers",
+    "all",
+    "--flash-attn",
+    "on",
+    "--jinja",
+    "--no-webui",
+    "--no-mmproj",
+    "--metrics",
+    "--slots"
+  ],
+  "binary": "/opt/homebrew/bin/llama-server",
+  "startup": {
+    "ready_ms": 3547.0193329965696,
+    "pid": 7615,
+    "process": {
+      "rss_bytes": 9756966912,
+      "charged_bytes": 1110401040
+    },
+    "host_swap_bytes": 2048065536
+  },
+  "slots_initial": [
+    {
+      "id": 0,
+      "n_ctx": 16384,
+      "speculative": true,
+      "is_processing": false
+    }
+  ],
+  "stop": {
+    "stop_ms": 146.97091601556167,
+    "exited": true,
+    "pid": null,
+    "process": {},
+    "host_swap_bytes": 2048065536
+  },
+  "resource_guard": {
+    "log": ".native-runtime/inference-cancel/29ae9fe31ec04a508e419baff38228ef/server.log",
+    "peak_server_rss_bytes": 10152378368,
+    "peak_server_charged_bytes": 1575133536,
+    "host_swap_before": 2048065536,
+    "host_swap_peak": 2048065536,
+    "host_swap_after": 2048065536,
+    "guard_stop_reason": null
+  }
+}

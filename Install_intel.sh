@@ -209,6 +209,10 @@ PROFILE_FILE.parent.mkdir(exist_ok=True)
 PROFILE_FILE.write_text(sys.argv[1] + "\n")
 PY
 
+printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
+PATH="$project_root/.native-runtime/llama.cpp/build-native/bin:$PATH" \
+  GEMMA_CPU_ONLY=1 .venv-app/bin/python runtime_smoke.py
+
 printf '%s\n' 'Intel installation complete.'
 printf '%s\n' 'Intel launches prefer the native CPU llama.cpp build; MacPorts remains installed as a fallback.'
 printf '%s\n' 'The original MLX/Metal installer remains unchanged.'

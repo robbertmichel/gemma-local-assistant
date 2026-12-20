@@ -235,7 +235,7 @@ class HeaderRequestTest(unittest.TestCase):
 
 
 class StartupCancellationTest(unittest.TestCase):
-    def test_existing_and_new_server_waits_cancel_without_unloading(self):
+    def test_cancelled_wait_preserves_existing_server_and_discards_new_startup(self):
         for existing in (True, False):
             with self.subTest(existing=existing), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
@@ -263,6 +263,8 @@ class StartupCancellationTest(unittest.TestCase):
                     self.assertLess(time.monotonic() - started, 0.4)
                     self.assertTrue(all(call.kwargs["cancelled"] is cancelled for call in health.call_args_list))
                     self.assertEqual(launch.call_count, 0 if existing else 1)
+                    self.assertEqual(launch.return_value.terminate.call_count, 0 if existing else 1)
+                    self.assertFalse((root / "pid").exists())
                     stop.assert_not_called()
                     self.assertFalse(local_gemma._runtime_locked)
 

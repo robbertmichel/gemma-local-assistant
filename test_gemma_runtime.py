@@ -14,7 +14,7 @@ from web.context_filter import relevant_history
 
 
 class GemmaRuntimeTest(unittest.TestCase):
-    def test_full_server_command_preserves_original_arguments(self):
+    def test_full_server_command_preserves_model_context_and_bounded_runtime_settings(self):
         with patch.multiple(local_gemma, PROFILE=FULL, TARGET=FULL.target,
                             DRAFT=FULL.directory / FULL.draft, MMPROJ=FULL.directory / FULL.projector):
             self.assertEqual(local_gemma._server_command(), [
@@ -23,6 +23,7 @@ class GemmaRuntimeTest(unittest.TestCase):
                 str(FULL.directory / FULL.draft), "--spec-draft-n-max", "2",
                 "--spec-draft-ngl", "all", "--host", "127.0.0.1",
                 "--port", "18082", "--ctx-size", "16384", "--parallel", "1",
+                "--batch-size", "512", "--ubatch-size", "512", "--cache-ram", "0",
                 "--gpu-layers", "all", "--flash-attn", "on", "--jinja", "--no-webui", "--no-mmproj",
             ])
 

@@ -1,0 +1,111 @@
+{
+  "status": "passed",
+  "model": "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+  "cpu_only": false,
+  "hardware": "arm64",
+  "system": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "checks": {
+    "initial_load": {
+      "ready_ms": 1531.74708399456,
+      "pid": 28526,
+      "process": {
+        "rss_bytes": 9989521408,
+        "charged_bytes": 1034002472
+      },
+      "host_swap_bytes": 2593587200
+    },
+    "stop": {
+      "client_return_ms": 14.670624979771674,
+      "native_slot_idle_ms": 211.31608297582716,
+      "chunks_at_stop": 1,
+      "chunks_after_stop": 1,
+      "slot_before": [
+        {
+          "id": 0,
+          "id_task": 4,
+          "is_processing": true,
+          "n_prompt_tokens": 38,
+          "n_prompt_tokens_processed": 38,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": 511,
+              "n_decoded": 1
+            }
+          ]
+        }
+      ],
+      "slot_after": [
+        {
+          "id": 0,
+          "id_task": 4,
+          "is_processing": false,
+          "n_prompt_tokens": 44,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": -1,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "error": "InterruptedError",
+      "watcher_left": false,
+      "memory": {
+        "pid": 28526,
+        "process": {
+          "rss_bytes": 10012884992,
+          "charged_bytes": 1056809048
+        },
+        "host_swap_bytes": 2593587200
+      }
+    },
+    "recovery": {
+      "ms": 375.0922500039451,
+      "answer": "READY"
+    },
+    "vision_load": {
+      "ready_ms": 1651.3982500182465,
+      "pid": 28563,
+      "process": {
+        "rss_bytes": 9877012480,
+        "charged_bytes": 1388093432
+      },
+      "host_swap_bytes": 2593587200
+    },
+    "text_load": {
+      "ready_ms": 1682.5995839899406,
+      "pid": 28591,
+      "process": {
+        "rss_bytes": 9989046272,
+        "charged_bytes": 1034264616
+      },
+      "host_swap_bytes": 2593587200
+    },
+    "switch_recovery": {
+      "ms": 471.66716697392985,
+      "answer": "READY"
+    },
+    "shutdown": {
+      "stop_ms": 131.86800002586097,
+      "exited": true,
+      "pid": null,
+      "process": {},
+      "host_swap_bytes": 2593587200
+    }
+  },
+  "elapsed_seconds": 6.636,
+  "resources": {
+    "log": ".native-runtime/inference-cancel/2c20517b9f55445391b777e7a4c228fc/server.log",
+    "peak_server_rss_bytes": 10012884992,
+    "peak_server_charged_bytes": 1388093432,
+    "host_swap_before": 2593587200,
+    "host_swap_peak": 2593587200,
+    "host_swap_after": 2593587200,
+    "guard_stop_reason": null
+  }
+}

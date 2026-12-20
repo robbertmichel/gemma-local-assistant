@@ -1,0 +1,187 @@
+{
+  "status": "failed",
+  "mode": "batches",
+  "configurations": [
+    {
+      "batch_override": 2048,
+      "cache_ram_override": 0,
+      "cancel": [
+        {
+          "client_return_ms": 42.97816701000556,
+          "native_slot_idle_ms": 198.3966249972582,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 6,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 38,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 6,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 20011,
+            "process": {
+              "rss_bytes": 9896034304,
+              "charged_bytes": 1132339264
+            },
+            "host_swap_bytes": 2711027712
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 410.7871250016615,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 102.6020000000135,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 10.846542019862682,
+          "native_slot_idle_ms": 299.4887920212932,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 69,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 69,
+              "is_processing": false,
+              "n_prompt_tokens": 48,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 20011,
+            "process": {
+              "rss_bytes": 9898213376,
+              "charged_bytes": 1132208192
+            },
+            "host_swap_bytes": 2711027712
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 1112.3865830013528,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 217.33299999999872,
+          "trial": 0
+        }
+      ],
+      "throughput": [],
+      "switches": [],
+      "command": [
+        "llama-server",
+        "--model",
+        "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-model",
+        "/Users/robbertmichel/my_voice_project/models/12b/mtp-gemma-4-12b-it.gguf",
+        "--spec-draft-n-max",
+        "2",
+        "--spec-draft-ngl",
+        "all",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "62318",
+        "--ctx-size",
+        "16384",
+        "--parallel",
+        "1",
+        "--gpu-layers",
+        "all",
+        "--flash-attn",
+        "on",
+        "--jinja",
+        "--no-webui",
+        "--no-mmproj",
+        "--batch-size",
+        "2048",
+        "--ubatch-size",
+        "512",
+        "--cache-ram",
+        "0",
+        "--metrics",
+        "--slots"
+      ],
+      "load": {
+        "ready_ms": 3260.4283750406466,
+        "pid": 20011,
+        "process": {
+          "rss_bytes": 9989390336,
+          "charged_bytes": 1033609232
+        },
+        "host_swap_bytes": 2711027712
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/bf77ffbcab0341fd91f81b2be1d7b6c1/server.log",
+        "peak_server_rss_bytes": 10009247744,
+        "peak_server_charged_bytes": 1149509744,
+        "host_swap_before": 2711027712,
+        "host_swap_peak": 2711027712,
+        "host_swap_after": 2711027712,
+        "guard_stop_reason": null
+      }
+    }
+  ],
+  "version": "version: 1.2.0 (build 13368, commit 7b923e60a)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+  "model": "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+  "context": 16384,
+  "limits": "Actual local_gemma chat/ensure/stop paths, isolated endpoint/PID/log/lock; original profile file/app untouched. Server task cancel-to-slot-release timestamps differ from client return and RPC-observed idle; not GPU hardware fence/energy. Model-mode switching is12B text+MTP versus12B vision, not26B/E2B profile changes or actual FLUX inference. Queued image handoff mocks only prompt composition/unused worker. Process RSS/charged footprint excludes other apps/OS services, not whole-app physical memory. Each runtime has256MiB new-swap/600s guard.",
+  "error": "TimeoutError('Cancellation did not settle client and server')"
+}

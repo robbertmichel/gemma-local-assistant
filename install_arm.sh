@@ -160,6 +160,9 @@ with NamedTemporaryFile(mode="w", dir=PROFILE_FILE.parent, delete=False) as sele
 Path(selection.name).replace(PROFILE_FILE)
 SELECT
 
+printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
+.venv-app/bin/python runtime_smoke.py
+
 printf '\n%s\n' 'Installed versions:'
 brew list --versions "${brew_packages[@]}"
 printf 'Python: %s\n' "$(python3.15 --version)"

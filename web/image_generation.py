@@ -78,7 +78,7 @@ def image_path(identifier: str) -> Path:
     return path
 
 
-def compose_prompt(request: str, history: list[dict]) -> str:
+def compose_prompt(request: str, history: list[dict], *, cancelled: threading.Event | None = None) -> str:
     if not request:
         raise ValueError("Describe what you want to draw after /draw")
     messages = [{"role": "system", "content": (
@@ -100,7 +100,7 @@ def compose_prompt(request: str, history: list[dict]) -> str:
             messages.append({"role": item["role"], "content": item["content"][:1500]})
     messages.append({"role": "user", "content": request[:2000]})
     response = ollama.chat(model=MODEL_NAME, messages=messages, think=False,
-                           options={"num_ctx": 4096, "num_predict": 180})
+                           options={"num_ctx": 4096, "num_predict": 180}, cancelled=cancelled)
     result = (response["message"]["content"] or "").strip().strip('"')
     return result[:1200] or request[:1200]
 
@@ -134,8 +134,8 @@ def generate_image(request: str, history: list[dict], emit, cancelled: threading
             raise InterruptedError("Image generation stopped")
     try:
         emit({"type": "status", "text": "Gemma is preparing the image prompt"})
-        prompt = compose_prompt(request, history)
-        with ollama.exclusive_model_runtime():
+        prompt = compose_prompt(request, history, cancelled=cancelled)
+        with ollama.exclusive_model_runtime(cancelled=cancelled):
             if cancelled and cancelled.is_set():
                 raise InterruptedError("Image generation stopped")
             emit({"type": "status", "text": "Loading FLUX and creating the image"})

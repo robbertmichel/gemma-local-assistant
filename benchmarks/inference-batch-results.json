@@ -1,0 +1,1242 @@
+{
+  "status": "complete",
+  "mode": "batches",
+  "configurations": [
+    {
+      "batch_override": 512,
+      "cache_ram_override": 0,
+      "cancel": [
+        {
+          "client_return_ms": 31.205666018649936,
+          "native_slot_idle_ms": 203.63087498117238,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 4,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 38,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 4,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8830861312,
+              "charged_bytes": 1132994600
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 375.0990830012597,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 104.63099999999986,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 51.56474997056648,
+          "native_slot_idle_ms": 304.7269170056097,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 73,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 73,
+              "is_processing": false,
+              "n_prompt_tokens": 53,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8831795200,
+              "charged_bytes": 1132830760
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 372.8546660277061,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 0.3359999999993306,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 46.04729200946167,
+          "native_slot_idle_ms": 2970.111208036542,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 150,
+              "is_processing": true,
+              "n_prompt_tokens": 1025,
+              "n_prompt_tokens_processed": 512,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": 512,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 150,
+              "is_processing": false,
+              "n_prompt_tokens": 1025,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8849244160,
+              "charged_bytes": 1147281496
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "prefill",
+          "recovery": {
+            "ms": 375.8280420443043,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 435.7569999999996,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 1.625457953196019,
+          "native_slot_idle_ms": 202.7243750053458,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 290,
+              "is_processing": true,
+              "n_prompt_tokens": 50,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 290,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8755380224,
+              "charged_bytes": 1164451928
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 394.38787498511374,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 102.84300000000076,
+          "trial": 1
+        },
+        {
+          "client_return_ms": 36.93845897214487,
+          "native_slot_idle_ms": 307.65604198677465,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 357,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 357,
+              "is_processing": false,
+              "n_prompt_tokens": 53,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8755691520,
+              "charged_bytes": 1164648536
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 385.48720796825364,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 14.531000000002678,
+          "trial": 1
+        },
+        {
+          "client_return_ms": 52.119540981948376,
+          "native_slot_idle_ms": 2984.936832974199,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 436,
+              "is_processing": true,
+              "n_prompt_tokens": 513,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": 512,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 436,
+              "is_processing": false,
+              "n_prompt_tokens": 1025,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8745467904,
+              "charged_bytes": 1152245848
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "prefill",
+          "recovery": {
+            "ms": 380.370958999265,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 468.1990000000005,
+          "trial": 1
+        },
+        {
+          "client_return_ms": 33.4314169595018,
+          "native_slot_idle_ms": 200.61833399813622,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 578,
+              "is_processing": true,
+              "n_prompt_tokens": 50,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 578,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8736669696,
+              "charged_bytes": 1164664920
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 391.92616601940244,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 101.4890000000014,
+          "trial": 2
+        },
+        {
+          "client_return_ms": 35.53858399391174,
+          "native_slot_idle_ms": 302.98233398934826,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 645,
+              "is_processing": true,
+              "n_prompt_tokens": 50,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 645,
+              "is_processing": false,
+              "n_prompt_tokens": 53,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8736669696,
+              "charged_bytes": 1164664920
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 381.2673749634996,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 2.283000000003085,
+          "trial": 2
+        },
+        {
+          "client_return_ms": 54.75150002166629,
+          "native_slot_idle_ms": 3018.311583029572,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 723,
+              "is_processing": true,
+              "n_prompt_tokens": 513,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": 512,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 723,
+              "is_processing": false,
+              "n_prompt_tokens": 1025,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22128,
+            "process": {
+              "rss_bytes": 8725823488,
+              "charged_bytes": 1151377496
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "prefill",
+          "recovery": {
+            "ms": 379.16083296295255,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 496.3600000000006,
+          "trial": 2
+        }
+      ],
+      "throughput": [
+        {
+          "wall_ms": 7904.089500021655,
+          "prompt_eval_ms": 7775.37,
+          "prompt_tokens": 2440,
+          "answer": "READY",
+          "followup_ms": 636.9648750405759,
+          "followup_new_prompt_tokens": 22,
+          "live_prefix_reused": true
+        },
+        {
+          "wall_ms": 7905.567542009521,
+          "prompt_eval_ms": 7779.79,
+          "prompt_tokens": 2440,
+          "answer": "READY",
+          "followup_ms": 630.1674169953912,
+          "followup_new_prompt_tokens": 22,
+          "live_prefix_reused": true
+        },
+        {
+          "wall_ms": 8073.233625036664,
+          "prompt_eval_ms": 7943.76,
+          "prompt_tokens": 2440,
+          "answer": "READY",
+          "followup_ms": 624.4992499705404,
+          "followup_new_prompt_tokens": 22,
+          "live_prefix_reused": true
+        }
+      ],
+      "switches": [],
+      "command": [
+        "llama-server",
+        "--model",
+        "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-model",
+        "/Users/robbertmichel/my_voice_project/models/12b/mtp-gemma-4-12b-it.gguf",
+        "--spec-draft-n-max",
+        "2",
+        "--spec-draft-ngl",
+        "all",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "63076",
+        "--ctx-size",
+        "16384",
+        "--parallel",
+        "1",
+        "--gpu-layers",
+        "all",
+        "--flash-attn",
+        "on",
+        "--jinja",
+        "--no-webui",
+        "--no-mmproj",
+        "--batch-size",
+        "512",
+        "--ubatch-size",
+        "512",
+        "--cache-ram",
+        "0",
+        "--metrics",
+        "--slots"
+      ],
+      "load": {
+        "ready_ms": 3035.957707965281,
+        "pid": 22128,
+        "process": {
+          "rss_bytes": 8801910784,
+          "charged_bytes": 1110401040
+        },
+        "host_swap_bytes": 2593587200
+      },
+      "stop": {
+        "stop_ms": 177.4152080179192,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2593587200
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/b4c938e6d79543d4b31232cef22ea052/server.log",
+        "peak_server_rss_bytes": 10103554048,
+        "peak_server_charged_bytes": 2496455704,
+        "host_swap_before": 2593587200,
+        "host_swap_peak": 2593587200,
+        "host_swap_after": 2593587200,
+        "guard_stop_reason": null
+      },
+      "summary": {
+        "stream": 102.84300000000076,
+        "nonstream": 2.283000000003085,
+        "prefill": 468.1990000000005,
+        "median_prompt_eval_ms": 7779.79
+      }
+    },
+    {
+      "batch_override": 256,
+      "cache_ram_override": 0,
+      "cancel": [
+        {
+          "client_return_ms": 25.001208996400237,
+          "native_slot_idle_ms": 210.98870894638821,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 3,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 38,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 3,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9928933376,
+              "charged_bytes": 973004768
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 393.3412909973413,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 108.87699999999995,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 43.22625003987923,
+          "native_slot_idle_ms": 306.36416701599956,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 72,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 72,
+              "is_processing": false,
+              "n_prompt_tokens": 53,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9929129984,
+              "charged_bytes": 972857312
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 374.4435419794172,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 2.673999999999978,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 54.90179196931422,
+          "native_slot_idle_ms": 2127.294374979101,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 147,
+              "is_processing": true,
+              "n_prompt_tokens": 257,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": 512,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 147,
+              "is_processing": false,
+              "n_prompt_tokens": 769,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9933144064,
+              "charged_bytes": 976101344
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "prefill",
+          "recovery": {
+            "ms": 401.1729580233805,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 399.0050000000001,
+          "trial": 0
+        },
+        {
+          "client_return_ms": 41.93045798456296,
+          "native_slot_idle_ms": 195.67637500585988,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 289,
+              "is_processing": true,
+              "n_prompt_tokens": 50,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 289,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9765273600,
+              "charged_bytes": 1068179448
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 372.61029198998585,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 101.22800000000097,
+          "trial": 1
+        },
+        {
+          "client_return_ms": 43.030957982409745,
+          "native_slot_idle_ms": 307.2889579925686,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 355,
+              "is_processing": true,
+              "n_prompt_tokens": 50,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 355,
+              "is_processing": false,
+              "n_prompt_tokens": 53,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9765289984,
+              "charged_bytes": 1068195832
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 386.39058300759643,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 4.834000000002561,
+          "trial": 1
+        },
+        {
+          "client_return_ms": 49.18212501797825,
+          "native_slot_idle_ms": 2170.452208025381,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 431,
+              "is_processing": true,
+              "n_prompt_tokens": 513,
+              "n_prompt_tokens_processed": 256,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": 512,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 431,
+              "is_processing": false,
+              "n_prompt_tokens": 769,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9754181632,
+              "charged_bytes": 1056628704
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "prefill",
+          "recovery": {
+            "ms": 370.67925004521385,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 449.0679999999993,
+          "trial": 1
+        },
+        {
+          "client_return_ms": 29.991582967340946,
+          "native_slot_idle_ms": 200.5491249728948,
+          "chunks_at_stop": 10,
+          "chunks_after_stop": 10,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 578,
+              "is_processing": true,
+              "n_prompt_tokens": 50,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 578,
+              "is_processing": false,
+              "n_prompt_tokens": 51,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9754312704,
+              "charged_bytes": 1068195832
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "stream",
+          "recovery": {
+            "ms": 377.8036249568686,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 103.6339999999982,
+          "trial": 2
+        },
+        {
+          "client_return_ms": 47.36220801714808,
+          "native_slot_idle_ms": 306.1317080282606,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 645,
+              "is_processing": true,
+              "n_prompt_tokens": 47,
+              "n_prompt_tokens_processed": 37,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": 502,
+                  "n_decoded": 10
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 645,
+              "is_processing": false,
+              "n_prompt_tokens": 53,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": true,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9754312704,
+              "charged_bytes": 1068195832
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "nonstream",
+          "recovery": {
+            "ms": 379.6024579787627,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 7.5240000000012515,
+          "trial": 2
+        },
+        {
+          "client_return_ms": 44.41312496783212,
+          "native_slot_idle_ms": 2189.903541991953,
+          "chunks_at_stop": 0,
+          "chunks_after_stop": 0,
+          "slot_before": [
+            {
+              "id": 0,
+              "id_task": 721,
+              "is_processing": true,
+              "n_prompt_tokens": 513,
+              "n_prompt_tokens_processed": 256,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": 512,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "slot_after": [
+            {
+              "id": 0,
+              "id_task": 721,
+              "is_processing": false,
+              "n_prompt_tokens": 769,
+              "n_prompt_tokens_processed": 0,
+              "next_token": [
+                {
+                  "has_next_token": false,
+                  "has_new_line": false,
+                  "n_remain": -1,
+                  "n_decoded": 0
+                }
+              ]
+            }
+          ],
+          "error": "InterruptedError",
+          "watcher_left": false,
+          "memory": {
+            "pid": 22566,
+            "process": {
+              "rss_bytes": 9743171584,
+              "charged_bytes": 1056628704
+            },
+            "host_swap_bytes": 2593587200
+          },
+          "phase": "prefill",
+          "recovery": {
+            "ms": 380.17441699048504,
+            "answer": "READY"
+          },
+          "native_cancel_to_release_ms": 468.0699999999997,
+          "trial": 2
+        }
+      ],
+      "throughput": [
+        {
+          "wall_ms": 7627.115915995091,
+          "prompt_eval_ms": 7487.15,
+          "prompt_tokens": 2440,
+          "answer": "READY",
+          "followup_ms": 608.2936670281924,
+          "followup_new_prompt_tokens": 22,
+          "live_prefix_reused": true
+        },
+        {
+          "wall_ms": 7734.799416968599,
+          "prompt_eval_ms": 7606.39,
+          "prompt_tokens": 2440,
+          "answer": "READY",
+          "followup_ms": 591.3175419555046,
+          "followup_new_prompt_tokens": 22,
+          "live_prefix_reused": true
+        },
+        {
+          "wall_ms": 7850.199665990658,
+          "prompt_eval_ms": 7720.48,
+          "prompt_tokens": 2440,
+          "answer": "READY",
+          "followup_ms": 607.7035830239765,
+          "followup_new_prompt_tokens": 22,
+          "live_prefix_reused": true
+        }
+      ],
+      "switches": [],
+      "command": [
+        "llama-server",
+        "--model",
+        "/Users/robbertmichel/my_voice_project/models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+        "--spec-type",
+        "draft-mtp",
+        "--spec-draft-model",
+        "/Users/robbertmichel/my_voice_project/models/12b/mtp-gemma-4-12b-it.gguf",
+        "--spec-draft-n-max",
+        "2",
+        "--spec-draft-ngl",
+        "all",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "63874",
+        "--ctx-size",
+        "16384",
+        "--parallel",
+        "1",
+        "--gpu-layers",
+        "all",
+        "--flash-attn",
+        "on",
+        "--jinja",
+        "--no-webui",
+        "--no-mmproj",
+        "--batch-size",
+        "256",
+        "--ubatch-size",
+        "256",
+        "--cache-ram",
+        "0",
+        "--metrics",
+        "--slots"
+      ],
+      "load": {
+        "ready_ms": 1513.0538329831325,
+        "pid": 22566,
+        "process": {
+          "rss_bytes": 9905455104,
+          "charged_bytes": 950083504
+        },
+        "host_swap_bytes": 2593587200
+      },
+      "stop": {
+        "stop_ms": 185.08962501073256,
+        "exited": true,
+        "pid": null,
+        "process": {},
+        "host_swap_bytes": 2593587200
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/d8c849309fd444e29cf3b6c945436d81/server.log",
+        "peak_server_rss_bytes": 11119837184,
+        "peak_server_charged_bytes": 2399970208,
+        "host_swap_before": 2593587200,
+        "host_swap_peak": 2593587200,
+        "host_swap_after": 2593587200,
+        "guard_stop_reason": null
+      },
+      "summary": {
+        "stream": 103.6339999999982,
+        "nonstream": 4.834000000002561,
+        "prefill": 449.0679999999993,
+        "median_prompt_eval_ms": 7606.39
+      }
+    }
+  ],
+  "version": "version: 1.2.0 (build 13368, commit 7b923e60a)\nbuilt with AppleClang 21.0.0.21000401 for Darwin arm64",
+  "model": "models/12b/gemma-4-12b-it-Q5_K_M.gguf",
+  "context": 16384,
+  "limits": "Actual local_gemma chat/ensure/stop paths, isolated endpoint/PID/log/lock; original profile file/app untouched. Server task cancel-to-slot-release timestamps differ from client return and RPC-observed idle; not GPU hardware fence/energy. Model-mode switching is12B text+MTP versus12B vision, not26B/E2B profile changes or actual FLUX inference. Queued image handoff mocks only prompt composition/unused worker. Process RSS/charged footprint excludes other apps/OS services, not whole-app physical memory. Each runtime has256MiB new-swap/600s guard."
+}

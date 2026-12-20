@@ -1,0 +1,163 @@
+{
+  "status": "complete",
+  "load": {
+    "ready_ms": 3553.2015829812735,
+    "pid": 13761,
+    "process": {
+      "rss_bytes": 9803595776,
+      "charged_bytes": 1110450216
+    },
+    "host_swap_bytes": 2031288320
+  },
+  "image_wait": {
+    "error": "InterruptedError",
+    "returned": 331490.802424333,
+    "chat_stop": {
+      "client_return_ms": 17.613250005524606,
+      "native_slot_idle_ms": 222.58870798395947,
+      "chunks_at_stop": 16,
+      "chunks_after_stop": 16,
+      "slot_before": [
+        {
+          "id": 0,
+          "id_task": 7,
+          "is_processing": true,
+          "n_prompt_tokens": 50,
+          "n_prompt_tokens_processed": 38,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": 502,
+              "n_decoded": 10
+            }
+          ]
+        }
+      ],
+      "slot_after": [
+        {
+          "id": 0,
+          "id_task": 7,
+          "is_processing": false,
+          "n_prompt_tokens": 58,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": -1,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "error": "InterruptedError",
+      "watcher_left": false,
+      "memory": {
+        "pid": 13761,
+        "process": {
+          "rss_bytes": 9777332224,
+          "charged_bytes": 1132896296
+        },
+        "host_swap_bytes": 2031288320
+      }
+    },
+    "cancel_return_ms": 371.2061250116676,
+    "cancelled_without_stopping_chat": false,
+    "statuses": [
+      {
+        "type": "status",
+        "text": "Gemma is preparing the image prompt"
+      }
+    ],
+    "recovery": {
+      "ms": 400.8483340148814,
+      "answer": "READY"
+    }
+  },
+  "queued_mode": {
+    "error": "InterruptedError",
+    "returned": 331492.01266125,
+    "cancel_return_ms": 51.968917017802596,
+    "current_model_preserved": true,
+    "chat_stop": {
+      "client_return_ms": 41.90520802512765,
+      "native_slot_idle_ms": 256.0046670259908,
+      "chunks_at_stop": 10,
+      "chunks_after_stop": 10,
+      "slot_before": [
+        {
+          "id": 0,
+          "id_task": 83,
+          "is_processing": true,
+          "n_prompt_tokens": 47,
+          "n_prompt_tokens_processed": 5,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": 502,
+              "n_decoded": 10
+            }
+          ]
+        }
+      ],
+      "slot_after": [
+        {
+          "id": 0,
+          "id_task": 83,
+          "is_processing": false,
+          "n_prompt_tokens": 53,
+          "n_prompt_tokens_processed": 0,
+          "next_token": [
+            {
+              "has_next_token": true,
+              "has_new_line": false,
+              "n_remain": -1,
+              "n_decoded": 0
+            }
+          ]
+        }
+      ],
+      "error": "InterruptedError",
+      "watcher_left": false,
+      "memory": {
+        "pid": 13761,
+        "process": {
+          "rss_bytes": 9807462400,
+          "charged_bytes": 1156833320
+        },
+        "host_swap_bytes": 2031288320
+      }
+    },
+    "recovery": {
+      "ms": 302.0194169948809,
+      "answer": "READY"
+    }
+  },
+  "startup": {
+    "error": "InterruptedError",
+    "returned": 331492.747152625,
+    "client_return_ms": 2.8480420005507767,
+    "finished": true,
+    "owned_process_left_alive": true,
+    "after_cancel": {
+      "pid": 13837,
+      "process": {
+        "rss_bytes": 1130496,
+        "charged_bytes": 409840
+      },
+      "host_swap_bytes": 2031288320
+    },
+    "cleanup_exited": true
+  },
+  "resources": {
+    "log": ".native-runtime/inference-cancel/df3c9df7f7484445a36b3b79ce9b8c4e/server.log",
+    "peak_server_rss_bytes": 9823453184,
+    "peak_server_charged_bytes": 1172840512,
+    "host_swap_before": 2031288320,
+    "host_swap_peak": 2031288320,
+    "host_swap_after": 2031288320,
+    "guard_stop_reason": null
+  }
+}

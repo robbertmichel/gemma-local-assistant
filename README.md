@@ -92,6 +92,8 @@ Use at least 32 GB of unified memory for this profile. It downloads the 26B weig
 
 Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
 
+Every installer profile, including core-only and Intel, ends with a local Stop/switch smoke test. **Expected wait: 1–3 minutes; slower computers may take longer.** It checks generation, Stop, recovery and switching between text and vision modes, then shuts down its test server. This validates the runtime on that computer; it does not train or change the model. Quit Gemma first. Failures stop installation and save diagnostics in `.native-runtime/install-smoke.json`. Rerun with `.venv-app/bin/python runtime_smoke.py`; on Intel use `GEMMA_CPU_ONLY=1` and the native binary PATH from `Run_intel.sh`. The short check does not replace full memory/performance qualification on new hardware.
+
 ### Intel Mac installation
 
 Tested on a 2019 iMac with an Intel Core i5-9600K (six cores), 32 GB RAM, and Radeon Pro 580X. Start with `small`: larger profiles require substantially more CPU time even when they fit in RAM. Intel runs Gemma on the CPU and Kokoro through ONNX Runtime. Recording selects Apple speech on macOS 26+, with Whisper base checking; older macOS uses native C++ Whisper small. Fresh small-backend performance measurements are Apple silicon; Intel hardware qualification remains pending. FLUX generation is unavailable in this version; online image search remains available.
