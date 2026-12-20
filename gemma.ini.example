@@ -20,6 +20,17 @@ batch_size = 512
 ubatch_size = 512
 cache_ram = 0
 
+[helper]
+documents = Gemma Files
+index = .native-runtime/gemma-helper/documents.sqlite
+timeout_seconds = 90
+max_output_tokens = 192
+; Installation saves private SSH addresses here; never put real addresses in this template.
+ssh_host =
+ssh_project =
+client_id =
+client_address =
+
 [tts]
 ; auto retains between replies at16GiB+ saved RAM; off/on are explicit overrides.
 keep_warm = auto

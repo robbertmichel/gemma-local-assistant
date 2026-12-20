@@ -45,6 +45,12 @@ def diagnostics():
     return snapshot()
 
 
+@app.get("/api/helper/servers")
+def helper_servers():
+    from helper_presence import snapshot
+    return snapshot(force=request.args.get('refresh') == '1')
+
+
 from web.routes_chat import chat_api  # noqa: E402
 from web.routes_files import file_api  # noqa: E402
 from web.routes_tools import tool_api  # noqa: E402

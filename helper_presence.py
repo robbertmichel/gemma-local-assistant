@@ -1,0 +1,66 @@
+"""Bounded background presence checks for intermittent private INI peers."""
+
+from concurrent.futures import ThreadPoolExecutor
+import json
+import subprocess
+import threading
+import time
+
+from configure_helper import connection
+from helper_config import directory
+
+_lock = threading.Lock()
+_updated = 0.0
+_running = False
+_snapshot = {'servers': [], 'unavailable': 0, 'checking': True}
+
+
+def local_status() -> dict:
+    import local_gemma as gemma
+    return {'available': True, 'ready': gemma._healthy() and gemma._managed_pid(vision=False) is not None,
+            'model': gemma.TARGET.name, 'context': gemma.PROFILE.context}
+
+
+def probe(peer: dict) -> dict:
+    settings = connection(peer['address'], peer['project'])
+    arguments = settings['args']
+    arguments = ['ConnectTimeout=3' if value=='ConnectTimeout=10' else value for value in arguments]
+    arguments[-1] = arguments[-1].removesuffix('-m web.gemma_helper_mcp_server') + (
+        '-c '+"'import json;from helper_presence import local_status;print(json.dumps(local_status()))'")
+    try:
+        process = subprocess.run([settings['command'], *arguments], capture_output=True, text=True, timeout=5)
+        if process.returncode or len(process.stdout)>4096: raise ValueError('No verified response')
+        result = json.loads(process.stdout)
+        if result.get('available') is not True or not isinstance(result.get('ready'), bool):
+            raise ValueError('Invalid presence response')
+        return {'id':peer['id'], 'label':peer.get('label','Gemma computer'), **result}
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return {'id':peer['id'], 'available':False}
+
+
+def _refresh() -> None:
+    global _snapshot, _updated, _running
+    try:
+        from gemma_config import setting
+        own = setting('helper','client_id')
+        peers = [row for row in directory() if row['id']!=own][:8]
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            rows = list(pool.map(probe,peers))
+        servers = [{'id':'local', 'label':'This computer', **local_status()}]
+        servers += [row for row in rows if row['available']]
+        value = {'servers':servers, 'unavailable':sum(not row['available'] for row in rows), 'checking':False}
+        with _lock: _snapshot=value;_updated=time.monotonic()
+    except Exception:
+        with _lock: _snapshot={'servers':[], 'unavailable':0, 'checking':False, 'error':'Server discovery unavailable'}
+    finally:
+        with _lock: _running=False
+
+
+def snapshot(force: bool = False) -> dict:
+    global _running
+    with _lock:
+        elapsed = time.monotonic()-_updated
+        if not _running and (elapsed>=20 or (force and elapsed>=3)):
+            _running=True
+            threading.Thread(target=_refresh,name='gemma-peer-presence',daemon=True).start()
+        return dict(_snapshot,checking=_running)

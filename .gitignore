@@ -35,3 +35,4 @@ __pycache__/
 
 # Installation-specific hardware, selected models and local paths
 /gemma.ini
+/.codex/config.toml

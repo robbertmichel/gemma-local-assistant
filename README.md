@@ -84,6 +84,41 @@ Fresh configurations install the pinned12B QAT Q4_0 target (about7.0GB), its175M
 
 A fresh `bash install_arm.sh` selects `medium`; reinstalling preserves existing INI model choices, including legacy Q5. To opt an existing installation into QAT, back up `gemma.ini`, copy the `[model.medium]` section from `gemma.ini.example` while retaining your directory/context, then rerun the installer. To roll back, restore that section from the backup and restart Gemma. This Mac's pre-adoption backup is `.native-runtime/qat12b/rollback-gemma.ini`; Q5 files are retained. The owner selected QAT after the [measured comparison](benchmarks/checker-base-results.md#official-qat12b-comparison--2026-12-20). Its8.51GiB peak serverRSS is not evidence of8GB fit: keep the small profile on8GB machines until separately tested.
 
+### Optional RAG helper and SSH across computers
+
+ARM full/core and Intel installers ask whether to enable the RAG/review helper. Choose **local** for inference on that computer or **ssh** for another model host. You can run the same setup later:
+
+```bash
+.venv-app/bin/python configure_helper.py --install
+```
+
+For shared RAG, enable SSH on each computer that should accept connections. On a Mac, open **System Settings → General → Sharing → Remote Login**, turn it on, and choose **Only these users** with your account. Leave **Allow full disk access for remote users OFF**; ordinary account access to this checkout and its document folder is sufficient. Note the SSH command shown in Remote Login. These are [Apple's Remote Login steps](https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac). SSH is optional for local-only RAG. No router port forwarding is required between machines on the same LAN.
+
+From a client, first connect in Terminal using the displayed address:
+
+```bash
+ssh user@host
+```
+
+Verify the host fingerprint against that host's public key (`ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` on the host), sign in with its account password, then type `exit`. For unattended helper calls, use an existing SSH key or create one with `ssh-keygen -t ed25519` without overwriting an existing key. Install its **public** key on the destination account:
+
+```bash
+cat ~/.ssh/id_ed25519.pub | ssh user@host 'umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys'
+ssh -o BatchMode=yes user@host true
+```
+
+Load a passphrase-protected key into your SSH agent before the second command. Never copy the private key. Repeat the connection/key setup in the reverse direction if the host should execute tests on that client; registering an address alone grants no reverse access. Full Disk Access remains off on both computers.
+
+Setup saves the host address, checkout path, this computer's return address and peer directory in **ignored `gemma.ini`**. A successful SSH login registers the return address with the host's INI and returns its known peer directory. Offline hosts do not block installation: settings remain saved and registration can be retried with `.venv-app/bin/python configure_helper.py --announce`. Machine-specific Codex configuration is also ignored; SSH addresses/keys/results do not belong on GitHub.
+
+On the model host, keep the service available during testing:
+
+```bash
+caffeinate -i .venv-app/bin/python helper_host.py
+```
+
+Restart the Codex extension/thread after setup to discover **Gemma Helper**. It offers cited document lookup and bounded excerpt review; suggestions do not execute edits/tests. Model HTTP stays on loopback; SSH carries MCP stdio. Clients need no local model for this connection. The right-hand **Available servers** card checks known peers in the background and distinguishes Gemma-ready from online-but-inactive machines. Laptops/desktops may disappear or sleep; no peer is assumed always present. Actual cross-machine SSH/local-model acceptance remains pending until installed and tested on each machine.
+
 ### Full profile
 
 ```bash

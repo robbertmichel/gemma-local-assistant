@@ -61,9 +61,10 @@ def validate_call(name, arguments, schemas):
 async def _lint_local_servers():
     from web.excel_mcp_server import mcp as excel
     from web.document_search_mcp_server import mcp as documents
+    from web.gemma_helper_mcp_server import mcp as helper
 
     issues = []
-    for label, server in (("Excel", excel), ("Documents", documents)):
+    for label, server in (("Excel", excel), ("Documents", documents), ("Gemma Helper", helper)):
         issues.extend(f"{label}: {issue}" for issue in lint_tools(await server.list_tools()))
     return issues
 

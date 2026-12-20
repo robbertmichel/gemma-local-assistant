@@ -213,6 +213,7 @@ PY
 printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
 PATH="$project_root/.native-runtime/llama.cpp/build-native/bin:$PATH" \
   .venv-app/bin/python runtime_smoke.py
+.venv-app/bin/python configure_helper.py --install
 
 printf '%s\n' 'Intel installation complete.'
 printf '%s\n' 'Intel launches prefer the native CPU llama.cpp build; MacPorts remains installed as a fallback.'

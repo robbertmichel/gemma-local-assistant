@@ -1,0 +1,5 @@
+{
+  "status": "invalid_harness",
+  "evaluated_result": {},
+  "reason": "Chrome evaluated a function expression without invoking it; empty result must never count as a pass. Fixed IIFE and exact five-check count before rerun."
+}

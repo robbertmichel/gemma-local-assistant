@@ -160,6 +160,7 @@ fi
 
 printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
 .venv-app/bin/python runtime_smoke.py
+.venv-app/bin/python configure_helper.py --install
 
 printf '\n%s\n' 'Installed versions:'
 brew list --versions "${brew_packages[@]}"

@@ -1,0 +1,225 @@
+{
+  "status": "passed",
+  "scope": "One synthetic current-Mac stdio MCP/selected-model smoke. No SSH/private documents/cloud token measurement or other-machine qualification.",
+  "peak_model_rss": 8590901248,
+  "peak_model_charged": 1394121856,
+  "swap_before": 2625175552,
+  "host_ready_ms": 1690.756166994106,
+  "ready": {
+    "ready": true,
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "context": 16384,
+    "cpu_only": false,
+    "transport": "stdio; SSH may carry this stream",
+    "service": "Attach-only. Start helper_host.py on the model host if needed."
+  },
+  "rows": [
+    {
+      "case": "lookup",
+      "wall_ms": 1964.4041669671424,
+      "result": {
+        "answer": "Nora paid 13 euros for invoicealpha [S1].",
+        "sources": [
+          {
+            "file": "facts.md",
+            "page": null,
+            "location": "Lines 1\u20132",
+            "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+            "id": "S1",
+            "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+          },
+          {
+            "file": "dispute.md",
+            "page": null,
+            "location": "Lines 1\u20131",
+            "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+            "id": "S2",
+            "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+          }
+        ],
+        "model": "gemma-4-12b-it-qat-q4_0.gguf",
+        "input_tokens": 368,
+        "queue_ms": 0.14,
+        "elapsed_ms": 1778.78,
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 369,
+          "total_tokens": 384,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "timings": {
+          "cache_n": 0,
+          "prompt_n": 369,
+          "prompt_ms": 1266.75,
+          "prompt_per_token_ms": 3.432926829268293,
+          "prompt_per_second": 291.2966252220249,
+          "predicted_n": 15,
+          "predicted_ms": 484.333,
+          "predicted_per_token_ms": 34.595214285714285,
+          "predicted_per_second": 28.905732213167383,
+          "draft_n": 12,
+          "draft_n_accepted": 8
+        },
+        "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+        "status": "advice"
+      }
+    },
+    {
+      "case": "repeat",
+      "wall_ms": 684.5720419660211,
+      "result": {
+        "answer": "Nora paid 13 euros for invoicealpha [S1].",
+        "sources": [
+          {
+            "file": "facts.md",
+            "page": null,
+            "location": "Lines 1\u20132",
+            "excerpt": "Invoicealpha: Nora paid13 euros, not30. Meetingbeta: the corrected meeting is Tuesday at15:30.",
+            "id": "S1",
+            "excerpt_sha256": "bd4986787169cf20e49fb92a43762b91197214e9183972152848e6f193c3650e"
+          },
+          {
+            "file": "dispute.md",
+            "page": null,
+            "location": "Lines 1\u20131",
+            "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+            "id": "S2",
+            "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+          }
+        ],
+        "model": "gemma-4-12b-it-qat-q4_0.gguf",
+        "input_tokens": 368,
+        "queue_ms": 0.05,
+        "elapsed_ms": 680.42,
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 369,
+          "total_tokens": 384,
+          "prompt_tokens_details": {
+            "cached_tokens": 364
+          }
+        },
+        "timings": {
+          "cache_n": 364,
+          "prompt_n": 5,
+          "prompt_ms": 168.805,
+          "prompt_per_token_ms": 33.761,
+          "prompt_per_second": 29.619975711619915,
+          "predicted_n": 15,
+          "predicted_ms": 489.72,
+          "predicted_per_token_ms": 34.980000000000004,
+          "predicted_per_second": 28.58776443682104,
+          "draft_n": 12,
+          "draft_n_accepted": 8
+        },
+        "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+        "status": "advice"
+      }
+    },
+    {
+      "case": "conflict",
+      "wall_ms": 2092.7352080470882,
+      "result": {
+        "answer": "No, the sources do not agree on the amount for disputegamma. SourceA states 13 euros, while sourceB states 14 euros [S1]. No document establishes which source is correct [S1].",
+        "sources": [
+          {
+            "file": "dispute.md",
+            "page": null,
+            "location": "Lines 1\u20131",
+            "excerpt": "Disputegamma: sourceA says13 euros; sourceB says14 euros. No document establishes which source is correct.",
+            "id": "S1",
+            "excerpt_sha256": "071c7733c11b72911f7d22cd4eac7cd4f4a09afda8d7620fc7a9df0162a97f70"
+          }
+        ],
+        "model": "gemma-4-12b-it-qat-q4_0.gguf",
+        "input_tokens": 237,
+        "queue_ms": 0.04,
+        "elapsed_ms": 2089.07,
+        "usage": {
+          "completion_tokens": 47,
+          "prompt_tokens": 238,
+          "total_tokens": 285,
+          "prompt_tokens_details": {
+            "cached_tokens": 75
+          }
+        },
+        "timings": {
+          "cache_n": 75,
+          "prompt_n": 163,
+          "prompt_ms": 688.603,
+          "prompt_per_token_ms": 4.224558282208589,
+          "prompt_per_second": 236.71113834822097,
+          "predicted_n": 47,
+          "predicted_ms": 1379.532,
+          "predicted_per_token_ms": 29.98982608695652,
+          "predicted_per_second": 33.34464151610836,
+          "draft_n": 34,
+          "draft_n_accepted": 29
+        },
+        "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+        "status": "advice"
+      }
+    },
+    {
+      "case": "missing",
+      "wall_ms": 2.6485000271350145,
+      "result": {
+        "status": "no_evidence",
+        "answer": "No matching document passages found.",
+        "sources": []
+      }
+    }
+  ],
+  "review": {
+    "answer": "No, the function is incorrect. While the docstring promises a 20% discount, the code currently calculates a 20% increase.\n\n**Corrected expression:**\n`return price * 0.8`\n\n**Evidence:**\n*   **S1:** The docstring states \"Return price with20% off,\" but the return statement is `return price *1.2`.",
+    "sources": [
+      {
+        "id": "S1",
+        "location": "caller-supplied excerpt",
+        "excerpt": "def discount(price):\n    \"\"\"Return price with20% off.\"\"\"\n    return price *1.2\n",
+        "excerpt_sha256": "b10760093ecb2408516d4b7390ea9eb321806e151f19b1e0779c47ecc84f13e3"
+      }
+    ],
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "input_tokens": 237,
+    "queue_ms": 0.06,
+    "elapsed_ms": 3367.14,
+    "usage": {
+      "completion_tokens": 84,
+      "prompt_tokens": 238,
+      "total_tokens": 322,
+      "prompt_tokens_details": {
+        "cached_tokens": 75
+      }
+    },
+    "timings": {
+      "cache_n": 75,
+      "prompt_n": 163,
+      "prompt_ms": 684.506,
+      "prompt_per_token_ms": 4.199423312883435,
+      "prompt_per_second": 238.12793459808972,
+      "predicted_n": 84,
+      "predicted_ms": 2661.066,
+      "predicted_per_token_ms": 32.06103614457831,
+      "predicted_per_second": 31.190507864141665,
+      "draft_n": 66,
+      "draft_n_accepted": 50
+    },
+    "trust": "Unverified local-model advice; inspect cited evidence and execute tests before accepting edits.",
+    "status": "advice",
+    "limitation": "Only supplied excerpt reviewed; surrounding code and tests were not inspected."
+  },
+  "oversize_rejected": true,
+  "gates": {
+    "amount_preserved": true,
+    "conflict_visible": true,
+    "missing_abstains": true,
+    "review_identifies_fix": true,
+    "oversize_rejected": true
+  },
+  "host_reaped": true,
+  "model_exited": true,
+  "swap_after": 2625175552
+}
