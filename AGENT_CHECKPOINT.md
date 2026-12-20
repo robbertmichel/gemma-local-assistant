@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Dory trial scope expanded to all machines — 2026-12-20
+
+- Owner agreed to test Dory on all machines, including small/8GB and Intel. Expanded existing TODO14 in place, keeping P2 order after Decision Maker and Gemma QAT/template checks. Check compatible backend per architecture, compare each machine's installed Gemma profile on fixed tasks, record unsupported paths and qualify correctness/full latency/whole-app memory/swap separately. Include one-model-at-a-time Gemma↔Dory switching and its delay; assess specialist versus small-system text-model role from results. Speech enabled comparably, using installed16GiB Kokoro retention policy; do not copy this Mac's settings to other machines.
+- Planning update only; no remote-machine access, builds, downloads, model replacement or trial started. Verified one open Dory item, sequential TODO1–43 and unchanged19/43 closed/total; no category archive. TODO remains ignored; tracked checkpoint preserves expanded scope. Diff check passes; commit/push per standing owner instruction.
+
 ## Dory experiment queued at owner request — 2026-12-20
 
 - Updated existing TODO14, preserving P2 position after Decision Maker and Gemma QAT/template qualification. Concrete comparison: same Dory checkpoint at1/2/4loops for routine/balanced/harder text tasks versus current Gemma, fixed held-out English with Kokoro active; correctness, first-token/full latency, output tokens, cold/warm startup, whole-app memory/KV/swap, Stop/recovery and both cache policies. Check backend support and per-request depth changes without reload before integration. Keep current defaults; no download/build/model trial started by this queue update.
