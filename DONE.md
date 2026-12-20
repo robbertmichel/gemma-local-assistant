@@ -1,5 +1,7 @@
 # Done
 
+- Assessed Google's Gemma4Good winners article and followed all14 linked project writeups2026-12-20, supplementing empty/error Kaggle pages with explicitly labelled indexed writeups/repository documentation. Source register ranks model ownership/thinking policy, deterministic typed tools/source receipts, accessible voice-driven visuals and later native-Gemma-audio comparison. Cloud-path/version conflicts, hardware-specific measurements, specialised tuning and unverified claims retained. No project installed, models changed or training authorised. TODO updated before this scoped assessment commit; diff check passes. Kokoro cleanup continues separately.
+
 - Preserved four newer GitHub commits through a clean merge of origin/mainf8492ed: KV-cache benchmark records/guide/support probe and local-guide ignore rule. No tested app/runtime file changes; combined diff check passes and prior318 Python/six Node/runtime-smoke results still apply to unchanged implementation. TODO updated before merge commit; normal push follows, without force.
 
 - Made the owner's commit workflow explicit in SKILLS.md: run checks, update TODO.md/DONE.md before each scoped short-summary commit, and keep unfinished acceptance visible. Existing per-item commit rule retained. Ignored TODO updated before this documentation commit; diff check passes. GitHub publishing authorised after the inference/install commitafd2275; remote benchmark-only commits will be preserved.
