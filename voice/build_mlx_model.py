@@ -4,12 +4,14 @@ import json
 import shutil
 from pathlib import Path
 
+from gemma_config import path_setting
+
 import mlx.core as mx
 from huggingface_hub import snapshot_download
 
 
 REPO = "mlx-community/Kokoro-82M-bf16"
-OUTPUT = Path(__file__).resolve().parents[1] / "models" / "kokoro-82m-v1.0-fp16"
+OUTPUT = path_setting("tts", "mlx_model")
 FILES = ("config.json", "kokoro-v1_0.safetensors",
          "voices/af_heart.safetensors", "voices/af_bella.safetensors",
          "voices/bf_emma.safetensors")

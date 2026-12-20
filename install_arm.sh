@@ -19,6 +19,7 @@ EOF
 }
 
 profile=medium
+profile_explicit=0
 core_only=0
 with_launch_agent=0
 with_native_whisper=0
@@ -26,7 +27,7 @@ while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
       case "${2-}" in
-        small|medium|full) profile="$2"; shift ;;
+        small|medium|full) profile="$2"; profile_explicit=1; shift ;;
         *) printf '%s\n' '--profile requires small, medium, or full.' >&2; exit 2 ;;
       esac ;;
     --core-only) core_only=1 ;;
@@ -74,11 +75,7 @@ if ! command -v llama-server >/dev/null 2>&1; then
   printf '%s\n' 'llama-server was not found on PATH.' >&2
   exit 1
 fi
-llama_help="$(llama-server --help 2>&1)"
-if [[ "$profile" != small && "$llama_help" != *draft-mtp* ]]; then
-  printf '%s\n' 'This llama-server build does not support draft-mtp.' >&2
-  exit 1
-fi
+
 
 create_venv() {
   local environment="$1"
@@ -91,6 +88,13 @@ create_venv() {
 printf '%s\n' 'Installing core Python packages...'
 create_venv .venv-app
 .venv-app/bin/python -m pip install -r requirements-app.txt
+if [[ "$profile_explicit" -eq 0 && -f "${GEMMA_CONFIG:-$project_root/gemma.ini}" ]]; then
+  profile="$(.venv-app/bin/python -c 'from gemma_config import setting; print(setting("installation", "profile"))')"
+fi
+config_mode=--full-install
+if [[ "$core_only" -eq 1 ]]; then config_mode=--core-only; fi
+printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
+.venv-app/bin/python configure_install.py --profile "$profile" "$config_mode" --check-runtime
 
 printf 'Downloading Gemma model files for %s (this can take a while)...\n' "$profile"
 .venv-app/bin/python - "$profile" <<'DOWNLOAD'
@@ -148,17 +152,7 @@ CACHE_WHISPER
   fi
 fi
 
-.venv-app/bin/python - "$profile" <<'SELECT'
-import sys
-from tempfile import NamedTemporaryFile
-from pathlib import Path
-from model_profiles import PROFILE_FILE
 
-PROFILE_FILE.parent.mkdir(exist_ok=True)
-with NamedTemporaryFile(mode="w", dir=PROFILE_FILE.parent, delete=False) as selection:
-    selection.write(sys.argv[1] + "\n")
-Path(selection.name).replace(PROFILE_FILE)
-SELECT
 
 printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
 .venv-app/bin/python runtime_smoke.py

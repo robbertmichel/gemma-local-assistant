@@ -13,7 +13,8 @@ from web.app import app
 
 
 class SpeechBackendSelectionTest(unittest.TestCase):
-    def test_platform_defaults(self):
+    @patch("voice.apple_transcription.setting", return_value="auto")
+    def test_platform_defaults(self, _setting):
         for system, version, expected in (("Darwin", "26.0", "apple"),
                                           ("Darwin", "27.2", "apple"),
                                           ("Darwin", "15.7", "whisper"),

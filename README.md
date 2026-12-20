@@ -80,7 +80,7 @@ The installer verifies the pinned E2B weights and vision projector, about 4.1 GB
 bash install_arm.sh --profile medium
 ```
 
-This installs the 12B Q5_K_M weights (about 8.4 GB), its MTP draft model, and its vision projector. The 12B profile has more memory headroom for Kokoro and other apps than `full`. Running `bash install_arm.sh` also selects `medium`.
+This installs the 12B Q5_K_M weights (about 8.4 GB), its MTP draft model, and its vision projector. The 12B profile has more memory headroom for Kokoro and other apps than `full`. A fresh `bash install_arm.sh` selects `medium`; reinstalling preserves an existing INI selection.
 
 ### Full profile
 
@@ -92,7 +92,17 @@ Use at least 32 GB of unified memory for this profile. It downloads the 26B weig
 
 Each profile installs chat, voice, FLUX dependencies, Stagehand, and the macOS app wrapper. Add `--core-only` for the core chat setup, or `--with-launch-agent` to activate the monthly browser hosts refresh. Browsing requires local Chrome. FLUX downloads its weights on first use.
 
-Every installer profile, including core-only and Intel, ends with a local Stop/switch smoke test. **Expected wait: 1–3 minutes; slower computers may take longer.** It checks generation, Stop, recovery and switching between text and vision modes, then shuts down its test server. This validates the runtime on that computer; it does not train or change the model. Quit Gemma first. Failures stop installation and save diagnostics in `.native-runtime/install-smoke.json`. Rerun with `.venv-app/bin/python runtime_smoke.py`; on Intel use `GEMMA_CPU_ONLY=1` and the native binary PATH from `Run_intel.sh`. The short check does not replace full memory/performance qualification on new hardware.
+All installer types write one **`gemma.ini`** (ignored by Git) using `configure_install.py`. It records the detected system model, CPU, core count, architecture, OS and RAM, the selected model/profile, model locations, chat settings, speech backends, voice/speed and ASR weight paths. `gemma.ini.example` is the tracked portable template/catalogue. Small/medium/full are data in this file; ARM and Intel keep their package-manager bootstraps. Reinstalling refreshes hardware facts and preserves configured paths, voice and backend choices; `--profile` explicitly changes selection. Without that flag an existing INI selection is preserved. New installs default to medium on ARM and small on Intel.
+
+To migrate an existing checkout without installing or downloading anything:
+
+```bash
+.venv-app/bin/python configure_install.py --check-runtime
+```
+
+This imports the legacy `models/gemma-profile` selection when no INI exists. Missing INI retains the old profile/default behaviour; malformed INI fails with an actionable error. Paths may be absolute or relative to the checkout. The shared stdlib reader caches settings per process: restart Gemma after edits. `GEMMA_CONFIG=/absolute/path/gemma.ini` selects an alternate file; explicit `GEMMA_CPU_ONLY`, `KOKORO_RUNTIME`, `KOKORO_VOICE`, `GEMMA_STT_BACKEND` and Whisper backend environment overrides remain available for troubleshooting. A hardware read failure records unknown/zero, which cannot qualify a memory-based warm policy. Conversation/UI state and native build receipts remain separate application data.
+
+Every installer profile, including core-only and Intel, ends with a local Stop/switch smoke test. **Expected wait: 1–3 minutes; slower computers may take longer.** It checks generation, Stop, recovery and switching between text and vision modes, then shuts down its test server. This validates the runtime on that computer; it does not train or change the model. Quit Gemma first. Failures stop installation and save diagnostics in `.native-runtime/install-smoke.json`. Rerun with `.venv-app/bin/python runtime_smoke.py`; on Intel the generated INI selects the native CPU binary and ONNX speech. Legacy installations can still use the environment/PATH defaults from `Run_intel.sh`. The short check does not replace full memory/performance qualification on new hardware.
 
 ### Intel Mac installation
 

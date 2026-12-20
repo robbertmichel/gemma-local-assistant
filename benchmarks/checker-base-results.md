@@ -1,5 +1,14 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Unified installation configuration — 2026-12-20
+
+**Selected: one ignored `gemma.ini`, shared stdlib reader and atomic installer writer.** Tracked template owns the model catalogue. Every ARM/full/core-only and Intel installer invokes the same configurator before model preparation and the existing Stop/switch smoke afterward. Model paths, CPU/runtime settings and speech/ASR selections come from it; reinstall preserves choices while refreshing hardware facts. Explicit overrides and missing-INI legacy migration remain. No model or voice replacement.
+
+This Mac migrated to medium12B/Bella1.2 with Mac17,4/Apple M5/10cores/24GiB recorded. Initial sandbox sysctl reads were denied (unknown/zero, no false RAM inference); authorised host read populated actual facts. Full328-test baseline passed before local INI; first installed-INI run exposed9 assertions tied to host defaults rather than isolated fixtures. Fixed default-selection test isolation, then329 tests(one skip) and six Node checks pass. Install matrix covers ARM/Intel × small/medium/full/aliases × core/full, roundtrip/reinstall preservation, invalid input and failed atomic publication, plus fresh-process consumer paths/context/batch and cached-memory checks. Installer shell and embedded-Python syntax pass; no full installer executed.
+
+Actual unchanged12B Stop/recovery/text→vision→text smoke **passed in9.2s**, owned servers shut down: [raw result](gemma-config-smoke.json). This verifies configuration interoperability on this24GiB Mac, not performance improvement or physical Intel/8GiB qualification. Configuration-only startup does not import inference frameworks or probe hardware. Kokoro16GiB warm policy is the next separate item; it is not implemented by this configuration package.
+
+
 Living report: update this document as modules are assessed. **Bold identifies the selected or retained implementation, not a proven language winner.** Keep three statuses separate: **selected/retained** is the implementation decision; **comparison pending** means alternatives have not received a matched assessment; **qualification pending** names deployment or accuracy tests still outstanding. A selected implementation can still need hardware qualification. User-visible performance includes latency, peak/idle memory and memory pressure; a faster microbenchmark alone does not establish a better whole-app result. All module assessments are not yet complete.
 
 Current speech scope: **English only**. Dutch is future reference and requires an explicit future probe; Slovak belongs to another project. Earlier supplemental locale measurements are retained as historical provenance, not active requirements. The English script's mention of other language names remains an English vocabulary test.

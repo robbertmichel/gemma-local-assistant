@@ -32,12 +32,13 @@ EOF
 }
 
 profile="small"
+profile_explicit=0
 with_native_whisper=1
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --profile)
       case "${2-}" in
-        small|medium|large) profile="$2"; shift ;;
+        small|medium|large) profile="$2"; profile_explicit=1; shift ;;
         *) printf '%s\n' '--profile requires small, medium, or large.' >&2; exit 2 ;;
       esac ;;
     --with-native-whisper) with_native_whisper=1 ;;
@@ -127,12 +128,7 @@ if ! command -v llama-server >/dev/null 2>&1; then
   printf '%s\n' 'llama-server was not found on PATH.' >&2
   exit 1
 fi
-if [[ "${profile}" != "small" ]]; then
-  if [[ "$(llama-server --help 2>&1)" != *draft-mtp* ]]; then
-    printf '%s\n' 'This llama-server build does not support draft-mtp, required by medium and large.' >&2
-    exit 1
-  fi
-fi
+
 
 if [[ ! -x .venv-app/bin/python ]]; then
   "$python_command" -m venv .venv-app
@@ -141,6 +137,11 @@ printf '%s\n' 'Updating pip...'
 .venv-app/bin/python -m pip install --upgrade pip
 printf '%s\n' 'Installing core Python packages...'
 .venv-app/bin/python -m pip install -r requirements-app.txt
+if [[ "$profile_explicit" -eq 0 && -f "${GEMMA_CONFIG:-$project_root/gemma.ini}" ]]; then
+  model_profile="$(.venv-app/bin/python -c 'from gemma_config import setting; print(setting("installation", "profile"))')"
+fi
+printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
+.venv-app/bin/python configure_install.py --profile "$model_profile" --full-install --check-runtime
 # The current Intel macOS Torch wheel was built against NumPy 1.x.
 .venv-app/bin/python -m pip install 'numpy<2'
 
@@ -187,13 +188,15 @@ if [[ ! -d '/Applications/Google Chrome.app' && ! -d "$HOME/Applications/Google 
   printf '%s\n' 'Browser setup also needs Google Chrome. Install it from https://www.google.com/chrome/ before using web browsing.'
 fi
 
-mkdir -p models/kokoro-onnx
-if [[ ! -s models/kokoro-onnx/kokoro-v1.0.onnx ]]; then
-  curl --fail --location --retry 2 --output models/kokoro-onnx/kokoro-v1.0.onnx \
+onnx_model="$(.venv-app/bin/python -c 'from gemma_config import path_setting; print(path_setting("tts", "onnx_model"))')"
+onnx_voices="$(.venv-app/bin/python -c 'from gemma_config import path_setting; print(path_setting("tts", "onnx_voices"))')"
+mkdir -p "$(dirname "$onnx_model")" "$(dirname "$onnx_voices")"
+if [[ ! -s "$onnx_model" ]]; then
+  curl --fail --location --retry 2 --output "$onnx_model" \
     https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx
 fi
-if [[ ! -s models/kokoro-onnx/voices-v1.0.bin ]]; then
-  curl --fail --location --retry 2 --output models/kokoro-onnx/voices-v1.0.bin \
+if [[ ! -s "$onnx_voices" ]]; then
+  curl --fail --location --retry 2 --output "$onnx_voices" \
     https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin
 fi
 
@@ -201,17 +204,15 @@ printf 'Downloading the %s Gemma profile (this can take a while)...\n' "$profile
 .venv-app/bin/python - "$model_profile" <<'PY'
 import sys
 
-from model_profiles import PROFILE_FILE, PROFILES
+from model_profiles import PROFILES
 from model_updates import install_gemma
 
 install_gemma(PROFILES[sys.argv[1]])
-PROFILE_FILE.parent.mkdir(exist_ok=True)
-PROFILE_FILE.write_text(sys.argv[1] + "\n")
 PY
 
 printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
 PATH="$project_root/.native-runtime/llama.cpp/build-native/bin:$PATH" \
-  GEMMA_CPU_ONLY=1 .venv-app/bin/python runtime_smoke.py
+  .venv-app/bin/python runtime_smoke.py
 
 printf '%s\n' 'Intel installation complete.'
 printf '%s\n' 'Intel launches prefer the native CPU llama.cpp build; MacPorts remains installed as a fallback.'

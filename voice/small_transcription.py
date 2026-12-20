@@ -11,11 +11,12 @@ import tempfile
 import time
 import zlib
 
+from gemma_config import setting
 from voice.build_native_checker import SMALL_EXECUTABLE, SMALL_MODEL
 
 
 def configured_backend() -> str:
-    value = os.getenv('GEMMA_WHISPER_SMALL_BACKEND', 'cpp')
+    value = setting('asr', 'small_backend', 'GEMMA_WHISPER_SMALL_BACKEND')
     if value not in {'cpp', 'python'}:
         raise ValueError('GEMMA_WHISPER_SMALL_BACKEND must be cpp or python')
     return value

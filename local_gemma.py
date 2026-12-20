@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 import ollama as native_ollama
 
 
+from gemma_config import cpu_only, setting
 from model_profiles import FULL, PROFILES, ROOT, active_profile
 from model_transport import acquire_file_lock, cancellable_lock, cancellable_response, open_cancellable
 
@@ -30,7 +31,7 @@ LOG_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.log"
 _lock = threading.RLock()
 _process = None
 _runtime_locked = False
-CPU_ONLY = os.getenv("GEMMA_CPU_ONLY") == "1"
+CPU_ONLY = cpu_only()
 
 
 @contextmanager
@@ -107,7 +108,7 @@ def _managed_pid(target=None, *, vision=None):
 
 
 def _server_command(*, vision=False):
-    command = ["llama-server", "--model", str(TARGET)]
+    command = [setting("chat", "llama_server"), "--model", str(TARGET)]
     if DRAFT and not vision:
         command += ["--spec-type", "draft-mtp", "--spec-draft-model", str(DRAFT),
                     "--spec-draft-n-max", "2", "--spec-draft-ngl",
@@ -116,7 +117,9 @@ def _server_command(*, vision=False):
                 "--ctx-size", str(PROFILE.context), "--parallel", "1",
                 # Bound cancellation at a logical prompt batch boundary. Keep
                 # the single slot's live KV prefix, without extra RAM snapshots.
-                "--batch-size", "512", "--ubatch-size", "512", "--cache-ram", "0",
+                "--batch-size", setting("chat", "batch_size"),
+                "--ubatch-size", setting("chat", "ubatch_size"),
+                "--cache-ram", setting("chat", "cache_ram"),
                 "--gpu-layers", "0" if CPU_ONLY else "all",
                 # Gemma's quantized KV cache requires Flash Attention even for
                 # CPU-only inference; gpu-layers=0 still keeps execution on CPU.

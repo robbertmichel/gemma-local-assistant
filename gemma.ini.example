@@ -1,0 +1,67 @@
+; Installation copies this portable template to ignored gemma.ini.
+; Relative paths are resolved against the checkout, never the working directory.
+[installation]
+schema = 1
+profile = medium
+core_only = false
+
+[hardware]
+system_model = unknown
+cpu = unknown
+architecture = unknown
+os = unknown
+cores = 0
+memory_bytes = 0
+
+[chat]
+cpu_only = false
+llama_server = llama-server
+batch_size = 512
+ubatch_size = 512
+cache_ram = 0
+
+[tts]
+runtime = mlx
+voice = af_bella
+speed = 1.2
+worker_python = .venv-mlx315/bin/python
+mlx_model = models/kokoro-82m-v1.0-fp16
+onnx_model = models/kokoro-onnx/kokoro-v1.0.onnx
+onnx_voices = models/kokoro-onnx/voices-v1.0.bin
+
+[asr]
+backend = auto
+small_backend = cpp
+checker_backend = cpp
+base_model = .native-runtime/whisper.cpp/models/gemma-base/ggml-model.bin
+small_model = .native-runtime/whisper.cpp/models/gemma-small/ggml-model.bin
+
+[model.full]
+repo = unsloth/gemma-4-26B-A4B-it-GGUF
+directory = benchmarks/gemma_mtp/models
+files = gemma-4-26B-A4B-it-UD-Q4_K_M.gguf mtp-gemma-4-26B-A4B-it.gguf mmproj-BF16.gguf
+context = 16384
+draft = mtp-gemma-4-26B-A4B-it.gguf
+projector = mmproj-BF16.gguf
+revision = main
+checksums =
+
+[model.medium]
+repo = unsloth/gemma-4-12b-it-GGUF
+directory = models/12b
+files = gemma-4-12b-it-Q5_K_M.gguf mtp-gemma-4-12b-it.gguf mmproj-BF16.gguf
+context = 16384
+draft = mtp-gemma-4-12b-it.gguf
+projector = mmproj-BF16.gguf
+revision = main
+checksums =
+
+[model.small]
+repo = unsloth/gemma-4-E2B-it-GGUF
+directory = models/e2b
+files = gemma-4-E2B-it-Q4_K_M.gguf mmproj-BF16.gguf
+context = 8192
+draft =
+projector = mmproj-BF16.gguf
+revision = e3a2496ed4c0f928c7df4f62aba7d5174c28cd0a
+checksums = f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3 5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34

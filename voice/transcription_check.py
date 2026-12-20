@@ -1,5 +1,7 @@
 """Compare an Apple transcript with a separate multilingual Whisper base pass."""
 
+from gemma_config import setting
+
 import json
 import os
 from pathlib import Path
@@ -35,7 +37,7 @@ def compare(primary: str, second: dict) -> dict:
 
 def check_file(path: Path, primary: str, locale: str) -> dict:
     try:
-        backend = os.getenv("GEMMA_WHISPER_CHECK_BACKEND", "cpp")
+        backend = setting("asr", "checker_backend", "GEMMA_WHISPER_CHECK_BACKEND")
         if backend == "cpp":
             from voice.native_checker import transcribe_file
             return compare(primary, transcribe_file(path, locale))
@@ -54,7 +56,7 @@ def check_file(path: Path, primary: str, locale: str) -> dict:
 
 def availability_error() -> str | None:
     """Check selected assets without importing inference frameworks or building."""
-    backend = os.getenv("GEMMA_WHISPER_CHECK_BACKEND", "cpp")
+    backend = setting("asr", "checker_backend", "GEMMA_WHISPER_CHECK_BACKEND")
     if backend == "cpp":
         from voice.native_checker import available
         return None if available() else "C++ Whisper checker files are missing. Rerun installation to build them locally; review the Apple transcript."

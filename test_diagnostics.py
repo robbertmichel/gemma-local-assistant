@@ -25,7 +25,8 @@ class DiagnosticsTest(unittest.TestCase):
                 self.assertEqual(result["action"], "install")
             self.assertTrue(diagnostic.asset("test", path, True, "install")["ready"])
 
-    def test_page_counts_are_not_mislabeled_as_model_budget(self):
+    @patch("web.diagnostics.config_path", return_value=Path("/private/tmp/gemma-diagnostic-missing.ini"))
+    def test_page_counts_are_not_mislabeled_as_model_budget(self, _path):
         with patch.object(diagnostic.platform, "system", return_value="Darwin"), \
              patch.object(diagnostic, "_capture", side_effect=[str(24*1024**3),
                 "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free: 100.\nPages inactive: 200.\n"]):

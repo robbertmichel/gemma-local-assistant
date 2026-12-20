@@ -1,0 +1,90 @@
+"""Shared, dependency-free installation settings; no hardware probes at runtime."""
+
+import configparser
+from functools import lru_cache
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TEMPLATE = ROOT / 'gemma.ini.example'
+ALIASES = {'large': 'full', 'e2b': 'small', 'small-q4': 'small'}
+
+
+def config_path() -> Path:
+    return Path(os.environ.get('GEMMA_CONFIG', ROOT / 'gemma.ini')).expanduser()
+
+
+def resolve_path(value: str) -> Path:
+    path = Path(value).expanduser()
+    return path if path.is_absolute() else ROOT / path
+
+
+def validate(config: configparser.ConfigParser) -> None:
+    if config.getint('installation', 'schema') != 1:
+        raise ValueError('Unsupported gemma.ini schema; rerun installation')
+    name = config['installation']['profile']
+    if ALIASES.get(name, name) not in {'small', 'medium', 'full'}:
+        raise ValueError('gemma.ini profile must be small, medium or full')
+    for section, key, choices in (
+        ('tts', 'runtime', {'mlx', 'onnx'}),
+        ('tts', 'voice', {'af_bella', 'af_heart', 'bf_emma'}),
+        ('asr', 'backend', {'auto', 'apple', 'whisper'}),
+        ('asr', 'small_backend', {'cpp', 'python'}),
+        ('asr', 'checker_backend', {'cpp', 'python'}),
+    ):
+        if config[section][key] not in choices:
+            raise ValueError(f'Invalid gemma.ini [{section}] {key}')
+    if not 0.8 <= config.getfloat('tts', 'speed') <= 1.6:
+        raise ValueError('gemma.ini speech speed must be 0.8–1.6')
+    config.getboolean('chat', 'cpu_only')
+    config.getboolean('installation', 'core_only')
+    for section, key, minimum in (
+        ('hardware', 'memory_bytes', 0), ('hardware', 'cores', 0),
+        ('chat', 'batch_size', 1), ('chat', 'ubatch_size', 1), ('chat', 'cache_ram', 0),
+        *((f'model.{name}', 'context', 1) for name in ('small', 'medium', 'full')),
+    ):
+        if config.getint(section, key) < minimum:
+            raise ValueError(f'Invalid gemma.ini [{section}] {key}')
+    for name in ('small', 'medium', 'full'):
+        row = config[f'model.{name}']
+        files, checksums = row['files'].split(), row['checksums'].split()
+        if not files or any(Path(f).is_absolute() or '..' in Path(f).parts for f in files):
+            raise ValueError(f'Invalid model.{name} repository filenames')
+        if not row['repo'].strip() or not row['directory'].strip():
+            raise ValueError(f'Invalid model.{name} repository/directory')
+        if any(row[key] and row[key] not in files for key in ('draft', 'projector')):
+            raise ValueError(f'Invalid model.{name} draft/projector filename')
+        if checksums and len(checksums) != len(files):
+            raise ValueError(f'Invalid model.{name} checksum count')
+
+
+@lru_cache(maxsize=4)
+def load(path: Path) -> configparser.ConfigParser:
+    config = configparser.ConfigParser(interpolation=None)
+    try:
+        with TEMPLATE.open() as stream:
+            config.read_file(stream)
+        if path.exists():
+            with path.open() as stream:
+                config.read_file(stream)
+        validate(config)
+    except (configparser.Error, ValueError, OSError) as exc:
+        raise ValueError(f'Cannot read configuration {path}: {exc}') from exc
+    return config
+
+
+def setting(section: str, key: str, env: str | None = None) -> str:
+    if env and env in os.environ:
+        return os.environ[env]
+    return load(config_path())[section][key]
+
+
+def path_setting(section: str, key: str) -> Path:
+    return resolve_path(setting(section, key))
+
+
+def cpu_only() -> bool:
+    value = setting('chat', 'cpu_only', 'GEMMA_CPU_ONLY').lower()
+    if value not in {'true', 'false', '1', '0'}:
+        raise ValueError('CPU-only setting must be true, false, 1 or 0')
+    return value in {'true', '1'}

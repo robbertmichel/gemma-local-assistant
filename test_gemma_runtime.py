@@ -1,5 +1,6 @@
 """Checks for stable instructions and configured Gemma runtime behaviour."""
 
+import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -14,6 +15,14 @@ from web.context_filter import relevant_history
 
 
 class GemmaRuntimeTest(unittest.TestCase):
+    def setUp(self):
+        # Exercise legacy/default contracts independently of the owner's INI.
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        environment = patch.dict(os.environ, GEMMA_CONFIG=str(Path(directory.name)/"absent.ini"))
+        environment.start()
+        self.addCleanup(environment.stop)
+
     def test_full_server_command_preserves_model_context_and_bounded_runtime_settings(self):
         with patch.multiple(local_gemma, PROFILE=FULL, TARGET=FULL.target,
                             DRAFT=FULL.directory / FULL.draft, MMPROJ=FULL.directory / FULL.projector):

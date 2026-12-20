@@ -14,11 +14,12 @@ import mlx.core as mx
 import numpy as np
 from mlx_audio.tts.utils import load_model
 
+from gemma_config import path_setting
 from voice import DEFAULT_VOICE
 from voice.speed import DEFAULT_SPEED, speech_speed
 
 
-MODEL_PATH = Path(__file__).resolve().parents[1] / "models" / "kokoro-82m-v1.0-fp16"
+MODEL_PATH = path_setting("tts", "mlx_model")
 
 
 def send(value: dict) -> None:

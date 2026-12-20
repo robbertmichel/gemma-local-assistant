@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 
+from gemma_config import config_path, load, path_setting, setting
 from model_profiles import active_profile, PROFILES
 from voice.apple_transcription import configured_backend
 
@@ -24,11 +25,13 @@ def _capture(command: list[str]) -> str | None:
 
 
 def memory() -> dict:
-    total, free, inactive = None, None, None
+    total = load(config_path()).getint("hardware", "memory_bytes") or None
+    free, inactive = None, None
     if platform.system() == "Darwin":
-        amount = _capture(["sysctl", "-n", "hw.memsize"])
-        if amount and amount.isdigit():
-            total = int(amount)
+        if total is None and not config_path().is_file():
+            amount = _capture(["sysctl", "-n", "hw.memsize"])
+            if amount and amount.isdigit():
+                total = int(amount)
         text = _capture(["vm_stat"]) or ""
         page = re.search(r"page size of (\d+) bytes", text)
         if page:
@@ -97,7 +100,7 @@ def snapshot() -> dict:
     else:
         errors.append("GEMMA_STT_BACKEND must be apple or whisper.")
     checking = os.getenv("GEMMA_TRANSCRIPTION_CHECK", "1") != "0" and backend == "apple"
-    checker_backend = os.getenv("GEMMA_WHISPER_CHECK_BACKEND", "cpp")
+    checker_backend = setting("asr", "checker_backend", "GEMMA_WHISPER_CHECK_BACKEND")
     if checking:
         if checker_backend == "cpp":
             for name, path in (("C++ checker", checker), ("Native base weights", checker_model)):
@@ -107,19 +110,19 @@ def snapshot() -> dict:
                 True, "Prepare Python base explicitly, or use the default C++ checker."))
         else:
             errors.append("GEMMA_WHISPER_CHECK_BACKEND must be cpp or python.")
-    runtime = os.getenv("KOKORO_RUNTIME", "mlx").lower()
+    runtime = setting("tts", "runtime", "KOKORO_RUNTIME").lower()
     if runtime == "onnx":
         for path in (ONNX_MODEL, ONNX_VOICES):
             sections["speech"].append(asset(path.name, path, True, "Run the Intel voice installer."))
     else:
         sections["speech"].append(asset("MLX worker Python", WORKER_PYTHON, True,
             "Run the Apple Silicon voice installer.", executable=True))
-        directory = ROOT/"models/kokoro-82m-v1.0-fp16"
+        directory = path_setting("tts", "mlx_model")
         for filename in ("model.safetensors", "config.json"):
             sections["speech"].append(asset(filename, directory/filename, True, "Build Kokoro during installation."))
     sections["speech"].append(asset("C PCM converter", ROOT/".native-runtime/audio-pcm/libgemma_pcm_c.dylib",
         True, "Rerun installation to compile the C PCM helper on this Mac."))
-    voice = os.getenv("KOKORO_VOICE", "af_bella")
+    voice = setting("tts", "voice", "KOKORO_VOICE")
     if voice not in {"af_heart", "af_bella", "bf_emma"}:
         errors.append("KOKORO_VOICE must be af_heart, af_bella or bf_emma.")
     elif runtime != "onnx":

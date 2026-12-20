@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import time
 
+from gemma_config import setting
 from voice.build_apple_speech import EXECUTABLE
 
 
@@ -21,7 +22,8 @@ def configured_backend() -> str:
     """Prefer Apple on modern Macs; keep an explicit compatibility override."""
     major = platform.mac_ver()[0].split(".")[0]
     modern_mac = platform.system() == "Darwin" and major.isdigit() and int(major) >= 26
-    return os.getenv("GEMMA_STT_BACKEND", "apple" if modern_mac else "whisper")
+    value = setting("asr", "backend", "GEMMA_STT_BACKEND")
+    return ("apple" if modern_mac else "whisper") if value == "auto" else value
 
 
 def run_helper(arguments: list[str], timeout: float = 120) -> dict:

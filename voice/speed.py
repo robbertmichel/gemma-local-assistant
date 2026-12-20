@@ -1,7 +1,9 @@
 """Shared bounds for Kokoro speech speed."""
 
 
-DEFAULT_SPEED = 1.2
+from gemma_config import setting
+
+DEFAULT_SPEED = float(setting("tts", "speed"))
 
 
 def speech_speed(value: object) -> float:

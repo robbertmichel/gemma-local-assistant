@@ -4,6 +4,7 @@ import os
 
 from flask import Flask, abort, request, render_template
 
+from gemma_config import cpu_only
 from attachments import MAX_BYTES
 from local_gemma import PROFILE
 from voice import DEFAULT_VOICE
@@ -27,7 +28,7 @@ def same_origin() -> None:
 def index():
     return render_template("index.html", model_name=PROFILE.target.stem,
                            model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
-                           flux_enabled=os.getenv("GEMMA_CPU_ONLY") != "1",
+                           flux_enabled=not cpu_only(),
                            apple_speech=configured_backend() == "apple")
 
 

@@ -173,9 +173,11 @@ def open_gemma_chat() -> None:
             raise RuntimeError("Gemma's Python environment is missing")
         environment = os.environ.copy()
         environment["GEMMA_APP_PARENT_PID"] = str(os.getpid())
+        from gemma_config import config_path
         if platform.machine() == "x86_64":
-            environment["GEMMA_CPU_ONLY"] = "1"
-            environment["KOKORO_RUNTIME"] = "onnx"
+            if not config_path().is_file():
+                environment.setdefault("GEMMA_CPU_ONLY", "1")
+                environment.setdefault("KOKORO_RUNTIME", "onnx")
             native_bin = PROJECT_ROOT / ".native-runtime/llama.cpp/build-native/bin"
             environment["PATH"] = str(native_bin) + ":/opt/local/bin:/opt/local/sbin:" + environment.get("PATH", "")
         with (PROJECT_ROOT / "gemma-web.log").open("a") as output:

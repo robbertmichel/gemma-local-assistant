@@ -1,6 +1,7 @@
 """Installation-only build of the file-only whisper.cpp confidence bridge."""
 
 from pathlib import Path
+from gemma_config import path_setting
 import os
 import platform
 import subprocess
@@ -10,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / ".native-runtime/whisper.cpp"
 REVISION = "c331e9ca30b539cb5104150cabd654b6d6cd011c"
 LIBRARIES = SOURCE / "build-cpu/bin"
-MODEL = SOURCE / "models/gemma-base/ggml-model.bin"
+MODEL = path_setting("asr", "base_model")
 EXECUTABLE = ROOT / ".native-runtime/whisper-checker/GemmaWhisperCheck"
-SMALL_MODEL = SOURCE / "models/gemma-small/ggml-model.bin"
+SMALL_MODEL = path_setting("asr", "small_model")
 SMALL_EXECUTABLE = ROOT / ".native-runtime/whisper-small/GemmaWhisperSmall"
 
 

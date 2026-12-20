@@ -9,26 +9,27 @@ import tempfile
 from pathlib import Path
 from threading import Event
 
+from gemma_config import path_setting, setting
 from voice import DEFAULT_VOICE
 from voice.speed import DEFAULT_SPEED, speech_speed
 from voice.worker_protocol import ResponseReader, read_ready
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent
-WORKER_PYTHON = PROJECT_ROOT / ".venv-mlx315" / "bin" / "python"
-ONNX_MODEL = PROJECT_ROOT / "models" / "kokoro-onnx" / "kokoro-v1.0.onnx"
-ONNX_VOICES = PROJECT_ROOT / "models" / "kokoro-onnx" / "voices-v1.0.bin"
+WORKER_PYTHON = path_setting("tts", "worker_python")
+ONNX_MODEL = path_setting("tts", "onnx_model")
+ONNX_VOICES = path_setting("tts", "onnx_voices")
 
 class KokoroVoice:
     def __init__(self, lang_code: str | None = None, voice: str | None = None,
                  speed: float = DEFAULT_SPEED, cancelled: Event | None = None) -> None:
-        self.voice = voice or os.getenv("KOKORO_VOICE", DEFAULT_VOICE)
+        self.voice = voice or setting("tts", "voice", "KOKORO_VOICE")
         self.speed = speech_speed(speed)
         expected_language = {"af_heart": "a", "af_bella": "a", "bf_emma": "b"}.get(self.voice)
         self.lang_code = lang_code or expected_language
         if expected_language is None or self.lang_code != expected_language:
             raise ValueError("Choose af_heart, af_bella (American), or bf_emma (British)")
-        self.onnx = os.getenv("KOKORO_RUNTIME", "mlx").lower() == "onnx"
+        self.onnx = setting("tts", "runtime", "KOKORO_RUNTIME").lower() == "onnx"
         if cancelled is not None and cancelled.is_set():
             raise InterruptedError("Speech worker startup cancelled")
         if self.onnx:
