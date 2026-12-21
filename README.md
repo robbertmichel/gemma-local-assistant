@@ -373,6 +373,30 @@ node --test tests/test_*.js
 
 Run a focused Python module with `.venv-app/bin/python -m unittest tests.test_gemma_runtime`. Add future regression tests under `tests/`; keep runtime validation and installation commands such as `runtime_smoke.py` at their documented entry points. Optional real Chrome checks use `.venv-stagehand315/bin/python -m tests.test_recording_chrome`; manual Kokoro playback uses `.venv-app/bin/python -m tests.test_voice`. These optional checks are not started by standard discovery.
 
+### Can I leave the coding comparison running overnight?
+
+The prepared experiment compares the installed16K Gemma model with Dory1.0-4B BF16 at four loops. It needs the verified BF16 files and the locally compiled Dory runtime already staged on the development Mac. Check the plan first:
+
+```bash
+.venv-app/bin/python overnight_coding.py
+```
+
+This is a dry run. When you're ready to leave it working:
+
+```bash
+.venv-app/bin/python overnight_coding.py --run
+```
+
+Allow up to three hours for each setup: Gemma with thinking on, Dory with thinking on, then Gemma with thinking off. That's up to nine hours overall plus startup and restoration; each setup may finish sooner. All three use a16K context and the same nine synthetic tasks. Each task allows up to three proposals, ten minutes per answer and12,288 generated tokens. The model sees public test feedback when repairing its code;37 withheld checks score the final proposals. The tasks cover small functions relevant to configuration, model sharing, context and benchmark reporting. Passing them does not complete the corresponding application work or establish full repository-agent ability.
+
+Keep the Mac plugged in, its lid open and the terminal open. The launcher prevents idle sleep while running. It uses one model at a time, retains the256MiB new-swap guard and releases the normal chat model during the trial. Ctrl+C once stops the trial and attempts to restore the previous text-model state. The experiment is silent and doesn't train weights or apply code to the application. Candidate functions and results stay in ignored `.native-runtime/overnight-coding/` for review. Avoid changing the checkout while it runs; use `--hours 1` for a shorter budget per setup.
+
+Check progress from another terminal:
+
+```bash
+.venv-app/bin/python overnight_coding.py --status
+```
+
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 
 ## Upstream projects and model sources

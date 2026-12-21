@@ -15,12 +15,14 @@ import tempfile
 import time
 
 SAFE=('abs','all','any','bool','dict','enumerate','filter','int','isinstance','len','list','map',
-      'max','min','range','reversed','set','sorted','str','sum','tuple','zip','next','iter','divmod','ord','chr','ValueError',
+      'max','min','range','reversed','set','sorted','str','sum','tuple','type','zip','next','iter','divmod','ord','chr','ValueError',
       'TypeError','IndexError','KeyError','Exception')
 METHODS={'append','extend','get','items','keys','values','copy','split','isdigit','startswith',
          'endswith','lstrip','rstrip','strip','sort','pop','replace','join','count','index',
          'ljust','rjust','partition','rpartition','removeprefix','removesuffix','isdecimal',
-         'isnumeric','isalnum','lower','upper','casefold','insert','setdefault','clear'}
+         'isnumeric','isalnum','lower','upper','casefold','insert','setdefault','clear',
+         'add','discard','remove','update','union','intersection','difference','issubset',
+         'issuperset','reverse','find','rfind','isalpha','isspace','splitlines'}
 
 
 def checked_code(answer: str,name: str) -> tuple[str,bool]:

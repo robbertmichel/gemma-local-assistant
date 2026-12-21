@@ -1,0 +1,77 @@
+{
+  "scope": "Synthetic project-derived pure-function proposals. No private context, live servers, production writes or arbitrary model commands. Public tests drive repair; hidden tests score only the final proposal.",
+  "cases": [
+    {
+      "id": "peer-availability", "function": "available_peers",
+      "prompt": "Implement available_peers(rows,now,ttl,capability). now and ttl are nonnegative integers (not bool), otherwise ValueError. Ignore malformed rows. A usable row is a dict with nonempty string id/model, integer seen (not bool, 0<=seen<=now), boolean ready and list capabilities. Keep only the newest usable row per id (last row wins equal seen). Then include it only if ready is True, now-seen<=ttl and capability is in capabilities. Return dictionaries containing only id/model sorted by id. Do not mutate inputs. Built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[[],100,10,"text"],"expected":[]},
+        {"args":[[{"id":"b","model":"B","seen":95,"ready":true,"capabilities":["text"]},{"id":"a","model":"A","seen":90,"ready":true,"capabilities":["text"]}],100,10,"text"],"expected":[{"id":"a","model":"A"},{"id":"b","model":"B"}]},
+        {"args":[[{"id":"a","model":"old","seen":90,"ready":true,"capabilities":["text"]},{"id":"a","model":"new","seen":99,"ready":false,"capabilities":["text"]}],100,10,"text"],"expected":[]},
+        {"args":[[null,{"id":"a","model":"A","seen":true,"ready":true,"capabilities":["text"]}],100,10,"text"],"expected":[]},
+        {"args":[[{"id":"a","model":"old","seen":99,"ready":true,"capabilities":["text"]},{"id":"a","model":"new","seen":99,"ready":true,"capabilities":["text"]}],100,10,"text"],"expected":[{"id":"a","model":"new"}]},
+        {"args":[[],100,-1,"text"],"error":"ValueError"}
+      ]
+    },
+    {
+      "id": "config-overlay", "function": "overlay_config",
+      "prompt": "Implement overlay_config(defaults,overrides). Both arguments must be dicts mapping string section names to dicts of string keys/string values. Validate every entry. Reject malformed data or any override section/key absent from defaults with ValueError. Return an independent nested dict overlaying supplied values, retaining all other defaults. Do not mutate inputs, including nested dicts. Built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[{},{}],"expected":{}},
+        {"args":[{"chat":{"model":"a","context":"8192"}},{"chat":{"model":"b"}}],"expected":{"chat":{"model":"b","context":"8192"}}},
+        {"args":[{"chat":{"model":"a"}},{"chat":{"unknown":"b"}}],"error":"ValueError"},
+        {"args":[{"chat":{"model":"a"}},{"voice":{"warm":"auto"}}],"error":"ValueError"},
+        {"args":[{"chat":{"context":8192}},{}],"error":"ValueError"},
+        {"args":[[],{}],"error":"ValueError"}
+      ]
+    },
+    {
+      "id": "context-budget", "function": "fit_context",
+      "prompt": "Implement fit_context(messages,budget). budget must be a nonnegative integer, not bool. Each message must be a dict with role system/user/assistant, string content and nonnegative integer tokens (not bool). Validate every message even if not selected; invalid data raises ValueError. System messages may only form a leading prefix; later system messages raise ValueError. Retain the entire system prefix; if it exceeds budget raise ValueError. With the remaining budget scan other messages newest to oldest, including while they fit and stopping at the first one that does not fit. Return selected messages chronologically as new dicts containing only role/content/tokens. Do not mutate inputs. Built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[[],0],"expected":[]},
+        {"args":[[{"role":"system","content":"s","tokens":2},{"role":"user","content":"u","tokens":3},{"role":"assistant","content":"a","tokens":2}],4],"expected":[{"role":"system","content":"s","tokens":2},{"role":"assistant","content":"a","tokens":2}]},
+        {"args":[[{"role":"system","content":"s","tokens":2}],1],"error":"ValueError"},
+        {"args":[[{"role":"user","content":"u","tokens":1},{"role":"system","content":"s","tokens":0}],2],"error":"ValueError"},
+        {"args":[[{"role":"user","content":"bad","tokens":true},{"role":"assistant","content":"a","tokens":1}],1],"error":"ValueError"},
+        {"args":[[{"role":"user","content":"u","tokens":1},{"role":"assistant","content":"a","tokens":3}],1],"expected":[]}
+      ]
+    },
+    {
+      "id": "tool-result-order", "function": "order_tool_results",
+      "prompt": "Implement order_tool_results(calls,results). Both inputs are lists. Each call is a dict with a unique nonempty string id. Each result is a dict with a unique nonempty string id and string content. Results must match every call exactly once, with no unknown ids. Invalid input raises ValueError. Return new dictionaries containing only id/content in call order, regardless of arrival order. Ignore extra fields, do not mutate inputs. Built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[[],[]],"expected":[]},
+        {"args":[[{"id":"a"},{"id":"b"}],[{"id":"b","content":"B"},{"id":"a","content":"A"}]],"expected":[{"id":"a","content":"A"},{"id":"b","content":"B"}]},
+        {"args":[[{"id":"a"},{"id":"a"}],[{"id":"a","content":"A"}]],"error":"ValueError"},
+        {"args":[[{"id":"a"}],[]],"error":"ValueError"},
+        {"args":[[],[{"id":"unknown","content":"x"}]],"error":"ValueError"},
+        {"args":[[{"id":"a"}],[{"id":"a","content":3}]],"error":"ValueError"}
+      ]
+    },
+    {
+      "id": "personal-context-budget", "function": "context_sections",
+      "prompt": "Implement context_sections(files,budget). files must be a dict, budget a nonnegative integer (not bool), otherwise ValueError. Consider only about-me.md, anti-ai-writing-style.md, my-company.md in that order. Ignore other keys. For each present considered key, its value must be a string (validate all considered files even when budget is exhausted). Skip empty strings. Select at most 2000 characters per file and at most budget characters overall, truncating if necessary. Return a list of new dicts with name/text. Exclude empty selected text. Do not mutate inputs. Built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[{},3],"expected":[]},
+        {"args":[{"my-company.md":"C","about-me.md":"AB","anti-ai-writing-style.md":"DE"},3],"expected":[{"name":"about-me.md","text":"AB"},{"name":"anti-ai-writing-style.md","text":"D"}]},
+        {"args":[{"unknown":99,"about-me.md":"x"},0],"expected":[]},
+        {"args":[{"about-me.md":"x","my-company.md":null},1],"error":"ValueError"},
+        {"args":[{"about-me.md":"","my-company.md":"C"},2],"expected":[{"name":"my-company.md","text":"C"}]},
+        {"args":[{},true],"error":"ValueError"}
+      ]
+    },
+    {
+      "id": "benchmark-rollup", "function": "summarize_trials",
+      "prompt": "Implement summarize_trials(rows). rows must be a list of dicts with nonempty string variant, boolean passed, nonnegative integer ms and rss (neither bool). Reject any invalid entry with ValueError. Group by variant and return a list sorted by variant: each dict has variant, total, passed, median_success_ms and peak_rss. median_success_ms uses only passed rows, is None when none pass; for even count use arithmetic mean of the middle two. peak_rss includes all rows, even failures. Do not mutate inputs. Built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[[]],"expected":[]},
+        {"args":[[{"variant":"a","passed":true,"ms":10,"rss":20},{"variant":"a","passed":true,"ms":20,"rss":30}]],"expected":[{"variant":"a","total":2,"passed":2,"median_success_ms":15,"peak_rss":30}]},
+        {"args":[[{"variant":"b","passed":false,"ms":99,"rss":100},{"variant":"a","passed":true,"ms":5,"rss":7}]],"expected":[{"variant":"a","total":1,"passed":1,"median_success_ms":5,"peak_rss":7},{"variant":"b","total":1,"passed":0,"median_success_ms":null,"peak_rss":100}]},
+        {"args":[[{"variant":"a","passed":true,"ms":true,"rss":1}]],"error":"ValueError"},
+        {"args":[[{"variant":"a","passed":"true","ms":1,"rss":1}]],"error":"ValueError"},
+        {"args":[[null]],"error":"ValueError"}
+      ]
+    }
+  ]
+}
