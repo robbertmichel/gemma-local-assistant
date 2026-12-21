@@ -1,5 +1,21 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory experiment preparation and M5 readiness — 2026-12-21
+
+Optional isolated llama.cpp fork98a74c97ea09ac72f6ceda1559808fc0a2f447ce compiles ARM64/Metal. native_build --dory-experiment records revision/compiler/architecture/hash; GEMMA_BUILD_DORY=1 opts in during ARM full/core or Intel installation. No production executable/model selection changed. Official Q5 GGUF3673288864bytes SHA96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0 verified before loading; public pin in dory-provenance.json, assets/builds/results ignored.
+
+| M5 two-loop per-loop compatibility request | Thinking on, card reference | Thinking off, current app policy |
+|---|---:|---:|
+| Final response |READY|READY|
+| Complete response |79.85s|1.77s|
+| Generated tokens |701|3|
+| Private reasoning present |yes|no|
+| Host swap growth |0|0|
+
+This compares thinking settings, not loop speed or broad model quality. Thinking-on peak serverRSS4.05GiB/charged0.607GiB overlap; first fresh process each, prompt27tokens. Original selected Gemma stops before each test-owned runtime and text helper is restored afterward. Raw private dory-m5-quick-v1.json and dory-m5-quick-off-v1.json preserve both outcomes. Thinking-on final content can be strict-correct while hidden reasoning is allowed by request; thinking-off hidden output must fail acceptance. Synthetic regression enforces this distinction.
+
+Full comparisons remain open: Dory1/2/4loops, per-loop/last-loop, documented4K versus installed Gemma context,120-row source fixture and1024total output budget. Same fixed tasks/temperature0, final strict JSON versus fenced-content diagnostic separate. Stop/current-app thinking-off recovery and Kokoro overlap/retention included; no claim of controlled whole-app energy or general Q5 equivalence to BF16. Small/Intel native builds and trials still pending; one chat model resident on each computer, unchanged256MiB swap guard/600s per-runtime cap.
+
 ## Gemma template and transport qualification24 — 2026-12-21
 
 **Keep native Jinja formatting, qualified8K/16K contexts and current sampling; correct message transport.** Installed llama.cpp b13368-7b923e60a exposes temperature1/top_p0.95/top_k64, matching Google guidance. Deterministic helper/probe temperature0 remains intentional. No weight/profile or thinking-default change.

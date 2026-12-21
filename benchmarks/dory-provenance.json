@@ -1,0 +1,11 @@
+{
+  "scope": "Optional Dory Q5 experiment; never selects production Gemma models",
+  "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-GGUF",
+  "revision": "df53755cb8741843af8e019e088819fbef17e29b",
+  "file": "NVIDIA-Nemotron-Labs-Dory1.0-4B-Q5_K_M.gguf",
+  "size": 3673288864,
+  "sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+  "backend_repository": "https://github.com/brianchmielNV/llama.cpp.git",
+  "backend_revision": "98a74c97ea09ac72f6ceda1559808fc0a2f447ce",
+  "reference": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-NVFP4"
+}

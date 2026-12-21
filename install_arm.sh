@@ -95,6 +95,10 @@ config_mode=--full-install
 if [[ "$core_only" -eq 1 ]]; then config_mode=--core-only; fi
 printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
 .venv-app/bin/python configure_install.py --profile "$profile" "$config_mode" --check-runtime
+if [[ "${GEMMA_BUILD_DORY:-0}" == 1 ]]; then
+  printf '%s\n' 'Building the optional pinned Dory experiment for this Mac; installed Gemma models remain selected.'
+  .venv-app/bin/python -m native_build --dory-experiment
+fi
 
 printf 'Downloading Gemma model files for %s (this can take a while)...\n' "$profile"
 if [[ "$(.venv-app/bin/python -c 'from model_profiles import active_profile; print(active_profile().draft_build)')" == qat12b ]]; then

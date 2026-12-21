@@ -142,6 +142,10 @@ if [[ "$profile_explicit" -eq 0 && -f "${GEMMA_CONFIG:-$project_root/gemma.ini}"
 fi
 printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
 .venv-app/bin/python configure_install.py --profile "$model_profile" --full-install --check-runtime
+if [[ "${GEMMA_BUILD_DORY:-0}" == 1 ]]; then
+  printf '%s\n' 'Building the optional pinned Dory CPU experiment on this Mac; no model is selected.'
+  .venv-app/bin/python -m native_build --dory-experiment
+fi
 # The current Intel macOS Torch wheel was built against NumPy 1.x.
 .venv-app/bin/python -m pip install 'numpy<2'
 
