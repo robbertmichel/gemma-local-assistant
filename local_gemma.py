@@ -1,7 +1,6 @@
 """Ollama-shaped Gemma client backed by a private llama.cpp server."""
 
 import atexit
-import base64
 from contextlib import contextmanager
 import json
 import os
@@ -258,6 +257,7 @@ class _Message:
     def __init__(self, raw):
         self.content = raw.get("content") or ""
         self.tool_calls = []
+        self.reasoning_content = raw.get("reasoning_content") or raw.get("reasoning") or raw.get("thinking") or ""
         for call in raw.get("tool_calls") or []:
             function = call["function"]
             arguments = function.get("arguments") or {}
@@ -274,6 +274,8 @@ class _Message:
             result["tool_calls"] = [{"id": call.id, "function": {
                 "name": call.function.name, "arguments": call.function.arguments}}
                 for call in self.tool_calls]
+        if self.tool_calls and self.reasoning_content:
+            result["reasoning_content"] = self.reasoning_content
         return result
 
 
@@ -284,44 +286,11 @@ class _ChatResponse(dict):
 
 
 def _messages_for_api(messages):
-    output = []
-    pending = {}
-    for item in messages:
-        if not isinstance(item, dict):
-            item = item.model_dump(exclude_none=True)
-        role = item["role"]
-        if role == "tool":
-            name = item.get("tool_name") or item.get("name") or ""
-            identifiers = pending.get(name, [])
-            if not identifiers:
-                raise RequestError(f"Missing tool call ID for {name}")
-            output.append({"role": "tool", "tool_call_id": identifiers.pop(0),
-                           "content": item.get("content") or ""})
-            continue
-        message = {"role": role, "content": item.get("content") or ""}
-        if item.get("images"):
-            content = [{"type": "text", "text": message["content"]}]
-            for image in item["images"]:
-                if isinstance(image, bytes):
-                    encoded = base64.b64encode(image).decode("ascii")
-                    url = "data:image/png;base64," + encoded
-                else:
-                    url = image
-                content.append({"type": "image_url", "image_url": {"url": url}})
-            message["content"] = content
-        if item.get("tool_calls"):
-            calls = []
-            for index, call in enumerate(item["tool_calls"]):
-                function = call["function"]
-                identifier = call.get("id") or f"call_{len(output)}_{index}"
-                pending.setdefault(function["name"], []).append(identifier)
-                arguments = function.get("arguments") or {}
-                calls.append({"id": identifier, "type": "function", "function": {
-                    "name": function["name"], "arguments": (
-                        arguments if isinstance(arguments, str) else json.dumps(arguments))}})
-            message["tool_calls"] = calls
-        output.append(message)
-    return output
+    from model_messages import messages_for_api
+    try:
+        return messages_for_api(messages)
+    except ValueError as exc:
+        raise RequestError(str(exc)) from exc
 
 
 def chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, **_kwargs):
@@ -329,7 +298,8 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
         raise InterruptedError("Gemma response cancelled")
     options = options or {}
     api_messages = _messages_for_api(messages)
-    vision = any(isinstance(message["content"], list) for message in api_messages)
+    from model_messages import has_images
+    vision = has_images(api_messages)
     if vision and PROFILE == FULL and (not TARGET.is_file() or not MMPROJ.is_file()):
         if stream:
             def vision_chunks():

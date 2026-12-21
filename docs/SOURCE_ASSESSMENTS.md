@@ -2,6 +2,14 @@
 
 Last assessed: 2026-12-21. Living register; decisions apply to this project and can change.
 
+## Gemma template qualification follow-up — 2026-12-21
+
+Rechecked [prompt formatting](https://gemma.ai/get-started/prompt-formatting/), [best practices](https://gemma.ai/get-started/best-practices/) and the [12B guide](https://developers.googleblog.com/gemma-4-12b-the-developer-guide/). Google recommends images before text, temperature1/top_p0.95/top_k64, dropping ordinary thought history while preserving in-turn tool continuations. Image budgets70–1120 are model/runtime-specific;12B uses encoder-free image patches. Keep installed context limits and backend-owned formatting.
+
+Local b13368-7b923e60a props/Jinja and real native requests confirm defaults already match; deterministic helper overrides remain. Fixed explicit tool IDs plus canonical result order after reproducing same-function parallel result swaps: native rendered responses contain function names rather than IDs. Active synthetic reasoning survives tool continuation but disappears after a new user; final streaming excludes hidden channels. Legacy image transport now images-first; typed text-only lists keep the text runtime.396Python tests(one skip) pass.
+
+Single-process M5 fixed-card OCR/count compare both image orders: content4/4, strict JSON0/4 due fences; prompt counts unchanged219/217. No swap growth; selected text service restored. No general speed/quality claim from two tasks/order. Installed image-token flags apply only to dynamic-resolution models; no mapping from Google's budgets to this12B patch accounting established, so retain model defaults. Broader resolution/budget sweeps remain unqualified. [Measured evidence and limits](../benchmarks/checker-base-results.md#gemma-template-and-transport-qualification24--2026-12-21).
+
 ## QAT follow-up for small and Intel machines — 2026-12-21
 
 Owner requests actual hardware comparisons after cooperation rollout. Rechecked [official QAT availability](https://gemma.ai/get-started/qat/) and [Google E2B QAT GGUF files](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/tree/main). An official E2B QAT Q4_0 build exists, so compare it with each computer's installed E2B Q4_K_M first, preserving backend/context/voice and rollback. Repository lists a3.35GB target and987MB matching projector; model file size alone is not runtime memory. Pin API revision/checksums before downloading and check free disk, especially on the8GB Mac. Treat any speed/memory/quality advantage as unmeasured on these CPUs until tested. QAT versus mixed K-quant is a comparison of delivered builds, not isolation of training alone.

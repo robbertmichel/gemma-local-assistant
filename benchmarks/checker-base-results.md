@@ -1,5 +1,22 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Gemma template and transport qualification24 — 2026-12-21
+
+**Keep native Jinja formatting, qualified8K/16K contexts and current sampling; correct message transport.** Installed llama.cpp b13368-7b923e60a exposes temperature1/top_p0.95/top_k64, matching Google guidance. Deterministic helper/probe temperature0 remains intentional. No weight/profile or thinking-default change.
+
+| Boundary | Executed evidence / outcome |
+|---|---|
+| Parallel same-function tools | Original FIFO association ignored explicit IDs. Even corrected wire IDs alone failed: native template renders names without IDs, so reversed result arrival swapped Cedar7/Pine19. Canonical request-order replies fix both arrival orders; real native prompts identical and both answers correct. Unknown/consumed/mismatched IDs and incomplete result blocks reject before generation. Legacy name-only FIFO remains compatible. |
+| History and hidden channels | Native apply-template preserves synthetic reasoning only within the active tool turn; prior thoughts removed after the next user. Unicode/quotes/backslashes survive. Streaming exposes final content only; ordinary assistant dumps omit reasoning. Thinking remains off by default. |
+| Multimodal transport | Legacy images now precede text; image order preserved. Typed text-only content no longer loads a projector: real chat returns READY using unchanged text-model PID. Already typed content retains caller order. |
+| Image ordering | One M5 vision process, fixed card, two tasks/order, temperature0/cache off. OCR/count content correct4/4 after explicitly stripping fences; strict JSON0/4 because all answers fenced. Text-first/image-first prompt counts219/219 and217/217. OCR3.65/3.15s, count2.83/2.42s, with41/33 and28/22 output tokens; not repeated or isolated speed evidence. |
+
+Vision peak serverRSS7.86GiB/charged1.46GiB, overlapping views rather than total app memory; no host swap growth or guard stop. Original text model stopped before the single vision runtime, then selected text helper restored/health200. No extra Small/Intel QAT tests. Small E2B advisory review correctly highlighted FIFO code but incorrectly claimed dropped results; host reproducer, not advisory output, establishes the bug.
+
+Image-budget qualification is deliberately limited: installed help exposes min/max image-token flags only for dynamic-resolution models, default read from model. Google lists70–1120-token budgets, but those values are not automatically equivalent to this12B encoder-free runtime's patch accounting. Observed full prompts fit existing16K; no explicit image cap or smaller budget adopted, no general high-resolution OCR/multi-image capacity claim. Preserve model defaults pending model-specific budget sweeps.
+
+Raw private evidence: template-props.json, template-render-check.json, template-parallel-calls-initial.json, template-parallel-calls-fixed.json and template-vision-order.json under ignored .native-runtime/gemma-helper. Eight regression tests plus existing suite:396Python tests, one skip, all pass. Existing strict-formatting failures retained; no broad model-quality claim. New shared translator applies to every install; these transport checks do not replace per-machine performance qualification.
+
 ## E2B QAT on Intel — comparison23 complete, owner rejects adoption — 2026-12-21
 
 **Keep installed E2B Q4_K_M/CPU/8K/Bella-ONNX.** Three fresh native processes/build, rotated order,33primary cases each; CPU clock1ns/tick calibrated0.12015s versus OS0.12000s. All groups, Stop/recovery/vision switches, ONNX overlap/disposal and32GiB speech retention complete; no host swap growth. Original model service restored before deciding; no candidate adopted.
