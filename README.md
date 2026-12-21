@@ -360,14 +360,18 @@ For setup diagnostics, run `.venv-app/bin/python -m web.diagnostics`, or read `/
 | `browser_agent/` | Stagehand browsing and page filtering. |
 | `flux/` | FLUX notes, cache, and generated images. |
 | `benchmarks/` | Gemma runtime benchmarks and reproducible comparisons. |
+| `tests/` | Python and JavaScript regression tests and optional manual checks. |
 | `Gemma Files/` | Your local documents and persistent work notes; ignored by Git. |
 
-Run the test suite and lint the MCP tool definitions with:
+Run checks from the repository root:
 
 ```bash
-.venv-app/bin/python -m unittest discover
+.venv-app/bin/python -m unittest discover -s tests -t .
+node --test tests/test_*.js
 .venv-app/bin/python -m web.tool_checks
 ```
+
+Run a focused Python module with `.venv-app/bin/python -m unittest tests.test_gemma_runtime`. Add future regression tests under `tests/`; keep runtime validation and installation commands such as `runtime_smoke.py` at their documented entry points. Optional real Chrome checks use `.venv-stagehand315/bin/python -m tests.test_recording_chrome`; manual Kokoro playback uses `.venv-app/bin/python -m tests.test_voice`. These optional checks are not started by standard discovery.
 
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 

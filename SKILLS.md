@@ -22,6 +22,7 @@
 - Keep functions small and focused.
 - Place reusable functionality in dedicated modules/subfolders.
 - After each change, verify diagnostics before continuing.
+- Keep all regression test files in `tests/`, including Python `test_*.py`, JavaScript `test_*.js` and optional manual/browser test modules. Run from the repository root: `.venv-app/bin/python -m unittest discover -s tests -t .` and `node --test tests/test_*.js`; focused Python runs use `tests.test_module`. Resolve fixture paths from the repository root after moving files. Keep production validators, installer smoke-test entry points and reproducible benchmark drivers in their existing runtime/benchmark locations. Document optional browser/audio checks separately; standard discovery must not start them.
 - If an edit is large, split it into multiple edits.
 - Read the target file immediately before editing it.
 - Prefer small, single-file edits over large multi-file edits.

@@ -7,7 +7,7 @@ import unittest
 from benchmarks.checker_scenario_score import score
 from voice.transcription_check import compare
 
-CASES = json.loads((Path(__file__).parent/"benchmarks/checker-scenarios.json").read_text())
+CASES = json.loads((Path(__file__).resolve().parents[1]/"benchmarks/checker-scenarios.json").read_text())
 
 
 class CheckerScenarioTest(unittest.TestCase):

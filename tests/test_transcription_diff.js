@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const changed=require('./web/static/transcription_review.js').changedWords;
+const changed=require('../web/static/transcription_review.js').changedWords;
 
 const cases=[
   ['Hey Gemma, tell me about city builder games?','Hey Gemma, tell me about 2T Builder games?','2T'],

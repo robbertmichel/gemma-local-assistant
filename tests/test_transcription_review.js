@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const vm=require('node:vm'), fs=require('node:fs');
-const Review=require('./web/static/transcription_review.js');
+const Review=require('../web/static/transcription_review.js');
 const app=fs.readFileSync('web/static/app.js','utf8');
 async function main() {
   let complete;

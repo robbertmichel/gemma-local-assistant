@@ -1,6 +1,6 @@
 """Optional real-browser regression: synthetic audio only, never a microphone.
 
-Run with .venv-stagehand315/bin/python test_recording_chrome.py.
+Run from the repository root with .venv-stagehand315/bin/python -m tests.test_recording_chrome.
 Uses installed Chrome, the real app HTML/JS and loopback-only fake API replies.
 """
 
@@ -14,7 +14,7 @@ import tempfile
 import threading
 from urllib.parse import urlparse
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = "Hey Gemma, what can you tell me about city builder games?"
 ALTERNATIVE = "Hey Gemma, what can you tell me about 2T Builder games?"
 

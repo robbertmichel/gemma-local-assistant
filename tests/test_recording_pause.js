@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const vm=require('node:vm'), fs=require('node:fs');
-const {PauseEndpoint}=require('./web/static/recording_pause.js');
+const {PauseEndpoint}=require('../web/static/recording_pause.js');
 
 const pause=new PauseEndpoint(0);
 for (let t=50;t<=200;t+=50) assert.equal(pause.update(.02,t),null);

@@ -1,8 +1,8 @@
-/* Run with node test_voice_browser.js. No microphone or browser required. */
+/* Run from the repository root with node tests/test_voice_browser.js. No microphone or browser required. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
-const metrics=require('./web/static/voice_metrics.js');
+const metrics=require('../web/static/voice_metrics.js');
 let now=100;
 const turn=metrics.start('chat',()=>now);
 now=120; turn.mark('first_token_ms');

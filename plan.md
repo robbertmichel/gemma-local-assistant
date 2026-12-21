@@ -22,7 +22,7 @@ Status: Complete.
 - `voice_engine.py` = reusable Kokoro TTS implementation.
 - `ears_engine.py` = reusable Whisper STT implementation.
 - `app.py` = macOS launcher for the local web interface, with an optional Open WebUI action.
-- `test_voice.py` = manual Kokoro smoke test.
+- `tests/test_voice.py` = manual Kokoro smoke test.
 
 ### Duplicate Logic
 - At the original audit, `assistant.py` contained speech and TTS implementation details. Those paths now use `voice/speaker.py` and `voice/listener.py`.
@@ -115,5 +115,5 @@ Status: Complete for the implemented runtime. On 13 December 2026, 21 focused CL
 - voice_engine.py
 - ears_engine.py
 - app.py
-- test_voice.py
+- tests/test_voice.py
 - Any imports/callers identified during audit

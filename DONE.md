@@ -1,5 +1,9 @@
 # Done
 
+## Test organisation — completed2026-12-21
+
+111. [x] **111.** Moved all78 regression/manual test files from the repository root and web/test_tool_checks.py to tests/. Added a package marker; repaired two Python fixture/root paths and four JavaScript imports.396Python tests(one skip), all six Node checks, focused module invocation and MCP schema validation pass. README documents root-based commands and optional checks; SKILLS.md requires future tests in tests/. Runtime validators, installers, smoke entry points and benchmark drivers remain unchanged. Whole completed category archived from TODO; active count remains33/110. Historical evidence retains paths valid when recorded.
+
 ## Installation recovery — completed2026-12-21
 
 108. [x] **108.** RAG/SSH setup now precedes local smoke for ARM full/core and Intel. Failed smoke remains nonzero/partially validated and prints standalone client recovery commands. Startup errors identify signal/status; resource-guard causes survive native exit and failed reports/console include a bounded16KiB/32-line native tail.367Python(one skip), shell syntax and4executed installer-tail success/failure cases pass. Owner's small-Mac cause confirmed as host swap guard growth~257.75MiB, not established model incompatibility; guard/model/context preserved. Owner later reports small-Mac local Stop/switch pass in15.1s; broader authenticated client/voice/quality acceptance remains in TODO16/17/19/20. Owner-reported Intel install success recorded separately. [Evidence and limits](benchmarks/checker-base-results.md#small-mac-installation-recovery--2026-12-21).
