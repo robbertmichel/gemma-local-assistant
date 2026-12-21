@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Small8GiB local qualification16 passed — 2026-12-21
+
+**Keep installed E2B Q4_K_M, GPU,8K context, batch512/cache0 and Bella/MLX.** No production parameter/model change. After owner closed VS Code, original settings load in2.48s and pass all five synthetic RAG/review gates in7.33s; Stop/recovery/Kokoro controls pass in7.33s, observed native idle1.736s. Valid speech overlaps inference, releases after reply on8GiB, and handles/worker close. Same model PID survives each attached test; swap stays681,639,936bytes throughout both sampled runs. Observed model RSS peaks2.50GiB/2.39GiB (lookup/controls), charged255MiB/278MiB; client peaks~74MiB. Overlapping accounting views, not whole-app physical memory.
+
+Preserve earlier failures: GPU warm-ups exceeded256MiB host swap-growth guard; CPU-only same E2B/8K also exceeded it (before1,409,810,432→after1,790,705,664bytes). A temporary GPU batch128 trial passed accuracy8.31s and controls8.81s; memory/load changed while owner closed VS Code, so these do not isolate batch-size benefits. No CPU/batch128 adoption. Default512 retest then passed under lighter desktop load. Guard unchanged; no unrelated process killed or model/context reduced. Earlier owner local Stop/switch pass15.1s remains separate evidence.
+
+Authenticated cross-machine incoming reviews now also pass against this small model: two other computers receive13, model identity E2B confirmed,1.18/1.39s wall time, observed161ms queue on one overlapping request. Together with its outgoing passes, all six directed model routes are verified across the three installed models. These are bounded synthetic tasks, not broad coding/vision quality or perpetual fit under arbitrary desktop load. Private raw evidence stays ignored; QAT E2B comparison is a separate requested follow-up, not part of these baseline results.
+
 ## Intel local qualification17 passed — 2026-12-21
 
 Actual x86_64/32GiB computer, installed small/E2B Q4_K_M, CPU-only,8K context, Kokoro Bella/ONNX. Attached to its existing runtime without switching/reloading models. All five synthetic cited lookup/conflict/abstention/review/budget gates pass in10.50s total. Corrected controls pass in10.16s: observed native idle1.615s after request-specific Stop, correct recovery, valid monoPCM16/24kHz WAV during inference, ONNX disposal, and auto retention between replies on32GiB. Model PID survives; observed swap unchanged in both tests.
