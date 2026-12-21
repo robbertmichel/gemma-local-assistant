@@ -1,0 +1,254 @@
+{
+  "assessed": "2026-12-21",
+  "qualification_complete": true,
+  "adoption_qualified": false,
+  "hardware": {
+    "cpu": "Apple M5",
+    "ram_bytes": 25769803776
+  },
+  "context": 16384,
+  "thinking": false,
+  "sdk_version": "0.21.0.dev20261217",
+  "selected_backend": "installed llama.cpp; unchanged",
+  "common_cases": [
+    {
+      "case": "system-ready",
+      "native_ms": 450.05495799705386,
+      "sdk_ms": 2480.743166990578,
+      "native_cpu_seconds": 0.04875341666666677,
+      "sdk_cpu_seconds": 0.6392650000000009,
+      "native_strict": true,
+      "sdk_strict": true,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "amount-negation",
+      "native_ms": 1736.4630000083707,
+      "sdk_ms": 722.7089999942109,
+      "native_cpu_seconds": 0.11737245833333332,
+      "sdk_cpu_seconds": 0.03709600000000002,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "arithmetic",
+      "native_ms": 845.5651669646613,
+      "sdk_ms": 522.0373339834623,
+      "native_cpu_seconds": 0.0360500416666667,
+      "sdk_cpu_seconds": 0.04665599999999959,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "exact-source",
+      "native_ms": 1667.1260829898529,
+      "sdk_ms": 813.5495419846848,
+      "native_cpu_seconds": 0.09409075000000033,
+      "sdk_cpu_seconds": 0.05369700000000055,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "history-correction",
+      "native_ms": 1475.8916670107283,
+      "sdk_ms": 619.427583005745,
+      "native_cpu_seconds": 0.1253064583333332,
+      "sdk_cpu_seconds": 0.03866799999999948,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "quotation-literal",
+      "native_ms": 1343.528957979288,
+      "sdk_ms": 693.1784169864841,
+      "native_cpu_seconds": 0.061537000000000175,
+      "sdk_cpu_seconds": 0.04485100000000042,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "tool-arguments",
+      "native_ms": 1583.5011660237797,
+      "sdk_ms": 732.0015409495682,
+      "native_cpu_seconds": 0.6737920416666667,
+      "sdk_cpu_seconds": 0.04902000000000051,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": false,
+      "sdk_content": false
+    },
+    {
+      "case": "tool-result",
+      "native_ms": 1220.6125000375323,
+      "sdk_ms": 521.9950000173412,
+      "native_cpu_seconds": 0.05327033333333331,
+      "sdk_cpu_seconds": 0.01953700000000058,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "long-context",
+      "native_ms": 37003.08366602985,
+      "sdk_ms": 29871.17220897926,
+      "native_cpu_seconds": 14.320056541666666,
+      "sdk_cpu_seconds": 0.10633800000000004,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "vision-ocr",
+      "native_ms": 3680.0257909926586,
+      "sdk_ms": 1367.9052909719758,
+      "native_cpu_seconds": 0.8923559166666665,
+      "sdk_cpu_seconds": 0.14333200000000001,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    },
+    {
+      "case": "vision-count",
+      "native_ms": 2826.042083033826,
+      "sdk_ms": 1037.7128749969415,
+      "native_cpu_seconds": 0.7781362083333332,
+      "sdk_cpu_seconds": 0.10496399999999984,
+      "native_strict": false,
+      "sdk_strict": false,
+      "native_content": true,
+      "sdk_content": true
+    }
+  ],
+  "sdk_additional_content_passes": 3,
+  "sdk_additional_cases": [
+    "parallel-forward",
+    "parallel-reverse",
+    "near-capacity"
+  ],
+  "near_capacity_input_text_tokens": 15872,
+  "near_capacity_total_tokens": 15906,
+  "application": {
+    "status": "complete",
+    "browser_checks": [
+      {
+        "name": "streaming",
+        "passed": true,
+        "seconds": 2.954004209022969
+      },
+      {
+        "name": "history-seed",
+        "passed": true,
+        "seconds": 2.2827596249990165
+      },
+      {
+        "name": "history-recall",
+        "passed": true,
+        "seconds": 2.3593998329597525
+      },
+      {
+        "name": "text-upload",
+        "passed": true,
+        "seconds": 2.365191958961077
+      },
+      {
+        "name": "image-upload",
+        "passed": true,
+        "seconds": 3.7730210829759017
+      },
+      {
+        "name": "stop-button",
+        "passed": true,
+        "seconds": 1.040667291963473,
+        "backend_idle": true
+      },
+      {
+        "name": "stop-recovery",
+        "passed": true,
+        "seconds": 2.499836499977391
+      },
+      {
+        "name": "spoken-reply",
+        "passed": true,
+        "seconds": 8.523124666011427
+      },
+      {
+        "name": "browser-audio-decode",
+        "passed": true
+      },
+      {
+        "name": "chart-route",
+        "passed": true,
+        "seconds": 2.495903500006534
+      },
+      {
+        "name": "chart-data-and-render",
+        "passed": true
+      }
+    ],
+    "checks": {
+      "application_tool_transport": true,
+      "exact_tool_note": false,
+      "provider_roundtrip": true
+    },
+    "restored_selected_model": true,
+    "restore_ready_seconds": 2.315270541992504
+  },
+  "resources": {
+    "native": {
+      "elapsed_s": 62.99385699996492,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 9194307584,
+      "sampled_process_tree_peak_physical_bytes": 2560811816,
+      "whole_host_min_available": 5271912448,
+      "host_swap_start_bytes": 1557135360,
+      "host_swap_end_bytes": 1557135360,
+      "available_before_bytes": 11171037184
+    },
+    "sdk": {
+      "elapsed_s": 94.14383508299943,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 811991040,
+      "sampled_process_tree_peak_physical_bytes": 8347882560,
+      "whole_host_min_available": 2760720384,
+      "host_swap_start_bytes": 1557135360,
+      "host_swap_end_bytes": 1557135360,
+      "available_before_bytes": 11568709632
+    },
+    "app_roundtrip": {
+      "elapsed_s": 52.004659249971155,
+      "exitcode": 0,
+      "stop_reason": null,
+      "sampled_process_tree_peak_rss_bytes": 8374386688,
+      "sampled_process_tree_peak_physical_bytes": 8710706440,
+      "whole_host_min_available": 2577481728,
+      "host_swap_start_bytes": 1557135360,
+      "host_swap_end_bytes": 1557135360,
+      "available_before_bytes": 10858479616
+    }
+  },
+  "decision": "Application qualification complete. Keep the native default: SDK has latency gains but less memory headroom; strict JSON and exact note limitations remain. No automatic adoption.",
+  "limits": [
+    "One process per setup under desktop activity, not repeated energy-controlled trials. Different delivered quantizations, not isolated accelerator causality.",
+    "Common strict1/11 and fenced-content10/11 for both; diagnostics do not relax strict gates.",
+    "Real app routes/assets/Chrome/Kokoro with synthetic files; auth fixture means security111 is not qualified.",
+    "RSS/charged counters overlap; external services omitted from process tree. Whole-host available counters are session observations.",
+    "App resource peak includes SDK/native handoff; do not attribute its RSS peak solely to SDK.",
+    "Energy unavailable without administrator access. Initial transient Stop assertion failure retained; stable UI/backend-idle check passes."
+  ]
+}

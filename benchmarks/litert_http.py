@@ -1,0 +1,102 @@
+"""Loopback-only experimental SDK adapter for real application acceptance."""
+
+import argparse
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import json
+from pathlib import Path
+import select
+import socket
+import threading
+
+from benchmarks.litert_protocol import State,stream
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self,*args):pass
+
+    def reply(self,value,status=200):
+        data=json.dumps(value).encode();self.send_response(status)
+        self.send_header('Content-Type','application/json');self.send_header('Content-Length',str(len(data)))
+        self.end_headers();self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path=='/health':self.reply({'status':'ok'})
+        elif self.path=='/slots':self.reply(self.server.state.slots())
+        else:self.reply({'error':'Unknown endpoint'},404)
+
+    def do_POST(self):
+        if self.path!='/v1/chat/completions':self.reply({'error':'Unknown endpoint'},404);return
+        origin=self.headers.get('Origin')
+        if origin and origin!=f'http://{self.headers.get("Host")}':self.reply({'error':'Origin rejected'},403);return
+        try:
+            length=int(self.headers.get('Content-Length','0'))
+            if not 0<length<=20*1024**2:raise ValueError('Invalid request size')
+            payload=json.loads(self.rfile.read(length))
+            if not isinstance(payload.get('messages'),list):raise ValueError('Messages required')
+        except (ValueError,TypeError) as error:self.reply({'error':str(error)},400);return
+        cancelled=threading.Event();finished=threading.Event();active={}
+        def watch():
+            while not finished.wait(.05):
+                try:
+                    readable,_,_=select.select([self.connection],[],[],0)
+                    if readable and not self.connection.recv(1,socket.MSG_PEEK):
+                        cancelled.set()
+                        conversation=active.get('conversation')
+                        if conversation is not None:conversation.cancel_process()
+                        return
+                except (OSError,ValueError):return
+        watcher=threading.Thread(target=watch,daemon=True);watcher.start()
+        streaming=payload.get('stream',False)
+        try:
+            if streaming:
+                self.send_response(200);self.send_header('Content-Type','text/event-stream')
+                self.send_header('Connection','close');self.end_headers();self.close_connection=True
+            message={'role':'assistant','content':''};finish=None
+            for event in stream(self.server.lm,self.server.engine,payload,self.server.state,cancelled,active):
+                if streaming:
+                    self.wfile.write(b'data: '+json.dumps(event).encode()+b'\n\n');self.wfile.flush()
+                else:
+                    delta=event['choices'][0]['delta'];message['content']+=delta.get('content','')
+                    if delta.get('reasoning_content'):
+                        message['reasoning_content']=message.get('reasoning_content','')+delta['reasoning_content']
+                    if delta.get('tool_calls'):
+                        message.setdefault('tool_calls',[]).extend({key:value for key,value in call.items() if key!='index'}
+                                                                for call in delta['tool_calls'])
+                    finish=event['choices'][0]['finish_reason'] or finish
+            if streaming:self.wfile.write(b'data: [DONE]\n\n');self.wfile.flush()
+            else:self.reply({'choices':[{'index':0,'message':message,'finish_reason':finish}]})
+        except (InterruptedError,BrokenPipeError,ConnectionResetError):cancelled.set()
+        except Exception as error:
+            if not streaming:self.reply({'error':str(error)},500)
+            else:
+                try:self.wfile.write(b'data: '+json.dumps({'error':str(error)}).encode()+b'\n\n');self.wfile.flush()
+                except OSError:pass
+        finally:
+            finished.set();watcher.join(timeout=1)
+
+
+def main() -> None:
+    import litert_lm as lm
+    from benchmarks.dory_bf16_parity import sha256
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--model',type=Path,required=True)
+    parser.add_argument('--port',type=int,required=True)
+    parser.add_argument('--context',type=int,default=16384)
+    parser.add_argument('--mmproj',type=Path,help='Bundled vision mode marker for the existing app lifecycle')
+    parser.add_argument('--metrics',action='store_true');parser.add_argument('--slots',action='store_true')
+    args=parser.parse_args()
+    root=Path(__file__).resolve().parents[1]
+    provenance=json.loads((root/'benchmarks/litert-provenance.json').read_text())
+    pinned=next(row for row in provenance['larger_models'] if row['file']==args.model.name)
+    if sha256(args.model)!=pinned['sha256']:raise ValueError('Pinned SDK model checksum mismatch')
+    cache=root/'.native-runtime/litert-qualification/http-cache';cache.mkdir(parents=True,exist_ok=True)
+    with lm.Engine(str(args.model),backend=lm.Backend.GPU(),max_num_tokens=args.context,
+                   vision_backend=lm.Backend.GPU() if args.mmproj else None,
+                   cache_dir=str(cache),enable_speculative_decoding=True) as engine:
+        server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+        server.daemon_threads=True;server.engine=engine;server.lm=lm;server.state=State()
+        try:server.serve_forever()
+        finally:server.server_close()
+
+
+if __name__=='__main__':main()

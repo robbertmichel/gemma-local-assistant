@@ -1,5 +1,22 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## M5 LiteRT application qualification30 complete — 2026-12-21
+
+**Retain the installed native backend; qualification is complete, adoption is not approved by these results.** Real headless Chrome exercised the actual app routes, templates and JavaScript against an isolated LiteRT12B16K HTTP worker. Eleven browser checks pass: streaming, history seed/recall, text/image uploads, Stop with backend idle, recovery, spoken reply, browser WAV decoding, chart route and chart data/rendering. Application-owned tool transport and SDK→native→SDK roundtrip also pass. Synthetic files/settings isolate the fixture; login/security111 is explicitly outside this test. Original selected native service restored/ready2.315s. No production config/backend change.
+
+| Shared fixed case | Native12B | LiteRT12B GPU | Less wait in this pair |
+|---|---:|---:|---:|
+| Arithmetic |0.85s|0.52s|38%|
+| Exact-source copy |1.67s|0.81s|51%|
+| Long-context lookup |37.00s|29.87s|19%|
+| Image OCR |3.68s|1.37s|63%|
+
+These are component request timings from one fresh process per setup under desktop activity, not measured browser-wide speedups or isolated accelerator causality; delivered quantizations differ. Initial simple READY is slower in SDK. Both score strict1/11 and fenced-content10/11 on the common set, with the same exact tool-note escape/punctuation failure. SDK adds three passing content diagnostics for same-function result order and15872input-text tokens/15906conversation tokens. JSON fences remain strict failures; no prompt/fixture tuning or automatic unescaping to manufacture a pass.
+
+Matching process-tree/host sampling changes the memory interpretation: native minimum available5.27GB(start11.17GB), SDK2.76GB(start11.57GB). Native tree peakRSS9.19GB/charged2.56GB versus SDK0.812GB/8.35GB; overlapping accounting and external services prevent treating the small SDKRSS as total RAM savings. Real app sequence minimum available2.58GB; its peaks include provider handoff and are not SDK-only. No new swap or resource guard in M5 trials. CPU work excludes GPU energy; administrator-only power sampling unavailable. Full app runs are synthetic developer acceptance, not independent human voice judgement or long-duration energy/stability qualification.
+
+Initial missing-cache setup failure and transient Stop-flag assertion failure remain in private evidence; corrected stable UI/backend-idle test passes. Tested host bridge canonicalises IDs, emits typed SDK tool responses, assigns missing response IDs and leaves execution to the app. A single bundled engine reuses text/vision capabilities. [Sanitised complete metrics](litert-m5-summary.json). Future adoption needs an acceptable memory budget and resolution of output limitations; parent29energy work remains separate.
+
 ## LiteRT Intel support32 — unsupported accelerator route — 2026-12-21
 
 **Retain installed E2B/llama.cpp CPU on Intel.** Read-only hardware qualification: Core i5-9600K/x86_64,32GiB,macOS15.8.3. Pinned LiteRT-LM API0.21.0.dev20261217 publishes only an arm64 macOS wheel; the advertised Intel NPU route requires Windows11/Core Ultra Series2or3, while Apple Core AI requires Apple Silicon/macOS27+. No compatible pinned SDK/accelerator combination here. No package/model trial or desktop/video disruption, and no inferred speed/memory/energy figure. Child32complete with an explicit unsupported outcome, not a pass. A separate native CPU/source-build port remains unqualified and would not inherit NPU speed claims. [Versioned hardware/wheel/source evidence](litert-intel-support.json). Parent29andM5/Small/larger-machine gates remain open.
