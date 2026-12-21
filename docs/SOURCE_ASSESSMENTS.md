@@ -1,6 +1,16 @@
 # Source assessments for Gemma
 
-Last assessed: 2026-12-20. Living register; decisions apply to this project and can change.
+Last assessed: 2026-12-21. Living register; decisions apply to this project and can change.
+
+## QAT follow-up for small and Intel machines — 2026-12-21
+
+Owner requests actual hardware comparisons after cooperation rollout. Rechecked [official QAT availability](https://gemma.ai/get-started/qat/) and [Google E2B QAT GGUF files](https://huggingface.co/google/gemma-4-E2B-it-qat-q4_0-gguf/tree/main). An official E2B QAT Q4_0 build exists, so compare it with each computer's installed E2B Q4_K_M first, preserving backend/context/voice and rollback. Repository lists a3.35GB target and987MB matching projector; model file size alone is not runtime memory. Pin API revision/checksums before downloading and check free disk, especially on the8GB Mac. Treat any speed/memory/quality advantage as unmeasured on these CPUs until tested. QAT versus mixed K-quant is a comparison of delivered builds, not isolation of training alone.
+
+API follow-up pins revision675cff42a74c774d6cb76f76d8eacb49b48c9b93 with LFS SHA256 for both files. Target3,349,516,256bytes versus installed3,106,731,392 (~7.8%larger); projector986,833,664bytes. Disk space checked before rate-limited download to ignored staging, with checksum verification before use. Current TODO21–23 places these comparisons before remaining template24; former continuation through30 is now through33 after insertion. No production model selection change.
+
+CPU measurement uses cumulative per-process user+system work, independently of wall time; do not infer CPU savings from a similar response time or CPU-percent screenshot. Inspected local macOS SDK rusage_info_v0/mach_timebase_info headers, [Apple's structure definitions](https://github.com/apple/darwin-xnu/blob/main/bsd/sys/resource.h) and the [osquery Mach-time unit correction](https://github.com/osquery/osquery/pull/7473/files). Apple Silicon counters require tick conversion; benchmark applies the reported timebase and validates against time.process_time before trials. M5 self-clock calibration agrees within0.1%; per-machine calibration still required. CPU work excludes GPU/OS energy and is not whole-device power measurement.
+
+Intel32GiB can separately assess12B QAT as a capacity/quality option; that would be a different model-size comparison, not proof QAT itself helps. Do not select12B on8GB merely because it is QAT. Keep current production choices until measured correctness/latency/memory/swap and Stop/vision/voice gates pass. Respect owner's request for a heads-up before additional Intel model tests while video plays. No inference/download/selection change made by this source check; upcoming candidate trial must remain separate from completed current-model cooperation qualification.
 
 ## Codex with a local Gemma helper — priority assessment2026-12-20
 

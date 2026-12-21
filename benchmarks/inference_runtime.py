@@ -1,6 +1,7 @@
 """Private endpoint/files plus a swap/deadline guard for real app-path tests."""
 
 import ctypes
+from functools import lru_cache
 import json
 from pathlib import Path
 import socket
@@ -23,11 +24,22 @@ def swap_bytes() -> int:
     return struct.unpack_from('Q',buffer,16)[0]
 
 
+@lru_cache(maxsize=1)
+def cpu_tick_seconds() -> float:
+    # proc_pid_rusage CPU counters use Mach ticks (not nanoseconds on Apple Silicon).
+    ratio=(ctypes.c_uint32*2)()
+    if ctypes.CDLL('/usr/lib/libSystem.B.dylib').mach_timebase_info(ctypes.byref(ratio)) or not ratio[1]:
+        raise OSError('Cannot read CPU clock units')
+    return ratio[0]/ratio[1]/1_000_000_000
+
+
 def footprint(pid: int) -> dict:
     buffer=ctypes.create_string_buffer(96)
     if ctypes.CDLL('/usr/lib/libproc.dylib').proc_pid_rusage(pid,0,buffer): return {}
     return dict(rss_bytes=struct.unpack_from('Q',buffer,64)[0],
-        charged_bytes=struct.unpack_from('Q',buffer,72)[0])
+        charged_bytes=struct.unpack_from('Q',buffer,72)[0],
+        user_cpu_seconds=struct.unpack_from('Q',buffer,16)[0]*cpu_tick_seconds(),
+        system_cpu_seconds=struct.unpack_from('Q',buffer,24)[0]*cpu_tick_seconds())
 
 
 class Runtime:
