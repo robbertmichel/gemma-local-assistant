@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "installed_model": "gemma-4-12b-it-qat-q4_0.gguf",
+  "coding_fixture_sha256": "0a3e4f1c94a77f2899bce0fcf8a7137b795385ae8faf9f93fd63d23ecbdfe6c5",
+  "max_output_tokens": 2048,
+  "response_budgets_seconds": {
+    "small": 120,
+    "larger": 300
+  },
+  "groups": [
+    {
+      "variant": "installed",
+      "context": 16384,
+      "cache_mode": "last_loop",
+      "thinking": true,
+      "status": "complete",
+      "passed_cases": 0,
+      "completed_cases": 0,
+      "rows": [
+        {
+          "case": "merge-ranges",
+          "wall_ms": 104800.31287495513,
+          "native_cpu_seconds": 4.479454,
+          "finish_reason": "length",
+          "reasoning_characters": 6130,
+          "response_budget_seconds": 120,
+          "evaluation_status": "incomplete",
+          "passed": false,
+          "checks": [],
+          "generated_tokens": 2048
+        },
+        {
+          "case": "bounded-history",
+          "wall_ms": 101697.45295803295,
+          "native_cpu_seconds": 5.48489625,
+          "finish_reason": "length",
+          "reasoning_characters": 6987,
+          "response_budget_seconds": 120,
+          "evaluation_status": "incomplete",
+          "passed": false,
+          "checks": [],
+          "generated_tokens": 2048
+        },
+        {
+          "case": "invoice-cents",
+          "wall_ms": 106720.10949999094,
+          "native_cpu_seconds": 5.358712083333332,
+          "finish_reason": "length",
+          "reasoning_characters": 6495,
+          "response_budget_seconds": 300,
+          "evaluation_status": "incomplete",
+          "passed": false,
+          "checks": [],
+          "generated_tokens": 2048
+        }
+      ],
+      "ready_ms": 1521.5452499687672,
+      "peak_server_rss_bytes": 8369586176,
+      "peak_server_charged_bytes": 1088248792,
+      "host_swap_before": 1565523968,
+      "host_swap_peak": 1565523968,
+      "host_swap_after": 1565523968,
+      "guard_triggered": false,
+      "stop_native_idle_ms": 221.0075000184588,
+      "recovery_ready": true,
+      "voice_cleaned_up": true
+    }
+  ],
+  "limits": "Three frozen functions, one process per setting under desktop activity. Deadline/token exhaustion leaves correctness unscored. Different installed/Dory contexts. RSS and charged footprint overlap; CPU work excludes GPU energy. No default change."
+}

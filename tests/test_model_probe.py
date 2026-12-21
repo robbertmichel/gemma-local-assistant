@@ -3,6 +3,7 @@
 import io
 import json
 import unittest
+import threading
 from unittest.mock import patch
 
 from benchmarks.model_probe import FIXTURE, assess, messages, probe
@@ -42,3 +43,10 @@ class ModelProbeTest(unittest.TestCase):
         self.assertEqual(messages(case)[0]['content'][0]['type'],'text')
         self.assertEqual(messages(case,image_first=True)[0]['content'][0]['type'],'image_url')
         self.assertEqual(json.dumps(case),before)
+
+    def test_expired_deadline_never_starts_an_http_request(self):
+        cancelled=threading.Event();cancelled.set()
+        with patch('benchmarks.model_probe.urlopen') as ordinary:
+            with self.assertRaises(InterruptedError):
+                probe('http://127.0.0.1:1',CASES['arithmetic'],cancelled=cancelled)
+            ordinary.assert_not_called()

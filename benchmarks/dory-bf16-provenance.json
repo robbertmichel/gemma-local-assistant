@@ -1,0 +1,34 @@
+{
+  "assessed": "2026-12-21",
+  "official": {
+    "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+    "revision": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+    "file": "model.safetensors",
+    "bytes": 7950515472,
+    "sha256": "207483664dfef54c4c4438863260d3ba423bf3d6009b43fe84264b281e9fda23"
+  },
+  "lossless_export": {
+    "repo": "nile-academy/nemotron-dory1.0-4b-gguf",
+    "revision": "a431d89ccd7f0a81f1ba5e22b42efc2b50f799b6",
+    "file": "model-original-bf16.gguf",
+    "bytes": 7958360032,
+    "sha256": "db648ca996b471d62bcebd353ed7c436804d60f58d339cae9638504aeb0c93c3",
+    "local_audit": {
+      "tensors": 507,
+      "all_bf16": true,
+      "complete_tensor_name_shape_byte_parity": true,
+      "vocabulary_entries": 131072,
+      "vocabulary_and_special_ids_match": true,
+      "embedded_chat_template_matches_current_official": false
+    }
+  },
+  "runtime": {
+    "repo": "brianchmielNV/llama.cpp",
+    "revision": "98a74c97ea09ac72f6ceda1559808fc0a2f447ce",
+    "compiled_locally": true,
+    "loop_count": 4,
+    "chat_template_source": "official revision above, chat_template.jinja",
+    "chat_template_sha256": "a0d00f1c12035773c95fe370ef27da2f29da3f8210be3cea5e9d19dcdd56a302"
+  },
+  "limits": "Pinned exporter expects legacy configuration absent from the published official config. Use the independently byte-verified community export with the current official template override. Tensor/tokenizer parity does not establish forward-logit equivalence, backend numerical correctness, task quality, energy or device fit. No production model change."
+}

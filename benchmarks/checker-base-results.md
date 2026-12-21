@@ -1,5 +1,22 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Programming feasibility — initial limits and extended thinking trials — 2026-12-21
+
+**Retain installed12B while qualification continues.** Three frozen pure-Python functions/19 hidden assertions, one proposal per function, no test feedback/repair. Installed Gemma16K versus Dory8K/four loops, deterministic temperature0 and current official Dory template for both precisions. Candidate functions execute only in the bounded OS sandbox; no model-selected shell commands. Full BF16 tensor/tokenizer parity does not verify native forward-logit equivalence. Single-process trials under normal desktop activity, not a general coding benchmark.
+
+| Initial setting,2048 output tokens | Merge/history/invoice wall time | Outcome |
+|---|---|---|
+| **Installed12B, thinking off** |8.9/7.5/16.4s|3/3 pass|
+| DoryQ5,last-loop,thinking off |43.6/27.7/62.3s|2pass; invoice checks fail|
+| DoryBF16,last-loop,thinking off |51.1/44.3/86.8s|2pass; invoice contract rejected|
+| DoryBF16,per-loop,thinking off |57.0/52.1/123.0s|2pass; invoice checks fail|
+| DoryBF16,last-loop,thinking on |120/120/300s|Deadlines; correctness unscored|
+| Installed12B,thinking on |104.8/101.7/106.7s|All reach token cap; correctness unscored|
+
+The contract-rejected BF16 invoice answer contains duplicate functions and an unavailable module reference; do not label it an executed functional score. Thinking-on Gemma actually emits reasoning, so the token cap includes work before final code. All initial groups pass Stop/recovery/Kokoro cleanup and no256MiB swap-growth guard triggers. Server RSS peaks: installed off8.29GB,Q5off4.34GB,BF16last/off8.53GB,BF16per/off9.48GB; these overlap charged footprint and are not whole-app totals. Swap decreased while the owner closed unrelated applications, not a model-only memory saving.
+
+Owner approves separate600-second-per-task/6144-output-token thinking-on runs for both models, with identical frozen tasks and retained swap guards. Extended results pending: do not discard Dory solely on initial time/token limits. First extended Gemma merge answer passes6checks in169.6s. Both reasoning-on final comparisons and task116 remain open. [Initial metrics](programming-initial-summary.json), [Gemma thinking/token-cap metrics](programming-gemma-thinking-initial-summary.json), [BF16 source/export verification](dory-bf16-provenance.json).
+
 ## Dory on Intel32GiB — comparison28 complete — 2026-12-21
 
 **Keep E2B as the default; Dory1loop is an arithmetic candidate.** Native x86_64/CPU fork compiled locally; verified same official Q5 as M5/Small. One fresh process per setting,63primary cases total, desktop/video workload present. Gemma8K versus Dory4K; same nine frozen tasks/temperature0/thinking off/1024output cap. No swap growth or guard stop in seven settings.

@@ -43,7 +43,9 @@ def footprint(pid: int) -> dict:
 
 
 class Runtime:
-    def __init__(self,batch=None,cache_ram=None,*,http_timeout=3):
+    def __init__(self,batch=None,cache_ram=None,*,http_timeout=3,deadline_seconds=600):
+        if not 1<=deadline_seconds<=3600:raise ValueError('Runtime deadline must be 1–3600 seconds')
+        self.deadline_seconds=deadline_seconds
         self.batch=batch;self.cache_ram=cache_ram;self.http_timeout=http_timeout
         self.store=ROOT/'.native-runtime/inference-cancel'/uuid4().hex
         self.store.mkdir(parents=True)
@@ -87,7 +89,8 @@ class Runtime:
                 self.peak_rss=max(self.peak_rss,memory.get('rss_bytes',0))
                 self.peak_charged=max(self.peak_charged,memory.get('charged_bytes',0))
             if self.swap_peak-self.swap_before>256*1024**2: self.reason='Host swap grew >256MiB'
-            if time.monotonic()-self.started>600: self.reason='600-second deadline'
+            if time.monotonic()-self.started>self.deadline_seconds:
+                self.reason=f'{self.deadline_seconds}-second deadline'
             if self.reason:
                 if process and process.poll() is None: process.kill()
                 return
@@ -128,4 +131,5 @@ class Runtime:
         return dict(log=str((self.store/'server.log').relative_to(ROOT)),
             peak_server_rss_bytes=self.peak_rss,peak_server_charged_bytes=self.peak_charged,
             host_swap_before=self.swap_before,host_swap_peak=self.swap_peak,
-            host_swap_after=swap_bytes(),guard_stop_reason=self.reason)
+            host_swap_after=swap_bytes(),guard_stop_reason=self.reason,
+            deadline_seconds=self.deadline_seconds)

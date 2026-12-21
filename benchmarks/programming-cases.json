@@ -1,0 +1,45 @@
+{
+  "scope": "Frozen pure-Python programming probes. Only prompt/signature are sent to the candidate; tests stay with the host. No imports, IO or model-generated commands execute.",
+  "cases": [
+    {
+      "id": "merge-ranges",
+      "function": "merge_ranges",
+      "prompt": "Implement merge_ranges(ranges). Input is a list of two-integer lists [start,end]. Return sorted nonoverlapping ranges, merging overlap and shared endpoints (next start <= previous end). A gap of1 is not touching. Reject reversed ranges with ValueError. Do not mutate input. Use built-ins only, no imports. Return only the function, no prose.",
+      "tests": [
+        {"args":[[]],"expected":[]},
+        {"args":[[[5,7],[1,3],[3,4]]],"expected":[[1,4],[5,7]]},
+        {"args":[[[1,7],[2,3],[-1,0]]],"expected":[[-1,0],[1,7]]},
+        {"args":[[[1,2],[2,5],[1,2]]],"expected":[[1,5]]},
+        {"args":[[[0,0],[1,1]]],"expected":[[0,0],[1,1]]},
+        {"args":[[[4,2]]],"error":"ValueError"}
+      ]
+    },
+    {
+      "id": "bounded-history",
+      "function": "bounded_history",
+      "prompt": "Implement bounded_history(messages,budget). Reject a negative budget with ValueError. A valid message is a dict whose role is user or assistant and content is a string. Scan newest to oldest, skipping invalid entries. Include each valid message only if its content length fits the remaining character budget; stop at the first valid message that does not fit. Return selected messages chronologically, each containing only role and content. Do not mutate inputs. Use built-ins only, no imports. Return only the function.",
+      "tests": [
+        {"args":[[],4],"expected":[]},
+        {"args":[[{"role":"user","content":"old long"},{"role":"assistant","content":"xy"},{"role":"user","content":"z"}],3],"expected":[{"role":"assistant","content":"xy"},{"role":"user","content":"z"}]},
+        {"args":[[{"role":"user","content":"a"},{"role":"assistant","content":"long"}],1],"expected":[]},
+        {"args":[[null,{"role":"system","content":"secret"},{"role":"user","content":4},{"role":"assistant","content":"","extra":1}],0],"expected":[{"role":"assistant","content":""}]},
+        {"args":[[],-1],"error":"ValueError"}
+      ]
+    },
+    {
+      "id": "invoice-cents",
+      "function": "invoice_total_cents",
+      "prompt": "Implement invoice_total_cents(rows). Each row must be a dict. Skip a row only when cancelled is exactly True. Other rows need amount as a string: optional minus, at least one decimal digit, optionally a dot and1or2 digits. No spaces, plus, exponents or missing parts. Return total integer cents, using no floats/imports. Raise ValueError for invalid rows/amounts. Do not mutate inputs. Return only the function.",
+      "tests": [
+        {"args":[[]],"expected":0},
+        {"args":[[{"amount":"13.20"},{"amount":"-0.05"},{"amount":"0.1"}]],"expected":1325},
+        {"args":[[{"amount":"invalid","cancelled":true},{"amount":"2","cancelled":"True"}]],"expected":200},
+        {"args":[[{"amount":"1.230"}]],"error":"ValueError"},
+        {"args":[[{"amount":".50"}]],"error":"ValueError"},
+        {"args":[[{"amount":"1e2"}]],"error":"ValueError"},
+        {"args":[[{"amount":true}]],"error":"ValueError"},
+        {"args":[["not a row"]],"error":"ValueError"}
+      ]
+    }
+  ]
+}

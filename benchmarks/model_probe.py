@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import time
 from urllib.request import Request, urlopen
+from model_transport import cancellable_response,open_cancellable
 
 ROOT=Path(__file__).resolve().parents[1]
 FIXTURE=ROOT/'benchmarks/model-qualification-cases.json'
@@ -27,7 +28,7 @@ def messages(case, *, image_first=False):
     return case['messages']
 
 
-def probe(base, case, *, image_first=False, sampling=None):
+def probe(base, case, *, image_first=False, sampling=None,cancelled=None):
     payload=dict(messages=messages(case,image_first=image_first),stream=True,max_tokens=160,
                  temperature=0,seed=42,cache_prompt=False,
                  chat_template_kwargs={'enable_thinking':False})
@@ -36,8 +37,11 @@ def probe(base, case, *, image_first=False, sampling=None):
     data=json.dumps(payload).encode()
     request=Request(base+'/v1/chat/completions',data=data,headers={'Content-Type':'application/json'})
     began=time.perf_counter();first=None;content='';reasoning='';calls={};native={};finish=None
-    with urlopen(request,timeout=120) as response:
+    response_context=(urlopen(request,timeout=120) if cancelled is None else
+                      open_cancellable(request,timeout=600,cancelled=cancelled))
+    with response_context as response,cancellable_response(response,cancelled):
         for line in response:
+            if cancelled is not None and cancelled.is_set():raise InterruptedError('Probe deadline reached')
             if not line.startswith(b'data: '):continue
             if line.strip()==b'data: [DONE]':break
             event=json.loads(line[6:])
