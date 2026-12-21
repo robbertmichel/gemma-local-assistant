@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## Small-Mac local smoke retry passed — owner report2026-12-21
+
+- Owner supplied terminal output: runtime_smoke.py PASSED in15.1s, covering selected model load, generation/Stop/recovery and text→vision→text switching. Initial guarded startup failure is resolved for this retry; no successful-run memory counters or broad voice/quality/SSH/RAG acceptance supplied. Record owner-observed component pass without claiming controlled latency improvement or zero swap. Intel installation success remains separately owner-reported.
+- Updated TODO16 evidence (full task remains open for its remaining criteria), archived recovery108 note and living benchmark report. Active count22/107unchanged, no new category archive. Diagnostic/installer fix7a048d9 already pushed,367Python(one skip)/4installer-tail cases pass; this follow-up is documentation only, diff/count checks sufficient. Commit/push short acceptance-record update. Next on small Mac: optional configure_helper.py --install (no full installer repeat), then helper_check.py --exercise once authenticated host/SSH is ready. Full Disk Access stays OFF. No services/model changes, private destinations or subagents.
+
 ## Installer recovery108 complete/archived; small local retry pending — 2026-12-21
 
 - Owner reports small-Mac installation fails at local model start and Intel installation worked. Supplied native log loads correct E2B and ends at threadpool init, no fatal message. Supplied smoke JSON confirms guard kill: host swap before1,997,144,064bytes→peak2,267,414,528(~257.75MiB growth)>256MiB limit; after2,301,034,496.26.711s elapsed, partial modelRSS2,040,233,984/charged226,118,776 overlap. No incompatible-runtime diagnosis, full model fit or new local pass claimed. Host-wide pressure includes other apps; preserve guard/model/context. Owner advised quit Gemma/memory-heavy apps or restart, then retry only .venv-app/bin/python runtime_smoke.py. Shared client setup can run independently via configure_helper.py --install without package/model reinstalls.
