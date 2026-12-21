@@ -1,5 +1,22 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory on Intel32GiB — comparison28 complete — 2026-12-21
+
+**Keep E2B as the default; Dory1loop is an arithmetic candidate.** Native x86_64/CPU fork compiled locally; verified same official Q5 as M5/Small. One fresh process per setting,63primary cases total, desktop/video workload present. Gemma8K versus Dory4K; same nine frozen tasks/temperature0/thinking off/1024output cap. No swap growth or guard stop in seven settings.
+
+| Metric | **Installed E2B** | Dory1/last-loop | Dory2/per-loop | Dory4/last-loop |
+|---|---:|---:|---:|---:|
+| Arithmetic wall/CPU work |2.53s/13.17s|1.79s/10.43s|2.62s/15.39s|5.95s/34.91s|
+| Exact-source wall time |6.37s|8.76s|12.86s|21.39s|
+| Long-source wall time |70.85s, truncated/fail|53.91s|83.36s|158.95s|
+| Peak server RSS |4.34GiB|4.34GiB|4.72GiB|4.37GiB|
+| Peak charged footprint |1.30GiB|0.72GiB|1.01GiB|0.73GiB|
+| Strict/content diagnostic |1/9;7/9|8/9;8/9|8/9;8/9|8/9;8/9|
+
+All six Dory settings content8/9; extra loops add no correctness on this fixture. Shared exact tool-note failure remains; Gemma's long-source output copies ledger text and reaches the1024-token cap. Its70.85s is a failed/truncated observation, not a successful speed baseline. One-loop/per-loop arithmetic1.89s, source-copy8.55s, correct long-source62.80s: both one-loop policies are promising on selected tasks, not uniformly faster. Two-loop/last-loop arithmetic8.44s versus2.62s/per-loop demonstrates substantial variation; repeat targeted arithmetic before routing/adoption. RSS/charged overlap and differing context/KV defaults prevent a whole-app memory-saving claim. CPU work sums threads, not watts. Snapshot during1loop measured~471%CPU with~4GiBRSS/~0.42GiB charged; CPU load can explain fan activity without high memory pressure, not a measured thermal/energy result.
+
+Stop→native idle~100–525ms across settings; all recovery/valid ONNX speech/cleanup/32GiB retention checks pass. OriginalE2B text service restored/ready3.628s after restore starts; no surviving candidate/default/voice change. Owner agrees to retain E2B and investigate1loop especially for arithmetic; no automatic classifier/routing added. [Sanitised complete metrics](dory-intel-summary.json). A bounded M5 Gemma evidence review supports a1loop provisional preference and flagged missing architecture metadata in its excerpt; host validates the raw measurements. This is advisory review, not independent testing or measured cloud-token savings.
+
 ## Dory on Small8GiB — comparison27 stopped by memory guards — 2026-12-21
 
 **Keep installed E2B; no Dory adoption.** Native ARM/Metal fork compiled locally and official Q5 asset hash verified. Installed E2B8K completed nine primary answers and Stop/recovery/valid MLX speech/release checks, but a late guard recorded259.3MiB host swap growth during that group. Therefore it is not a guard-qualified baseline. Dory1/per-loop4K then exceeded the unchanged256MiB guard during startup (300.7MiB observed growth), before any answer. No valid candidate speed/quality comparison; higher-loop/cache settings were not run after the resource failure.
