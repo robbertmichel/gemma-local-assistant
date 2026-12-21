@@ -8,7 +8,7 @@ import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from configure_helper import connection, register, setup
+from configure_helper import announce, connection, register, setup
 
 
 class HelperConnectionTest(unittest.TestCase):
@@ -59,3 +59,20 @@ class HelperConnectionTest(unittest.TestCase):
                 self.assertTrue(setup(args))
                 self.assertEqual(save.call_args.args[0]['ssh_host'],'owner@host.invalid')
                 announce.assert_called_once_with(False)
+
+    def test_interactive_registration_allows_human_login_but_background_checks_remain_bounded(self):
+        fields={'ssh_host':'owner@host.invalid','ssh_project':'/project',
+                'client_id':'00000000-0000-0000-0000-000000000001','client_address':'owner@client.invalid'}
+        for interactive in (True,False):
+            with self.subTest(interactive=interactive), \
+                 patch('configure_helper.setting',side_effect=lambda _,key:fields[key]), \
+                 patch('configure_helper.subprocess.run') as run,patch('configure_helper.save') as save:
+                run.return_value.returncode=0
+                run.return_value.stdout='{"registered":true,"peers":[]}'
+                self.assertTrue(announce(interactive))
+                self.assertEqual(run.call_args.kwargs['timeout'],None if interactive else 60)
+                args=run.call_args.args[0]
+                self.assertIn('ConnectTimeout=10',args)
+                self.assertIn('BatchMode=no' if interactive else 'BatchMode=yes',args)
+                self.assertIn('StrictHostKeyChecking=ask' if interactive else 'StrictHostKeyChecking=yes',args)
+                save.assert_called_once_with(peers=[])

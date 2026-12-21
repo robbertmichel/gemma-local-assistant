@@ -81,7 +81,8 @@ def announce(interactive: bool = False) -> bool:
             'project':str(ROOT), 'label':socket.gethostname()}
     try:
         result = subprocess.run([shutil.which('ssh') or '/usr/bin/ssh',*arguments],
-                                input=json.dumps(data), text=True, capture_output=True, timeout=60)
+                                input=json.dumps(data), text=True, capture_output=True,
+                                timeout=None if interactive else 60)
         if result.returncode: raise RuntimeError('SSH login/registration not ready')
         response = json.loads(result.stdout)
         if not response.get('registered'): raise RuntimeError('Host did not acknowledge registration')
@@ -89,8 +90,8 @@ def announce(interactive: bool = False) -> bool:
         print('Host accepted the client address; peer directory saved in private gemma.ini.')
         return True
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError):
-        print('Connection pending: settings saved locally. When the host is awake, '
-              'complete SSH login/key setup and rerun configure_helper.py --announce.')
+        print('Connection pending: settings saved locally. Complete SSH login/key authentication, '
+              'then rerun configure_helper.py --announce with the host reachable.')
         return False
 
 
