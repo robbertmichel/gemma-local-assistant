@@ -20,12 +20,13 @@ def preflight(*,full=False) -> dict:
     from benchmarks.dory_bf16_parity import sha256
     from benchmarks.overnight_trial import tasks,CONDITIONS
     from benchmarks.programming_trial import BF16_SHA
+    from benchmarks.litert_app_runtime import ASSET,SDK_PYTHON
     parity=json.loads((ROOT/'.native-runtime/dory-bf16/parity-v2.json').read_text())
     asset=ROOT/'.native-runtime/dory-bf16/model-original-bf16.gguf'
     template=ROOT/'.native-runtime/dory-bf16/inputs/chat_template.jinja'
     binary=ROOT/'.native-runtime/dory/build/bin/llama-server'
     if gemma.PROFILE.context!=16384:raise ValueError('Select the installed16K Gemma profile first')
-    for path in (gemma.TARGET,asset,template,binary):
+    for path in (gemma.TARGET,asset,template,binary,ASSET,SDK_PYTHON):
         if not path.is_file():raise ValueError('A required installed model/runtime asset is missing')
     if (parity.get('status')!='passed' or parity.get('tensor_count')!=507
         or not parity.get('all_bf16') or parity.get('export_sha256')!=BF16_SHA
@@ -33,8 +34,12 @@ def preflight(*,full=False) -> dict:
         or parity['tokenizer']['official_template_sha256']!=sha256(template)):
         raise ValueError('BF16/template parity preflight failed')
     if full and sha256(asset)!=BF16_SHA:raise ValueError('BF16 asset checksum changed')
+    sdk_manifest=json.loads((ROOT/'benchmarks/litert-provenance.json').read_text())
+    sdk_pinned=next(row for row in sdk_manifest['larger_models'] if row['file']==ASSET.name)
+    if ASSET.stat().st_size!=sdk_pinned['bytes'] or (full and sha256(ASSET)!=sdk_pinned['sha256']):
+        raise ValueError('LiteRT asset checksum/size changed')
     cases=tasks()
-    return {'gemma':gemma.TARGET.name,'dory':'Dory1.0-4B BF16,4loops,last-loop',
+    return {'gemma':gemma.TARGET.name,'dory':'Dory1.0-4B BF16,4loops,last-loop','litert':ASSET.name,
             'conditions':[{'variant':variant,'thinking':thinking} for variant,thinking in CONDITIONS],
             'context':16384,'output_tokens':12288,
             'tasks':len(cases),'public_checks':2*len(cases),
@@ -45,7 +50,8 @@ def preflight(*,full=False) -> dict:
             'code_hashes':{name:sha256(ROOT/name) for name in ('overnight_coding.py',
                 'benchmarks/overnight_trial.py','benchmarks/coding_eval.py',
                 'benchmarks/programming_trial.py','benchmarks/model_probe.py',
-                'benchmarks/inference_runtime.py')},
+                'benchmarks/inference_runtime.py','benchmarks/litert_app_runtime.py',
+                'benchmarks/litert_http.py','benchmarks/litert_protocol.py','benchmarks/litert_messages.py')},
             'full_weight_checksum_verified':full}
 
 
@@ -149,7 +155,7 @@ def main() -> None:
     plan=preflight(full=False)
     print(json.dumps(plan,indent=2))
     print(f"Budget: up to {args.hours} hours per setup; {args.hours*len(plan['conditions'])} hours total plus startup/restoration.")
-    print('One model at a time; Gemma thinking on/off and Dory thinking on; 10 minutes per answer; up to3 attempts per task.')
+    print('One model at a time; native Gemma and LiteRT Gemma thinking on/off, Dory thinking on; 10 minutes per answer; up to3 attempts per task.')
     print('256MiB new-swap guard. Synthetic inputs. No application edits, speech or weight training.')
     if not args.run:
         print('DRY RUN ONLY: no model started or stopped. Add --run when you are ready.');return

@@ -15,7 +15,7 @@ from benchmarks.inference_runtime import Runtime
 from benchmarks.programming_trial import generate,native_command
 
 ROOT=Path(__file__).resolve().parents[1]
-CONDITIONS=(('installed',True),('bf16',True),('installed',False))
+CONDITIONS=(('installed',True),('bf16',True),('installed',False),('litert',True),('litert',False))
 
 
 def tasks() -> list[dict]:
@@ -54,10 +54,15 @@ def solve(runtime,case: dict,deadline: float,*,thinking=True,clock=time.monotoni
 
 @contextmanager
 def configured(variant: str):
+    if variant=='litert':
+        from benchmarks.litert_app_runtime import configured as sdk_configured
+        with sdk_configured():yield
+        return
     if variant=='installed':
         if gemma.PROFILE.context!=16384:raise ValueError('Overnight Gemma requires the installed16K profile')
         yield
         return
+    if variant!='bf16':raise ValueError('Unknown overnight model setup')
     asset=ROOT/'.native-runtime/dory-bf16/model-original-bf16.gguf'
     profile=dataclasses.replace(gemma.PROFILE,directory=asset.parent,files=(asset.name,),
                                 draft=None,projector=None,context=16384)

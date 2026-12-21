@@ -70,7 +70,8 @@ class OvernightTest(unittest.TestCase):
         self.assertIn('DRY RUN ONLY',str(output.call_args_list))
 
     def test_extra_gemma_setup_actually_disables_thinking(self):
-        self.assertEqual(trial.CONDITIONS,(('installed',True),('bf16',True),('installed',False)))
+        self.assertEqual(trial.CONDITIONS,(('installed',True),('bf16',True),('installed',False),
+                                           ('litert',True),('litert',False)))
         case={'id':'synthetic','function':'answer','prompt':'synthetic','tests':[{}, {}, {}]}
         generator=MagicMock(return_value={'answer':'def answer():\n return 1','finish_reason':'stop',
                                         'evaluation':{'status':'complete','passed':True}})
@@ -78,6 +79,19 @@ class OvernightTest(unittest.TestCase):
         trial.solve(None,case,1000,thinking=False,clock=lambda:0,generator=generator,checker=checker)
         self.assertFalse(generator.call_args.args[2])
         self.assertEqual(generator.call_args.kwargs['response_seconds'],600)
+
+    def test_litert_setups_use_real_sdk_worker_and_identical_coding_limits(self):
+        case={'id':'synthetic','function':'answer','prompt':'synthetic','tests':[{}, {}, {}]}
+        for thinking in (True,False):
+            generator=MagicMock(return_value={'evaluation':{'status':'response_deadline','passed':False}})
+            with trial.configured('litert'):
+                self.assertEqual(trial.gemma.PROFILE.context,16384)
+                self.assertTrue(str(trial.gemma.TARGET).endswith('.litertlm'))
+                self.assertIn('benchmarks.litert_http',trial.gemma._server_command())
+                trial.solve(None,case,1000,thinking=thinking,clock=lambda:0,generator=generator)
+            self.assertEqual(generator.call_args.args[2],thinking)
+            self.assertEqual(generator.call_args.kwargs['response_seconds'],600)
+            self.assertEqual(generator.call_args.kwargs['max_tokens'],12288)
 
     def test_both_model_profiles_have_the_same_context(self):
         with patch.object(trial.gemma,'PROFILE',MagicMock(context=16384)):

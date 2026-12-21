@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## 119 five-arm launch authorised — 2026-12-21
+
+- Owner explicitly requests starting119 now.40/119closed;119remains open until execution and review. Launcher now includes native Gemma thinking-on, DoryBF16 four-loop thinking-on, native Gemma thinking-off, LiteRT Gemma thinking-on and LiteRT Gemma thinking-off. Three hours per setup/up to15hours total plus restoration; same nine synthetic functions,18public/37hidden checks, three proposals,600seconds per answer,12288output tokens and16Kcontext. One model at a time; OS sandbox,256MiB new-swap guard, private checkpoints and original text-state restoration retained. No production proposals applied.
+- Five-arm dry-run passes; focused14tests pass(one optional skip), previous full436Python tests(three skips) andsixNodechecks pass. README updated to five setups/fifteen hours. Commit/push launcher preparation, then start overnight_coding.py --run under current explicit authorisation and verify first setup actually starts. Private progress/results under ignored .native-runtime/overnight-coding; --status inspects them. Keep Mac plugged in/lid open; no automatic ChatGPT wake-up.
+-30commit871ca61is pushed. Existing Kokoro voice audibly said exactly "step 30 completed"; ignored receipt confirms playback. Do not repeat.31negative Small result still needs sanitised summary/closure;33deferred for unavailable hardware. Unrelated web security edits remain uncommitted/inactive; no private data published.
+
 ## 30 complete; commit/push then exact Kokoro announcement — 2026-12-21
 
 -30closed40/119after realChrome acceptance v2: all11browser checks pass(stream/history/text+image uploads/Stop+backend idle/recovery/spoken reply/WAVdecode/chart route+data/rendering). Actual app tool transport and SDK→native→SDK roundtrip pass; original selected service restored2.315s,no new swap/guard. SDKadapter reuses one bundled text/vision engine, leaves execution app-owned and detects closed HTTP callers. Synthetic isolated files and real app handlers/assets; auth fixture means security111unqualified. First Stop assertion checked a flag intentionally reset after stopping; preserved failure, corrected stable UI+backend-idle assertion passes without changing model prompts or production JS.
