@@ -1,5 +1,17 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Intel local qualification17 passed — 2026-12-21
+
+Actual x86_64/32GiB computer, installed small/E2B Q4_K_M, CPU-only,8K context, Kokoro Bella/ONNX. Attached to its existing runtime without switching/reloading models. All five synthetic cited lookup/conflict/abstention/review/budget gates pass in10.50s total. Corrected controls pass in10.16s: observed native idle1.615s after request-specific Stop, correct recovery, valid monoPCM16/24kHz WAV during inference, ONNX disposal, and auto retention between replies on32GiB. Model PID survives; observed swap unchanged in both tests.
+
+| Sampled peak | Lookup | Controls with speech |
+|---|---:|---:|
+| Model RSS |4.35GiB|4.35GiB|
+| Model charged footprint |1.34GiB|1.34GiB|
+| Benchmark client RSS |57.9MiB|716.6MiB|
+
+RSS and charged views overlap; these are sampled process counters, not whole-app physical memory or a controlled speed comparison. ONNX lives in the client process; MLX uses a child. Initial controls successfully synthesised but the MLX-only benchmark accessed a missing ONNX child; retained failure, fixed benchmark accounting/cleanup, reran successfully. No production voice/backend/model change. New attached-machine runner preserves an existing runtime, writes blocked/failed results, captures nested causes and enforces a256MiB host swap-growth guard/deadline. Private raw evidence stays in ignored runtime storage on host/client; no SSH destinations, public fingerprints or keys published.
+
 ## Explicit cooperation between installed peer models — 2026-12-21
 
 Owner clarified that all three computers should contribute their own selected models. **Choose peers explicitly per helper request**, retaining the saved default connection. available_helpers exposes cached reachability/model readiness and registered IDs; ask_documents/review_excerpt accept peer_id, local by default. Delegation sends only the bounded read-only request to a registered checkout and invokes that peer's local primitive, with no recursive forwarding or fallback. Offline/inactive peers fail visibly. Models, context, speech retention and indexes stay machine-specific; no automatic corpus replication, load balancing or model loading is implemented.

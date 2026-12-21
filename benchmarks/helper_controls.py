@@ -62,9 +62,12 @@ async def cancel_active(client,report):
 
 
 async def voice_overlap(client,report):
-    from voice.retention import acquire_voice,release_idle
+    import os
+    from voice.retention import acquire_voice,release_idle,warm_enabled,_POOL
     voice=acquire_voice(voice='af_bella',speed=1.2)
     worker=voice.engine.worker
+    report['voice_worker_present']=worker is not None
+    report['voice_expected_retention']=warm_enabled()
     try:
         await asyncio.to_thread(voice.speak,'Ready.',True)
         speech=asyncio.create_task(asyncio.to_thread(voice.speak,
@@ -74,11 +77,15 @@ async def voice_overlap(client,report):
         encoded=await speech
         with wave.open(io.BytesIO(base64.b64decode(encoded,validate=True)),'rb') as wav:
             report['voice_shape']=[wav.getnchannels(),wav.getsampwidth(),wav.getframerate(),wav.getnframes()]
-        report['voice_memory']=footprint(worker.pid)
+        report['voice_memory']=footprint(worker.pid if worker is not None else os.getpid())
+        report['voice_memory_scope']='MLX child' if worker is not None else 'ONNX in client process'
     finally:
-        voice.close();release_idle()
-        report['voice_worker_reaped']=worker.poll() is not None
-        report['voice_handles_closed']=all(s.closed for s in (worker.stdin,worker.stdout,voice.engine.worker_log))
+        voice.close()
+        report['voice_retained_after_reply']=_POOL.idle is voice.engine
+        release_idle()
+        report['voice_worker_reaped']=worker is None or worker.poll() is not None
+        report['voice_handles_closed']=(voice.engine.engine is None if worker is None else
+            all(s.closed for s in (worker.stdin,worker.stdout,voice.engine.worker_log)))
 
 
 async def trial(config,report):
@@ -92,4 +99,5 @@ async def trial(config,report):
             'recovery_amount':'13' in report['stop_recovery']['answer'],
             'voice_answer':'13' in report['voice_overlap_answer']['answer'],
             'valid_voice':report['voice_shape'][:3]==[1,2,24000] and report['voice_shape'][3]>0,
-            'voice_cleanup':report['voice_worker_reaped'] and report['voice_handles_closed']}
+            'voice_cleanup':report['voice_worker_reaped'] and report['voice_handles_closed'],
+            'retention_policy':report['voice_retained_after_reply']==report['voice_expected_retention']}
