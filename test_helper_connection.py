@@ -17,6 +17,7 @@ class HelperConnectionTest(unittest.TestCase):
         settings = connection('owner@mac.local', root)
         arguments = settings['args']
         self.assertIn('BatchMode=yes', arguments)
+        self.assertIn('ForwardAgent=no', arguments)
         self.assertIn('StrictHostKeyChecking=yes', arguments)
         self.assertIn(shlex.quote(root), arguments[-1])
         self.assertEqual(arguments[-2], 'owner@mac.local')

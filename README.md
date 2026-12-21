@@ -115,6 +115,18 @@ Load a passphrase-protected key into your SSH agent before the second command. N
 
 Enter commands only at the shell prompt. At an SSH fingerprint prompt, confirm the verified key; at `Password:`, enter the destination account's login password (characters are not displayed). Interactive registration allows time for these human steps while connection attempts retain their timeout. Background helper calls use `BatchMode=yes`, so verify key/agent login before running the helper check. Once it succeeds, retry `configure_helper.py --announce`, then `helper_check.py --exercise`.
 
+If Terminal SSH and registration work but the MCP exercise reports permission denied, pull the current code and refresh the generated MCP entry:
+
+```bash
+git pull
+.venv-app/bin/python configure_helper.py --refresh
+.venv-app/bin/python helper_check.py --exercise
+```
+
+The checker explicitly preserves `SSH_AUTH_SOCK` for its local subprocess; Codex entries allow that variable by name. This keeps access to your unlocked local key agent without copying keys or forwarding the agent to the remote host. Keep the key loaded in the launching environment and restart Codex after refresh. Shared clients use the host's model; their own local model can remain stopped.
+
+SSH folders, standard key filenames, `.pem`/`.key`/`.ppk`/`.pub` files, `authorized_keys` and `known_hosts` are ignored, including accidental copies into the checkout. Keys normally remain outside this repository in `~/.ssh`; do not store key contents in INI or tracked files. Private connection settings stay in ignored files.
+
 Setup saves the host address, checkout path, this computer's return address and peer directory in **ignored `gemma.ini`**. A successful SSH login registers the return address with the host's INI and returns its known peer directory. Offline hosts do not block installation: settings remain saved and registration can be retried with `.venv-app/bin/python configure_helper.py --announce`. Codex starts a small launcher that reads the INI when each connection opens; reconnect/restart Codex after changing hosts. Installation can replace its generated helper entry while preserving other Codex settings; customised extra helper fields require review. Machine-specific Codex configuration is also ignored; SSH addresses/keys/results do not belong on GitHub.
 
 On the model host, keep the service available during testing:

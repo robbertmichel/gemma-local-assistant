@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## SSH-agent access in MCP clients — 2026-12-21
+
+Owner confirms Terminal BatchMode SSH and client registration succeed, while helper_check MCP subprocess fails authentication. Installed MCP1.30stdio source inherits only HOME/LOGNAME/PATH/SHELL/TERM/USER on POSIX; SSH_AUTH_SOCK is absent. This explains loss of an unlocked encrypted key's agent in the child. Fix passes only the agent socket environment entry to the SDK; generated Codex/direct MCP entries allow that variable by name, never persist its path/key material. SSH explicitly disables remote agent forwarding and retains strict verification/BatchMode/connection timeout. A shared client needs the host model, not its own local model running.
+
+`configure_helper.py --refresh` updates the generated ignored MCP entry without repeating setup, preserves existing simple forwarded variable names and other Codex entries. Real MCP subprocess regression exercises the checker with a synthetic agent value, confirms an unrelated test secret is excluded and validates the arithmetic response without any model/key operation.370Python(one skip), MCP schema lint and diff pass; actual small→M5 MCP rerun awaits the update. Explicit ignore rules cover SSH folders, standard key/certificate filenames and trust files, including accidental project copies; tracked-key name audit empty. No live destination/fingerprint/key values published.
+
 ## Small-Mac installation recovery — 2026-12-21
 
 Owner reports small arm64 Mac local smoke failed after26.711s while loading the correct pinned E2B Q4_K_M model; Intel installation worked (owner report, not independent full hardware/RAG qualification). Native log ends after threadpool initialisation without a fatal message. Supplied smoke JSON identifies the stop: **host swap guard grew beyond256MiB**, so the owned benchmark worker was killed. Before1,997,144,064bytes, sampled peak2,267,414,528 (growth270,270,464bytes/~257.75MiB), after2,301,034,496. Host-wide counters include other apps; this does not isolate model memory. Sampled modelRSS2,040,233,984/charged226,118,776bytes are overlapping partial-startup views, not full-model fit. No incompatible-runtime diagnosis or successful local retest claimed; guard remains unchanged.

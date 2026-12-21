@@ -9,7 +9,7 @@ from helper_presence import local_status,probe
 
 
 async def exercise() -> dict:
-    from configure_helper import connection
+    from configure_helper import connection,stdio_environment
     from mcp import ClientSession,StdioServerParameters
     from mcp.client.stdio import stdio_client
     settings=connection(setting('helper','ssh_host') or None,setting('helper','ssh_project') or None)
@@ -17,7 +17,7 @@ async def exercise() -> dict:
         if result.isError:raise RuntimeError('Helper call failed; inspect local logs/settings')
         return result.structuredContent or json.loads(next(b.text for b in result.content if b.type=='text'))
     async with stdio_client(StdioServerParameters(command=settings['command'],args=settings['args'],
-                                                 cwd=settings.get('cwd'))) as (read,write):
+                                                 cwd=settings.get('cwd'),env=stdio_environment())) as (read,write):
         async with ClientSession(read,write) as session:
             await session.initialize()
             status=unpack(await session.call_tool('helper_status',{}))
