@@ -2,6 +2,12 @@
 
 Last assessed: 2026-12-21. Living register; decisions apply to this project and can change.
 
+## LiteRT adoption qualification resumed29–33 — 2026-12-21
+
+Intel child32: read-only SSH hardware check identifies x86_64/Core i5-9600K,32GiB,macOS15.8.3. Rechecked [pinned API wheel metadata](https://pypi.org/pypi/litert-lm-api-nightly/0.21.0.dev20261217/json): the only macOS wheel is arm64, SHA2567f857609007c86bdaa64dbf00c51f046297a26746ef905ed0e8e3cde076ac575. [Google's requirements](https://developers.google.com/edge/litert/next/litert_lm_npu) specify Windows11x64/Core Ultra Series2or3 for the Intel NPU path; Apple's route needs Apple Silicon/macOS27+. Therefore this pinned Python SDK/advertised accelerator path is unsupported on the Intel Mac. No Intel installation, inference or video interruption; retain its existing CPU backend. A separate native CPU/source-build port remains unqualified, not proof of universal/current-and-future incompatibility. [Sanitised support record](../benchmarks/litert-intel-support.json).
+
+Small readiness: M1/8GiB/macOS27.2.1 meets the Apple platform requirement. Read-only follow-up finds Homebrew Python3.12.16 even though it is absent from the non-login SSH PATH, plus about25.9GB free disk. Do not equate PATH lookup failure with an absent interpreter. Isolated pinned SDK/asset staging and guarded8K E2B tests remain to do; previous Small paging failures are not waived. M5 isolated packages and pinned E2B/12B assets verified, but no new engine loaded during the concurrent Dory comparison. M5/Small full app/energy/context/voice/Stop gates remain open;33still lacks32GiB+ Apple Silicon. No production LiteRT adoption from readiness checks or earlier component timings.
+
 ## PyTorch custom Linux wheels — assessed 2026-12-21 — retain as future packaging reference
 
 [Primary article](https://pytorch.org/blog/customizing-pytorch-linux-wheels-for-managed-software-stacks/) read in full through direct HTTPS retrieval after browser/search access failed. It describes an opt-in Linux wheel-repair interface starting with PyTorch2.16: a distributor hook chooses bundled shared libraries while the deployment supplies compatible external accelerator libraries. Runtime search paths, Python requirement metadata and wheel platform tags remain separate responsibilities; changing a tag does not establish ABI/manylinux compatibility. No artifact built or dependency changed in this assessment.

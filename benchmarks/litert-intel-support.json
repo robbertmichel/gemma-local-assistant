@@ -1,0 +1,25 @@
+{
+  "assessed": "2026-12-21",
+  "status": "unsupported_pinned_accelerator_path",
+  "hardware": {
+    "machine": "x86_64",
+    "macos": "15.8.3",
+    "cpu": "Intel Core i5-9600K",
+    "ram_bytes": 34359738368
+  },
+  "pinned_api_version": "0.21.0.dev20261217",
+  "published_macos_wheels": [
+    {
+      "file": "litert_lm_api_nightly-0.21.0.dev20261217-py3-none-macosx_12_0_arm64.whl",
+      "sha256": "7f857609007c86bdaa64dbf00c51f046297a26746ef905ed0e8e3cde076ac575"
+    }
+  ],
+  "vendor_intel_npu_requirements": "Windows 11 x64, Core Ultra Series 2 or 3, recent Intel NPU driver",
+  "vendor_apple_npu_requirements": "Apple Silicon, macOS 27 or later",
+  "sources": [
+    "https://pypi.org/pypi/litert-lm-api-nightly/0.21.0.dev20261217/json",
+    "https://developers.google.com/edge/litert/next/litert_lm_npu"
+  ],
+  "decision": "Keep the installed E2B llama.cpp CPU backend. No accelerator trial, package installation or desktop/video interruption on Intel.",
+  "limits": "Applies to this pinned Python SDK and advertised accelerator routes. A separate native CPU/source-build port might be possible but is unqualified and cannot inherit Core Ultra NPU speed claims. Not a claim that every present or future LiteRT build is incompatible with Intel Macs."
+}

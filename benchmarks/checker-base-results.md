@@ -1,5 +1,9 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## LiteRT Intel support32 — unsupported accelerator route — 2026-12-21
+
+**Retain installed E2B/llama.cpp CPU on Intel.** Read-only hardware qualification: Core i5-9600K/x86_64,32GiB,macOS15.8.3. Pinned LiteRT-LM API0.21.0.dev20261217 publishes only an arm64 macOS wheel; the advertised Intel NPU route requires Windows11/Core Ultra Series2or3, while Apple Core AI requires Apple Silicon/macOS27+. No compatible pinned SDK/accelerator combination here. No package/model trial or desktop/video disruption, and no inferred speed/memory/energy figure. Child32complete with an explicit unsupported outcome, not a pass. A separate native CPU/source-build port remains unqualified and would not inherit NPU speed claims. [Versioned hardware/wheel/source evidence](litert-intel-support.json). Parent29andM5/Small/larger-machine gates remain open.
+
 ## Programming feasibility — initial limits and extended thinking trials — 2026-12-21
 
 **Retain installed12B while qualification continues.** Three frozen pure-Python functions/19 hidden assertions, one proposal per function, no test feedback/repair. Installed Gemma16K versus Dory8K/four loops, deterministic temperature0 and current official Dory template for both precisions. Candidate functions execute only in the bounded OS sandbox; no model-selected shell commands. Full BF16 tensor/tokenizer parity does not verify native forward-logit equivalence. Single-process trials under normal desktop activity, not a general coding benchmark.
