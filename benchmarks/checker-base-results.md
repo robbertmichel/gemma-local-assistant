@@ -1,5 +1,24 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## E2B QAT on Intel — comparison23 complete, owner rejects adoption — 2026-12-21
+
+**Keep installed E2B Q4_K_M/CPU/8K/Bella-ONNX.** Three fresh native processes/build, rotated order,33primary cases each; CPU clock1ns/tick calibrated0.12015s versus OS0.12000s. All groups, Stop/recovery/vision switches, ONNX overlap/disposal and32GiB speech retention complete; no host swap growth. Original model service restored before deciding; no candidate adopted.
+
+| Metric | Installed Q4_K_M | Official QAT Q4_0 |
+|---|---:|---:|
+| Median fresh-process readiness |2.56s|3.06s|
+| Peak model RSS across text/vision/controls |5.35GiB|5.48GiB|
+| Peak charged footprint |2.278GiB|2.207GiB|
+| Arithmetic median wall time |1.25s|2.46s|
+| Arithmetic wall range |0.99–3.35s|0.96–3.16s|
+| Arithmetic median native CPU work |7.05s|12.84s|
+| Exact-source median wall time |3.12s|6.16s|
+| Exact-source median native CPU work |17.91s|31.88s|
+
+CPU work sums threads, so can exceed elapsed time. RSS/charged overlap: about137MiB more RSS versus73MiB less charged is a mixed result, not a whole-app RAM saving. Full-suite timing/CPU work varies strongly with run order during an uncontrolled desktop/video workload; ranges overlap. Do not attribute the median slowdown solely to QAT or claim a reliable CPU improvement. Strict3/33 and fenced-content27/33 for both, with shared exact-tool/truncated-context failures retained. No broad quality equivalence established.
+
+Owner explicitly rejected QAT on Intel after these results. The proposed extra warmed-text diagnostic was cancelled before execution; its uncommitted option was removed. No additional QAT testing or adoption under this scope. Benchmark/provenance/results retained for reproducibility; inactive rejected staging assets can be removed from both peers while preserving installed models. Existing approved M5 medium/QAT12B is a separate prior choice and was not changed by this E2B comparison.
+
 ## E2B QAT on small8GiB — comparison22 complete, keep installed model — 2026-12-21
 
 **Keep installed E2B Q4_K_M.** Official QAT Q4_0 at pinned675cff4 was measured with the same GPU/8K/default512/Bella setup: three fresh native processes per build, rotating order,11cases each; explicit200-row8K long-context variant. No draft on either. Native CPU counters calibrated against OS process time (0.12016s versus0.12000s); per-answer work includes prompt and generation, excluding GPU energy/startup.
