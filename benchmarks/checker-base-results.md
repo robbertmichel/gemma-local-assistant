@@ -1,5 +1,26 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## E2B QAT on small8GiB — comparison22 complete, keep installed model — 2026-12-21
+
+**Keep installed E2B Q4_K_M.** Official QAT Q4_0 at pinned675cff4 was measured with the same GPU/8K/default512/Bella setup: three fresh native processes per build, rotating order,11cases each; explicit200-row8K long-context variant. No draft on either. Native CPU counters calibrated against OS process time (0.12016s versus0.12000s); per-answer work includes prompt and generation, excluding GPU energy/startup.
+
+| Metric | Installed Q4_K_M | Official QAT Q4_0 |
+|---|---:|---:|
+| Median fresh-process text readiness |3.54s|3.54s|
+| Peak model RSS across text/vision/controls |3.13GiB|3.31GiB|
+| Peak model charged footprint |1.270GiB|1.270GiB|
+| Maximum observed host swap growth |0MiB|39.9MiB|
+| Arithmetic reply median wall time |792ms|726ms|
+| Arithmetic native CPU work |0.240s|0.226s|
+| Exact-source reply median wall time |1,971ms|1,815ms|
+| Exact-source native CPU work |1.084s|1.075s|
+| OCR reply median wall time |2,609ms|2,568ms|
+| OCR native CPU work |1.077s|1.084s|
+
+RSS and charged views overlap and are not whole-app physical memory. QAT's~8%wall gain on short text does not mean~8%CPU savings: CPU differences vary by case, sometimes slightly higher. It is not a memory win here. Native Stop/recovery, text/vision switching and one Kokoro-overlap trial per build pass; valid identical-length24kHzmonoPCM16,8GiB releases speech after reply, workers/handles clean. No guard breach or duplicate model. Original selected E2B service restored after trials; production INI unchanged.
+
+Strict formatting gates3/33 for both. Separate fenced-JSON content diagnostic27/33 installed versus24/33 QAT: QAT OCR recognises NORA/13/30 but uppercases requested JSON key names in all three trials. That remains a schema regression; no case-folding acceptance workaround. Both share exact-tool-argument and160-output-token long-context failures; truncated long-context timings are not successful-task speed gains. These fixed cases do not prove broad quality equivalence or justify adoption. Public provenance/summary code is tracked; raw per-machine results remain ignored. Intel comparison23 is separate and running after the owner's advance notice.
+
 ## Helper pilot14 complete; direct-read/context baseline — 2026-12-21
 
 Implementation and required machine/shared children15–20 are qualified. Retain direct source reads for small known files: measured reading both synthetic documents (202characters) takes0.86ms; exact fixture evidence matches expected amount/conflict. Previously measured actual MCP lookup1.83s/repeat0.70s returns a41-character answer but1,122/1,107characters of structured result including citations/metadata/timings. Conflict2.11s returns1,001characters; no-evidence5.7ms returns85. Character counts exclude MCP envelope duplication and are not cloud token counts.
