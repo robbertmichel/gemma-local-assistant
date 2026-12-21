@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## TODO19 small physical shared client complete — 2026-12-21
+
+-13actual SSH/shared gates pass40.90s, final harness38.11s. Initial thin-client trial does not load local chat weights; separate16/current E2B contributor already qualified. Exact cited synthetic answers, overlapping requests/queue, queued+active Stop isolation, surviving disconnect, reconnect,5s timeout/lock release, local Bella cleanup and actual M5 model restart/recovery verified. End clientRSS38.1MiB/charged59.3MiB, separate MLX childRSS237.5MiB/charged421.6MiB; overlapping views, not whole-app memory. Client swap endpoints decrease~8MiB, no claim of continuous zero paging. Auto8GiB policy releases speech after reply.
+- Updated report/TODO before scoped acceptance-record commit/push.27/107closed;20record/commit then parent14closure next, no category archive. Code unchanged since physical harness49fadbd;385Python(one skip)/MCP checks already pass, documentation diff/count validated. All private connection/key/config/raw evidence remains ignored. QAT follow-up/source register is a separate pending scope; do not include it in this commit. No further Intel inference while owner watches video without heads-up; no subagents.
+
 ## TODO18 physical cooperation/shared-host qualification complete — 2026-12-21
 
 - All six directed model reviews now pass using three destination-local models, not12B-only routing. Both physical clients pass13shared-M5 gates including native-backed queue/Stop/disconnect/timeout isolation, citations, local voice cleanup and actual host restart with recovery in an existing client. Small first40.90s/final harness38.11s, Intel40.42s. Final small/M5 rerun validates test-only corpus preparation, bounded remote lock readiness and required explicit restart flag. Intel model was not exercised during this final rerun while owner watched video.

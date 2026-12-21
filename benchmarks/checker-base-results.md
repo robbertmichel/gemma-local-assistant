@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Small physical shared-client acceptance19 — 2026-12-21
+
+Small8GiB as client to selected M5/QAT12B passes all13physical gates in40.90s, then final harness repeat38.11s. Initial client trial loads no local chat weights; native E2B fit is separately qualified in16, and later incoming E2B reviews also pass. Isolated host corpus yields cited13-euro/Tuesday15:30 answers, distinct overlapping answers and~1.30s queue. Surviving reply after another request Stop3.03s includes inference; reconnect after disconnect,5s timeout release and actual host restart all succeed.
+
+Client end RSS38.1MiB/charged59.3MiB; local MLX speech child sampleRSS237.5MiB/charged421.6MiB. Views overlap and do not include whole-app/SSH/OS totals. Client swap endpoints1,673,068,544→1,664,679,936bytes (not a continuous zero-paging claim). Bella produces valid24kHzmonoPCM16,8GiB releases after reply, owned voice worker/handles close. Existing MCP client recovers after old M5 model exits and selected replacement starts; native host restart swap endpoints unchanged. Private generated reports stay ignored. This qualification covers the small computer as a client and contributor without making12B its installed model.
+
 ## Physical cooperation/shared-host qualification18 passed — 2026-12-21
 
 **Three installed models cooperate through explicit peer selection.** All six directed SSH authentications and six directed model reviews pass: M5 QAT12B, small8GiB E2B/GPU and Intel32GiB E2B/CPU. Destination model identities and distinct expected answers verified; no fallback to12B for an unavailable peer. Canonical private directories now contain exactly three computers, with obsolete duplicate aliases removed after a private backup. Presence reports all three reachable and separately marks model readiness; a test-owned small host later expires as designed, so an open window is not proof of loaded weights.
