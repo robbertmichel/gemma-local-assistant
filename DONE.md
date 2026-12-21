@@ -1,5 +1,9 @@
 # Done
 
+## Private writing setup — completed2026-12-21
+
+- [x] Copied the owner-selected private writing reference from the small computer and derived private skill to all three authorised checkouts; preserved differing versions and verified matching content hashes. Reference/profile excluded from Git, with peer-local exclusions before copying. Generic optional drafting loader, synthetic tests and agent instruction hook are tracked; personal prose and analysis are not.398Python tests(one skip) pass. This completed category is archived; remaining personal context templates stay under TODO106. Browser security separately queued111–114; active count33/114.
+
 ## Test organisation — completed2026-12-21
 
 111. [x] **111.** Moved all78 regression/manual test files from the repository root and web/test_tool_checks.py to tests/. Added a package marker; repaired two Python fixture/root paths and four JavaScript imports.396Python tests(one skip), all six Node checks, focused module invocation and MCP schema validation pass. README documents root-based commands and optional checks; SKILLS.md requires future tests in tests/. Runtime validators, installers, smoke entry points and benchmark drivers remain unchanged. Whole completed category archived from TODO; active count remains33/110. Historical evidence retains paths valid when recorded.

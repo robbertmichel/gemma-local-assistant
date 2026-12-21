@@ -32,6 +32,7 @@ __pycache__/
 .DS_Store
 
 /docs/running-gemma-on-a-mac.md
+/web/skills/personal-writing/
 
 # Installation-specific hardware, selected models and local paths
 /gemma.ini

@@ -646,6 +646,10 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
             raise ValueError("Type a message or attach a document")
         capability = WEB_CAPABILITY if allow_web else LOCAL_CAPABILITY
         messages = [{"role": "system", "content": PERSONA_PROMPT + " " + FOLLOWUP_REFERENCE + " " + MODEL_ARCHITECTURE + " " + capability + " " + IMAGE_CAPABILITY + " " + FOLDER_CAPABILITY + " " + PROGRESS_PROTOCOL}]
+        from web.writing_skill import writing_instructions
+        writing = writing_instructions(prompt)
+        if writing:
+            messages[0]["content"] += "\n\nPrivate writing preferences for this draft:\n" + writing
         history = relevant_history(prompt, history, path)
         history_budget = 8_000 if content else 32_000
         recent = []
