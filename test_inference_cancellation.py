@@ -13,6 +13,23 @@ from benchmarks.inference_cases import native_interval
 
 
 class InferenceCancellationTest(unittest.TestCase):
+    def test_exited_startup_reports_signal_or_status_and_reaps_only_owned_process(self):
+        for code,detail in ((-9,'signal 9'),(1,'exit status 1')):
+            with self.subTest(code=code),tempfile.TemporaryDirectory() as name:
+                root=Path(name);target=root/'model.gguf';target.touch()
+                with patch.multiple(gemma,PROFILES={},TARGET=target,DRAFT=None,_process=None,
+                        PID_FILE=root/'server.pid',LOG_FILE=root/'server.log'), \
+                     patch.object(gemma,'_managed_pid',return_value=None), \
+                     patch.object(gemma,'_healthy',return_value=False), \
+                     patch.object(gemma.shutil,'which',return_value='/fake/llama-server'), \
+                     patch.object(gemma.subprocess,'Popen') as launch:
+                    process=launch.return_value;process.pid=99;process.poll.return_value=code
+                    with self.assertRaisesRegex(gemma.RequestError,detail):gemma.ensure_server()
+                    process.wait.assert_called_once()
+                    process.terminate.assert_not_called()
+                    self.assertFalse((root/'server.pid').exists())
+                    self.assertIsNone(gemma._process)
+
     def test_pid_publication_failure_reaps_new_owned_process(self):
         with tempfile.TemporaryDirectory() as name:
             root=Path(name);target=root/'model.gguf';target.touch()

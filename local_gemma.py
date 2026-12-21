@@ -180,8 +180,10 @@ def ensure_server(*, vision=False, cancelled=None):
             PID_FILE.write_text(str(started_process.pid))
             deadline = time.monotonic() + 180
             while time.monotonic() < deadline:
-                if started_process.poll() is not None:
-                    raise RequestError(f"Gemma model server exited; see {LOG_FILE}")
+                return_code = started_process.poll()
+                if return_code is not None:
+                    detail = f"signal {-return_code}" if return_code < 0 else f"exit status {return_code}"
+                    raise RequestError(f"Gemma model server exited ({detail}); see {LOG_FILE}")
                 if _healthy(cancelled=cancelled):
                     return
                 _startup_pause(cancelled)

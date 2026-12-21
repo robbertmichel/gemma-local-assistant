@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Small-Mac installation recovery — 2026-12-21
+
+Owner reports small arm64 Mac local smoke failed after26.711s while loading the correct pinned E2B Q4_K_M model; Intel installation worked (owner report, not independent full hardware/RAG qualification). Native log ends after threadpool initialisation without a fatal message. Supplied smoke JSON identifies the stop: **host swap guard grew beyond256MiB**, so the owned benchmark worker was killed. Before1,997,144,064bytes, sampled peak2,267,414,528 (growth270,270,464bytes/~257.75MiB), after2,301,034,496. Host-wide counters include other apps; this does not isolate model memory. Sampled modelRSS2,040,233,984/charged226,118,776bytes are overlapping partial-startup views, not full-model fit. No incompatible-runtime diagnosis or successful local retest claimed; guard remains unchanged.
+
+Fixed independent client setup: ARM full/core and Intel run optional RAG/SSH prompts before local smoke. On smoke failure, exit remains nonzero and installation explicitly partially validated; preserve client settings and print standalone setup/connection-check commands. No package/model reinstall required for client setup. Native startup exceptions report signal/status, guarded startup failures preserve their guard cause, and failed smoke includes a bounded16KiB/32-line native tail in console/local report. Existing model/profile/context and memory guard unchanged.
+
+Validation:367Python tests(one skip), shell syntax, and executed installer-tail success/failure simulations for both architectures (all4cases) pass. No full installer, model load, or new local performance comparison run for this diagnostic/control-flow fix. Both peers answer SSH but trust/authentication from development host remains unestablished; web port is not LAN-accessible under the loopback design. Private destinations/raw connection logs stay ignored. Small local retry after freeing memory, Intel detailed qualification and authenticated RAG acceptance remain open under16/17/19/20.
+
 ## Gemma helper implementation and initial M5 integration — 2026-12-20
 
 **Selected pilot: existing llama.cpp/QAT12B + SQLiteFTS, read-only MCP over local/SSH stdio.** No new model/vector runtime. helper_service.py returns advice with exact source excerpts/location/hash; actual rendered prompt is token-counted against installed8K/16K, inputs/output bounded, thinking/tools withheld, stale index/source changes rejected. Per-call cancellation interrupts that call's file-lock wait/HTTP stream. MCP clients attach only; helper_host.py owns/reuses one text runtime and never kills a later app worker on exit. Output remains unverified advice, not executed edits or an independent review.

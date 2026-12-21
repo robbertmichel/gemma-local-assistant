@@ -89,7 +89,12 @@ class Runtime:
             process=footprint(process.pid) if process else {},host_swap_bytes=swap_bytes())
 
     def start(self,*,vision=False,cancelled=None) -> dict:
-        began=time.perf_counter();gemma.ensure_server(vision=vision,cancelled=cancelled)
+        began=time.perf_counter()
+        try:
+            gemma.ensure_server(vision=vision,cancelled=cancelled)
+        except Exception as exc:
+            if self.reason: raise RuntimeError(self.reason) from exc
+            raise
         if self.reason: raise RuntimeError(self.reason)
         return dict(ready_ms=(time.perf_counter()-began)*1000,**self.snapshot())
 

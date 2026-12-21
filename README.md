@@ -92,6 +92,10 @@ ARM full/core and Intel installers ask whether to enable the RAG/review helper. 
 .venv-app/bin/python configure_helper.py --install
 ```
 
+RAG/SSH setup runs before the local model Stop/switch test. If an older installer stopped at that test, run the setup command above directly; no package upgrades or model downloads are needed. A later local smoke failure still leaves the installation partially validated and exits with an error; saved client settings remain available. Run `helper_check.py --exercise` separately to verify the shared host connection.
+
+If the smoke report says `Host swap grew >256MiB`, its memory guard stopped the test. Quit Gemma and memory-heavy apps (or restart the Mac), then retry only `.venv-app/bin/python runtime_smoke.py`. Keep the guard enabled. Failure output includes the guard reason and bounded native log tail; native startup errors also identify an exit status or signal. The complete result stays in ignored `.native-runtime/install-smoke.json`.
+
 For shared RAG, enable SSH on each computer that should accept connections. On a Mac, open **System Settings → General → Sharing → Remote Login**, turn it on, and choose **Only these users** with your account. Leave **Allow full disk access for remote users OFF**; ordinary account access to this checkout and its document folder is sufficient. Note the SSH command shown in Remote Login. These are [Apple's Remote Login steps](https://support.apple.com/guide/mac-help/allow-a-remote-computer-to-access-your-mac-mchlp1066/mac). SSH is optional for local-only RAG. No router port forwarding is required between machines on the same LAN.
 
 From a client, first connect in Terminal using the displayed address:

@@ -2,6 +2,7 @@
 
 import json
 import platform
+from pathlib import Path
 import time
 
 import local_gemma as gemma
@@ -13,6 +14,17 @@ RESULT = ROOT / '.native-runtime/install-smoke.json'
 
 def announce(message: str) -> None:
     print(message, flush=True)
+
+
+def log_tail(path: Path) -> str:
+    """Keep startup diagnostics bounded even when native logs are large."""
+    try:
+        with path.open('rb') as stream:
+            stream.seek(0, 2)
+            stream.seek(max(0, stream.tell()-16*1024))
+            return '\n'.join(stream.read(16*1024).decode(errors='replace').splitlines()[-32:])
+    except OSError:
+        return ''
 
 
 def preflight() -> None:
@@ -80,6 +92,14 @@ def main() -> int:
         report['elapsed_seconds'] = round(time.perf_counter() - began, 3)
         if runtime is not None:
             report['resources'] = runtime.summary()
+            if code:
+                reason = report['resources'].get('guard_stop_reason')
+                if reason: announce(f'Resource guard stopped this test: {reason}')
+                source = report['resources'].get('log')
+                tail = log_tail(ROOT/source) if source else ''
+                if tail:
+                    report['server_log_tail'] = tail
+                    announce('Last native server messages:\n'+tail)
         RESULT.parent.mkdir(parents=True, exist_ok=True)
         temporary = RESULT.with_suffix('.tmp')
         temporary.write_text(json.dumps(report, indent=2) + '\n')

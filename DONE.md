@@ -1,5 +1,9 @@
 # Done
 
+## Installation recovery — completed2026-12-21
+
+108. [x] **108.** RAG/SSH setup now precedes local smoke for ARM full/core and Intel. Failed smoke remains nonzero/partially validated and prints standalone client recovery commands. Startup errors identify signal/status; resource-guard causes survive native exit and failed reports/console include a bounded16KiB/32-line native tail.367Python(one skip), shell syntax and4executed installer-tail success/failure cases pass. Owner's small-Mac cause confirmed as host swap guard growth~257.75MiB, not established model incompatibility; guard/model/context preserved. Physical retry and authenticated client acceptance stay open in TODO16/17/19/20. Owner-reported Intel install success recorded separately. [Evidence and limits](benchmarks/checker-base-results.md#small-mac-installation-recovery--2026-12-21).
+
 - Corrected the announcement rule to owner's requested `(<closed>/<total>)`, superseding remaining/total. Count checked/all current TODO checkboxes; retain compact checked entries and move full completion details to DONE so progress increases as work closes. Updated both related SKILLS.md workflow rules and TODO before this short scoped commit. Verified2 checked/24 total at this point; diff check passes. The completed warm experiment will be recorded/closed separately next.
 
 - Added owner's new-item announcement rule to SKILLS.md2026-12-20: announce scope and `(remaining/total)` from unchecked/all current TODO checkboxes, recounting after queue changes and excluding completed work from remaining. TODO workflow/current warm-test entry updated before commit; current count22/24, not the historical module inventory. Diff check passes. Warm comparison continues separately after this scoped instruction commit.

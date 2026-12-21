@@ -210,10 +210,16 @@ from model_updates import install_gemma
 install_gemma(PROFILES[sys.argv[1]], prepare_draft=True)
 PY
 
-printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
-PATH="$project_root/.native-runtime/llama.cpp/build-native/bin:$PATH" \
-  .venv-app/bin/python runtime_smoke.py
+printf '\n%s\n' 'Configuring optional RAG/SSH before local model validation...'
 .venv-app/bin/python configure_helper.py --install
+printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
+if ! PATH="$project_root/.native-runtime/llama.cpp/build-native/bin:$PATH" \
+  .venv-app/bin/python runtime_smoke.py; then
+  printf '%s\n' 'Local model validation failed; this installation remains partially validated.' >&2
+  printf '%s\n' 'Optional RAG/SSH setup ran separately. Retry it with: .venv-app/bin/python configure_helper.py --install' >&2
+  printf '%s\n' 'Shared-client check (requires a ready host): .venv-app/bin/python helper_check.py --exercise' >&2
+  exit 1
+fi
 
 printf '%s\n' 'Intel installation complete.'
 printf '%s\n' 'Intel launches prefer the native CPU llama.cpp build; MacPorts remains installed as a fallback.'
