@@ -86,11 +86,13 @@ A fresh `bash install_arm.sh` selects `medium`; reinstalling preserves existing 
 
 ### Optional RAG helper and SSH across computers
 
-ARM full/core and Intel installers ask whether to enable the RAG/review helper. Choose **local** for inference on that computer or **ssh** for another model host. You can run the same setup later:
+ARM full/core and Intel installers offer optional RAG/review assistance. Fresh setup lists known model hosts, **This computer** for local inference, and **Add another SSH host**. Existing setup reuses its saved model host. You can run setup later:
 
 ```bash
 .venv-app/bin/python configure_helper.py --install
 ```
+
+To select a different known host or add one, run `.venv-app/bin/python configure_helper.py --choose-host`. Setup reads the existing INI and private peer directory first, reusing known addresses and checkout paths. Its own checkout location is known locally; its return address is reused from INI or detected automatically as `user@hostname`, with no repeated address question. Use `--client-address user@host` to override detection. Only missing remote connection facts are requested, and offline hosts can remain configured for later connection. Private machine facts stay local and are not shipped through GitHub.
 
 RAG/SSH setup runs before the local model Stop/switch test. If an older installer stopped at that test, run the setup command above directly; no package upgrades or model downloads are needed. A later local smoke failure still leaves the installation partially validated and exits with an error; saved client settings remain available. Run `helper_check.py --exercise` separately to verify the shared host connection.
 

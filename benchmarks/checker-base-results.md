@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Saved connection facts and first real client review — 2026-12-21
+
+Installer reuses the saved host, checkout and return address; detects its own address when absent. Explicit --choose-host offers local, known peers or a new SSH host and asks only missing remote facts. Six focused regressions and376Python tests(one skip) pass. No connection secrets in generated tracked files.
+
+Owner reports actual small-Mac Codex review_excerpt success against the selected QAT12B host:1.42s, valid Python returning4. Together with prior M5 timing/cancellation/voice gates, this qualifies15. Small local smoke passed15.1s separately. Remaining small/Intel local-model, cited lookup, concurrency and resource qualification is not implied by this review. Cooperation must retain each computer's selected local model; a working small→M5 route is only one part. Reverse probes from this Mac currently stop at unconfigured host trust, before authentication/model checks.
+
 ## SSH-agent access in MCP clients — 2026-12-21
 
 Owner confirms Terminal BatchMode SSH and client registration succeed, while helper_check MCP subprocess fails authentication. Installed MCP1.30stdio source inherits only HOME/LOGNAME/PATH/SHELL/TERM/USER on POSIX; SSH_AUTH_SOCK is absent. This explains loss of an unlocked encrypted key's agent in the child. Fix passes only the agent socket environment entry to the SDK; generated Codex/direct MCP entries allow that variable by name, never persist its path/key material. SSH explicitly disables remote agent forwarding and retains strict verification/BatchMode/connection timeout. A shared client needs the host model, not its own local model running.

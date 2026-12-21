@@ -1,7 +1,6 @@
 """Prepare local or SSH Codex MCP connection without installing client models."""
 
 import argparse
-import getpass
 import json
 import os
 from pathlib import Path
@@ -119,22 +118,15 @@ def announce(interactive: bool = False) -> bool:
 
 def setup(args) -> bool:
     interactive = sys.stdin.isatty()
-    if not args.ssh_host and not args.local:
-        if not interactive:
-            print('Optional shared RAG: rerun configure_helper.py --install interactively; no connection assumed.')
-            return False
-        if input('Use Gemma RAG/review assistance on this or another computer? [y/N] ').strip().lower()!='y':
-            return False
-        args.local = input('Run the model here, or connect to a host? [local/ssh] ').strip().lower()!='ssh'
+    from helper_setup import choose_connection
+    if not choose_connection(args,interactive=interactive): return False
     print('Shared RAG uses SSH. On each Mac accepting connections: System Settings > General > '
           'Sharing > Remote Login > Only these users. Leave Full Disk Access OFF. '
           'Use the SSH address shown there; no router port forwarding is required on the same LAN.')
-    host = '' if args.local else args.ssh_host or input('Host SSH address (user@host): ').strip()
-    root = '' if args.local else args.remote_root or input('Absolute checkout path on the host: ').strip()
+    host = '' if args.local else args.ssh_host
+    root = '' if args.local else args.remote_root
     connection(host or None,root or None)
-    detected = getpass.getuser()+'@'+socket.getfqdn()
-    own = args.client_address or (input(f"This computer's return SSH address [{detected}]: ").strip() or detected
-                                 if interactive else detected)
+    own = args.client_address
     address(own)
     identifier = setting('helper','client_id') or str(uuid4())
     peers = ([{'id':str(uuid5(NAMESPACE_DNS,host)), 'address':host,'project':root,'label':'Shared Gemma host'}]
@@ -154,12 +146,15 @@ def main() -> None:
     parser.add_argument('--client-address', help='Return SSH address to register with the host')
     parser.add_argument('--announce', action='store_true', help='Retry private peer registration when the host returns')
     parser.add_argument('--refresh',action='store_true',help='Refresh the generated Codex entry from private INI settings without setup prompts')
+    parser.add_argument('--choose-host',action='store_true',help='Choose a known model host or add another; keep saved return address')
     args = parser.parse_args()
+    if args.choose_host: args.install=True
     if args.refresh: args.register=True
     if args.install:
-        if args.ssh_host and not args.remote_root and not sys.stdin.isatty():
-            parser.error('--remote-root is required for unattended SSH setup')
-        if not setup(args): return
+        try:
+            if not setup(args): return
+        except ValueError as exc:
+            parser.error(str(exc))
         args.register = True
     if args.announce: announce(sys.stdin.isatty())
     if args.install or args.announce or args.refresh:

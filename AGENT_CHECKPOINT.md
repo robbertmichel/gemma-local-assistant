@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## First physical client review and saved-facts wizard — 2026-12-21
+
+- Owner reports real small-Mac Codex review_excerpt succeeds against selected QAT12B:1.42s, valid Python returning4. Forward SSH/key/registry/CLI MCP also confirmed. Close15 using this host readiness proof plus prior M5 local timing/budget/Stop/voice/memory gates;16–20 retain unrun criteria. TODO source/visible sequence validated:23/107closed; no whole category ready to archive.
+- configure_helper delegates interactive choices to helper_setup: saved host/root/self reused, missing self detected, --choose-host selects local/known/new host, only missing remote facts asked, explicit overrides/headless validation retained. Six new tests;376Python(one skip) and diff checks pass. README and living report updated before scoped commit/push. No key/trust changes or model loads in this package; private facts remain ignored.
+- Owner authorises continuing through20 and clarifies target: three cooperating computers using their respective local models, not routing all work to12B. Existing launcher selects one model host per session; working forward route is not distributed routing. Reverse authenticated probes from this Mac all stop at host trust, before authentication/model health. Requested small/Intel public host fingerprints to verify identity; no automatic trust bypass. Complete available preparation/checks while that input is pending. Preserve machine-specific memory/model/context policy; do not mark remote/hardware gates done from loopback evidence. No subagents.
+
 ## MCP SSH-agent preservation and key ignore rules — 2026-12-21
 
 - Owner confirms small→M5 Terminal BatchMode SSH and --announce registration succeed, but helper_check SDK subprocess fails authentication. Installed MCP1.30stdio default POSIX environment excludes SSH_AUTH_SOCK. Checker now preserves only that local agent entry; generated direct/Codex launcher entries allow its name, never persist socket path/key material. SSH explicitly ForwardAgent=no, retaining strict verification, BatchMode and connection deadline. --refresh migrates generated ignored Codex table without rerunning prompts and preserves existing simple forwarded variable names/other entries. Local ignored configuration refreshed. Small local model need not run for remote RAG; only selected host model needs readiness.
