@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Helper pilot14 complete; direct-read/context baseline — 2026-12-21
+
+Implementation and required machine/shared children15–20 are qualified. Retain direct source reads for small known files: measured reading both synthetic documents (202characters) takes0.86ms; exact fixture evidence matches expected amount/conflict. Previously measured actual MCP lookup1.83s/repeat0.70s returns a41-character answer but1,122/1,107characters of structured result including citations/metadata/timings. Conflict2.11s returns1,001characters; no-evidence5.7ms returns85. Character counts exclude MCP envelope duplication and are not cloud token counts.
+
+This compares filesystem reading/context size with model-assisted retrieval/advice, not equivalent Codex reasoning speed. Correct evidence and bounded/native memory/Stop/voice are verified; no task-level cloud quota, broad coding-quality, energy or token-cost saving established. Using the helper for every tiny lookup would add overhead in this fixture. Larger-corpus retrieval/review usefulness depends on task selection and avoiding repeated cloud reads; preserve direct inspection and host-executed tests as the authority. Private raw comparison stays ignored. E2B QAT on small/Intel is a new requested comparison after this completed rollout.
+
 ## Intel physical shared-client acceptance20 — 2026-12-21
 
 Intel x86_64/32GiB passes all13actual SSH/shared-M5 gates in40.42s, including cited answers, distinct overlapping requests, queued/active Stop and disconnect isolation,5s timeout/lock release, reconnect, local ONNX speech disposal and actual host restart/recovery. Queue sample1.23s; surviving reply after Stop3.28s includes inference. Destination identity is QAT12B for shared calls; separate incoming reviews use Intel's own E2B/CPU model. Installed/default choices unchanged, not all work routed to12B.
