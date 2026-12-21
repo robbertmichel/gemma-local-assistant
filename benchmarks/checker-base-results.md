@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Explicit cooperation between installed peer models — 2026-12-21
+
+Owner clarified that all three computers should contribute their own selected models. **Choose peers explicitly per helper request**, retaining the saved default connection. available_helpers exposes cached reachability/model readiness and registered IDs; ask_documents/review_excerpt accept peer_id, local by default. Delegation sends only the bounded read-only request to a registered checkout and invokes that peer's local primitive, with no recursive forwarding or fallback. Offline/inactive peers fail visibly. Models, context, speech retention and indexes stay machine-specific; no automatic corpus replication, load balancing or model loading is implemented.
+
+Real synthetic MCP subprocess tests keep two distinct simulated peer model identities and cited responses separate, reject self/unknown peers/arbitrary operations, withhold oversized/bad responses and prove local default/offline handling does not silently reroute. Request-specific Stop/timeout notifications are explicit. Initial real transport Stop test exposed SDK teardown BrokenResourceError masking cancellation; retain diagnostic in ignored temporary log. Fixed by processing cancellation while reader remains alive (bounded ping), closing SDK scopes before rethrowing. Corrected real subprocess Stop exits cleanly and records cancellation. These are transport tests, not small/Intel model qualification.
+
+helper_check supports --local, --list-peers and --peer ID without rewriting the saved preference. Actual active M5 local MCP synthetic review still passes. Owner-supplied small/Intel public host identities matched scanned keys; verified trust was saved locally. Reverse key authentication remains denied: this Mac lacked a default Ed25519 key/loaded agent, so a new local key was generated outside Git; public-half authorisation requested on both peers. No private key read, copied or committed. Physical tests16–20 remain open until authenticated access and their individual gates pass. No speed/memory claim for the new routing layer yet.
+
 ## Saved connection facts and first real client review — 2026-12-21
 
 Installer reuses the saved host, checkout and return address; detects its own address when absent. Explicit --choose-host offers local, known peers or a new SSH host and asks only missing remote facts. Six focused regressions and376Python tests(one skip) pass. No connection secrets in generated tracked files.

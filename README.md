@@ -139,6 +139,20 @@ caffeinate -i .venv-app/bin/python helper_host.py
 
 Restart the Codex extension/thread after setup to discover **Gemma Helper**. It offers cited document lookup and bounded excerpt review; suggestions do not execute edits/tests. Model HTTP stays on loopback; SSH carries MCP stdio. Clients need no local model for this connection. The right-hand **Available servers** card checks known peers in the background and distinguishes Gemma-ready from online-but-inactive machines. Laptops/desktops may disappear or sleep; no peer is assumed always present. Actual cross-machine SSH/local-model acceptance remains pending until installed and tested on each machine.
 
+For cooperation between computers, each keeps its own installed model, context and memory policy. `available_helpers` lists reachable registered peer IDs and their local model readiness. Both `review_excerpt` and `ask_documents` accept an optional `peer_id`; `local` uses the computer running this MCP server, while an explicit peer ID delegates to that computer's own model. Document questions use that destination's corpus; peer folders/indexes are not automatically synchronised. There is no automatic routing, model loading, recursive delegation or fallback to the12B model when a peer is unavailable. The caller chooses work suitable for the peer and verifies its answer. The saved default connection is unchanged.
+
+Authenticate SSH in every direction you intend to use: a client logging into a host does not grant the host reverse access. Verify each destination's public host fingerprint and set up that caller's key/agent login; remote agent forwarding remains disabled. Keep private connection facts in ignored INI/SSH files. A ready local text model is required on each computer receiving model tasks; start `helper_host.py` there if needed. Avoid running multiple model owners or increasing context on the8GB machine.
+
+Validate each computer's own model separately from its saved shared connection:
+
+```bash
+.venv-app/bin/python helper_check.py --local --exercise
+.venv-app/bin/python helper_check.py --list-peers
+.venv-app/bin/python helper_check.py --peer <registered-peer-id> --exercise
+```
+
+These commands do not change the default host. Each pass covers a synthetic review only; cited RAG, voice, concurrent Stop/reconnect and memory tests remain separate acceptance checks. Runtime results stay in ignored `.native-runtime/`.
+
 After installation on each client, run:
 
 ```bash

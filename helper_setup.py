@@ -2,6 +2,7 @@
 
 import getpass
 import socket
+from uuid import NAMESPACE_DNS, uuid5
 
 from gemma_config import setting
 from helper_config import directory
@@ -14,7 +15,8 @@ def known_hosts() -> list[dict]:
            if row.get('address')!=own and row.get('id')!=identifier}
     saved=setting('helper','ssh_host')
     if saved and saved not in hosts:
-        hosts[saved]={'address':saved,'project':setting('helper','ssh_project'),'label':'Saved model host'}
+        hosts[saved]={'id':str(uuid5(NAMESPACE_DNS,saved)), 'address':saved,
+                      'project':setting('helper','ssh_project'),'label':'Saved model host'}
     return list(hosts.values())
 
 

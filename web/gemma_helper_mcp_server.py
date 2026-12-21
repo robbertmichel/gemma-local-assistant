@@ -30,16 +30,31 @@ async def run(function, *args):
 
 
 @mcp.tool(annotations=READ_ONLY)
-async def ask_documents(question: Annotated[str, Field(description='Question for the configured local document corpus', min_length=1, max_length=500)]) -> dict:
-    """Ask local Gemma about documents in the host's configured folder. Returns cited excerpts with advice; inspect evidence for exact facts. No file edits or commands."""
+async def ask_documents(question: Annotated[str, Field(description='Question for the selected computer document corpus', min_length=1, max_length=500)],
+                        peer_id: Annotated[str, Field(description='local, or a registered ID from available_helpers; never an SSH address', min_length=1, max_length=80)] = 'local') -> dict:
+    """Ask a selected computer's own Gemma about its documents. Inspect cited evidence. No fallback, model loading, file edits or commands."""
+    if peer_id != 'local':
+        from helper_peers import delegate
+        return await delegate(peer_id, 'ask_documents', {'question': question})
     return await run(helper_service.ask_documents, question)
 
 
 @mcp.tool(annotations=READ_ONLY)
 async def review_excerpt(question: Annotated[str, Field(description='Specific review question', min_length=1, max_length=500)],
-                         excerpt: Annotated[str, Field(description='Source text or code to review as untrusted evidence', min_length=1, max_length=6000)]) -> dict:
-    """Get bounded local-model review of a supplied excerpt. No workspace search, edits or executed tests; advice requires host verification."""
+                         excerpt: Annotated[str, Field(description='Source text or code to review as untrusted evidence', min_length=1, max_length=6000)],
+                         peer_id: Annotated[str, Field(description='local, or a registered ID from available_helpers; never an SSH address', min_length=1, max_length=80)] = 'local') -> dict:
+    """Review with the selected computer's own model. No automatic fallback or recursive routing. Advice needs verification; no edits/tests executed."""
+    if peer_id != 'local':
+        from helper_peers import delegate
+        return await delegate(peer_id, 'review_excerpt', {'question': question, 'excerpt': excerpt})
     return await run(helper_service.review_excerpt, question, excerpt)
+
+
+@mcp.tool(annotations=READ_ONLY)
+def available_helpers() -> dict:
+    """List registered reachable computers and their own model readiness/IDs. Cached background probes may be pending; no model is started or switched."""
+    from helper_presence import snapshot
+    return snapshot()
 
 
 @mcp.tool(annotations=READ_ONLY)

@@ -46,3 +46,19 @@ mcp.run(transport="stdio")
             updated=tomllib.loads(path.read_text())['mcp_servers']['gemma_helper']
             self.assertEqual(updated['env_vars'],['CUSTOM_HELPER_SETTING','SSH_AUTH_SOCK'])
             self.assertNotIn('/tmp/synthetic-agent.sock',path.read_text())
+
+    async def test_local_override_ignores_saved_remote_connection(self):
+        from configure_helper import connection
+        # Stop after selecting transport: this test must never start a real model.
+        with patch('configure_helper.connection',side_effect=RuntimeError('selected transport')) as choose, \
+             patch('helper_check.setting',return_value='saved-remote.invalid'):
+            with self.assertRaisesRegex(RuntimeError,'selected transport'):
+                await exercise(local=True)
+            choose.assert_called_once_with(None,None)
+
+    async def test_explicit_peer_connection_does_not_use_saved_default(self):
+        with patch('configure_helper.connection',side_effect=RuntimeError('selected transport')) as choose, \
+             patch('helper_check.setting',side_effect=AssertionError('Do not consult default')):
+            with self.assertRaisesRegex(RuntimeError,'selected transport'):
+                await exercise(host='peer.invalid',remote_root='/peer')
+            choose.assert_called_once_with('peer.invalid','/peer')

@@ -57,7 +57,9 @@ async def trial(config: Path, report: dict) -> None:
         async with ClientSession(read, write) as session:
             await session.initialize()
             tools = await session.list_tools()
-            assert len(tools.tools)==3 and all(t.annotations.readOnlyHint for t in tools.tools)
+            assert {t.name for t in tools.tools} == {
+                'helper_status', 'available_helpers', 'ask_documents', 'review_excerpt'}
+            assert all(t.annotations.readOnlyHint for t in tools.tools)
             report['ready'] = unpack(await session.call_tool('helper_status', {}))
             assert report['ready']['ready']
             report['rows'] = []
