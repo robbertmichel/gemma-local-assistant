@@ -1,5 +1,22 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory on M5 — comparison26 complete — 2026-12-21
+
+**Keep installed12B as the default.** Three fresh processes per setting, rotated order: installed Gemma and Dory1/2/4loops with both KV policies,189primary cases total. Same nine fixed tasks, temperature0/thinking off,1024output limit; Dory4K versus installed16K and explicit120-row source fixture. This is a delivered-profile comparison, not isolated architecture or equal-context evidence.
+
+| Metric | **Installed12B** | Dory1/per-loop | Dory2/last-loop | Dory4/last-loop |
+|---|---:|---:|---:|---:|
+| Arithmetic median |1.58s|1.12s|1.64s|2.76s|
+| Arithmetic native CPU work |0.052s|3.595s|5.199s|8.795s|
+| Exact-source median |2.39s|3.90s|6.15s|10.43s|
+| Peak server RSS |8.39GiB|4.24GiB|4.25GiB|4.26GiB|
+| Peak charged footprint |1.69GiB|0.80GiB|0.79GiB|0.81GiB|
+| Strict/content diagnostic |3/27;24/27|21/27;21/27|24/27;24/27|24/27;24/27|
+
+Dory1keeps punctuation on the receipt, failing the fixed exactness oracle;2/4loops correct it. All settings retain the exact tool-note failure; Gemma's other strict failures are enclosing JSON fences. No broad programming or general quality advantage established. Four loops give no additional correctness on these cases. Per-loop4peaks5.29GiB RSS/1.83GiB charged, versus4.26/0.81last-loop; last-loop saves cache residency here without changing these answers. No host swap growth/guard stop in any M5 group. RSS/charged overlap and exclude a controlled whole-app total; CPU work excludes GPU energy. Background desktop activity and capped peer transfers were present; no quiet-system or energy claim.
+
+All seven first-trial settings pass Stop/recovery and valid Kokoro overlap/cleanup/24GiB retention. Separate real handoff: installed model stop0.219s, Dory2/off READY passes, selected12B text helper ready3.084s after restoration starts. Exactly one chat runtime resident; no INI/model/voice changes. Fresh-process readiness is not disk-cold loading. [Sanitised complete metrics](dory-m5-summary.json); raw prompts/reasoning/controls remain ignored. Existing401-test suite passed before separate browser-security work; focused Dory/CPU/retention checks and late-guard regressions pass. Broader programming BF16 and physical32GiB+ Apple Silicon remain separate work.
+
 ## Dory experiment preparation and M5 readiness — 2026-12-21
 
 Optional isolated llama.cpp fork98a74c97ea09ac72f6ceda1559808fc0a2f447ce compiles ARM64/Metal. native_build --dory-experiment records revision/compiler/architecture/hash; GEMMA_BUILD_DORY=1 opts in during ARM full/core or Intel installation. No production executable/model selection changed. Official Q5 GGUF3673288864bytes SHA96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0 verified before loading; public pin in dory-provenance.json, assets/builds/results ignored.

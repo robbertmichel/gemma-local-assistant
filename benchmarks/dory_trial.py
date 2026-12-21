@@ -112,6 +112,10 @@ def group(name: str,asset: Path,loops: int,mode: str,trial: int,report: dict,pat
             finally:
                 try:result['shutdown']=runtime.stop()
                 finally:result['resources']=runtime.summary();save()
+                reason=result['resources'].get('guard_stop_reason')
+                if reason and result['status']=='complete':
+                    result['status']='failed';result['error']=reason;save()
+                    raise RuntimeError(reason)
 
 
 def main() -> None:
