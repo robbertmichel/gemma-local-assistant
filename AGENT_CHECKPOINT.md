@@ -1,5 +1,10 @@
 # Gemma agent checkpoint
 
+## TODO20 Intel physical shared client complete — 2026-12-21
+
+-13actual SSH/shared gates pass40.42s, including cited answers, overlap, queued+active Stop/disconnect isolation,5s timeout release, reconnect, local ONNX cleanup and actual M5 model restart/recovery. Queue1.23s; surviving reply3.28s includes generation. ONNX end clientRSS665.1MiB/charged92.6MiB; overlap sampleRSS666.6MiB/charged352.0MiB, overlapping views/not whole-app memory. Client swap endpoints unchanged, host restart endpoints unchanged.32GiB retention policy verified; explicit cleanup releases engine. Intel local E2B contributor qualified separately17; all six model routes verified. Model/default selections unchanged.
+- Updated report/TODO before scoped commit/push.28/107closed; all15–20 children complete, parent14 final summary/context-overhead record next. No whole category ready to archive. Code unchanged since tested49fadbd;385Python(one skip)/MCP checks/diff pass. Private connection/trust/key/config/raw data ignored. Owner video heads-up requirement persists; no new Intel inference performed for this documentation record. QAT E2B source/metadata follow-up still separate pending scope; memory/CPU metrics requested, no candidate download/test/selection yet. No subagents.
+
 ## TODO19 small physical shared client complete — 2026-12-21
 
 -13actual SSH/shared gates pass40.90s, final harness38.11s. Initial thin-client trial does not load local chat weights; separate16/current E2B contributor already qualified. Exact cited synthetic answers, overlapping requests/queue, queued+active Stop isolation, surviving disconnect, reconnect,5s timeout/lock release, local Bella cleanup and actual M5 model restart/recovery verified. End clientRSS38.1MiB/charged59.3MiB, separate MLX childRSS237.5MiB/charged421.6MiB; overlapping views, not whole-app memory. Client swap endpoints decrease~8MiB, no claim of continuous zero paging. Auto8GiB policy releases speech after reply.

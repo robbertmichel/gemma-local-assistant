@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Intel physical shared-client acceptance20 — 2026-12-21
+
+Intel x86_64/32GiB passes all13actual SSH/shared-M5 gates in40.42s, including cited answers, distinct overlapping requests, queued/active Stop and disconnect isolation,5s timeout/lock release, reconnect, local ONNX speech disposal and actual host restart/recovery. Queue sample1.23s; surviving reply after Stop3.28s includes inference. Destination identity is QAT12B for shared calls; separate incoming reviews use Intel's own E2B/CPU model. Installed/default choices unchanged, not all work routed to12B.
+
+ONNX runs in the client process: endRSS665.1MiB/charged92.6MiB; speech-overlap sampleRSS666.6MiB/charged352.0MiB. These overlap and omit whole-app/SSH/OS totals. Client swap endpoints724,041,728bytes unchanged; native M5 restart swap endpoints also unchanged.32GiB retains speech after reply, and explicit test cleanup releases the engine; valid24kHzmonoPCM16 returned. Owner subsequently requested advance notice before additional Intel inference while watching video; later final harness rerun used only small/M5. Public summaries omit private destinations, fingerprints, keys and generated connection details. Current-model machine/shared qualification15–20 is complete; E2B QAT hardware comparisons remain a separate new experiment.
+
 ## Small physical shared-client acceptance19 — 2026-12-21
 
 Small8GiB as client to selected M5/QAT12B passes all13physical gates in40.90s, then final harness repeat38.11s. Initial client trial loads no local chat weights; native E2B fit is separately qualified in16, and later incoming E2B reviews also pass. Isolated host corpus yields cited13-euro/Tuesday15:30 answers, distinct overlapping answers and~1.30s queue. Surviving reply after another request Stop3.03s includes inference; reconnect after disconnect,5s timeout release and actual host restart all succeed.
