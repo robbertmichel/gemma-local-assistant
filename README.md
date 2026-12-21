@@ -161,6 +161,10 @@ After installation on each client, run:
 
 This verifies the configured connection and runs a synthetic MCP review; it reads no private documents. Results stay in ignored `.native-runtime/gemma-helper/connection-check.json`. A reachable computer with an inactive model is reported separately from an SSH/authentication failure. For16/17qualification, also run the installed profile's existing `runtime_smoke.py` locally and record cold/warm timing, memory/swap and speech behaviour; a shared-host pass does not establish local model fit. Keep unrun small/Intel/VM checks pending.
 
+For developer qualification while a local model is already active, `python -m benchmarks.helper_machine --phase lookup --output .native-runtime/lookup-new.json` tests synthetic RAG/reviews; repeat with `--phase controls` and a fresh output for Stop/Kokoro/retention. It attaches to the existing model, monitors memory/swap and leaves that runtime active. Closing memory-heavy apps can matter on8GB; do not weaken the swap guard or assume a window has already loaded its model.
+
+The full physical-client suite is `python -m benchmarks.helper_ssh --peer <registered-peer-id> --restart-host --output .native-runtime/ssh-new.json`. Run through the app virtual environment. This explicitly restarts the selected peer's text model and checks recovery, so schedule it when that peer is free; the flag is required. It uses isolated synthetic documents, verifies queue/Stop/disconnect/timeout isolation, voice cleanup and a surviving/reconnected client. Each result filename must be new. SSH destinations/keys/trust and generated connection details remain private; the suite does not change installed model/voice choices.
+
 ### Full profile
 
 ```bash
