@@ -76,12 +76,6 @@
 
     <aside id="toolsPanel" class="tools-panel">
       <div class="tools-heading"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Gemma’s toolkit</h2></div><button id="closeTools" class="icon-btn mobile-only" type="button" aria-label="Close tools">×</button></div>
-      <section id="serverCard" class="tool-card">
-        <div class="card-copy"><h3>Available servers</h3><p>Computers can come and go.</p></div>
-        <ul id="serverList" class="server-list" aria-label="Available Gemma servers"></ul>
-        <p id="serverStatus" class="card-hint" role="status">Checking available servers…</p>
-        <button id="refreshServers" class="tool-button" type="button">Refresh servers</button>
-      </section>
       <section id="voiceCard" class="tool-card"><div class="card-icon violet">♫</div><div class="card-copy"><h3>Her voice</h3><p>Choose the sound that feels right.</p></div><label class="field-label" for="voiceSelect">KOKORO VOICE</label><select id="voiceSelect"><option value="af_bella"{% if default_voice == "af_bella" %} selected{% endif %}>Bella · American</option><option value="bf_emma"{% if default_voice == "bf_emma" %} selected{% endif %}>Emma · British</option><option value="af_heart"{% if default_voice == "af_heart" %} selected{% endif %}>Heart · American</option></select><div class="speed-heading"><label class="field-label" for="speedSlider">SPEECH SPEED</label><output id="speedValue" for="speedSlider">{{ default_speed }}×</output></div><input id="speedSlider" class="speed-slider" type="range" min="0.8" max="1.6" step="0.05" value="{{ default_speed }}"><div class="speed-range"><span>Slower</span><span>Faster</span></div><label class="toggle-row"><span>Speak replies in this window</span><input id="speakToggle" type="checkbox" checked><span class="toggle-track"></span></label><label class="toggle-row hidden"><span>Listen for “Hey Gemma”</span><input id="wakeToggle" type="checkbox"><span class="toggle-track"></span></label><p id="wakeStatus" class="card-hint hidden" role="status">Microphone off. Turn this on, say “Hey Gemma” and your request, pause for 2 seconds, then say “Bye Gemma” to stop listening.</p></section>
       <section id="internetCard" class="tool-card"><div class="card-icon aqua">◎</div><div class="card-copy"><h3>Internet access</h3><p>Search the web and read pages in Chrome. Find credited images on Wikimedia Commons.</p></div><label class="toggle-row"><span>Browse when needed</span><input id="internetToggle" type="checkbox" checked><span class="toggle-track"></span></label><p class="card-hint">Turn off to disable web search, page browsing, and online image search in chat.</p></section>
       <section id="documentCard" class="tool-card"><div class="card-icon aqua">▤</div><div class="card-copy"><h3>Document lab</h3><p>Chapters, diagrams, tables, and Excel workbooks in context.</p></div><div id="documentState" class="document-state">No document attached yet.</div><button id="reviewButton" class="card-action" type="button">Review PDF tables <span>↗</span></button><div class="library-heading"><strong>Gemma Files</strong><button id="openLibraryTool" type="button">Open</button><button id="refreshLibrary" type="button">Refresh</button></div><div id="libraryFiles" class="library-files">Checking folder…</div><p class="card-hint">Copy a file into Gemma Files, then select it here.</p><p class="card-hint">For Excel, attach an .xlsx file or click Excel in chat.</p><p class="card-hint">For an image, try “Describe the image on page 35”.</p></section>
@@ -95,6 +89,12 @@
         <p><a href="https://huggingface.co/mlx-community/Kokoro-82M-bf16" target="_blank" rel="noopener noreferrer">Kokoro 82M</a> · Spoken replies and MP3s</p>
         <p>FLUX · <a href="https://huggingface.co/mlx-community/flux2-klein-4b-4bit" target="_blank" rel="noopener noreferrer">flux2-klein-4b-4bit</a></p>
         <p>Internet · Uses <a href="https://huggingface.co/{{ model_repo }}" target="_blank" rel="noopener noreferrer">Gemma 4</a> to browse</p>
+      </section>
+      <section id="serverCard" class="tool-card">
+        <div class="card-copy"><h3>Available servers</h3><p>Computers can come and go.</p></div>
+        <ul id="serverList" class="server-list" aria-label="Available Gemma servers"></ul>
+        <p id="serverStatus" class="card-hint" role="status">Checking available servers…</p>
+        <button id="refreshServers" class="tool-button" type="button">Refresh servers</button>
       </section>
     </aside>
   </div>

@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Available servers moved to bottom of right menu — 2026-12-21
+
+- Owner side request complete in shared web/static/index.html: moved existing serverCard after all other toolkit content, including model information, as the final right-aside section. IDs, controls and presence polling preserved; no backend/model/config change. Shared markup applies to all install types. Existing CSS flex-column order supports DOM order; no visual-only reorder/accessibility mismatch.
+- Fresh Flask-rendered page returns200; parsed final section is serverCard, unique IDs preserved, diff check passes. Real currently running page still serves its cached prior Jinja template; change appears after Gemma restarts. Did not restart a user's current window or discard its state; no model inference involved. No new permanent unit test for this reversible HTML move. Existing385/388regression evidence unaffected.
+- Updated ignored TODO18follow-up before scoped commit/push;32/110closed unchanged, no archive/renumber. Then continue template24 and user-authorised24–33(former21–30). QAT21–23closed/rejected on Small/Intel, both original E2B services restored; M5 prior approved QAT12B unchanged. Three present/ready at last status. Intel model tests need heads-up during video; no further Intel QAT tests. All connection/trust/key/raw hardware details remain private ignored; no subagents.
+
 ## QAT parent21 closed; original services ready; UI side request next — 2026-12-21
 
 - Both required comparison children22/23complete and owner rejects E2B QAT on Small/Intel. Small result5150127and Intel rejection/cleanup e528766published. Proposed extra Intel test cancelled before execution; optional working-tree flag removed completely. No additional QAT testing/adoption in this scope. Original peer E2B services restored; inactive staged model/projector removed,4.04GiB reclaimed each. Code/public hashes/private raw results retained; approved M5 medium/QAT12B unaffected. Live status now three present/three ready/zero unavailable.
