@@ -1,0 +1,179 @@
+{
+  "status": "failed",
+  "error": "RuntimeError: Host swap grew >256MiB",
+  "installed_model": "gemma-4-E2B-it-Q4_K_M.gguf",
+  "installed_context": 8192,
+  "dory_context": 4096,
+  "long_context_rows": 120,
+  "cpu_only": false,
+  "thinking": "Gemma off; Dory off; controls/voice exercise current app off",
+  "sampling": "temperature0/seed42; model-specific defaults otherwise;1024total output budget",
+  "cpu_calibration": {
+    "reference_seconds": 0.1200000000000001,
+    "native_seconds": 0.12018333333333331,
+    "mach_tick_seconds": 4.166666666666666e-08
+  },
+  "limits": "Different model/context defaults; RSS/charged overlap, not total app RAM. CPU excludes GPU energy. Thinking-off final strict output and fenced-content diagnostic separate. Failures retained; no automatic adoption.",
+  "settings": [
+    {
+      "build": "installed",
+      "loops": null,
+      "cache_mode": null,
+      "groups_attempted": 1,
+      "groups_complete": 0,
+      "case_count": 9,
+      "strict_passes": 1,
+      "fenced_content_passes": 7,
+      "median_load_ms": 3559.827541001141,
+      "peak_rss_bytes": 2359738368,
+      "peak_charged_bytes": 269536592,
+      "max_swap_growth_bytes": 271908864,
+      "guards": [
+        "Host swap grew >256MiB"
+      ],
+      "failures": [
+        "Host swap grew >256MiB"
+      ],
+      "cases": {
+        "system-ready": {
+          "samples": 1,
+          "strict_passes": 1,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 218.92829099670053,
+          "wall_range_ms": [
+            218.92829099670053,
+            218.92829099670053
+          ],
+          "median_first_content_ms": 171.5874999645166,
+          "median_native_cpu_seconds": 0.06517979166666654,
+          "median_output_tokens": 2
+        },
+        "amount-negation": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 1712.91524998378,
+          "wall_range_ms": [
+            1712.91524998378,
+            1712.91524998378
+          ],
+          "median_first_content_ms": 170.10170902358368,
+          "median_native_cpu_seconds": 0.9962145000000002,
+          "median_output_tokens": 41
+        },
+        "arithmetic": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 789.5830000052229,
+          "wall_range_ms": [
+            789.5830000052229,
+            789.5830000052229
+          ],
+          "median_first_content_ms": 128.3937920234166,
+          "median_native_cpu_seconds": 0.24074720833333307,
+          "median_output_tokens": 18
+        },
+        "exact-source": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 1972.7962080505677,
+          "wall_range_ms": [
+            1972.7962080505677,
+            1972.7962080505677
+          ],
+          "median_first_content_ms": 149.37025000108406,
+          "median_native_cpu_seconds": 1.0764026666666662,
+          "median_output_tokens": 48
+        },
+        "history-correction": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 1259.2987500247546,
+          "wall_range_ms": [
+            1259.2987500247546,
+            1259.2987500247546
+          ],
+          "median_first_content_ms": 186.934833007399,
+          "median_native_cpu_seconds": 0.9010381249999999,
+          "median_output_tokens": 29
+        },
+        "quotation-literal": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 1451.0804999736138,
+          "wall_range_ms": [
+            1451.0804999736138,
+            1451.0804999736138
+          ],
+          "median_first_content_ms": 151.02333400864154,
+          "median_native_cpu_seconds": 0.951070708333333,
+          "median_output_tokens": 35
+        },
+        "tool-arguments": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 0,
+          "median_wall_ms": 1482.1772499708459,
+          "wall_range_ms": [
+            1482.1772499708459,
+            1482.1772499708459
+          ],
+          "median_first_content_ms": 458.73804099392146,
+          "median_native_cpu_seconds": 1.1909193333333334,
+          "median_output_tokens": 33
+        },
+        "tool-result": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 1,
+          "median_wall_ms": 936.7142079863697,
+          "wall_range_ms": [
+            936.7142079863697,
+            936.7142079863697
+          ],
+          "median_first_content_ms": 208.28904100926593,
+          "median_native_cpu_seconds": 0.814378041666667,
+          "median_output_tokens": 20
+        },
+        "long-context": {
+          "samples": 1,
+          "strict_passes": 0,
+          "fenced_content_passes": 0,
+          "median_wall_ms": 46119.33566699736,
+          "wall_range_ms": [
+            46119.33566699736,
+            46119.33566699736
+          ],
+          "median_first_content_ms": 1913.3250419981778,
+          "median_native_cpu_seconds": 13.29369895833333,
+          "median_output_tokens": 1024
+        }
+      }
+    },
+    {
+      "build": "dory",
+      "loops": 1,
+      "cache_mode": "per_loop",
+      "groups_attempted": 1,
+      "groups_complete": 0,
+      "case_count": 0,
+      "strict_passes": 0,
+      "fenced_content_passes": 0,
+      "median_load_ms": null,
+      "peak_rss_bytes": 2863185920,
+      "peak_charged_bytes": 114541288,
+      "max_swap_growth_bytes": 315293696,
+      "guards": [
+        "Host swap grew >256MiB"
+      ],
+      "failures": [
+        "RuntimeError: Host swap grew >256MiB"
+      ],
+      "cases": {}
+    }
+  ]
+}

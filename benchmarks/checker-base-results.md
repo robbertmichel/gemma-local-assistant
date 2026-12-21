@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory on Small8GiB — comparison27 stopped by memory guards — 2026-12-21
+
+**Keep installed E2B; no Dory adoption.** Native ARM/Metal fork compiled locally and official Q5 asset hash verified. Installed E2B8K completed nine primary answers and Stop/recovery/valid MLX speech/release checks, but a late guard recorded259.3MiB host swap growth during that group. Therefore it is not a guard-qualified baseline. Dory1/per-loop4K then exceeded the unchanged256MiB guard during startup (300.7MiB observed growth), before any answer. No valid candidate speed/quality comparison; higher-loop/cache settings were not run after the resource failure.
+
+Sampled model peaks before exit: baselineRSS2.20GiB/charged0.251GiB, partial DoryRSS2.67GiB/charged0.107GiB. These incomplete residency views overlap and cannot establish a full Dory memory footprint or a lower total RAM requirement. Both groups experienced paging under this desktop session; do not attribute all pressure to Dory or generalise incompatibility to every8GiB machine.
+
+Original selected E2B restored and ready3.670s after restoration starts; no surviving candidate/default/voice change. The original raw run incorrectly labelled the baseline complete despite its recorded late guard and attempted the next setting. Fixed runner now aborts on a late recorded guard; summariser counts neither group as qualified. Regression reproduces that exact boundary; original failure data retained. [Sanitised failures/metrics](dory-small-summary.json). Retry requires a clean passing baseline/headroom first, not a relaxed guard or copied M5 settings.
+
 ## Dory on M5 — comparison26 complete — 2026-12-21
 
 **Keep installed12B as the default.** Three fresh processes per setting, rotated order: installed Gemma and Dory1/2/4loops with both KV policies,189primary cases total. Same nine fixed tasks, temperature0/thinking off,1024output limit; Dory4K versus installed16K and explicit120-row source fixture. This is a delivered-profile comparison, not isolated architecture or equal-context evidence.

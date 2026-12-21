@@ -1,5 +1,9 @@
 # Gemma agent checkpoint
 
+## Small Q5 Dory27 resource rejection recorded — 2026-12-21
+
+-27closed35/117; native build/official hash verified, baseline9answers plus Stop/MLX release controls but late259.3MiB swap guard invalidates it. Dory1/per-loop startup then300.7MiB growth/guard before any answer. No speed/quality comparison or higher-loop test, no universal8GiB incompatibility claim. Both original guards/raw status retained;97c1784runner fix now aborts on late guard and summary excludes old complete-with-guard records. Public dory-small-summary.json/report contain metrics only; focused5checks pass. OriginalE2B restored/ready3.670s; no model/voice/config change. No further Small load under this pressure; future retry needs clean baseline first. Scoped commit/push this record before28Intel closure; parent25still open. Unfinished browser security files remain separate. BF16 inputs downloading24631; no conversion yet. No private style/addresses/keys/trust/raw output in Git.
+
 ## M5 Q5 Dory26 complete; peer results recovered — 2026-12-21
 
 - M5 matrix v2 complete:21fresh native groups/189cases, all Stop/recovery/Kokoro controls pass/no swap growth. Sanitised dory-m5-summary.json records full metrics; keep installed12B. Dory2/last-loop4K peaksRSS4.25GiB/charged0.79GiB versus installed16K8.39/1.69; source-copy6.15versus2.39s and arithmetic nativeCPU5.199versus0.052s(GPU excluded). Four loops no added correctness on these cases. Separate roundtrip stops installed model0.219s, restores selected text helper3.084s. TODO26closed34/117; no archive. Focused19checks plus new summary/late-guard regressions pass;401suite predated unfinished security work.
