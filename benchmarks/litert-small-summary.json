@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-22",
+  "hardware": "M1 Apple Silicon,8GiB,macOS27.2.1",
+  "context": 8192,
+  "sdk_backend": "Core AI NPU",
+  "outcome": "Resource-rejected. Retain installed E2B/llama.cpp; no SDK adoption.",
+  "native": {
+    "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "status": "complete",
+    "case_count": 11,
+    "strict_passes": 1,
+    "ready_ms": 3539.353290980216,
+    "peak_rss_bytes": 3337486336,
+    "peak_charged_bytes": 1364054144,
+    "swap_growth_bytes": 82313216,
+    "stop_idle_ms": 121.79695902159438,
+    "recovery_ms": 174.43820904009044,
+    "voice_cleaned_up": true,
+    "voice_retained": false
+  },
+  "sdk": {
+    "model": "gemma-4-E2B-it_coreai_4k_32k.litertlm",
+    "inner_status_preserved": "running",
+    "authoritative_status": "guard_stopped",
+    "ready_ms": 297583.7101250072,
+    "partial_case_count": 14,
+    "partial_strict_passes": 1,
+    "partial_fenced_content_passes": 12,
+    "partial_rows": [
+      {
+        "id": "system-ready",
+        "strict_passed": true,
+        "fenced_content_passed": true,
+        "wall_ms": 6287.989667034708
+      },
+      {
+        "id": "amount-negation",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 1064.3949169898406
+      },
+      {
+        "id": "arithmetic",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 611.6870410041884
+      },
+      {
+        "id": "exact-source",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 1014.7259169607423
+      },
+      {
+        "id": "history-correction",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 678.7377080181614
+      },
+      {
+        "id": "quotation-literal",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 967.2250410076231
+      },
+      {
+        "id": "tool-arguments",
+        "strict_passed": false,
+        "fenced_content_passed": false,
+        "wall_ms": 860.4046669788659
+      },
+      {
+        "id": "tool-result",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 529.8355420236476
+      },
+      {
+        "id": "long-context",
+        "strict_passed": false,
+        "fenced_content_passed": false,
+        "wall_ms": 1455.3072089911439
+      },
+      {
+        "id": "vision-ocr",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 2119.7929159970954
+      },
+      {
+        "id": "vision-count",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 1660.4090000037104
+      },
+      {
+        "id": "parallel-forward",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 606.6873340168968
+      },
+      {
+        "id": "parallel-reverse",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 575.3104580217041
+      },
+      {
+        "id": "near-capacity",
+        "strict_passed": false,
+        "fenced_content_passed": true,
+        "wall_ms": 3383.3359589916654
+      }
+    ],
+    "elapsed_seconds": 329.77637858397793,
+    "exitcode": -15,
+    "stop_reason": "host swap grew by more than 256 MiB",
+    "peak_tree_rss_bytes": 2815934464,
+    "peak_tree_charged_bytes": 3154565600,
+    "host_available_before_bytes": 3647471616,
+    "host_min_available_bytes": 797704192,
+    "host_swap_growth_bytes": 371589120,
+    "stop_recovery_voice_qualified": false
+  },
+  "restored_selected_model": true,
+  "restored_ready_seconds": 3.603960292006377,
+  "post_restore_helper_review_ms": 881.1,
+  "limitations": [
+    "Correction: earlier checkpoint incorrectly said zero answers/before any answer; raw file contains14 completed rows before guard termination.",
+    "Guard exit is authoritative; controller job_returncode0 reflects the wrapper, not SDK qualification success.",
+    "Partial answers are preserved diagnostics, not a resource-qualified speed/quality comparison. SDK strict failures and failed long-context content remain visible.",
+    "SDK Stop/recovery/voice and application/energy qualification were not completed. No guard relaxation or retry.",
+    "One initialisation under desktop activity, not universal8GiB incompatibility. RSS/charged overlap and omit external service costs."
+  ],
+  "evidence_sha256": {
+    "small-native-v1.json": "b9fa0cdf781f9f26f7ee48b23bf4038a109b4e5e91488d80d5a382c557b6d70d",
+    "small-e2b-8k-v1.json": "9d59cfbca2ad2360e97f686040020772b974defdd4528b06304effa0d54e6170",
+    "small-e2b-8k-guard-v1.json": "0849e25124ea407436b1f6feb0bec5693a091da032f2a201bc5782af28bff270",
+    "small-e2b-8k-controller-v1.json": "d1297238115fc64ad4087fe43ef95aea2b2d01612f9f34cfe84120b544baac2a"
+  }
+}

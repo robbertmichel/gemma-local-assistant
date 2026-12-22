@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Small LiteRT qualification31 — resource rejection — 2026-12-22
+
+**Retain installed E2B/llama.cpp on the8GiB M1.** The unchanged8K native baseline completed eleven fixed cases plus Stop/recovery, vision switching and MLX Kokoro overlap/cleanup. It passes only1/11strict output cases; completing the execution checks is not broad output-quality acceptance. Native ready3.539s, Stop→idle121.8ms, recovery174.4ms; voice released after use. PeakRSS3.34GB/charged1.36GB overlap, host swap grew78.5MiB within the unchanged256MiB guard.
+
+The pinned Core AI E2B8K SDK run took297.584s to initialise. At329.776s the outer guard terminated it with signal15 after354.4MiB host swap growth. Host available memory fell from3.65GB to0.798GB; sampled tree peaksRSS2.82GB/charged3.15GB are partial overlapping views, not full steady-state memory. No relaxed guard, automatic retry or reduced-context workaround.
+
+**Correction to earlier checkpoints:** the saved SDK report contains14 completed answer rows before termination, not zero. Preserve them as partial diagnostics: strict1/14 and fenced-content12/14, including shared tool-note failure and an incorrect long-context receipt. The file's final status remains `running` because the process was terminated; the outer guard's stop reason/exitcode is authoritative. Controller job returncode0 belongs to the wrapper and does not mean SDK qualification passed. These partial answers cannot establish a resource-qualified speed/quality winner. SDK Stop/recovery/voice, real app and energy acceptance were not completed.
+
+Original selected native service restored/ready3.604s; its own post-restore bounded helper review responded correctly in881ms. Child31complete with an explicit negative resource outcome; parent29adoption gates remain open. No model/default/voice changed. This is one first-initialisation desktop session, not universal incompatibility with every8GiB system. [Sanitised guard, baseline and partial diagnostics](litert-small-summary.json).
+
 ## Overnight programming119 — thinking-off review — 2026-12-22
 
 **Keep native Gemma12B with thinking off as the default.** Owner excludes all thinking-on arms from this review and adoption decision; their private raw records remain intact. Both reviewed arms completed nine frozen synthetic functions at16K,12288output tokens,600seconds per answer and identical public-test repair limits. All18 saved proposals were replayed in the existing OS sandbox: original public/hidden outcomes reproduce exactly. No generated code was applied to the application.
