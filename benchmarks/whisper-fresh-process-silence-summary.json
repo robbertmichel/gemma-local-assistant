@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-22",
+  "scope": "Synthetic2.5second inputs, two separate helper processes each; not replay of the unretained live silence clip. No model changes/downloads.",
+  "selected_backend": "whisper.cpp base checker",
+  "fresh_helper_processes": 6,
+  "previous_text_context": false,
+  "source_controls": [
+    "Native adapter launches a separate executable per clip.",
+    "Native helper creates a new whisper context, sets no_context=true and n_max_text_ctx=0."
+  ],
+  "fixture_generation": {
+    "sample_rate": 16000,
+    "samples": 40000,
+    "seconds": 2.5,
+    "digital-silence": "All zero float32 samples.",
+    "quiet-seeded-noise": "Python random.Random(42).uniform(-0.001,0.001) for40000samples.",
+    "brief-startup-activity": "0.02*sin(2*pi*120*i/16000) for first4000samples, then zero."
+  },
+  "runs": [
+    {
+      "fixture": "digital-silence",
+      "repeat": 0,
+      "input_sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8",
+      "text": "",
+      "reliable": false
+    },
+    {
+      "fixture": "digital-silence",
+      "repeat": 1,
+      "input_sha256": "b9ce164d30e4101b009fe4be765a070593cfbdd48f897853de159a8c177fabe8",
+      "text": "",
+      "reliable": false
+    },
+    {
+      "fixture": "quiet-seeded-noise",
+      "repeat": 0,
+      "input_sha256": "9959e87ceda0f1f22479471b3ac7933452eec00feb9d9fd01a6d5b0d76c80246",
+      "text": "you",
+      "reliable": false
+    },
+    {
+      "fixture": "quiet-seeded-noise",
+      "repeat": 1,
+      "input_sha256": "9959e87ceda0f1f22479471b3ac7933452eec00feb9d9fd01a6d5b0d76c80246",
+      "text": "you",
+      "reliable": false
+    },
+    {
+      "fixture": "brief-startup-activity",
+      "repeat": 0,
+      "input_sha256": "ce9af4a6e9248f81e6d60ce7260721ff7a180228e6b5262ee048bf4a99eecad9",
+      "text": "you",
+      "reliable": false
+    },
+    {
+      "fixture": "brief-startup-activity",
+      "repeat": 1,
+      "input_sha256": "ce9af4a6e9248f81e6d60ce7260721ff7a180228e6b5262ee048bf4a99eecad9",
+      "text": "you",
+      "reliable": false
+    }
+  ],
+  "evidence_sha256": "4e738be48ef3d46034bbc97f7f4a2dcaa81c658173e452984322018915b33fda",
+  "conclusion": "Repeated nonspeech output can occur with fresh processes and no previous transcript context. No evidence of a stuck native transcript cache.",
+  "limits": [
+    "Synthetic inputs do not reproduce the unretained live microphone waveform or establish its exact cause.",
+    "Live screenshot additionally labelled phantom Thank you as ordinary differing wording, so confidence alone is not a safe speech-presence gate.",
+    "Browser/application caches are not universally disproved by this isolated native check.",
+    "No confidence/model/VAD tuning, model download or owner recording used."
+  ]
+}

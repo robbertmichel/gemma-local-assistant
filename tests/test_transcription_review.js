@@ -28,16 +28,23 @@ async function main() {
   await silence.start({text:'',check:{job:'silent-recording'}});
   assert.equal(silence.current.alternative,'');
   assert.equal(silence.current.needs_clarification,false);
-  assert.equal(silence.current.message,'No confident speech was detected. Try recording again.');
+  assert.equal(silence.current.message,'Apple did not transcribe any words. Record again or type your message.');
   const noSpeech={...silence.current};
   assert.equal(uncertainReport.alternative,'Thank you'); // Preserve raw checker evidence.
   await silence.start({text:'Nora paid thirteen euros',check:{job:'quiet-speech'}});
   assert.equal(silence.current.alternative,'Thank you'); // Do not suppress a nonempty primary's review.
   assert.equal(silence.current.needs_clarification,true);
-  const rescued=new Review({fetchJob:async()=>({state:'done',result:{state:'different',needs_clarification:true,alternative:'Quiet actual speech'}}),onUpdate:()=>{}});
-  await rescued.start({text:'',check:{job:'confident-checker'}});
-  assert.equal(rescued.current.alternative,'Quiet actual speech');
-  assert.equal(rescued.current.needs_clarification,true);
+  // Live silence was also labelled confident wording: confidence cannot establish speech.
+  // Replace the earlier rescue-policy oracle; empty Apple now requires a new recording or typing.
+  for (const outcome of ['wording','different','agree']) {
+    const raw={state:outcome,needs_clarification:outcome!=='agree',alternative:outcome==='agree'?'':'Thank you'};
+    const quarantined=new Review({fetchJob:async()=>({state:'done',result:raw}),onUpdate:()=>{}});
+    await quarantined.start({text:'  ',check:{job:'no-primary'}});
+    assert.equal(quarantined.current.alternative,'');
+    assert.equal(quarantined.current.needs_clarification,false);
+    assert.equal(quarantined.current.outcome,'empty');
+    assert.equal(raw.alternative,outcome==='agree'?'':'Thank you');
+  }
   await disabled.start({text:'Apple text',check:{state:'disabled'}});
   assert.equal(disabled.current,null);
 
@@ -121,7 +128,7 @@ async function main() {
   const preservedDraft=input.value;
   ui.renderTranscriptionReview(noSpeech);
   assert.equal(input.value,preservedDraft);
-  assert.deepEqual(panel.children.map(child=>child.textContent),['No confident speech was detected. Try recording again.']);
+  assert.deepEqual(panel.children.map(child=>child.textContent),['Apple did not transcribe any words. Record again or type your message.']);
   const item={primary:input.value,alternative:'Hey Gemma, what can you tell me about 2T Builder games?',
     needs_clarification:true,pending:false,confirmed:null,sent:false,message:'Whisper heard different wording.'};
   ui.renderTranscriptionReview(item);
