@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Browser sign-in recovery — 2026-12-22
+
+Owner could not reach/use login after setting a valid password. New interactive `configure_web_access.py --verify` confirms a saved hash match without modifying credentials or printing/accepting the password as an argument. Invalid and unconfigured/noninteractive cases return failure; tests verify credentials stay byte-identical.
+
+Two browser-only failures reproduced: unconditional cross-site Fetch Metadata rejection blocks a legitimate top-level document navigation to home/login; the response's no-referrer policy causes real Chrome form submission to carry Origin null, rejected by the server's origin check. Regression first fails403versus302; isolated real Chrome synthetic login also fails403with null Origin. Fix allows only GET/HEAD home/login document navigations and uses same-origin referrer policy; origin/token checks and rejection of cross-site APIs, POSTs and embeds remain. Same frozen browser test now reaches signed-in page, POST302with same Origin. No AI browser/model calls, owner credentials/profile or inference used in the fixture. Secret-free rejection diagnostics are tested not to contain password/cookie/token values.
+
+Both fixes applied to the verified project-owned loopback server; owner confirms actual sign-in now works.442Python tests(three optional skips),sixNodechecks pass. README describes local setup/restart/recovery/verification and SSH-tunnel scope. This commits the necessary authentication/config/UI modules as a coherent local implementation; installer integration, full streaming/voice/files/logout/session qualification and Small/Intel deployment remain open under113–116. No model/default/voice change, direct LAN listener or published credential. No security-audit, performance or all-machine acceptance claim.
+
 ## Owner listening reference40 complete — 2026-12-22
 
 The owner listened to the saved36.54second English clip and supplied the actual words, with no stuttering heard. Preserve the heard plural windows and verb change rather than correcting them to the intended script. The owner notes three sounds similar to free; the verified reference remains three, without crediting free as equivalent. This completes40only; live microphone, critical-word and other-machine checks41–44remain open. The agent has not independently heard the audio.

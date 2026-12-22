@@ -2,7 +2,7 @@
 
 import os
 
-from flask import Flask, abort, request, render_template
+from flask import Flask, request, render_template
 
 from gemma_config import cpu_only
 from attachments import MAX_BYTES
@@ -14,15 +14,7 @@ from voice.apple_transcription import configured_backend
 
 app = Flask(__name__, static_folder="static", static_url_path="/assets", template_folder="static")
 app.config["MAX_CONTENT_LENGTH"] = MAX_BYTES + 1024 * 1024
-app.config["TRUSTED_HOSTS"] = ["127.0.0.1:8765", "localhost:8765"]
-
-
-@app.before_request
-def same_origin() -> None:
-    if request.method in {"POST", "PUT", "PATCH", "DELETE"}:
-        origin = request.headers.get("Origin")
-        if origin and origin not in {"http://127.0.0.1:8765", "http://localhost:8765"}:
-            abort(403)
+app.config["TRUSTED_HOSTS"] = ["127.0.0.1", "localhost"]
 
 
 @app.get("/")
@@ -62,3 +54,6 @@ app.register_blueprint(file_api)
 app.register_blueprint(tool_api)
 app.register_blueprint(speech_api)
 app.register_blueprint(task_api)
+
+from web.access import install as install_access  # noqa: E402
+install_access(app)

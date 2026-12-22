@@ -39,6 +39,13 @@ def validate(config: configparser.ConfigParser) -> None:
         raise ValueError('gemma.ini speech speed must be 0.8–1.6')
     config.getboolean('chat', 'cpu_only')
     config.getboolean('installation', 'core_only')
+    if not 1 <= config.getint('web','session_hours') <= 24:
+        raise ValueError('Web session_hours must be1–24')
+    if config['web']['password_hash']:
+        identity=config['web']['instance_id']
+        if (len(config['web']['session_secret'])<32 or len(identity)!=16
+                or any(c not in '0123456789abcdef' for c in identity)):
+            raise ValueError('Incomplete web credentials; rerun configure_web_access.py')
     for section, key, minimum in (
         ('hardware', 'memory_bytes', 0), ('hardware', 'cores', 0),
         ('chat', 'batch_size', 1), ('chat', 'ubatch_size', 1), ('chat', 'cache_ram', 0),

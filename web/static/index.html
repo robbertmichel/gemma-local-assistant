@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15182d">
+  <meta name="gemma-csrf" content="{{ csrf_token() }}">
   <title>Gemma · Your local assistant</title>
   <link rel="icon" type="image/png" href="/assets/gemma-avatar.png?v=3">
   <link rel="stylesheet" href="/assets/styles.css?v=18">
@@ -12,6 +13,7 @@
   <script src="/assets/voice_metrics.js?v=1" defer></script>
   <script src="/assets/transcription_review.js?v=5" defer></script>
   <script src="/assets/recording_pause.js?v=1" defer></script>
+  <script src="/assets/access.js?v=1" defer></script>
   <script src="/assets/app.js?v=48" defer></script>
   <script src="/assets/servers.js?v=2" defer></script>
 </head>
@@ -37,6 +39,10 @@
       <div class="sidebar-spacer"></div>
       <div class="local-card"><span class="live-dot"></span><div><strong>Runs on your Mac</strong><small>Gemma · Whisper · Kokoro</small></div></div>
       <button id="openWebUI" class="sidebar-link" type="button">↗ &nbsp;Open WebUI</button>
+      <form method="post" action="/logout">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+        <button class="sidebar-link" type="submit">Sign out</button>
+      </form>
     </aside>
 
     <main class="main-panel">

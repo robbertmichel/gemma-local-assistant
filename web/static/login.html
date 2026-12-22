@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in to Gemma</title>
+  <style>
+    body { margin:0; background:#191c2d; color:#f1f0fa; font:18px/1.5 system-ui,sans-serif; }
+    main { max-width:32rem; margin:12vh auto; padding:2rem; background:#292d44; border-radius:1rem; }
+    h1 { font-size:1.6rem; } label,input,button { display:block; }
+    input { box-sizing:border-box; width:100%; margin:.5rem 0 1rem; padding:.7rem; font:inherit; border-radius:.4rem; }
+    button { padding:.65rem 1.2rem; border:0; border-radius:.5rem; background:#7862bd; color:white; font:inherit; cursor:pointer; }
+    code { overflow-wrap:anywhere; } .error { color:#ffc0b7; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Sign in to Gemma</h1>
+  {% if configured %}
+  <p>Use the browser password you set on this computer.</p>
+  {% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" maxlength="512" required autofocus>
+    <button type="submit">Open Gemma</button>
+  </form>
+  <p>Forgotten it? Quit Gemma, run <code>.venv-app/bin/python configure_web_access.py</code> in its project folder, and open Gemma again.</p>
+  {% else %}
+  <p>Set a browser password on this computer first.</p>
+  <p>Quit Gemma. In Terminal, open its project folder and run:</p>
+  <p><code>.venv-app/bin/python configure_web_access.py</code></p>
+  <p>Then open Gemma again. Keep the password on this computer; it doesn't belong on GitHub.</p>
+  {% endif %}
+</main>
+</body>
+</html>

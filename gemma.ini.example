@@ -20,6 +20,13 @@ batch_size = 512
 ubatch_size = 512
 cache_ram = 0
 
+[web]
+; Web stays on loopback. Set credentials locally with configure_web_access.py.
+password_hash =
+session_secret =
+instance_id =
+session_hours = 8
+
 [helper]
 documents = Gemma Files
 index = .native-runtime/gemma-helper/documents.sqlite
