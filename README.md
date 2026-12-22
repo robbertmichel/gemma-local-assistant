@@ -48,6 +48,8 @@ Ask Gemma to **show me a diagram of the models used by Gemma** to see this diagr
 
 Current speech testing and acceptance are **English only**. Dutch is kept as future reference; Slovak belongs to a separate project.
 
+Kokoro's installed default speech speed is **1.1×**. Adjust it under **Her voice** in the toolkit; explicit slider choices are remembered. The old automatically saved 1.2× default follows the new installed default, while other saved custom speeds are preserved.
+
 Press **Record** to dictate one message. Recording ends after about 1½ seconds of quiet following speech; you can also press the microphone's **Stop**. The limit is two minutes, or 15 seconds without detected speech. If audio monitoring is unavailable, use Stop; the two-minute limit still applies. These are initial energy-detection settings, with real-microphone qualification still pending.
 
 For a repeatable transcription test, select **Keep next recording for ASR tests (saved locally)** before pressing Record. Use the microphone's **Stop** when finished: test recordings allow pauses and keep the two-minute cap. This saves the original audio under ignored `web/data/asr-tests/` before transcription, including when recognition fails. The option resets after recording starts; ordinary clips are deleted after processing. Saved test clips remain until you remove them. Restart Gemma and refresh the browser after updating to load this option. The [English reference script](benchmarks/owner-english-reference.txt) and [benchmark report](benchmarks/checker-base-results.md) describe accuracy, speed and memory comparisons on the same saved clip. Stutters/restarts need a checked spoken reference before script differences can be called recognition errors.

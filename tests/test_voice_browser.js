@@ -18,6 +18,26 @@ assert.equal(metrics.snapshot().length,30);
 metrics.clear(); assert.equal(metrics.snapshot().length,0);
 
 const app=fs.readFileSync('web/static/app.js','utf8');
+const speedSetup=app.slice(app.indexOf('  const savedSpeed='),app.indexOf("  $('speakToggle').checked="));
+function speedScenario(values={},configured='1.1') {
+  const saved=new Map(Object.entries(values)),events={};
+  const slider={defaultValue:configured,value:configured,addEventListener:(name,fn)=>{events[name]=fn;}};
+  const label={textContent:''};
+  const scope={localStorage:{getItem:key=>saved.get(key)??null,setItem:(key,value)=>saved.set(key,String(value))},
+    $:id=>id==='speedSlider'?slider:label};
+  vm.createContext(scope);vm.runInContext(speedSetup,scope);
+  return {saved,slider,label,events};
+}
+assert.equal(speedScenario().slider.value,'1.1');
+assert.equal(speedScenario({'gemma.speed':'1.2'}).slider.value,'1.1');
+assert.equal(speedScenario({'gemma.speed':'1.35'}).slider.value,'1.35');
+assert.equal(speedScenario({'gemma.speed':'1.35'}).saved.get('gemma.speed.custom'),'true');
+assert.equal(speedScenario({'gemma.speed':'1.2','gemma.speed.custom':'true'}).slider.value,'1.2');
+assert.equal(speedScenario({'gemma.speed':'1.1','gemma.speed.default':'1.1'},'1.0').slider.value,'1.0');
+assert.equal(speedScenario({'gemma.speed':'invalid'}).slider.value,'1.1');
+const changedSpeed=speedScenario();changedSpeed.slider.value='1.3';changedSpeed.events.input({type:'input'});
+assert.equal(changedSpeed.saved.get('gemma.speed.custom'),'true');
+assert.equal(changedSpeed.label.textContent,'1.3×');
 const handler=app.slice(app.indexOf('async function handleWakeUtterance('),app.indexOf('async function startWakeListening('));
 async function scenario(restart, reject=false) {
   const session={}, state={wake:session,wakeTranscribing:false,wakeActiveUntil:0,busy:false};

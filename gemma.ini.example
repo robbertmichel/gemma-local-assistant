@@ -39,11 +39,11 @@ client_id =
 client_address =
 
 [tts]
-; auto retains between replies at16GiB+ saved RAM; off/on are explicit overrides.
+; auto retains between replies at 16 GiB+ saved RAM; off/on are explicit overrides.
 keep_warm = auto
 runtime = mlx
 voice = af_bella
-speed = 1.2
+speed = 1.1
 worker_python = .venv-mlx315/bin/python
 mlx_model = models/kokoro-82m-v1.0-fp16
 onnx_model = models/kokoro-onnx/kokoro-v1.0.onnx

@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Installed speech speed changed to 1.1× — 2026-12-22
+
+At the owner's request, the shared installation template and the three private INIs now specify 1.1×. Locked atomic writes preserve all other speech, model, authentication and connection settings; private backups and mode 600 are verified. No voice, recognizer, model weights or speech engine changes. Existing subjective reports of quick speech were collected before this setting change.
+
+The browser previously saved its initial slider value automatically, so an old 1.2× value could override the new INI default indefinitely. A regression reproduces that failure. Browser startup now treats an unmarked legacy 1.2× value as the previous default, follows changes to the installed default and preserves other legacy custom speeds. New explicit slider choices are marked and retained, including 1.2×. Invalid saved values fall back to the installed default. All six JS test files and 442 Python tests pass, with three optional Python skips; source syntax and diff checks pass. The app script version is 49.
+
+Fresh service/page verification follows deployment because imported backend defaults and Jinja templates remain cached in old processes. Intel's old Available servers placement is a stale runtime issue; the current template already places it at the bottom of the right-hand menu. Do not infer a measured latency, memory or audio-quality change from the speed setting or test harness alone.
+
 ## Small microphone batch complete; Intel runtime refresh pending — 2026-12-22
 
 Small's first recording attempt reached the server but received HTTP 401. Signing in resolved the blocker. Subsequent Apple transcripts preserved 17/not 70 and closed/not open, but misheard Nora as “No, I” or Laura and euros as “year olds”. Whisper's difference excerpts also garbled the name. Explicit name and amount edits reached the reply. The model still echoed the test preamble or “Repeat only”; preserve that output-format failure. The owner reported quick speech, then confirmed an empty draft and the neutral re-record message for the final silence/noise checks. Close the bounded manual batch 43 with these findings, without approving general recognition accuracy or action execution.
