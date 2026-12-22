@@ -63,7 +63,8 @@ class PeerTest(unittest.TestCase):
         row={'id':'one','address':'owner@peer.invalid','project':'/a project','label':'Peer'}
         with patch.object(presence.subprocess,'run') as run:
             run.return_value.returncode=0
-            run.return_value.stdout=json.dumps({'available':True,'ready':False})
+            run.return_value.stdout=json.dumps({'available':True,'ready':False,
+                                               'model':'test.gguf','context':8192})
             self.assertTrue(presence.probe(row)['available'])
             args=run.call_args.args[0]
             self.assertIn('BatchMode=yes',args)

@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-22",
+  "scope": "Saved-profile component smoke and presence-response validation; not whole-app qualification",
+  "machines": [
+    {
+      "machine": "Small",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "cpu_only": false,
+      "status": "passed",
+      "elapsed_seconds": 11.163,
+      "client_stop_ms": 38.707,
+      "observed_idle_ms": 120.116,
+      "watcher_left": false,
+      "recovery": "READY",
+      "switch_recovery": "READY",
+      "peak_server_rss_bytes": 3090350080,
+      "peak_server_charged_bytes": 1313673320,
+      "host_swap_growth_bytes": 25034752,
+      "guard_stop_reason": null,
+      "restored_selected_model": true,
+      "restore_seconds": 1.819,
+      "private_settings_preserved": true
+    },
+    {
+      "machine": "Intel",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "cpu_only": true,
+      "status": "passed",
+      "elapsed_seconds": 11.978,
+      "client_stop_ms": 7.456,
+      "observed_idle_ms": 116.081,
+      "watcher_left": false,
+      "recovery": "READY",
+      "switch_recovery": "READY",
+      "peak_server_rss_bytes": 5480374272,
+      "peak_server_charged_bytes": 2222444544,
+      "host_swap_growth_bytes": 0,
+      "guard_stop_reason": null,
+      "restored_selected_model": true,
+      "restore_seconds": 2.554,
+      "private_settings_preserved": true
+    }
+  ],
+  "presence": {
+    "before_repair_live_probes": "Both peers reachable from Intel and Small",
+    "intel_without_ssh_agent": {
+      "ready_servers": 3,
+      "unavailable": 0,
+      "peer_probe_seconds": [
+        0.456,
+        0.433
+      ]
+    },
+    "owner_menu_discrepancy_reproduced": false,
+    "separate_reproduced_defects": [
+      "Non-object JSON raises AttributeError and clears refresh results",
+      "Remote JSON overrides saved identity and injects fields",
+      "Missing or invalid model/context fields accepted"
+    ],
+    "repair": "Reject malformed replies per peer and allowlist validated output fields",
+    "original_failure_log": "Private presence-validation-before.log retained; 18 failed subcases and 5 errors across 4 tests"
+  },
+  "delegation": {
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "thinking": false,
+    "role": "Bounded supplied-source reviews and code proposals; host executes all tests",
+    "initial_stop_review": "Unsupported claims rejected after inspecting called helpers; not accepted as verified findings",
+    "presence_proposals": [
+      {
+        "attempt": 1,
+        "result": "Output limit; withheld; not applied"
+      },
+      {
+        "attempt": 2,
+        "result": "Output limit; withheld; not applied"
+      },
+      {
+        "attempt": 3,
+        "result": "Accepted type guard and field allowlist with additional host-authored field validation",
+        "elapsed_ms": 4120.24
+      }
+    ],
+    "cloud_token_savings_measured": false
+  },
+  "limits": [
+    "One trial per computer; not a controlled speed comparison",
+    "RSS and charged footprint overlap and exclude browser, voice and OS costs",
+    "Same-weight text/vision reloads; no actual image inference, profile-weight switch or FLUX",
+    "Intel ONNX overlap, energy and whole-app cancellation remain open",
+    "Owner confirmation of Intel menu after refresh remains pending"
+  ]
+}

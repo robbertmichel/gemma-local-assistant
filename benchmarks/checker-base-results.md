@@ -1,5 +1,27 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Peer Stop checks and bounded M5 delegation — 2026-12-22
+
+Ran the existing guarded installer smoke against each computer's saved E2B Q4_K_M profile, temporarily releasing its original model and restoring the selected text service afterward. Existing installation smoke reports and private settings were preserved. One trial per computer; these are component checks, not whole-app qualification or a speed comparison.
+
+| Component observation | Small | Intel CPU |
+| --- | ---: | ---: |
+| Complete smoke | 11.163 s | 11.978 s |
+| Client Stop return | 38.707 ms | 7.456 ms |
+| Observed native slot idle | 120.116 ms | 116.081 ms |
+| Peak server RSS | 2.878 GiB | 5.104 GiB |
+| Peak charged footprint | 1.223 GiB | 2.070 GiB |
+| Host swap growth | 23.875 MiB | None observed |
+| Selected text service restored | 1.819 s | 2.554 s |
+
+Both recovery answers were READY on each computer; no cancellation watcher remained, previous mode processes exited, and neither resource guard fired. RSS and charged footprint are overlapping accounting views, not additive or whole-system memory. This does not qualify actual image inference, profile-weight switches, FLUX, Intel ONNX overlap, energy or whole-app Stop. Items 45–48 remain open for their outstanding requirements. [Sanitised evidence](peer-stop-presence-summary.json).
+
+The owner reported Intel listing only itself while Small listed all three. Direct checks from both machines currently reach both peers. Intel also reports three ready servers without an SSH agent, with peer probes taking 0.456 and 0.433 seconds. The owner-visible discrepancy is not reproduced or declared fixed. Refresh and subsequent live observation remain necessary.
+
+A separate malformed-response defect is reproduced: non-object JSON raises AttributeError, causing discovery to clear the entire result; remote fields can also replace saved identities. The repaired parser rejects invalid peers individually, validates readiness/model/context types, and returns only allowed fields with locally saved identity. New checks cover malformed/missing values, bool-versus-int, boundaries, unknown fields, identity preservation, transport failures and healthy-peer containment. The original failing run is retained privately. The existing transport fixture now includes the model/context fields that real local_status returns; protected acceptance assertions were not relaxed.
+
+M5's current 12B Gemma supplied source reviews and a bounded code proposal. Unsupported Stop-review claims were rejected after inspecting the called helpers. Two coding attempts exceeded its configured 192-token output limit and were withheld; a narrowed third attempt supplied the type guard and field allowlist in 4.120 seconds. Host-authored model/context validation completes the change. Gemma did not execute tests or edit production files. Host-run validation determines acceptance; cloud-token savings are not measured.
+
 ## Installed speech speed changed to 1.1× — 2026-12-22
 
 At the owner's request, the shared installation template and the three private INIs now specify 1.1×. Locked atomic writes preserve all other speech, model, authentication and connection settings; private backups and mode 600 are verified. No voice, recognizer, model weights or speech engine changes. Existing subjective reports of quick speech were collected before this setting change.

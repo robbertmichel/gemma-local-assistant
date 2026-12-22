@@ -39,9 +39,15 @@ def probe(peer: dict) -> dict:
             return {'id':peer['id'],'label':peer.get('label','Gemma computer'),
                     'available':True,'ready':False,'setup_pending':True}
         result = json.loads(process.stdout)
-        if result.get('available') is not True or not isinstance(result.get('ready'), bool):
+        if (not isinstance(result, dict) or result.get('available') is not True
+                or not isinstance(result.get('ready'), bool)):
             raise ValueError('Invalid presence response')
-        return {'id':peer['id'], 'label':peer.get('label','Gemma computer'), **result}
+        model, context = result.get('model'), result.get('context')
+        if (not isinstance(model, str) or not model.strip() or len(model)>256
+                or type(context) is not int or context<=0):
+            raise ValueError('Invalid presence model or context')
+        return {'id':peer['id'], 'label':peer.get('label','Gemma computer'),
+                **{key:result[key] for key in ('available','ready','model','context')}}
     except (OSError, ValueError, subprocess.SubprocessError):
         return {'id':peer['id'], 'available':False}
 
