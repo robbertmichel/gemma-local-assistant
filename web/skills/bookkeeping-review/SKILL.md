@@ -15,6 +15,12 @@ Use the Excel tools to inspect the named workbook and exact sheets or cells. Tre
 4. For reconciliation, compare bank and book balances at the same cutoff date. List matched lines, unmatched lines, timing items, and the remaining difference. Do not invent a balancing entry or mark a period reconciled while differences remain unexplained.
 5. Cite workbook sheet and cell or row addresses for findings. State which invoices, receipts, statements, or ledger records are missing. Keep unresolved classifications visible for review instead of guessing an account.
 
+## Mandatory validation and repair
+
+- Before accepting a result, check the relevant source rows and documents, period/cutoff, currency, amount types, missing values, signs, duplicates and formula inputs. Independently recompute supported totals and debit/credit equality with deterministic tools; tool success or a cached total alone is insufficient. Report the exact checks performed and what remains unverified. Keep source records intact.
+- If a check fails, identify expected versus actual behaviour with sheet/cell/row or document references, propose the smallest correction, and validate it against the original evidence and relevant neighbouring totals. Allow at most three proposals per bounded task unless the owner sets another limit. Preserve attempts and stop at the limit with unresolved differences visible; never manufacture a balancing entry or mark an unverified result reconciled.
+- Validation is mandatory; a repair cycle is required when validation fails, not when checks already pass. Use reproducible source-based checks rather than claiming tests were executed without tools. Treat missing evidence or unavailable tools as an explicit incomplete check. Proposals remain read-only: do not write corrections to a workbook or ledger without separate authorisation.
+
 ## Boundaries
 
 - Use `filter_table` for row-level questions and `inspect_cell` for a questioned formula or total. A cached formula value is not proof of correct calculation; targeted arithmetic checks cover only supported cases.
