@@ -23,6 +23,21 @@ async function main() {
   const disabled=new Review({fetchJob:()=>assert.fail('Disabled checking must not poll'),onUpdate:()=>{}});
   await disabled.start({text:'Apple text',check:{state:'disabled'}},{keepDraft:true});
   assert.equal(disabled.current.outcome,'unchecked');assert.equal(disabled.current.primary,'Apple text');
+  const uncertainReport={state:'uncertain',needs_clarification:true,alternative:'Thank you'};
+  const silence=new Review({fetchJob:async()=>({state:'done',result:uncertainReport}),onUpdate:()=>{}});
+  await silence.start({text:'',check:{job:'silent-recording'}});
+  assert.equal(silence.current.alternative,'');
+  assert.equal(silence.current.needs_clarification,false);
+  assert.equal(silence.current.message,'No confident speech was detected. Try recording again.');
+  const noSpeech={...silence.current};
+  assert.equal(uncertainReport.alternative,'Thank you'); // Preserve raw checker evidence.
+  await silence.start({text:'Nora paid thirteen euros',check:{job:'quiet-speech'}});
+  assert.equal(silence.current.alternative,'Thank you'); // Do not suppress a nonempty primary's review.
+  assert.equal(silence.current.needs_clarification,true);
+  const rescued=new Review({fetchJob:async()=>({state:'done',result:{state:'different',needs_clarification:true,alternative:'Quiet actual speech'}}),onUpdate:()=>{}});
+  await rescued.start({text:'',check:{job:'confident-checker'}});
+  assert.equal(rescued.current.alternative,'Quiet actual speech');
+  assert.equal(rescued.current.needs_clarification,true);
   await disabled.start({text:'Apple text',check:{state:'disabled'}});
   assert.equal(disabled.current,null);
 
@@ -103,6 +118,10 @@ async function main() {
     document:{createElement:tag=>({tag,handlers:{},addEventListener(name,fn){this.handlers[name]=fn;}})}};
   vm.createContext(ui);
   vm.runInContext(app.slice(app.indexOf('function renderTranscriptionReview('),app.indexOf('const escapeHtml')),ui);
+  const preservedDraft=input.value;
+  ui.renderTranscriptionReview(noSpeech);
+  assert.equal(input.value,preservedDraft);
+  assert.deepEqual(panel.children.map(child=>child.textContent),['No confident speech was detected. Try recording again.']);
   const item={primary:input.value,alternative:'Hey Gemma, what can you tell me about 2T Builder games?',
     needs_clarification:true,pending:false,confirmed:null,sent:false,message:'Whisper heard different wording.'};
   ui.renderTranscriptionReview(item);

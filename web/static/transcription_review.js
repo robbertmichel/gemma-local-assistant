@@ -88,6 +88,10 @@
             item.message=report.state==='agree' ? 'Whisper agrees with Apple’s wording.' :
               report.state==='uncertain' ? 'Whisper is uncertain. Apple text remains the primary reading.' :
                 'Whisper heard different wording. Apple text remains primary; Gemma can clarify if needed.';
+            if (report.state==='uncertain' && !item.primary.trim()) {
+              item.alternative=''; item.needs_clarification=false;
+              item.message='No confident speech was detected. Try recording again.';
+            }
             this.onUpdate({...item}); return;
           }
           await this.pause(750);

@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Live M5 microphone42 — partial acceptance and silence-review repair — 2026-12-22
+
+Owner screenshots confirm explicit edited-text priority: recording/draft13, user edits and sends17, checker still shows13, reply correctly17. Initial thirty/forty disagreement is accent-sensitive per owner; disagreement UI appears, without establishing which recognizer is generally better. A separate response falsely claims payment/calendar/reminder changes and later an undo, despite a conversation-only path and no calendar integration. This is a failed action-truthfulness case queued under93, not proof that actions occurred or a passed voice-pipeline test.
+
+Five-second live silence test: Apple leaves draft empty and no new reply appears, while the independent checker produces uncertain Thank you and offers it for selection. Primary containment succeeds; presentation is misleading. New controlled regression reproduces that exact empty-primary/uncertain-alternative shape and fails before the repair. Filter only this review candidate, display No confident speech was detected, and remove replacement choices. Raw checker report remains unchanged; no phrase blacklist, recognition-threshold/model change or automatic replacement of user text. Tests retain typed drafts, nonempty-primary review and confident checker alternatives even when Apple is empty. All six JS test files and syntax/diff checks pass; asset version incremented.
+
+This is a review-UI repair, not an acoustic recognition improvement. No retained silence recording or recognizer replay is claimed. Owner hard-refresh/live retest, background noise and remaining critical-word cases are pending;42/parent41stay open. Historical performance numbers unaffected; no new model inference/download/backend restart.
+
 ## Browser sign-in recovery — 2026-12-22
 
 Owner could not reach/use login after setting a valid password. New interactive `configure_web_access.py --verify` confirms a saved hash match without modifying credentials or printing/accepting the password as an argument. Invalid and unconfigured/noninteractive cases return failure; tests verify credentials stay byte-identical.
