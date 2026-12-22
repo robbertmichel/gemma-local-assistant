@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-22",
+  "scope": "Private configuration, source sync, fresh web processes and template/default verification; no new model inference or acoustic quality comparison.",
+  "machines": [
+    {
+      "machine": "M5",
+      "head": "8c936461902af98618c45de0a9bca8ac82e45e31",
+      "fresh_web_process": true,
+      "login_form_ready": true,
+      "unauthenticated_api_denied": true,
+      "private_settings_preserved": true,
+      "rendered_default_speed": 1.1,
+      "server_card_bottom_right": true,
+      "original_model_preserved": true,
+      "model_was_running": true
+    },
+    {
+      "machine": "Intel",
+      "head": "8c936461902af98618c45de0a9bca8ac82e45e31",
+      "fresh_web_process": true,
+      "login_form_ready": true,
+      "unauthenticated_api_denied": true,
+      "private_settings_preserved": true,
+      "rendered_default_speed": 1.1,
+      "server_card_bottom_right": true,
+      "original_model_preserved": true,
+      "model_was_running": true
+    },
+    {
+      "machine": "Small",
+      "head": "8c936461902af98618c45de0a9bca8ac82e45e31",
+      "fresh_web_process": true,
+      "login_form_ready": true,
+      "unauthenticated_api_denied": true,
+      "private_settings_preserved": true,
+      "rendered_default_speed": 1.1,
+      "server_card_bottom_right": true,
+      "original_model_preserved": true,
+      "model_was_running": true
+    }
+  ],
+  "python_tests": 442,
+  "python_optional_skips": 3,
+  "javascript_test_files_passed": 6,
+  "gemma_review": {
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "elapsed_ms": 3632.38,
+    "outcome": "No blocking defect reported; advisory source review only."
+  },
+  "limits": [
+    "Rendering was verified in a separate test session using actual app handlers/templates; not a new owner visual/audio acceptance.",
+    "Existing authenticated browser sessions expire after restart; owner must refresh/sign in.",
+    "Legacy saved 1.2 without an explicit-choice marker migrates to the installed default; other custom rates remain.",
+    "Prior voice feedback was at the previous speed; no measured latency/memory/energy benefit."
+  ]
+}
