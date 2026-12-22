@@ -1,5 +1,27 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Stop reaches post-FLUX vision review — 2026-12-22
+
+Reproduced an omitted cancellation event in the image pipeline: prompt composition and FLUX generation receive Stop, but the subsequent Gemma anatomy/lettering review did not. The repair passes the same optional keyword-only event through review_image to local_gemma.chat. Two new regressions fail before the change and pass afterward: transport receives the identical event, and cancellation during review removes provisional output, releases the generation lock and emits no image/success token. Existing calls without an event remain supported. All 450 Python tests pass with three optional skips; 17 focused image/cancellation checks pass.
+
+M5 Gemma proposed the change. Its first proposal invented an event keyword/variable and an unimported asyncio type, so the host rejected it without applying it. After concrete API feedback, its second proposal uses the correct threading.Event/cancelled interface and completes in 5.226 seconds. The host applies and executes the checks; this is bounded assisted repair, not model-executed or independent verification.
+
+The guarded real-model probe warms configured Kokoro at 1.1×, generates audio without playback, releases idle speech before actual FLUX work, generates a 768×768 image, runs Gemma vision review and recovers text mode. A separate active vision-review request is then cancelled while its private native slot is observed busy. Both subsequent text answers are READY; no cancellation watcher remains. All inference is offline and the selected original text service is restored afterward.
+
+| Successful M5 component trial | Observation |
+| --- | ---: |
+| Image handoff including prompt and review | 18.482 s |
+| Active vision-review Stop → client return | 8.569 ms |
+| Stop → observed native idle | 780.690 ms |
+| Sampled process-tree peak RSS / charged footprint | 8.58 / 4.12 GiB |
+| Minimum remaining host available memory | 4.39 GiB |
+| Observed host swap growth | None |
+| Original selected text service restored | 1.570 s |
+
+The first probe failed after actual image generation/review because its host validator assumed Pillow in the app environment. That failure is preserved. The repaired validator uses Pillow already installed in the image environment; no dependency was added and image validation was not weakened. Outer guard status, inner test result and restoration receipt are checked separately; a wrapper exit code alone is insufficient. [Sanitised evidence](image-handoff-summary.json), reproducible driver: benchmarks/image_handoff.py under the existing single-model controller/process-tree guard.
+
+These are isolated production-function paths, not authenticated browser, audible playback, energy, profile-weight-switch or Intel ONNX acceptance. RSS and charged footprint overlap and cannot be added; remaining host memory is not memory used. No before/after speed claim follows from one passing trial. FLUX ran to completion; cancellation during its denoising remains unqualified. Keep items 45–48 open for their remaining requirements.
+
 ## Peer Stop checks and bounded M5 delegation — 2026-12-22
 
 Ran the existing guarded installer smoke against each computer's saved E2B Q4_K_M profile, temporarily releasing its original model and restoring the selected text service afterward. Existing installation smoke reports and private settings were preserved. One trial per computer; these are component checks, not whole-app qualification or a speed comparison.

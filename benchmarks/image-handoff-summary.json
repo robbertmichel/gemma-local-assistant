@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-22",
+  "machine": "M5/24 GiB",
+  "model": "gemma-4-12b-it-qat-q4_0.gguf",
+  "thinking": false,
+  "scope": "Isolated production handoff paths; no authenticated browser or energy measurement",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "cause": "Host benchmark assumed Pillow in app environment; actual image generation/review finished first",
+      "image_seconds": 24.744157624954823,
+      "new_swap_bytes": 0,
+      "selected_model_restored": true
+    },
+    {
+      "attempt": 2,
+      "status": "passed",
+      "validator": "Existing image environment Pillow; no new dependency",
+      "image_seconds": 18.481650625006296,
+      "image_size": [
+        768,
+        768
+      ],
+      "warm_voice_frames": 38400,
+      "warm_voice_released_before_flux": true,
+      "image_recovery": {
+        "ms": 448.21870798477903,
+        "answer": "READY"
+      },
+      "review_stop": {
+        "error": "InterruptedError",
+        "client_stop_ms": 8.568999997805804,
+        "native_idle_ms": 780.6899169809185,
+        "watcher_left": false
+      },
+      "stop_recovery": {
+        "ms": 437.3084169928916,
+        "answer": "READY"
+      }
+    }
+  ],
+  "resources": {
+    "process_tree_peak_rss_bytes": 9214623744,
+    "process_tree_peak_charged_bytes": 4427043304,
+    "host_min_available_bytes": 4710645760,
+    "host_swap_start_bytes": 1481637888,
+    "host_swap_end_bytes": 1481637888,
+    "guard_stop_reason": null,
+    "selected_model_restored": true,
+    "restore_seconds": 1.569550749962218
+  },
+  "repair": {
+    "defect": "Stop event omitted from post-FLUX vision review",
+    "change": "Forward same optional keyword-only cancelled event through review_image to local_gemma.chat",
+    "gemma_attempt_1": "Rejected: invented event keyword/variable and asyncio type; no production edit",
+    "gemma_attempt_2": "Corrected after concrete API feedback; host applied and tested",
+    "gemma_attempt_2_ms": 5225.82,
+    "original_regression": "One failure and one error across two tests; retained privately",
+    "python_tests": 450,
+    "optional_skips": 3,
+    "focused_checks": 17
+  },
+  "limits": [
+    "One successful handoff trial; not a controlled latency comparison",
+    "Isolated production functions, not authenticated browser or audible playback acceptance",
+    "Process memory views overlap and exclude unrelated browser/app/OS process costs",
+    "Actual FLUX execution completed; Stop was tested in active vision review, not during FLUX denoising",
+    "Profile-weight switches, Intel ONNX overlap and energy remain open",
+    "Minimum available memory is remaining host headroom, not process memory used"
+  ]
+}

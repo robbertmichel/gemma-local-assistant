@@ -105,7 +105,8 @@ def compose_prompt(request: str, history: list[dict], *, cancelled: threading.Ev
     return result[:1200] or request[:1200]
 
 
-def review_image(path: Path, request: str, prompt: str) -> str:
+def review_image(path: Path, request: str, prompt: str, *,
+                 cancelled: threading.Event | None = None) -> str:
     """Use local Gemma vision to flag visible anatomy and lettering issues."""
     messages = [
         {"role": "system", "content": (
@@ -122,7 +123,7 @@ def review_image(path: Path, request: str, prompt: str) -> str:
          "images": [read_image_attachment(str(path))]},
     ]
     response = ollama.chat(model=MODEL_NAME, messages=messages, think=False,
-                           options={"num_predict": 100, "temperature": 0})
+                           options={"num_predict": 100, "temperature": 0}, cancelled=cancelled)
     return (response["message"]["content"] or "").strip()
 
 
@@ -175,7 +176,7 @@ def generate_image(request: str, history: list[dict], emit, cancelled: threading
                         raise InterruptedError("Image generation stopped")
                     emit({"type": "status", "text": "Gemma is checking anatomy and lettering"})
                     try:
-                        review = review_image(output, request, prompt)
+                        review = review_image(output, request, prompt, cancelled=cancelled)
                     except (ollama.RequestError, ollama.ResponseError, OSError, ValueError):
                         review = ""
                     if cancelled and cancelled.is_set():
