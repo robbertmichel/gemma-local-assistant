@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-22",
+  "task": 40,
+  "scope": "Owner-supplied listening reference for saved36.54second English clip; one fresh current Apple/native Whisper replay, not reconstructed historical transcripts.",
+  "reference_provenance": "Owner listened and supplied actual words; no stuttering reported. Agent has not independently heard the audio.",
+  "pronunciation_note": "Owner says three sounds similar to free; reference remains three, no alternative answer credited.",
+  "audio_sha256": "7a5ea2014e0a420fbb3b0f76461ce6b6bf8d5f2769c1d4f102a9101ef425ebf9",
+  "reference_sha256": "b756b9411d5e5e0cb7a81af3ab5296f015c1e5f486557cba635ca1fc3ee19e7d",
+  "historical_reports_unchanged": true,
+  "reference_not_sent_to_recognizers": true,
+  "locale": "en-US",
+  "runs_per_backend": 1,
+  "format_policy": {
+    "literal": "Existing case/punctuation-insensitive lexical score.",
+    "existing_script_formats": "Unchanged benchmarks.asr_accuracy finite time/currency/number rules.",
+    "supplemental_display_equivalence": {
+      "apply_to_reference_and_hypothesis": true,
+      "ordered_steps": [
+        {
+          "regex": "\u00a2\\s*(\\d+)\\b",
+          "replacement": "\\1 cents"
+        },
+        {
+          "literal": "citybuilder",
+          "replacement": "city builder"
+        },
+        "existing script_formats=True token rules"
+      ],
+      "purpose": "Separate cent-symbol and compound-word spelling from recognition; preserves wrong currency, numbers, plurality and words.",
+      "new_not_retroactive": true
+    }
+  },
+  "runs": [
+    {
+      "backend_test": "apple",
+      "backend": "apple-transcriber",
+      "accuracy": {
+        "literal": {
+          "reference_words": 93,
+          "hypothesis_words": 92,
+          "substitutions": 4,
+          "deletions": 2,
+          "insertions": 1,
+          "word_errors": 7,
+          "wer": 0.075269
+        },
+        "script_format_normalized": {
+          "reference_words": 93,
+          "hypothesis_words": 93,
+          "substitutions": 3,
+          "deletions": 1,
+          "insertions": 1,
+          "word_errors": 5,
+          "wer": 0.053763
+        }
+      },
+      "supplemental_display_equivalent": {
+        "reference_words": 94,
+        "hypothesis_words": 94,
+        "substitutions": 2,
+        "deletions": 0,
+        "insertions": 0,
+        "word_errors": 2,
+        "wer": 0.021277
+      }
+    },
+    {
+      "backend_test": "cpp",
+      "backend": "whisper.cpp",
+      "accuracy": {
+        "literal": {
+          "reference_words": 93,
+          "hypothesis_words": 95,
+          "substitutions": 8,
+          "deletions": 0,
+          "insertions": 2,
+          "word_errors": 10,
+          "wer": 0.107527
+        },
+        "script_format_normalized": {
+          "reference_words": 93,
+          "hypothesis_words": 95,
+          "substitutions": 8,
+          "deletions": 0,
+          "insertions": 2,
+          "word_errors": 10,
+          "wer": 0.107527
+        }
+      },
+      "supplemental_display_equivalent": {
+        "reference_words": 94,
+        "hypothesis_words": 95,
+        "substitutions": 7,
+        "deletions": 0,
+        "insertions": 1,
+        "word_errors": 8,
+        "wer": 0.085106
+      }
+    }
+  ],
+  "limitations": [
+    "One verified clip and one fresh replay per backend, not general ASR accuracy or smaller-Mac/microphone acceptance.",
+    "No current Python Whisper replay; historical Python/C++ agreement is not a new measurement.",
+    "No inference/ASR setting changed; no new recording or model download.",
+    "Full reference and recognizer text retained privately; public report contains hashes and counts only."
+  ]
+}

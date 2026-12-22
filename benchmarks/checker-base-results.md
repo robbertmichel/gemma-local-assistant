@@ -1,5 +1,20 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Owner listening reference40 complete — 2026-12-22
+
+The owner listened to the saved36.54second English clip and supplied the actual words, with no stuttering heard. Preserve the heard plural windows and verb change rather than correcting them to the intended script. The owner notes three sounds similar to free; the verified reference remains three, without crediting free as equivalent. This completes40only; live microphone, critical-word and other-machine checks41–44remain open. The agent has not independently heard the audio.
+
+Historical replay reports omit full transcripts, so their intended-script scores cannot be re-labelled as verified-reference scores. Original reports/fixtures remain unchanged. A new single current Apple/native C++ Whisper-base replay uses the same SHA-verified recording/en-US and no reference in recognition prompts. Full listening reference and fresh recognizer text stay private; [new hashes, counts and policy](owner-verified-asr-summary.json) are public.
+
+| Current replay | Literal lexical edits /93 | Existing script-format edits /93 | Supplemental display-equivalent edits /94 |
+|---|---:|---:|---:|
+| **Apple primary** |7|5|**2(2.13%)**|
+| Native Whisper base checker |10|10|8(8.51%)|
+
+The supplemental column explicitly expands the cent symbol before digits and treats citybuilder/city builder as the same spelling, on both reference and hypothesis, before the existing finite number/time/currency rules. It is a new, declared diagnostic policy, not a retroactive change to old results. Wrong currencies/numbers, singular/plural and word substitutions still count; literal and original-format counts remain visible. Spot checks verify these boundaries.
+
+Both recognise three friends and change my headphones correctly. Both lose the plural in kitchen windows and replace a small Mac with the small Mac; shared errors can escape agreement checking. Native Whisper additionally mishears the remind-me instruction and drops the inflection in ticket costs. Current Apple amount is correctly expressed with euro/cent symbols: do not carry the historical screenshot's wrong-dollar finding into this replay. Native checker still supplies independent evidence, not ground truth or permission to silently overwrite Apple. One verified clip/current pair does not establish general accuracy, new speed/memory conclusions or qualification on Small/Intel; no setting/model changed and no new microphone capture.
+
 ## Small LiteRT qualification31 — resource rejection — 2026-12-22
 
 **Retain installed E2B/llama.cpp on the8GiB M1.** The unchanged8K native baseline completed eleven fixed cases plus Stop/recovery, vision switching and MLX Kokoro overlap/cleanup. It passes only1/11strict output cases; completing the execution checks is not broad output-quality acceptance. Native ready3.539s, Stop→idle121.8ms, recovery174.4ms; voice released after use. PeakRSS3.34GB/charged1.36GB overlap, host swap grew78.5MiB within the unchanged256MiB guard.
