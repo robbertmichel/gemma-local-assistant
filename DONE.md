@@ -1,5 +1,11 @@
 # Done
 
+## Overnight programming trial — completed2026-12-22
+
+118. [x] **118.** Prepared the bounded manual-start write/test/repair trial: nine frozen synthetic project-derived functions,18public/37hidden checks, three proposals per task,600seconds per answer,12288output tokens and16Kcontext. Extended launcher to five sequential setups with equal three-hour maximum budgets. Private checkpoints, sandboxed evaluation,256MiB new-swap guard, owned subprocess cancellation and original text-state restoration. Preparation commits dae80c0and9c62439pushed;14focused tests pass(one optional skip), previous full436Python tests(three skips)/sixNodechecks pass. No production code proposals applied.
+
+119. [x] **119.** Owner-authorised five-arm run finished and original selected service restored. Per subsequent owner direction, review/adoption decision uses only thinking-off native Gemma12B and LiteRT Gemma12B; thinking-on raw records preserved privately but excluded. All18saved thinking-off proposals replayed in the OS sandbox; original scores reproduce4/9native versus3/9LiteRT, both31/37hidden assertions. Total354.4s versus192.4s; no new swap/guard in either reviewed arm. Supplemental contract checks expose missed validation even in the originally passing peer task. Retain native default; broader public validation needed before a future repair trial because all original public tests passed first time, exercising no repairs. [Review and limits](benchmarks/checker-base-results.md), [sanitised evidence](benchmarks/overnight-thinking-off-summary.json). Whole category archived; active count39/117. This completes the experiment, not integration/adoption of generated code.
+
 ## Private writing setup — completed2026-12-21
 
 - [x] Copied the owner-selected private writing reference from the small computer and derived private skill to all three authorised checkouts; preserved differing versions and verified matching content hashes. Reference/profile excluded from Git, with peer-local exclusions before copying. Generic optional drafting loader, synthetic tests and agent instruction hook are tracked; personal prose and analysis are not.398Python tests(one skip) pass. This completed category is archived; remaining personal context templates stay under TODO106. Browser security separately queued111–114; active count33/114.

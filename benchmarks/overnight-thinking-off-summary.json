@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-22",
+  "scope": "Item119 review restricted to thinking-off arms at owner request. Thinking-on results excluded from analysis and adoption decision; raw evidence retained privately.",
+  "hardware": "M5 Apple Silicon,24GiB",
+  "context": 16384,
+  "output_token_limit": 12288,
+  "response_limit_seconds": 600,
+  "setup_budget_hours": 3,
+  "public_checks": 18,
+  "hidden_checks": 37,
+  "maximum_attempts_per_task": 3,
+  "sampling": {
+    "temperature": 0,
+    "seed": 42
+  },
+  "evidence_sha256": "cd85b1503b1981f3324f5ccb13ed85fa1ab09432fa89b5173c985fc186f4c124",
+  "original_state_restored": true,
+  "models": [
+    {
+      "variant": "installed",
+      "thinking": false,
+      "elapsed_seconds": 354.3771370839677,
+      "answer_seconds": 335.77375737496186,
+      "monitored_process_cpu_seconds": 11.917223416666666,
+      "tasks_passed": 4,
+      "hidden_checks_passed": 31,
+      "peak_server_rss_bytes": 8519352320,
+      "peak_server_charged_bytes": 1167956976,
+      "max_host_swap_growth_bytes": 0,
+      "guard_triggered": false,
+      "tasks": [
+        {
+          "id": "merge-ranges",
+          "original_passed": true,
+          "answer_wall_seconds": 18.411530249984935,
+          "cpu_seconds": 0.9712987499999999,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "bounded-history",
+          "original_passed": true,
+          "answer_wall_seconds": 20.836797458003275,
+          "cpu_seconds": 1.021624833333333,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "invoice-cents",
+          "original_passed": false,
+          "answer_wall_seconds": 91.29544162499951,
+          "cpu_seconds": 2.305469916666666,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "supplemental_checks": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "peer-availability",
+          "original_passed": true,
+          "answer_wall_seconds": 33.570437791000586,
+          "cpu_seconds": 1.2457224166666667,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "supplemental_checks": [
+            false,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "config-overlay",
+          "original_passed": true,
+          "answer_wall_seconds": 28.08489845902659,
+          "cpu_seconds": 1.1606282083333332,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "context-budget",
+          "original_passed": false,
+          "answer_wall_seconds": 48.44635891698999,
+          "cpu_seconds": 1.52421425,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            false,
+            false,
+            true
+          ],
+          "supplemental_checks": [
+            false,
+            false
+          ]
+        },
+        {
+          "id": "tool-result-order",
+          "original_passed": false,
+          "answer_wall_seconds": 26.84694162500091,
+          "cpu_seconds": 1.1140720416666665,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "supplemental_checks": [
+            false
+          ]
+        },
+        {
+          "id": "personal-context-budget",
+          "original_passed": false,
+          "answer_wall_seconds": 28.447035165969282,
+          "cpu_seconds": 1.1701600416666669,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "benchmark-rollup",
+          "original_passed": false,
+          "answer_wall_seconds": 39.83431608398678,
+          "cpu_seconds": 1.404032958333333,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "supplemental_checks": [
+            false
+          ]
+        }
+      ]
+    },
+    {
+      "variant": "litert",
+      "thinking": false,
+      "elapsed_seconds": 192.40486145799514,
+      "answer_seconds": 151.3147472080309,
+      "monitored_process_cpu_seconds": 4.237293541666668,
+      "tasks_passed": 3,
+      "hidden_checks_passed": 31,
+      "peak_server_rss_bytes": 798916608,
+      "peak_server_charged_bytes": 6898831776,
+      "max_host_swap_growth_bytes": 0,
+      "guard_triggered": false,
+      "tasks": [
+        {
+          "id": "merge-ranges",
+          "original_passed": true,
+          "answer_wall_seconds": 10.760280958027579,
+          "cpu_seconds": 0.4135793750000003,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "bounded-history",
+          "original_passed": true,
+          "answer_wall_seconds": 10.746565916982945,
+          "cpu_seconds": 0.4205389166666671,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "invoice-cents",
+          "original_passed": false,
+          "answer_wall_seconds": 21.65095600002678,
+          "cpu_seconds": 0.506461083333333,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false
+          ],
+          "supplemental_checks": [
+            true,
+            true
+          ]
+        },
+        {
+          "id": "peer-availability",
+          "original_passed": true,
+          "answer_wall_seconds": 21.097437374992296,
+          "cpu_seconds": 0.512672666666667,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "supplemental_checks": [
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "config-overlay",
+          "original_passed": false,
+          "answer_wall_seconds": 14.415552416990977,
+          "cpu_seconds": 0.4413536666666671,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "context-budget",
+          "original_passed": false,
+          "answer_wall_seconds": 25.485633292002603,
+          "cpu_seconds": 0.5507833333333334,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "supplemental_checks": [
+            false,
+            true
+          ]
+        },
+        {
+          "id": "tool-result-order",
+          "original_passed": false,
+          "answer_wall_seconds": 13.407524582988117,
+          "cpu_seconds": 0.469563458333333,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            false
+          ],
+          "supplemental_checks": [
+            true
+          ]
+        },
+        {
+          "id": "personal-context-budget",
+          "original_passed": false,
+          "answer_wall_seconds": 13.34139287500875,
+          "cpu_seconds": 0.4315679999999995,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "benchmark-rollup",
+          "original_passed": false,
+          "answer_wall_seconds": 20.409403791010845,
+          "cpu_seconds": 0.49077304166666735,
+          "attempts": 1,
+          "public_checks": [
+            true,
+            true
+          ],
+          "hidden_checks": [
+            true,
+            false,
+            true,
+            true
+          ],
+          "supplemental_checks": [
+            false
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Single sequential run per setup under desktop activity, not a repeated or isolated accelerator comparison. Delivered quantizations/runtime differ.",
+    "Original frozen scores preserved. Supplemental checks are post-run diagnostics and were not repair feedback.",
+    "Public checks all passed on first proposal, so no repairs were exercised. Hidden checks scored once after selection.",
+    "Function tests compare return values/errors and input mutation, not full integration or exhaustive contracts; nested alias independence was inspected but not dynamically tested.",
+    "RSS and charged footprint overlap, exclude some service/GPU costs and are not whole-app memory totals. CPU figures are monitored process CPU, not total system work or GPU energy."
+  ],
+  "decision": "Keep installed native Gemma12B/thinking-off as default. LiteRT is faster here but lacks a correctness/adoption advantage. No generated functions applied."
+}

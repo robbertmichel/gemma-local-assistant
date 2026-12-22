@@ -1,5 +1,31 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Overnight programming119 — thinking-off review — 2026-12-22
+
+**Keep native Gemma12B with thinking off as the default.** Owner excludes all thinking-on arms from this review and adoption decision; their private raw records remain intact. Both reviewed arms completed nine frozen synthetic functions at16K,12288output tokens,600seconds per answer and identical public-test repair limits. All18 saved proposals were replayed in the existing OS sandbox: original public/hidden outcomes reproduce exactly. No generated code was applied to the application.
+
+| Thinking-off setup | Whole tasks passed | Hidden checks passed | Total incl. per-task startup | Answer time only |
+|---|---:|---:|---:|---:|
+| **Native Gemma12B** |4/9|31/37|354.4s|335.8s|
+| LiteRT Gemma12B |3/9|31/37|192.4s|151.3s|
+
+LiteRT takes46%less total time and55%less answer time in this single pair. Same prompt/sampler limits, different delivered quantizations/runtime and sequential desktop conditions: no isolated accelerator or general coding-quality claim. The one-task gap is not a robust superiority finding: both fail six hidden assertions, spread over five versus six functions. Every answer passed both public checks on its first proposal, so the repair loop was never exercised. The three-hour limits are budgets, not padded runtimes.
+
+| Task | Review of actual saved code; smallest correction |
+|---|---|
+| Merge/history | Both pass original checks; retain as proposals requiring integration review. |
+| Invoice | Native rejects valid whole-unit amounts such as `2`; handle the optional fractional part. LiteRT calls `.get` on a non-dict; check row type first. Additional diagnostic: native also wrongly requires an amount on a cancelled row. |
+| Available peers | Both originally pass, but supplemental tests expose accepted boolean now/ttl. LiteRT additionally accepts missing model and boolean seen. Validate every declared field/type before selecting latest rows. Neither is contract-complete. |
+| Config overlay | Native passes original checks; copied nested dicts inspected. LiteRT silently ignores unknown override sections; reject sections absent from defaults. |
+| Context budget | Both accept boolean token counts. Native additionally accepts a late system message and rejects a valid two-message system prefix. Explicitly exclude booleans and track whether the prefix has ended. |
+| Tool-result order | Both omit string-content validation. Supplemental native test exposes duplicate call IDs with otherwise matching lengths; validate list/dict/ID/content types and uniqueness before ordering. |
+| Personal context | Both accept boolean budget; reject it explicitly. |
+| Benchmark rollup | Both accept boolean milliseconds; supplemental boolean RSS also fails. Reject booleans for both integer fields. |
+
+These are reproducible contract defects, not OS-sandbox or formatting rejections. Original scores stay unchanged; supplemental checks are post-run diagnostics, never fed back as repairs. Original peer boolean-seen fixture is too stale to distinguish correct rejection from accidental TTL filtering; the new recent-seen diagnostic exposes that coverage gap. No claim that a passing frozen function satisfies every contract: alias independence is inspected, not dynamically scored. Future development needs broader public validation cases and separate withheld checks before testing repair ability; do not retrospectively tune this run's scores.
+
+No new swap growth or guard stop in either reviewed arm; normal selected text state restored. Native peakRSS8.52GB/charged1.17GB; LiteRT0.799GB/6.90GB. Overlapping accounting and external GPU/service costs prevent a total-memory saving claim. Monitored process CPU11.92s versus4.24s excludes GPU energy and is not whole-system CPU work. Earlier host-headroom qualification still applies; this run adds no host-available/energy measurement. [Sanitised scores, timings and diagnostic checks](overnight-thinking-off-summary.json). Item119complete as an experiment/review, not an adoption or production-code milestone.
+
 ## M5 LiteRT application qualification30 complete — 2026-12-21
 
 **Retain the installed native backend; qualification is complete, adoption is not approved by these results.** Real headless Chrome exercised the actual app routes, templates and JavaScript against an isolated LiteRT12B16K HTTP worker. Eleven browser checks pass: streaming, history seed/recall, text/image uploads, Stop with backend idle, recovery, spoken reply, browser WAV decoding, chart route and chart data/rendering. Application-owned tool transport and SDK→native→SDK roundtrip also pass. Synthetic files/settings isolate the fixture; login/security111 is explicitly outside this test. Original selected native service restored/ready2.315s. No production config/backend change.
