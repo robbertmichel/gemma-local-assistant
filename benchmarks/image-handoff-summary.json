@@ -68,5 +68,21 @@
     "Actual FLUX execution completed; Stop was tested in active vision review, not during FLUX denoising",
     "Profile-weight switches, Intel ONNX overlap and energy remain open",
     "Minimum available memory is remaining host headroom, not process memory used"
-  ]
+  ],
+  "deployment": {
+    "code_revision": "6606ea8",
+    "machines": [
+      "M5",
+      "Small",
+      "Intel"
+    ],
+    "same_source_revision": true,
+    "focused_tests_per_machine": 17,
+    "fresh_web_processes": 3,
+    "original_model_processes_preserved": true,
+    "private_settings_preserved": true,
+    "login_forms_ready": true,
+    "unauthenticated_api_denied": true,
+    "limits": "Peer runs are regression tests without FLUX/model inference; actual FLUX handoff measured on M5 only"
+  }
 }
