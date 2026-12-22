@@ -65,9 +65,9 @@
     "One successful handoff trial; not a controlled latency comparison",
     "Isolated production functions, not authenticated browser or audible playback acceptance",
     "Process memory views overlap and exclude unrelated browser/app/OS process costs",
-    "Actual FLUX execution completed; Stop was tested in active vision review, not during FLUX denoising",
     "Profile-weight switches, Intel ONNX overlap and energy remain open",
-    "Minimum available memory is remaining host headroom, not process memory used"
+    "Minimum available memory is remaining host headroom, not process memory used",
+    "Actual denoising Stop has a separate single passing trial after an observed first step; not a repeated latency guarantee"
   ],
   "deployment": {
     "code_revision": "6606ea8",
@@ -84,5 +84,25 @@
     "login_forms_ready": true,
     "unauthenticated_api_denied": true,
     "limits": "Peer runs are regression tests without FLUX/model inference; actual FLUX handoff measured on M5 only"
+  },
+  "flux_denoising_stop": {
+    "status": "passed",
+    "scope": "Actual FLUX denoising Stop; isolated production path",
+    "denoising_observed": true,
+    "stop_ms": 97.93358400929719,
+    "worker_exited": true,
+    "provisional_files_removed": true,
+    "success_published": false,
+    "recovery": {
+      "ms": 526.0754160117358,
+      "answer": "READY"
+    },
+    "host_swap_growth_bytes": 0,
+    "guard_stop_reason": null,
+    "selected_model_restored": true,
+    "restore_seconds": 1.8324757079826668,
+    "process_tree_peak_rss_bytes": 8735522816,
+    "process_tree_peak_charged_bytes": 4298576576,
+    "host_min_available_bytes": 5331222528
   }
 }

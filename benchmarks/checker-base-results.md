@@ -20,7 +20,9 @@ The guarded real-model probe warms configured Kokoro at 1.1×, generates audio w
 
 The first probe failed after actual image generation/review because its host validator assumed Pillow in the app environment. That failure is preserved. The repaired validator uses Pillow already installed in the image environment; no dependency was added and image validation was not weakened. Outer guard status, inner test result and restoration receipt are checked separately; a wrapper exit code alone is insufficient. [Sanitised evidence](image-handoff-summary.json), reproducible driver: benchmarks/image_handoff.py under the existing single-model controller/process-tree guard.
 
-These are isolated production-function paths, not authenticated browser, audible playback, energy, profile-weight-switch or Intel ONNX acceptance. RSS and charged footprint overlap and cannot be added; remaining host memory is not memory used. No before/after speed claim follows from one passing trial. FLUX ran to completion; cancellation during its denoising remains unqualified. Keep items 45–48 open for their remaining requirements.
+Separate actual FLUX Stop trial: observe the first of four denoising steps while the real worker remains alive, then set the production cancellation event. Client return is 97.934 ms; the worker exits, provisional files are removed and no generated-image/success event is published. Text recovery answers READY, the outer guard passes without observed swap growth, and the original selected model is restored. The reproducible driver is benchmarks/flux_stop.py under the same controller/guard; no production implementation change was needed for this passing boundary.
+
+These are isolated production-function paths, not authenticated browser, audible playback, energy, profile-weight-switch or Intel ONNX acceptance. RSS and charged footprint overlap and cannot be added; remaining host memory is not memory used. No before/after speed claim or repeated cancellation-latency guarantee follows from these single passing trials. Keep items 45–48 open for their remaining requirements.
 
 ## Peer Stop checks and bounded M5 delegation — 2026-12-22
 

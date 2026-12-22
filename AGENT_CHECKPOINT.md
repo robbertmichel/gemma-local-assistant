@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Actual FLUX denoising Stop verified
+
+- After repair 6606ea8 and receipt b8d7d2a were pushed and all three checkouts aligned, continued 45 with a separate real M5 FLUX cancellation trial. Observed the first denoising step with the worker alive before setting Stop. Client returns in 97.934 ms; worker exits, provisional output is removed, no generated-image/token success event is published, and text recovery returns READY. Inner result and outer guard pass with no observed swap growth; original selected text model is restored. Private raw result/guard/controller receipts remain ignored; image-handoff-summary.json contains sanitised evidence.
+- New reproducible benchmarks/flux_stop.py traces actual Popen ownership and progress; it does not replace the worker or image inference. Use only under existing single-model controller/process-tree guard with offline mode. This is a single isolated production-path trial, not an authenticated app/audible or repeated latency guarantee. Production code did not need another change for this passing boundary; 450 Python tests and 17 regressions on each Mac remain the applicable existing validation.
+- TODO 46 and living report now record denoising Stop as passed; 45/124 closed remains correct because browser/audible acceptance, profile-weight switches, Intel ONNX overlap and energy remain open. No category is ready for archival. Next commit/push this benchmark/evidence update and fast-forward peer source without restarting their web/model services; their loaded production repair is already current. Preserve private settings, personal files and unrelated untracked thinking-on summaries.
+
 ## Image review Stop repaired; real M5 handoff passes
 
 - Continuing 45 at the owner's request. Reproduced that post-FLUX review_image omitted the caller's Stop event. It now accepts an optional keyword-only cancelled argument and forwards the identical event to local_gemma.chat. Two new regressions preserve the initial failure and verify transport propagation, interrupted-review cleanup, no image/success publication and generation-lock release. Existing no-event calls remain supported. All 450 Python tests pass with three optional skips; 17 focused checks pass. No JS or model-setting changes.
