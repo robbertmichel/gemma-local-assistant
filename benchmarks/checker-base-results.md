@@ -22,6 +22,8 @@ A separate malformed-response defect is reproduced: non-object JSON raises Attri
 
 M5's current 12B Gemma supplied source reviews and a bounded code proposal. Unsupported Stop-review claims were rejected after inspecting the called helpers. Two coding attempts exceeded its configured 192-token output limit and were withheld; a narrowed third attempt supplied the type guard and field allowlist in 4.120 seconds. Host-authored model/context validation completes the change. Gemma did not execute tests or edit production files. Host-run validation determines acceptance; cloud-token savings are not measured.
 
+All 448 Python tests pass with three optional skips. Repair commit 937c1a6 is deployed to all three Macs. Verified project web processes were refreshed, original model processes and private settings preserved, login forms remain available and unauthenticated API requests are denied. Installed-code discovery checks on each computer list three ready servers. These run separately from the live authenticated browser; the owner's Intel display still needs observation after refresh/sign-in. No SSH trust was weakened: M5's self-SSH attempt was refused for missing host trust, so its authorised local refresh ran directly instead.
+
 ## Installed speech speed changed to 1.1× — 2026-12-22
 
 At the owner's request, the shared installation template and the three private INIs now specify 1.1×. Locked atomic writes preserve all other speech, model, authentication and connection settings; private backups and mode 600 are verified. No voice, recognizer, model weights or speech engine changes. Existing subjective reports of quick speech were collected before this setting change.

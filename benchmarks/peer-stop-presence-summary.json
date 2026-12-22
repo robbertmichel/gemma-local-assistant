@@ -88,5 +88,27 @@
     "Same-weight text/vision reloads; no actual image inference, profile-weight switch or FLUX",
     "Intel ONNX overlap, energy and whole-app cancellation remain open",
     "Owner confirmation of Intel menu after refresh remains pending"
-  ]
+  ],
+  "deployment": {
+    "code_revision": "937c1a6",
+    "all_three_source_revisions_match": true,
+    "fresh_web_processes": 3,
+    "ready_servers_per_computer": [
+      3,
+      3,
+      3
+    ],
+    "original_model_processes_preserved": true,
+    "private_settings_preserved": true,
+    "login_forms_ready": true,
+    "unauthenticated_api_denied": true,
+    "server_card_bottom_right_rendered": true,
+    "limits": "Discovery checked in separate processes using installed production code; not an authenticated owner-browser observation"
+  },
+  "validation": {
+    "python_tests": 448,
+    "optional_skips": 3,
+    "focused_presence_tests": 10,
+    "focused_runtime_tests": 14
+  }
 }
