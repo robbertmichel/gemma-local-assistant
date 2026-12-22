@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Small microphone batch complete; Intel runtime refresh pending — 2026-12-22
+
+Small's first recording attempt reached the server but received HTTP 401. Signing in resolved the blocker. Subsequent Apple transcripts preserved 17/not 70 and closed/not open, but misheard Nora as “No, I” or Laura and euros as “year olds”. Whisper's difference excerpts also garbled the name. Explicit name and amount edits reached the reply. The model still echoed the test preamble or “Repeat only”; preserve that output-format failure. The owner reported quick speech, then confirmed an empty draft and the neutral re-record message for the final silence/noise checks. Close the bounded manual batch 43 with these findings, without approving general recognition accuracy or action execution.
+
+Intel's primary recognizer is native Whisper small, so a separate Apple/checker line is not expected. It misheard 70 as 17 and a later thirteen as fourteen, with Nora becoming Bora. The edited response text was correct; the owner liked the fast voice, but €17 was spoken as “euros 17”. Silence/noise yielded an empty draft. Spoken currency ordering remains a follow-up under 53; no speech normalisation fix or timing measurement is claimed.
+
+Intel also showed the old server-menu position. A read-only probe confirms the checkout is current but its project web server started on December 20 and has not reloaded the new authentication/templates. Preserve the observed speech outcomes, but leave 44 and parent 41 open until that stale runtime is refreshed and the current page is checked. No reinstall, model download or native speech rebuild is indicated. All private models, credentials and connection settings stay local.
+
 ## M5 human microphone42 batch complete — 2026-12-22
 
 Owner completes the bounded English microphone/review batch on the current M5. Final live Apple transcript correctly preserves Nora,17not70and windowsclosednotopen; the checker garbles Nora paid, disagreement is shown, and owner confirms choosing Apple yields the correct repeat-only reply. Earlier edited-text test also passes: draft13→user17, checker13, reply17. After the empty-primary repair, owner screenshot confirms silence containment and reports the same result with light non-speech background noise: empty draft, neutral re-record/type message, no phantom words or replacement buttons.
