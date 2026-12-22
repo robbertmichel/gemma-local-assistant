@@ -1,5 +1,27 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Intel real ONNX cancellation and installed-config smoke — 2026-12-23
+
+Item 52's bounded installed-system checks pass. The saved INI validates, records 32 GiB/six physical cores and selects CPU chat plus ONNX speech. Selected model/projector and voice assets exist; INI mode 600 and contents are unchanged. Four local native build records match artifact hashes and x86_64 architecture. This validates the current installed setup, not a clean reinstall or every installer variant.
+
+The guarded real speech test observes entry into Kokoro ONNX create, issues Stop during active synthesis and cancels a second queued sentence. No cancelled audio is published. Engine disposal stays deferred while native work is active, a new voice lease waits, the old engine closes afterward and a fresh request returns a valid mono/16-bit/24 kHz WAV. Intel's own E2B Q4_K_M service answers READY while the speech job is unfinished; its model process and private settings remain unchanged. No speech is played aloud.
+
+| Single Intel trial | Observation |
+| --- | ---: |
+| Stop request return | 0.044 ms |
+| Concurrent chat reply | 2,272.893 ms |
+| Stop to waiter cleanup upper bound | 21,183.116 ms |
+| Cancelled audio / queued stale sentence run | 0 / no |
+| Recovery audio frames | 30,624 |
+| Whole guarded worker | 27.534 s |
+| Observed host swap growth | 20.75 MiB |
+
+**ONNX synthesis remains non-preemptive.** Stop suppresses playback and stale queued work; it does not immediately stop the native computation. The roughly 21-second cleanup measurement includes the concurrent chat request and waiter join, so it is an upper bound rather than a native-kernel timestamp. No performance gain or memory-saving claim follows from this single check. The existing 256 MiB/600-second owned-process-group guard passes; host swap can include unrelated work.
+
+Two host controller attempts failed before the worker started; the captured second error is script quoting, repaired by compiling the generated controller before SSH execution. The successful probe and both available failure receipts remain private. M5 Gemma supplied a short source-based acceptance-plan review; actual checks are host-executed. Published driver functions match the executed Intel probe by AST; only documentation and an unused import differ. Reproduce through benchmarks.kokoro_lifecycle.sample with module benchmarks.onnx_controls, retaining the guard and existing selected model. [Sanitised evidence](intel-onnx-controls-summary.json).
+
+Close 52 only. Its bounded real cancellation/deferred-disposal/stale-queue/recovery and installed-config checks are complete. Parent 49, Intel profile/template qualification under 48, whole-app/audible boundaries and energy remain open. No production code, runtime policy, model weights, voice choice or installation dependency was changed.
+
 ## Stop reaches post-FLUX vision review — 2026-12-22
 
 Reproduced an omitted cancellation event in the image pipeline: prompt composition and FLUX generation receive Stop, but the subsequent Gemma anatomy/lettering review did not. The repair passes the same optional keyword-only event through review_image to local_gemma.chat. Two new regressions fail before the change and pass afterward: transport receives the identical event, and cancellation during review removes provisional output, releases the generation lock and emits no image/success token. Existing calls without an event remain supported. All 450 Python tests pass with three optional skips; 17 focused image/cancellation checks pass.
