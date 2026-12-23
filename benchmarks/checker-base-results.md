@@ -1,5 +1,25 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 99: isolated local view-control trial — 2026-12-24
+
+The prepared trial reuses the existing chart and Original/Revised/Diff renderers. Six fixed English commands change display state without a model call, model input tokens, screenshot context or data edits. Buttons are at least 44 pixels high; chart values remain in a labelled table, review text has a fallback, and status changes use a live region. Native buttons and review arrow/Home/End navigation preserve keyboard access. The trial accepts typed text or a pasted confirmed transcript; microphone capture and production-chat routing are not integrated.
+
+Four Node methods, plus all 19 existing/new Node checks, pass. Real isolated Chrome runs pass on M5, Small and Intel: six commands, exact source text, focus/control identity, malformed arguments, stale revisions, partial updates, Stop precedence, reload selection and actual keyboard arrows/End/Enter. An array-as-target coercion failure was retained and repaired with explicit string validation. The first M5 browser invocation failed in the app environment without Stagehand; the already-installed isolated browser environment passes. No dependencies were installed. Local Gemma's missing-ID review finding was withdrawn after caller evidence; this is bounded self-review, not independent review.
+
+Each browser uses synthetic data and a temporary isolated profile. All three observers report exit 0, no guard stop and confirmed cleanup. Peer configuration hashes/model PIDs are preserved, and temporary profiles removed. These are isolated-page checks with existing applications present, not full-app or controlled memory-saving comparisons. Negative retained-JS-heap deltas are noise, not evidence of savings. No production web restart or default change.
+
+| Isolated trial measurement | M5 | Small | Intel |
+| --- | ---: | ---: | ---: |
+| Synchronous first-view construction | 8.6 ms | 14.9 ms | 477.2 ms |
+| Median command-to-two-animation-frames | 33.2 ms | 33.8 ms | 32.0 ms |
+| Sampled tree peak RSS / charged | 1008.5 / 438.2 MiB | 948.9 / 328.0 MiB | 573.7 / 206.7 MiB |
+| Minimum host available (remaining) memory | 4.80 GiB | 2.12 GiB | 12.54 GiB |
+| Ending host swap growth | 0 MiB | 0 MiB | 98 MiB |
+
+Construction is synchronous DOM/canvas work, not a measured first paint. The two-frame delay includes display scheduling. RSS/charged views exclude full GPU/system accounting and must not be added together. Intel's 98 MiB host swap increase remains below the unchanged 256 MiB guard; background application effects are not isolated.
+
+Private evidence: item99-m5-ui-v2/browser-v2 and item99-node-1-v1/item99-node-2-v1 under .native-runtime/gemma-helper; peer receipts contain the inner browser and observer records. Independent screen-reader usability, live English microphone commands and complete application integration remain unverified. Item 99 and machine children 100–102 stay open at 60/127 closed. Open benchmarks/visual_controls.html for the prepared trial; README gives its isolated test command.
+
 ## Item 98 completed: thinking-off coding comparison — 2026-12-24
 
 Two Native and two LiteRT blocks each score 5/6, giving **10/12 correct per stack**. Each has 4/6 first-pass implementations, 4/6 first-pass seeded repairs and 6/6 final seeded repairs. Configuration and tool-ordering tasks pass first proposal throughout. Native context repair needs two proposals each time; LiteRT needs three. Native context implementations time out at 120 s. LiteRT first context proposals complete but fail public checks; both repair prompts are 11,394 UTF-8 bytes and are rejected by the fixed 10,000-byte collector limit. Their final outcomes are incomplete, retaining the actual incorrect first proposals and blocked repairs. No proposal budget is reset or failed cell excluded from the correctness denominator.

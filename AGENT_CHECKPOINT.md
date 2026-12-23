@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Item 99 synthetic three-machine checks verified — 2026-12-24
+
+- 4910dd2 prepared trial pushed/source-synced. M5, Small and Intel actual isolated Chrome checks all pass, including keyboard/reload/source fidelity and malformed/stale/partial/Stop cases. Peer private settings/model PIDs unchanged and temporary profiles removed. Guard exit 0/no stop/cleanup confirmed throughout. Raw item99-node-1-v1 and item99-node-2-v1 receipts remain private. Living report reconciles construction/two-frame/heap/process/host views; Intel has 98 MiB swap growth, Small/M5 zero. No controlled whole-app memory or savings claim.
+- Children 100–102 and parent 99 remain open for live microphone routing/full-app integration and independent screen-reader usability. Prepared trial uses zero model input tokens and no cloud speech fallback. Human tests can use the README-linked page with typed/confirmed transcript commands; no reinstallation required. Count remains 60/127.
+- Commit/push the verified synthetic results, then continue independent item 103 release-gate preparation without starting new quality trials, collecting recordings or tuning models. No production web restart or backend switch.
+
 ## Item 99 isolated visual-command trial prepared — 2026-12-24
 
 - 7c6913b item 98 results pushed and source-synced to both peers, preserving native processes/settings. Count is 60/127. Item 99 and machine children 100–102 stay open for live microphone routing, full-app integration and independent screen-reader acceptance.
