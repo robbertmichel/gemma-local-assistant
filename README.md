@@ -382,6 +382,10 @@ Open **About → My actions** to save a custom slash shortcut. For example, name
 
 For Excel edits, Gemma previews the exact cells and writes a new workbook under `Gemma Files/excel-output`; the original is preserved. The audit can find stored formula errors, broken references, duplicate transaction IDs, and some running-balance or simple SUM mismatches. A cached formula value is not proof that the formula is correct. Bookkeeping review is read-only and cites workbook cells; it does not post ledger entries.
 
+For write-enabled Excel requests, the app supplies the completion message after reopening the saved file and checking the requested values. It checks that the original stayed unchanged and that the saved file still matches when the reply is sent. The model's assurance alone cannot produce a verified-save message. Missing, failed or stale evidence leaves the change unverified; if a tool failed after saving, inspect the output folder before trying again. Checking stored cells does not prove that the calculation or the model's proposed changes were right.
+
+Gemma has no calendar, payment-account or scheduled-reminder integration. Recognised requests for those changes receive an explanation that nothing was done. This is a bounded safeguard; broader model replies and read-only explanations still need judgement. The local `/todo` list is a separate feature.
+
 Before a long PDF read or MP3 export, use **Review PDF tables** to check pages where extracted reading order looks uncertain. Choices are saved for that PDF. Long jobs resume from the last completed chapter; a stopped chapter starts again. Exports can take hours for a book-length document.
 
 ## Project layout and checks

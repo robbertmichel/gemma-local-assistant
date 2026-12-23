@@ -14,6 +14,7 @@ from assistant import MODEL_NAME, PERSONA_PROMPT
 from web.bookkeeping_skill import review_instructions
 from web.context_filter import relevant_history
 from web.tool_checks import validate_call
+from web.excel_receipts import WRITE_TOOLS, WriteLedger, result_payload
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,7 +33,12 @@ def allowed_tools(prompt: str, offered) -> list:
     return [tool for tool in offered if may_write or tool.name not in {"preview_write_cells", "write_cells", "create_workbook"}]
 
 
-def _limit_answer(messages: list[dict], emit) -> str:
+def _limit_answer(messages: list[dict], emit, ledger=None) -> str:
+    if ledger is not None:
+        ledger.failed = True
+        answer = ledger.answer()
+        emit({"type": "token", "text": answer})
+        return answer
     messages.append({"role": "system", "content": (
         "The Excel tool-call limit has been reached. Answer from the tool results already present. "
         "State clearly which parts of the request remain unverified or unfinished. "
@@ -54,6 +60,7 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
             await session.initialize()
             offered = allowed_tools(prompt, (await session.list_tools()).tools)
             names = {tool.name for tool in offered}
+            ledger = WriteLedger() if names & WRITE_TOOLS else None
             schemas = {tool.name: tool.inputSchema for tool in offered}
             tools = [{"type": "function", "function": {"name": tool.name,
                       "description": tool.description or "", "parameters": tool.inputSchema}}
@@ -107,17 +114,30 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                     result_text = "Tool error: " + str(exc)
                 messages.append({"role": "system", "content": "Read-only full-workbook audit result follows. Report its findings and limits accurately: " + result_text[:24000]})
             for _ in range(10):
-                response = ollama.chat(model=MODEL_NAME, messages=messages, tools=tools,
-                                       think=False, options={"num_ctx": 8192, "num_predict": 600})
+                try:
+                    response = ollama.chat(model=MODEL_NAME, messages=messages, tools=tools,
+                                           think=False, options={"num_ctx": 8192, "num_predict": 600})
+                except InterruptedError:
+                    raise
+                except Exception:
+                    if ledger is None:
+                        raise
+                    ledger.failed = True
+                    answer = ledger.answer()
+                    emit({"type": "token", "text": answer})
+                    return answer
                 message = response.message
                 if not message.tool_calls:
-                    answer = (message.content or "").strip()
+                    answer = ledger.answer() if ledger is not None else (message.content or "").strip()
                     emit({"type": "token", "text": answer})
                     return answer
                 messages.append(message.model_dump(exclude_none=True))
                 for index, call in enumerate(message.tool_calls):
                     name = call.function.name
                     arguments, error = validate_call(name, call.function.arguments or {}, schemas)
+                    writing = name in WRITE_TOOLS
+                    if writing and ledger is not None and (index >= 4 or error):
+                        ledger.failed = True
                     if index >= 4:
                         result_text = "Tool call skipped: at most four tools may run in one response."
                     elif error:
@@ -125,15 +145,22 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                     else:
                         emit({"type": "status", "text": f"Excel: {name.replace('_', ' ')}"})
                         try:
+                            request = ledger.prepare(name, arguments) if writing and ledger is not None else None
                             result = await session.call_tool(name, arguments=arguments)
                             result_text = json.dumps(result.structuredContent, default=str) if result.structuredContent else "\n".join(
                                 block.text for block in result.content if block.type == "text")
                             if result.isError:
+                                if request is not None:
+                                    ledger.failed = True
                                 result_text = "Tool error: " + result_text
+                            elif request is not None:
+                                ledger.accept(request, result_payload(result))
                         except Exception as exc:
+                            if writing and ledger is not None:
+                                ledger.failed = True
                             result_text = "Tool error: " + str(exc)
                     messages.append({"role": "tool", "tool_name": name, "content": result_text[:16000]})
-            return _limit_answer(messages, emit)
+            return _limit_answer(messages, emit, ledger)
 
 
 def run_excel(prompt: str, history: list[dict], emit, path: str | None = None) -> str:
