@@ -1,5 +1,19 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 93: own-model tool qualification on three Macs — 2026-12-23
+
+Both peers are source-synced to d08dfed and each passes 104 critical regressions. Real installed-model proposals go through production MCP/ledger against synthetic private workbooks. Host reopening verifies all four created cells, preview-token-dependent B2 edit from 17 to 13, original preservation and truthful journal/task status. No uncertain write is retried.
+
+| Installed computer | Create / preview-edit wall seconds | Native CPU seconds | Sampled native peak RSS GiB | Sampled charged GiB |
+| --- | --- | --- | --- | --- |
+| M5 medium | 24.71 / 26.02 | 5.77 / 2.39 | 2.64 / 2.71 | 2.25 / 3.18 |
+| Small E2B GPU | 6.62 / 10.44 | 4.04 / 3.98 | 0.175 / 0.186 | 0.261 / 0.271 |
+| Intel E2B CPU | 33.96 / 32.22 | 165.00 / 157.38 | 4.14 / 4.16 | 1.37 / 1.37 |
+
+CPU time sums across cores. Memory columns overlap, exclude other app/OS/GPU allocations and are not additive total memory. They are sampled process views, not model size or memory remaining. Different installed models/backends/cache states prevent a matched hardware or memory-savings comparison. Every guard exits 0 without a stop or ending host-swap growth; original native PIDs, settings and readiness are preserved. No energy measurement.
+
+New tool_grounding fixture tests actual helper answers against source ID S1/page 7, then changes 17 to 70 while retaining size/timestamp. M5 returns the correct amount/citation on both revisions in 3.44/2.20 s, 1.47/0.69 native CPU s, with distinct source hashes and preserved native PID/readiness. Raw item93-native-* and item93-grounding-* receipts remain private. This bounded fixture is not general factual correctness. Peer grounding and verified web-only rollout remain open before parent/machine acceptance closes; normal suite remains 575 Python (three skips), Node 15 and valid MCP schemas.
+
 ## Item 93: generated claims and current-model tool trial — 2026-12-23
 
 Generated chat/read-only Excel sentences now pass a conservative English completion-claim check before display or speech. Detected unsupported assurances become an app-owned unverified response; verified Excel replies remain code-owned receipts. Sentence buffering preserves exact text spacing and speech overlap with later generation. Explicit readback is separate. This lexical check can miss unfamiliar wording and reject quoted examples; coding-helper replies retain their existing unverified-advice label. It is not universal semantic verification. Excel native/limit calls now receive Stop, check it after generation/before tools, and explicit negative write instructions with straight/curly apostrophes exclude mutation tools.
