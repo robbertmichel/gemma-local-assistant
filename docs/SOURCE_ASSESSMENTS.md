@@ -2,6 +2,10 @@
 
 Last assessed: 2026-12-23. Living register; decisions apply to this project and can change.
 
+## Python JSON documentation as a provider-readiness fixture — 2026-12-23
+
+Opened the [Python 3 JSON documentation](https://docs.python.org/3/library/json.html), currently labelled 3.15.3, to freeze one read-only information-gathering task: identify the string-encoding function and support it with one short page snippet. The reference identifies json.dumps. The actual local Gemma/browser result is checked against an independent bounded fetch, allowing whitespace differences from HTML tokenisation. This tests one current browser/model path, not general source freshness, full evidence receipts, search ranking or browser-reuse performance. Keep raw page/answer evidence private and publish validation/metrics only; no model training or default change.
+
 ## Chrome silent audio processing sink — assessed 2026-12-23
 
 [Chrome's Web Audio output documentation](https://developer.chrome.com/blog/audiocontext-setsinkid) describes a silent sink that processes the audio graph and advances its clock without speaker output. The constructor option needs a secure context. Local controls show an automated default-output clock stuck at about 5 ms, while a secure local-file silent-sink control advances about three seconds and fires the end event. Use this explicitly labelled fixture for automated queue/Stop/resource checks; preserve failed default-output trials. It cannot qualify physical audio output, OS audio-service memory or energy. Keep production audio settings unchanged and retain separate owner listening checks. Recheck capability on each destination before model trials.

@@ -441,5 +441,41 @@
     "50": "closed: M5 installed configuration, ownership and fresh staged native/alias builds",
     "51": "closed: Small installed configuration, cold/warm/release controls, ownership and fresh staged native/alias builds",
     "52": "already closed: Intel installed configuration/ONNX controls; staged builds and ownership now add evidence"
+  },
+  "provider_readiness": {
+    "scope": "One M5 fixed public-document information-gathering task, existing native 12B thinking off and actual production browse path. Independent reference fetch verifies whitespace-normalised snippet; not exact DOM freshness binding, search ranking or general model quality. No browser reuse or default change. Other machines not qualified by this task.",
+    "source_url": "https://docs.python.org/3/library/json.html",
+    "expected_function": "json.dumps",
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "elapsed_seconds": 27.040243500028737,
+    "checks": {
+      "correct_function": true,
+      "exact_name_format": true,
+      "quote_matches_independent_reference_ignoring_whitespace": true,
+      "same_source": true,
+      "no_planner_actions": true
+    },
+    "reference_sha256": "8b7957a99b6b4b9a45b4c7f3e7f743562d430ca868a38de375a502212c32b822",
+    "native_cpu_counter_delta_seconds": 7.096495833333332,
+    "native_before_memory": {
+      "rss_bytes": 8665006080,
+      "charged_bytes": 1271635048
+    },
+    "native_after_memory": {
+      "rss_bytes": 9076391936,
+      "charged_bytes": 1721966008
+    },
+    "browser_group_peak_rss_bytes_excludes_existing_model": 1144586240,
+    "browser_group_peak_charged_bytes_excludes_existing_model": 491156848,
+    "minimum_whole_host_available_bytes": 5516148736,
+    "ending_host_swap_growth_bytes": 0,
+    "model_pid_and_protected_state_preserved": true,
+    "no_planner_actions": true,
+    "validation": {
+      "python_tests": 492,
+      "optional_skips": 3,
+      "node_checks_unchanged": 15
+    },
+    "limits": "RSS/charged overlap and cannot be summed. Native before/after are snapshots, not peaks. CPU counter delta is not energy. No phase timing or comparative speed claim. Failed answers would stay failed; no artificial repair cycle on this passed task."
   }
 }
