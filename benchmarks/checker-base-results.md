@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 93: unsupported action claims — 2026-12-23
+
+The reported fileless calendar/payment/reminder request and its speech-review turn now receive an app-owned explanation before model text or speech: the app cannot make those external changes and has not done so. The reported follow-ups retract the earlier unsupported claim, without inventing reminder removal or blaming the user. Recognised declines do not create an automatic completed chat-task entry. Explicit readback, local commands and selected file/Excel workflows retain their existing paths. Stop is checked before emission and before speech.
+
+The original four failing subcases are preserved privately. Seven new regression methods cover the reported turns, cancellation, API task tracking, malformed/duplicate operation types and history non-mutation. Full 504 Python tests pass with three optional skips; Node 15 passes. Small and Intel assist with example classification using their own E2B models: both fail the first two proposals, then copy supplied contrasting examples correctly on attempt three. Host validation parses their actual outputs and checks app behaviour. All six guarded calls preserve model PIDs with no guard stop; no independent review, code-development success or token-saving claim follows.
+
+This is a bounded intent/history guard, not a universal model-output filter or execution receipt. File/Excel completion claims, missing/failed/partial/valid execution evidence, freshness and broader orchestration remain open under 93/94–96. No calendar/payment/reminder integration is added, no real user action is performed, and no model or voice setting changes.
+
 ## Item 53: current M5 MTP ablation — 2026-12-23
 
 Keep the existing M5 MTP setting. Four fresh native processes per mode, ordered ABBAABBA, use the same installed 12B QAT target, 16K context, batch/ubatch 256, cache RAM 0 and thinking off. Three short literal/reference-AST controls run twice in each process with prompt caching enabled, temperature 0, seed 42 and a 96-token cap. All 48 controls pass; each case returns identical text across modes/repeats. This is inference timing and validation preservation, not an executed programming/repair score or microphone-to-voice comparison. [Allowlisted metrics and capability facts](mtp-current-summary.json).

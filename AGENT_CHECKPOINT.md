@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Item 93: bounded unsupported-action repair — 2026-12-23
+
+- 7121458 cleanup notes pushed. New web/action_boundary.py declines recognised fileless calendar/payment/reminder requests before model tokens or voice, including the reported speech-review turn. Earlier unsupported claims are retracted for the reported microphone-test/appointment follow-ups, without fabricated undo or attributing action to the user. Recognised declines bypass automatic completed chat-task tracking. Explicit readback, local commands and file/Excel workflows retain their existing paths; Stop is checked before emission and again before speech.
+- Original reproducer fails four subcases before repair; private action-boundary-before-repair-v1.log retained. Seven new regression methods pass, including cancellation, API task tracking, malformed/duplicate operation types and non-mutation. Full 504 Python tests pass with three optional skips; Node 15 passes. An intermediate test-file indentation error was corrected before the suite run.
+- Small and Intel own-model test proposals fail semantic validation on attempts 1 and 2, then copy the supplied contrasting examples correctly on final attempt 3. Host parses actual JSON and checks both app behaviours; all six guarded calls preserve model PIDs with no guard stop. These are assisted example repairs, not independent review or coding success. Private action-proposal-validation-v1.json and node-*-action-test-plan-v1/v2/v3 preserve every attempt.
+- TODO remains 48/124. This bounded intent/history guard is not a universal model-output filter or execution receipt. Full missing/failed/partial/valid receipts, stale source binding, unrestricted prose and Excel completion claims remain under 93/94–96. Next: commit/push this scoped repair, sync peer source, run focused handler regressions on both peers, then verified web-only rollout on all three Macs preserving auth/config/model PIDs. Do not mark the parent complete from this component.
+
 ## Generated staging cleanup complete; item 93 active — 2026-12-23
 
 - 7879c1f MTP package pushed and both peer source checkouts synced, model PIDs/INI/editor settings preserved during sync. M5 current MTP service remains ready. TODO 48/124; no runtime/default/permission change.

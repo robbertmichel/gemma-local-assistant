@@ -306,6 +306,18 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
                         raise InterruptedError("Chat request cancelled")
                     speech.add(chunk)
                 return readback
+        from web.action_boundary import boundary_for_request
+
+        boundary = boundary_for_request(prompt, history, path, speech_revision)
+        if boundary is not None:
+            if cancelled and cancelled.is_set():
+                raise InterruptedError("Chat request cancelled")
+            answer = boundary.text
+            emit({"type": "token", "text": answer})
+            if cancelled and cancelled.is_set():
+                raise InterruptedError("Chat request cancelled")
+            speech.add(answer)
+            return answer
         if speech_revision:
             messages = [{"role": "system", "content": PERSONA_PROMPT + (
                 " A speech-recognition check arrived after the first transcription. "

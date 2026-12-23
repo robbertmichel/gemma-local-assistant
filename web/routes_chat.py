@@ -111,7 +111,10 @@ def chat():
     identifier = payload.get("request_id") or uuid4().hex
     if not isinstance(identifier, str) or not _request_id.fullmatch(identifier):
         return {"error": "Invalid chat request ID"}, 400
-    tracked = (not status_intent(prompt, history) and
+    from web.action_boundary import boundary_for_request
+
+    unsupported = boundary_for_request(prompt, history, path, payload.get("speech_revision", False))
+    tracked = (unsupported is None and not status_intent(prompt, history) and
                bool(path or len(prompt) >= 140 or re.search(r"\b(DAMA|PDF|document|chapter)\b", prompt, re.I)))
     task = (add_task(prompt[:180] or "Read document", source="Gemma", state="doing")
             if tracked and not prompt.startswith("/todo") else None)
