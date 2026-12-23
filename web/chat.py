@@ -240,10 +240,14 @@ def _reply(messages: list[dict], emit: Emit, speech: SpeechQueue,
     answer = ""
     pending = ""
     marker_tail = ""
+    validate_sources = getattr(messages, 'validate_sources', None)
     for chunk in ollama.chat(model=MODEL_NAME, messages=_with_clock(messages), stream=True,
                              think=False, options={"num_ctx": CONTEXT_TOKENS}, cancelled=cancelled):
         token, marker_tail = _safe_chunks(marker_tail + (chunk["message"]["content"] or ""))
         if not token:
+            continue
+        if validate_sources:
+            answer += token
             continue
         emit({"type": "token", "text": token})
         answer += token
@@ -254,9 +258,16 @@ def _reply(messages: list[dict], emit: Emit, speech: SpeechQueue,
     if marker_tail:
         token, _ = _safe_chunks(marker_tail, final=True)
         if token:
-            emit({"type": "token", "text": token})
+            if not validate_sources:
+                emit({"type": "token", "text": token})
             answer += token
             pending += token
+    if validate_sources:
+        if cancelled and cancelled.is_set():
+            raise InterruptedError('Document answer cancelled')
+        validate_sources()
+        emit({'type': 'token', 'text': answer})
+        pending = answer
     speech.add(pending)
     from web.image_generation import assistant_draw_request, generate_image
 

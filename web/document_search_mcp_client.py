@@ -15,6 +15,26 @@ from web.library import FOLDER
 
 
 ROOT = Path(__file__).resolve().parents[1]
+
+
+class DocumentMessages(list):
+    """Keep source versions outside model instructions until answer release."""
+
+    def __init__(self, messages, rows):
+        super().__init__(messages)
+        self.versions = tuple((FOLDER / row['file'], row['source_sha256']) for row in rows)
+
+    def validate_sources(self):
+        from web.document_evidence import copy_digest
+        for path, digest in self.versions:
+            try:
+                unchanged = copy_digest(path) == digest
+            except (OSError, ValueError):
+                unchanged = False
+            if not unchanged:
+                raise ValueError('A document source changed during inference; answer withheld. Search again.')
+
+
 COMMAND = re.compile(r"^/(?:find|search-files)(?:\s+|$)", re.I)
 SEARCH_INTENT = re.compile(r"\b(?:search|find)\b.{0,50}\b(?:my files|gemma files|documents|docs)\b|\bwhat do (?:my|the) (?:files|documents|docs) say about\b", re.I)
 
@@ -27,16 +47,12 @@ def _source(row: dict) -> dict:
     name = row["file"]
     page = row.get("page")
     target = name
-    if page and name.lower().endswith(".md"):
-        path = FOLDER / name
-        try:
-            head = path.read_text(encoding="utf-8-sig")[:500]
-            match = re.search(r"(?m)^Source:\s*(.+\.pdf)\s*$", head)
-            if match and (FOLDER / match.group(1)).is_file():
-                target = match.group(1)
-        except OSError:
-            pass
     url = "/api/document-source/" + quote(target, safe="/")
+    digest = row.get('source_sha256')
+    if digest is not None:
+        if type(digest) is not str or not re.fullmatch('[0-9a-f]{64}', digest):
+            raise ValueError('Invalid document source digest')
+        url += '?sha256='+digest
     if page and target.lower().endswith(".pdf"):
         url += f"#page={page}"
     location = row.get("location") or (f"Page {page}" if page else "Document")
@@ -57,14 +73,29 @@ async def _search(prompt: str, emit) -> list[dict]:
             result = await session.call_tool("search_documents", arguments={"query": query, "limit": 6})
             if result.isError:
                 raise RuntimeError("Document search failed: " + " ".join(block.text for block in result.content if block.type == "text"))
-            data = result.structuredContent or json.loads(next(block.text for block in result.content if block.type == "text"))
-            rows = data.get("results", [])
+            from tool_arguments import copy_object
+            from web.document_evidence import bind_passage
+
+            raw = result.structuredContent if result.structuredContent is not None else next(
+                block.text for block in result.content if block.type == 'text')
+            data = copy_object(raw)
+            if (set(data) != {'query', 'results'} or data['query'] != query
+                    or type(data['results']) is not list or len(data['results']) > 6):
+                raise ValueError('Invalid document search result')
+            rows, fingerprints = [], {}
+            for row in data['results']:
+                checked = bind_passage(FOLDER, (row['file'], row['page'], row['location'], row['excerpt']),
+                                       row['source_sha256'], fingerprints)
+                if checked != row:
+                    raise ValueError('Document source identity mismatch')
+                rows.append(checked)
             seen = set()
             for row in rows:
                 source = _source(row)
-                if source["url"] not in seen:
+                identity = (source['url'], row['page'], row['location'])
+                if identity not in seen:
                     emit(source)
-                    seen.add(source["url"])
+                    seen.add(identity)
             return rows
 
 
@@ -84,4 +115,4 @@ def search_context(prompt: str, history: list[dict], emit) -> list[dict] | None:
         if isinstance(item, dict) and item.get("role") in {"user", "assistant"} and isinstance(item.get("content"), str):
             messages.append({"role": item["role"], "content": item["content"][:1000]})
     messages.append({"role": "user", "content": f"Question: {prompt}\nRetrieved passages: {json.dumps(evidence, ensure_ascii=False)}"})
-    return messages
+    return DocumentMessages(messages, rows)

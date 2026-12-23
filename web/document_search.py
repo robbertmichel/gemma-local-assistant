@@ -10,6 +10,7 @@ import pymupdf
 
 from attachments import MAX_BYTES, read_attachment
 from web.library import FOLDER
+from web.document_evidence import bind_passage, copy_digest, snapshot
 
 
 DB = Path(__file__).resolve().parent / "data" / "document-search.sqlite"
@@ -24,8 +25,15 @@ def _connection() -> sqlite3.Connection:
     DB.parent.mkdir(parents=True, exist_ok=True)
     connection = sqlite3.connect(DB, timeout=30)
     connection.execute("PRAGMA journal_mode=WAL")
-    connection.execute("CREATE TABLE IF NOT EXISTS documents (path TEXT PRIMARY KEY, mtime_ns INTEGER, size INTEGER)")
+    connection.execute("CREATE TABLE IF NOT EXISTS documents (path TEXT PRIMARY KEY, mtime_ns INTEGER, size INTEGER, source_sha256 TEXT NOT NULL DEFAULT '')")
+    if 'source_sha256' not in {row[1] for row in connection.execute('PRAGMA table_info(documents)')}:
+        connection.commit()
+        with connection:
+            connection.execute('BEGIN IMMEDIATE')
+            if 'source_sha256' not in {row[1] for row in connection.execute('PRAGMA table_info(documents)')}:
+                connection.execute("ALTER TABLE documents ADD COLUMN source_sha256 TEXT NOT NULL DEFAULT ''")
     connection.execute("CREATE VIRTUAL TABLE IF NOT EXISTS passages USING fts5(path UNINDEXED, page UNINDEXED, location UNINDEXED, content, tokenize='unicode61')")
+    connection.commit()
     return connection
 
 
@@ -97,33 +105,43 @@ def _sections(path: Path):
                     yield None, f"Lines {start + 1}–{min(start + 30, len(lines))}", section
 
 
-def refresh_index() -> dict:
+def refresh_index(force=()) -> dict:
     """Index changed files and remove deleted files; keep source locations."""
     with _lock:
         files = _files()
         connection = _connection()
         changed = 0
         try:
-            recorded = {row[0]: (row[1], row[2]) for row in connection.execute("SELECT path, mtime_ns, size FROM documents")}
+            recorded = {row[0]: (row[1], row[2], row[3]) for row in connection.execute("SELECT path, mtime_ns, size, source_sha256 FROM documents")}
             for name in set(recorded) - set(files):
                 with connection:
                     connection.execute("DELETE FROM passages WHERE path=?", (name,))
                     connection.execute("DELETE FROM documents WHERE path=?", (name,))
             for name, path in files.items():
-                stat = path.stat()
-                if recorded.get(name) == (stat.st_mtime_ns, stat.st_size):
+                try:
+                    stat = path.stat()
+                    fingerprint = copy_digest(path, max_bytes=MAX_BYTES)
+                except (OSError, ValueError):
+                    continue
+                previous = recorded.get(name)
+                if (name not in force and previous and previous[2] == fingerprint
+                        and previous[:2] == (stat.st_mtime_ns, stat.st_size)):
                     continue
                 rows = []
                 try:
-                    for page, location, content in _sections(path):
-                        for chunk in _chunks(content):
-                            rows.append((name, page, location, chunk))
+                    with snapshot(path, MAX_BYTES) as (frozen, source_sha256):
+                        for page, location, content in _sections(frozen):
+                            for chunk in _chunks(content):
+                                rows.append((name, page, location, chunk))
+                    if copy_digest(path, max_bytes=MAX_BYTES) != source_sha256:
+                        continue
                 except (ValueError, UnicodeError, OSError):
                     continue
                 with connection:
                     connection.execute("DELETE FROM passages WHERE path=?", (name,))
                     connection.executemany("INSERT INTO passages(path,page,location,content) VALUES (?,?,?,?)", rows)
-                    connection.execute("INSERT OR REPLACE INTO documents VALUES (?,?,?)", (name, stat.st_mtime_ns, stat.st_size))
+                    connection.execute("INSERT OR REPLACE INTO documents(path,mtime_ns,size,source_sha256) VALUES (?,?,?,?)",
+                                       (name, stat.st_mtime_ns, stat.st_size, source_sha256))
                 changed += 1
             count = connection.execute("SELECT count(*) FROM passages").fetchone()[0]
             return {"files": len(files), "passages": count, "updated": changed}
@@ -132,22 +150,48 @@ def refresh_index() -> dict:
 
 
 def search_documents(query: str, limit: int = 6) -> list[dict]:
-    refresh_index()
+    if type(query) is not str or not query.strip() or len(query) > 2000:
+        raise ValueError('Provide a document question under 2,001 characters')
+    if type(limit) is not int or not 1 <= limit <= 10:
+        raise ValueError('Use an integer document limit from 1 to 10')
     terms = [word.casefold() for word in WORDS.findall(query) if word.casefold() not in STOP]
     terms = list(dict.fromkeys(terms))[:10]
     if not terms:
         raise ValueError("Give me a topic to search for")
     quoted = [f'"{term}"' for term in terms]
     expression = " AND ".join(quoted)
+    refresh_index()
+    for attempt in range(2):
+        rows = _query_rows(expression, " OR ".join(quoted), limit)
+        fingerprints, result, stale, identities = {}, [], set(), {}
+        for row in rows:
+            try:
+                checked = bind_passage(FOLDER, row[:4], row[4], fingerprints)
+                previous = identities.get(checked['source_id'])
+                if previous is not None and previous != checked:
+                    raise ValueError('Ambiguous document source identity')
+                if previous is None:
+                    result.append(checked)
+                    identities[checked['source_id']] = checked
+            except (OSError, ValueError):
+                stale.add(row[0])
+        if not stale:
+            return result
+        if attempt == 0:
+            refresh_index(force=stale)
+    raise ValueError('Document sources changed during search; inspect the files and search again')
+
+
+def _query_rows(expression, fallback, count):
     connection = _connection()
     try:
-        statement = ("SELECT path,page,location,content FROM passages WHERE passages MATCH ? "
-                     "ORDER BY CASE WHEN path LIKE 'work/%' THEN 1 ELSE 0 END, bm25(passages) LIMIT ?")
-        count = max(1, min(int(limit), 10))
+        statement = ("SELECT passages.path,page,location,content,source_sha256 FROM passages "
+                     "JOIN documents ON documents.path=passages.path WHERE passages MATCH ? "
+                     "ORDER BY CASE WHEN passages.path LIKE 'work/%' THEN 1 ELSE 0 END, "
+                     "bm25(passages), passages.path, page, location LIMIT ?")
         rows = connection.execute(statement, (expression, count)).fetchall()
         if not rows:
-            rows = connection.execute(statement, (" OR ".join(quoted), count)).fetchall()
-        return [{"file": row[0], "page": row[1], "location": row[2], "excerpt": row[3]}
-                for row in rows]
+            rows = connection.execute(statement, (fallback, count)).fetchall()
+        return rows
     finally:
         connection.close()

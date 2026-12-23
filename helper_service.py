@@ -54,7 +54,9 @@ def generate(payload: dict, cancelled) -> dict:
 
 def infer(question: str, evidence: list[dict], cancelled) -> dict:
     checked(question, 500, 'Question')
-    body = json.dumps({'question': question, 'evidence': evidence}, ensure_ascii=False)
+    prompt_evidence = [{key: row[key] for key in ('id', 'file', 'page', 'location', 'excerpt') if key in row}
+                       for row in evidence]
+    body = json.dumps({'question': question, 'evidence': prompt_evidence}, ensure_ascii=False)
     checked(body, 10000, 'Question and evidence')
     messages = [{'role': 'system', 'content': POLICY}, {'role': 'user', 'content': body}]
     began = time.perf_counter()
@@ -102,25 +104,26 @@ def ask_documents(question: str, cancelled) -> dict:
     if not rows:
         return {'status': 'no_evidence', 'answer': 'No matching document passages found.', 'sources': []}
     evidence = []
-    snapshots = []
+    from web.document_evidence import bind_passage, source_path, copy_digest
+    snapshots, fingerprints = {}, {}
     for number, row in enumerate(rows, 1):
-        path = search.FOLDER / row['file']
-        stat = path.stat()
-        connection = search._connection()
         try:
-            recorded = connection.execute('SELECT size,mtime_ns FROM documents WHERE path=?',
-                                          (row['file'],)).fetchone()
-        finally:
-            connection.close()
-        if recorded != (stat.st_size, stat.st_mtime_ns):
-            raise RuntimeError('Indexed source is stale or could not be refreshed; inspect the original file')
-        snapshots.append((path, stat.st_size, stat.st_mtime_ns))
-        evidence.append(dict(row, id=f'S{number}',
-                             excerpt_sha256=hashlib.sha256(row['excerpt'].encode()).hexdigest()))
+            checked_row = bind_passage(search.FOLDER,
+                (row['file'], row['page'], row['location'], row['excerpt']), row['source_sha256'], fingerprints)
+            if checked_row != row:
+                raise ValueError('Document evidence identity mismatch')
+            path = source_path(search.FOLDER, row['file'])
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise RuntimeError('Indexed source is stale or invalid; inspect the original file') from error
+        snapshots[path] = row['source_sha256']
+        evidence.append(dict(checked_row, id=f'S{number}'))
     result = infer(question, evidence, cancelled)
-    for path, size, modified in snapshots:
-        stat = path.stat()
-        if (stat.st_size, stat.st_mtime_ns) != (size, modified):
+    for path, expected in snapshots.items():
+        try:
+            matches = copy_digest(path) == expected
+        except (OSError, ValueError):
+            matches = False
+        if not matches:
             raise RuntimeError('A source changed during inference; answer withheld, search again')
     return dict(result, status='advice')
 

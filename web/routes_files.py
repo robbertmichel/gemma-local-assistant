@@ -23,8 +23,32 @@ def document_source(name: str):
     if (path.is_symlink() or not path.is_file() or path.suffix.lower() not in {".pdf", ".md", ".txt", ".csv", ".json", ".html", ".htm", ".xml", ".docx"}
             or not path.resolve().is_relative_to(FOLDER.resolve())):
         abort(404)
-    response = send_file(path, mimetype="application/pdf" if path.suffix.lower() == ".pdf" else "text/plain",
-                         conditional=True)
+    expected = request.args.get('sha256')
+    mimetype = 'application/pdf' if path.suffix.lower() == '.pdf' else 'text/plain'
+    if expected is not None:
+        import re
+        from web.document_evidence import snapshot_stream
+
+        if len(request.args.getlist('sha256')) != 1 or not re.fullmatch('[0-9a-f]{64}', expected):
+            return {'error': 'Invalid source version'}, 400
+        try:
+            stream, digest, size = snapshot_stream(path)
+        except (OSError, ValueError):
+            return {'error': 'Source unavailable; search again'}, 409
+        if digest != expected:
+            stream.close()
+            return {'error': 'Source changed since this citation; search again'}, 409
+        try:
+            response = send_file(stream, mimetype=mimetype, download_name=path.name,
+                                 etag=digest, conditional=False)
+            response.content_length = size
+            response.make_conditional(request, accept_ranges=True, complete_length=size)
+            response.call_on_close(stream.close)
+        except BaseException:
+            stream.close()
+            raise
+    else:
+        response = send_file(path, mimetype=mimetype, conditional=True)
     response.headers["X-Content-Type-Options"] = "nosniff"
     return response
 

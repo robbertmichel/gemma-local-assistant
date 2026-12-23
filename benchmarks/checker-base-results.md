@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 93: exact document versions — 2026-12-23
+
+Document results now bind source bytes, excerpt bytes and page/location to stable passage identities. Current file hashes replace timestamp/size as the cache freshness decision; legacy indexes rebuild once. Private streaming extraction snapshots avoid a whole-file byte copy in Python, and helper/web answers check current source hashes after inference before releasing text or speech. Web document answers therefore wait for that final check; ordinary chat streaming is unchanged in this component. Source links open the indexed file/version, refusing stale versions or ambiguous hash parameters. Anonymous download snapshots preserve verified bytes through byte-range responses and close after use; Markdown headers cannot redirect citations to a different PDF.
+
+Ten new synthetic regression methods pass, including actual stdio MCP transport, equal-stat changes, helper/web mid-inference changes, legacy migration, snapshot bounds/modes/cleanup and changed-source downloads/ranges. Full 566 Python tests pass (three optional skips); earlier Node 15 unchanged. Initial stale-excerpt and duplicate-query failures are retained privately. Hashing every eligible file on every search adds collection-dependent disk work, not yet benchmarked across the Macs. Private extraction snapshots can survive forced process termination in the system temporary directory; normal cleanup and anonymous response cleanup are tested. This is functional provenance validation, not universal answer correctness or a measured performance improvement. Parent 93 and machine gates stay open pending generated/read-only prose and actual native-model/resource qualification.
+
 ## Item 116: private web setup in every installer — 2026-12-23
 
 Both architecture installers now call the existing private --install setup after app dependencies and unified configuration/runtime checks. The shared ARM path covers full/core modes. Existing credentials stay byte-for-byte unchanged without a password prompt; a fresh interactive installation uses private terminal input, while unattended installation stays locked and prints how to finish setup. No owner password is read/reset and no listener/auth policy changes.

@@ -17,8 +17,8 @@ def index_status() -> dict:
 
 
 @mcp.tool()
-def search_documents(query: Annotated[str, Field(description="Topic to find in Gemma Files")],
-                     limit: Annotated[int, Field(description="Maximum number of passages to return")] = 6) -> dict:
+def search_documents(query: Annotated[str, Field(description="Topic to find in Gemma Files", strict=True, min_length=1, max_length=2000)],
+                     limit: Annotated[int, Field(description="Maximum number of passages to return", strict=True, ge=1, le=10)] = 6) -> dict:
     """Find relevant passages in Gemma Files. Results include exact filenames and PDF page or line references."""
     return {"query": query, "results": search_index(query, limit)}
 

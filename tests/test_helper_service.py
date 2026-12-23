@@ -79,6 +79,25 @@ class HelperServiceTest(unittest.TestCase):
             infer.assert_not_called()
 
 
+class SourceVersionTests(unittest.TestCase):
+    def test_equal_stat_source_change_during_inference_withholds_answer(self):
+        import os
+        with tempfile.TemporaryDirectory() as temporary:
+            folder = Path(temporary)/'docs'; folder.mkdir()
+            source = folder/'facts.md'
+            source.write_text('Nora paid 17 euros.')
+            def change(*args):
+                before = source.stat()
+                source.write_text('Nora paid 70 euros.')
+                os.utime(source, ns=(before.st_atime_ns, before.st_mtime_ns))
+                return {'answer': 'An obsolete answer [S1]'}
+            with (patch.object(helper, 'infer', side_effect=change),
+                  patch('gemma_config.path_setting', side_effect=lambda _, key: folder if key=='documents' else Path(temporary)/'index.sqlite'),
+                  patch.object(search, 'FOLDER', folder), patch.object(search, 'DB', Path(temporary)/'index.sqlite')):
+                with self.assertRaisesRegex(RuntimeError, 'changed'):
+                    helper.ask_documents('Nora euros', threading.Event())
+
+
 class CancellationTest(unittest.IsolatedAsyncioTestCase):
     async def test_cancel_reaches_only_that_calls_event(self):
         started=threading.Event();finished=threading.Event()
