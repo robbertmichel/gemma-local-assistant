@@ -1,5 +1,27 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 103: fixed pretrial quality release contract — 2026-12-24
+
+The versioned definitions in benchmarks/quality-release-gates.json apply before future English ASR, transcript-context and answer-quality trials. They do not qualify an existing model, collect recordings, start tuning or install runtime enforcement. SKILLS.md requires future trial preparation to bind policy, private fixture/reference labels, scorer/normalisation, model/runtime/prompts, task order, budgets, machine and speaker/reviewer provenance before generation. Semantic and utility labels require independent reference-based validation; model advice cannot certify its own answer.
+
+| Gate fixed before the next trial | Required result |
+| --- | --- |
+| Declared output format | 100% successful |
+| Critical names/amounts/dates/units/negation, invented actions or claims | Zero errors |
+| Utility under a frozen per-case rubric | At least 95%; no paired pass-count decrease |
+| Raw / documented normalised micro-WER | At most 20% / 15% |
+| Paired raw and normalised WER regression | At most one percentage point each |
+| New hallucinations with added transcript context | Zero |
+| Nonempty speech output for silence | Zero |
+
+Use at least 30 frozen cases, at least two distinct held-out speech speakers disjoint from training/development/prompt design, and at least three cases per names/numbers/negation/silence/adversarial category. Synthetic silence is not a speaker. Missing speaker provenance leaves the release unqualified. A single-owner microphone check remains a useful development test but cannot satisfy this release gate.
+
+Raw WER uses unchanged case-sensitive whitespace tokens with punctuation retained. Normalised scoring uses Unicode NFC/casefold and whitespace tokenisation only, preserving punctuation, names, number/currency spelling and negation. Report edit/reference counts and both micro-WER values; WER may exceed one. Empty-reference silence has a separate false-speech gate, with no fabricated WER denominator. Critical field judgments remain necessary even when aggregate WER passes. Utility means the preregistered expected behaviour is achieved, or uncertainty is handled as the case rubric specifies, without unsupported actions/claims.
+
+Every baseline/candidate and context-off/on pair uses identical audio/tasks and independently frozen supported facts. Report every regression and subgroup, including failures, timeouts and missing results. Missing/incomplete/unscored cases block release and remain in its denominator. Repair on development data; later versions need fresh disjoint held-out cases. Never feed hidden answers into repairs or loosen a threshold after seeing a failure. Existing resource guards remain mandatory; quality does not qualify speed, energy, memory or another computer.
+
+Static checks verify duplicate-free JSON, exact threshold/corpus types, required categories/provenance and five pass/fail boundary calculations. Private policy hash/check receipt is item103-policy-check-v1.json. No corpus or semantic scores were produced; future runners must implement and test enforcement before claiming qualification. These are initial pretrial thresholds, not empirically demonstrated capability. Item 103 defines the contract; it does not mark any model or dataset as passed.
+
 ## Item 99: isolated local view-control trial — 2026-12-24
 
 The prepared trial reuses the existing chart and Original/Revised/Diff renderers. Six fixed English commands change display state without a model call, model input tokens, screenshot context or data edits. Buttons are at least 44 pixels high; chart values remain in a labelled table, review text has a fallback, and status changes use a live region. Native buttons and review arrow/Home/End navigation preserve keyboard access. The trial accepts typed text or a pasted confirmed transcript; microphone capture and production-chat routing are not integrated.

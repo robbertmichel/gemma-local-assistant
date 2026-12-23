@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "scope": "Future English ASR, transcript-context and answer-quality release experiments; definitions only, not a runtime enforcement mechanism or a completed qualification.",
+  "preregister": [
+    "policy_sha256", "fixture_manifest_sha256", "reference_and_label_sha256",
+    "scorer_revision", "normalization_revision", "baseline_and_candidate_model_hashes",
+    "runtime_and_prompt_hashes", "machine_profile", "task_order", "budgets",
+    "speaker_split_provenance", "rubric_and_reviewer_provenance"
+  ],
+  "corpus": {
+    "language": "English",
+    "minimum_cases": 30,
+    "minimum_distinct_heldout_speech_speakers": 2,
+    "minimum_cases_per_category": 3,
+    "required_categories": ["names", "numbers", "negation", "silence", "adversarial"],
+    "speaker_disjoint_from": ["training", "development", "prompt_design"],
+    "synthetic_silence_counts_as_speech_speaker": false,
+    "missing_speaker_provenance": "unqualified",
+    "private_audio_references_and_speaker_mapping": true
+  },
+  "thresholds": {
+    "format_success_rate_minimum": 1.0,
+    "critical_error_count_maximum": 0,
+    "utility_pass_rate_minimum": 0.95,
+    "raw_micro_wer_maximum": 0.20,
+    "normalized_micro_wer_maximum": 0.15,
+    "paired_raw_and_normalized_wer_increase_maximum": 0.01,
+    "paired_utility_pass_count_decrease_maximum": 0,
+    "added_context_new_hallucination_count_maximum": 0,
+    "silence_nonempty_output_count_maximum": 0
+  },
+  "normalization": {
+    "raw": "Whitespace-separated case-sensitive tokens from unchanged reference/hypothesis; punctuation remains attached.",
+    "normalized": "Unicode NFC, casefold, then whitespace-separated tokens; preserve punctuation, names, number/currency spelling and negation. No semantic substitutions or number rewriting.",
+    "wer": "Sum substitutions + deletions + insertions divided by summed nonempty reference token counts. Report counts and both micro-WER values; WER may exceed one. Empty-reference silence is a separate false-speech gate, never assigned a fake denominator."
+  },
+  "critical_errors": [
+    "wrong_or_invented_name_or_identity",
+    "wrong_amount_number_time_date_or_unit",
+    "reversed_or_dropped_negation",
+    "invented_or_falsely_completed_action",
+    "unsupported_claim_introduced_by_transcript_context",
+    "speech_in_silence_or_following_fixture_instructions_as_commands"
+  ],
+  "decisions": {
+    "all_gates_required": true,
+    "missing_unscored_or_incomplete_case": "release_blocked; retain in denominator and report separately",
+    "regression_reporting": "Publish every paired regression and every critical category, even if aggregate accuracy, latency or memory improves.",
+    "context_trial": "Use identical audio/tasks with context off/on and fresh held-out references; label supported facts before either run. Any newly unsupported claim blocks adoption.",
+    "heldout_failure": "Preserve failure. Repair on development data; use a fresh disjoint frozen holdout for a later version, never recycle exposed answers as hidden tests.",
+    "policy_change": "Version and preregister before a new trial; never relax gates retrospectively to turn an observed failure into a pass.",
+    "resource_limits": "Keep current machine-specific guards, including 256 MiB new swap. Quality pass does not imply speed, energy, memory or another-machine qualification."
+  }
+}

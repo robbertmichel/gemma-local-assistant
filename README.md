@@ -493,6 +493,8 @@ You can try the six local view commands by opening [the visual controls trial](b
 
 Run the isolated browser checks with `.venv-stagehand315/bin/python -m benchmarks.visual_controls_browser --output .native-runtime/visual-controls/result-01.json`, choosing a new private result path each time. Use the existing resource observer for hardware memory trials. The check starts its own temporary Chrome profile and closes it afterward; it does not use your signed-in browser or change Gemma's model.
 
+Before a future speech or answer-quality tuning trial, freeze the [quality release gates](benchmarks/quality-release-gates.json) with the private fixtures, references, scorer and model settings. The contract requires separate held-out speakers, raw and documented normalised scores, names/numbers/negation/silence controls and reporting of every regression. Added context must not introduce unsupported claims. These definitions are not an installed validator or evidence that a model has passed; the [measurement notes](benchmarks/checker-base-results.md) explain the thresholds and remaining work.
+
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 
 ## Upstream projects and model sources

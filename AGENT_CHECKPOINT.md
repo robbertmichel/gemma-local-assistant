@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Item 103 pretrial definitions completed — 2026-12-24
+
+- 55dfc1f records verified item 99 synthetic results; independent microphone/full-app/screen-reader acceptance remains open. Item 103 now defines a versioned future quality release contract in benchmarks/quality-release-gates.json, linked from SKILLS.md/README and explained in the living report. It freezes format/critical/utility/WER/context gates, speaker-disjoint provenance, missing-case handling, immutable references and regression/repair rules before trials. No runtime enforcement, corpus collection, model training or qualification claim.
+- Private item103-policy-check-v1.json records the policy hash, duplicate-free/exact-type/category/provenance checks and five threshold-boundary calculations. Local Gemma review initially mistakes independent speaker/silence rules for a contradiction; the bounded follow-up supplies that distinction. Host source/contract validation remains decisive; this is self-review. No quality inference trial or recordings were started.
+- TODO 103 checked, count 61/127; active categories retained with unfinished peers. Commit/push the scoped definitions, source-sync both peers preserving their own settings/models, then inspect the next eligible task and blockers. Unrelated untracked Dory/Gemma summary files remain untouched.
+
 ## Item 99 synthetic three-machine checks verified — 2026-12-24
 
 - 4910dd2 prepared trial pushed/source-synced. M5, Small and Intel actual isolated Chrome checks all pass, including keyboard/reload/source fidelity and malformed/stale/partial/Stop cases. Peer private settings/model PIDs unchanged and temporary profiles removed. Guard exit 0/no stop/cleanup confirmed throughout. Raw item99-node-1-v1 and item99-node-2-v1 receipts remain private. Living report reconciles construction/two-frame/heap/process/host views; Intel has 98 MiB swap growth, Small/M5 zero. No controlled whole-app memory or savings claim.
