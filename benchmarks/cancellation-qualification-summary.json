@@ -289,7 +289,7 @@
     "owner_post_refresh_acceptance": "passed"
   },
   "inline_readback_repair": {
-    "status": "local_checks_passed_peer_rollout_pending",
+    "status": "deployed_and_peer_handler_checks_passed_owner_voice_retry_pending",
     "reported_request": "hay gemma please say \"Internet access\nSearch the web and read pages in Chrome. Find credited images on Wikimedia Commons.\"",
     "reported_error": "What would you like me to look up online?",
     "cause": "Quoted menu text matched explicit web lookup; classifier CLARIFY became an error",
@@ -307,6 +307,36 @@
       "elapsed_ms": 5089.45,
       "disposition": "Quoted URL bypass objection rejected: quotes are removed before the read-URL guard; both quote forms verified in host tests"
     },
-    "limits": "No language model/weight/config/voice change; no measured memory or speed gain claimed. Raw diagnostic and failed test attempts remain private."
+    "limits": "No language model/weight/config/voice change; no measured memory or speed gain claimed. Raw diagnostic and failed test attempts remain private.",
+    "peer_checks": [
+      {
+        "machine": "Small",
+        "source_commit": "e44b38f",
+        "exact_request_passed": true,
+        "focused_tests": 42,
+        "private_ini_unchanged": true,
+        "original_model_preserved": true,
+        "model_healthy": true,
+        "scope": "Actual installed chat handler, speech disabled, model calls forbidden"
+      },
+      {
+        "machine": "Intel",
+        "source_commit": "e44b38f",
+        "exact_request_passed": true,
+        "focused_tests": 42,
+        "private_ini_unchanged": true,
+        "original_model_preserved": true,
+        "model_healthy": true,
+        "scope": "Actual installed chat handler, speech disabled, model calls forbidden"
+      }
+    ],
+    "rollout": {
+      "routing_source_commit": "e44b38f",
+      "all_three_same_code": true,
+      "fresh_web_workers": true,
+      "original_model_pids_preserved": true,
+      "private_settings_preserved": true,
+      "login_and_api_protection_verified": true
+    }
   }
 }
