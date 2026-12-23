@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Owner accepts copied-text readback on both peers — 2026-12-23
+
+- Owner confirms both Small and Intel now say the supplied Internet-access menu text. Record live readback acceptance on both, closing the reported quoted-text routing failure. Earlier basic currency/Stop checks remain accepted on all three Macs.
+- No code/runtime/settings changes in this acceptance update. Existing validation remains 474 Python tests with three optional skips, plus exact installed-handler and 42 routing checks on each peer. Reconcile JSON/report/TODO rather than rerunning working tests or restarting services.
+- TODO remains 46/124 because whole-app memory/MTP/energy and wider installation/desktop criteria stay open. Preserve Intel's earlier guarded automation failure and the explicit owner-start rule for overnight 119. Commit/push the acceptance record and align peer notes without service refresh.
+
 ## Small quoted-menu routing repair; all three basic speech checks accepted — 2026-12-23
 
 - Owner explicitly labels Small and Intel currency pronunciation/Stop as passing, in addition to earlier M5-first acceptance. Preserve Intel's separate failed guarded synthesis trial; basic live voice acceptance is complete on all three, while broader memory/MTP/energy and desktop checks stay open.

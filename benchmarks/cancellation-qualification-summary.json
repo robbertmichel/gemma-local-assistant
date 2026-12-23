@@ -289,7 +289,7 @@
     "owner_post_refresh_acceptance": "passed"
   },
   "inline_readback_repair": {
-    "status": "deployed_and_peer_handler_checks_passed_owner_voice_retry_pending",
+    "status": "deployed_and_owner_readback_passed_remaining_resource_gates_open",
     "reported_request": "hay gemma please say \"Internet access\nSearch the web and read pages in Chrome. Find credited images on Wikimedia Commons.\"",
     "reported_error": "What would you like me to look up online?",
     "cause": "Quoted menu text matched explicit web lookup; classifier CLARIFY became an error",
@@ -301,7 +301,7 @@
     "internet_on_off_and_no_model_tool_calls": "passed",
     "genuine_url_reads_and_lookups_preserved": "passed",
     "precancel_and_between_chunk_stop": "passed",
-    "owner_retry": "pending after rollout",
+    "owner_retry": "passed on Small and Intel: both read the supplied menu text aloud",
     "local_gemma_review": {
       "model": "gemma-4-12b-it-qat-q4_0.gguf",
       "elapsed_ms": 5089.45,
@@ -337,6 +337,11 @@
       "original_model_pids_preserved": true,
       "private_settings_preserved": true,
       "login_and_api_protection_verified": true
+    },
+    "owner_retry_date": "2026-12-23",
+    "owner_spoken_acceptance": {
+      "Small": "passed",
+      "Intel": "passed"
     }
   }
 }
