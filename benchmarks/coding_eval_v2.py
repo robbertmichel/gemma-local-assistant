@@ -165,7 +165,8 @@ def evaluate(answer, case):
             process.stdout.close()
             process.stderr.close()
         if reason or process.returncode:
-            return {'status': 'failed', 'passed': False, 'error': reason or stderr.decode(errors='replace')[-300:],
+            return {'status': 'failed', 'passed': False, 'exitcode': process.returncode,
+                    'error': reason or stderr.decode(errors='replace')[-300:] or f'Worker exited {process.returncode}; no complete check results',
                     'peak_worker_rss_bytes': peak}
         try:
             result = json.loads(stdout)

@@ -13,7 +13,9 @@ import time
 import psutil
 
 
-def run(command, prefix):
+def run(command, prefix, deadline_seconds=600):
+    if type(deadline_seconds) is not int or not 1 <= deadline_seconds <= 3600:
+        raise ValueError('Observer deadline must be an integer from 1 to 3600 seconds')
     started=time.monotonic()
     swap_start=psutil.swap_memory().used
     peak_rss=0
@@ -41,7 +43,7 @@ def run(command, prefix):
                 peak_physical=max(peak_physical,footprint)
             except psutil.Error: pass
             min_available=min(min_available,psutil.virtual_memory().available)
-            if time.monotonic()-started>600: reason='600-second deadline'
+            if time.monotonic()-started>deadline_seconds: reason=f'{deadline_seconds}-second deadline'
             if psutil.swap_memory().used-swap_start>256*1024**2:
                 reason='host swap grew by more than 256 MiB'
             if reason:
@@ -53,10 +55,15 @@ def run(command, prefix):
             os.killpg(process.pid,signal.SIGKILL)
             process.wait()
     finally:
-        if process.poll() is None:
+        # A failed worker may exit before its inference child. Own the entire
+        # group through cleanup, including when the group leader has exited.
+        try:
             os.killpg(process.pid,signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        if process.poll() is None:
             process.wait()
-        result=dict(command=command, elapsed_s=time.monotonic()-started,
+        result=dict(command=command, elapsed_s=time.monotonic()-started, deadline_seconds=deadline_seconds,
                     exitcode=process.returncode, stop_reason=reason,
                     sampled_process_tree_peak_rss_bytes=peak_rss,
                     sampled_process_tree_peak_physical_bytes=peak_physical,
@@ -71,9 +78,13 @@ def run(command, prefix):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prefix',type=Path,required=True)
+    parser.add_argument('--deadline-seconds',type=int,default=600)
     parser.add_argument('command',nargs=argparse.REMAINDER)
     args=parser.parse_args()
     command=args.command
     if command[:1]==['--']:command=command[1:]
     if not command:parser.error('a benchmark command is required')
-    run(command,args.prefix)
+    def interrupted(signum, frame):
+        raise KeyboardInterrupt('Benchmark observer stopped')
+    signal.signal(signal.SIGTERM, interrupted)
+    run(command,args.prefix,args.deadline_seconds)

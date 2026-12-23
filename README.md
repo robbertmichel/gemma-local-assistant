@@ -485,6 +485,8 @@ This verifies the reference functions and seeded failures in the macOS sandbox, 
 
 The `benchmarks.coding_trial_v2.solve` interface accepts a generation callback and allows at most three proposals. Repairs receive concrete public expected-versus-actual failures. Held-out checks score the first and final proposals only after generation has ended, and never enter repair feedback. Reports distinguish implementation, seeded repair, incomplete answers, exhausted repairs and held-out failures. Candidate code runs in the bounded sandbox; it is not applied to Gemma. The native/LiteRT comparison is a separate step, using the same frozen fixture and thinking off. Original overnight files and scores stay unchanged.
 
+For the focused M5 comparison, inspect the plan with `.venv-app/bin/python -m benchmarks.coding_compare_control --bundle .native-runtime/coding-v2/run-01`; add `--run` to start it. It compares native, LiteRT, LiteRT and native, using the same frozen tasks and thinking off. Each block reuses its loaded model. Limits are three proposals, two minutes per response and five minutes per task, with the 256 MiB new-swap guard retained. The M5's normal chat model is released during the trial and restored afterward; the other Macs are unaffected. Results and partial streams stay private. This measures the installed quantised stacks, whose model packages differ; it does not change the default backend.
+
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 
 ## Upstream projects and model sources

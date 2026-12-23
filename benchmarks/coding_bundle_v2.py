@@ -10,7 +10,13 @@ from uuid import uuid4
 
 from benchmarks.coding_cases_v2 import fixtures
 from benchmarks.coding_eval_v2 import evaluate
-from tests import coding_v2_references as references
+import importlib.util
+
+# Load the fixed trusted fixture module without tests/__init__ and web-app setup.
+_reference_path = Path(__file__).resolve().parents[1]/'tests/coding_v2_references.py'
+_reference_spec = importlib.util.spec_from_file_location('coding_v2_references', _reference_path)
+references = importlib.util.module_from_spec(_reference_spec)
+_reference_spec.loader.exec_module(references)
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ('public.json', 'heldout.json', 'references.json', 'seeds.json', 'preflight.json')
