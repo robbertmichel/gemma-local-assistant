@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Small quoted-menu routing repair; all three basic speech checks accepted — 2026-12-23
+
+- Owner explicitly labels Small and Intel currency pronunciation/Stop as passing, in addition to earlier M5-first acceptance. Preserve Intel's separate failed guarded synthesis trial; basic live voice acceptance is complete on all three, while broader memory/MTP/energy and desktop checks stay open.
+- Owner provides Small's exact failed request: hay gemma please say followed by quoted Internet access/menu text. Single-line and newline forms reproduce explicit lookup matching inside quoted data and the reported ValueError clarification. Small's selected native service is healthy at diagnosis; no historical resource cause is inferred. Read-only logs/task probe are private; task probe finds no saved matching entry.
+- New web.readback recognises explicit colon/newline/fully quoted inline say/read/repeat, including the owner's hay greeting, before tools/web dispatch. Exact answer text bypasses the classifier/model; existing mp3_export.speech_chunks bounds speech to 450 characters. Linked-page reads and genuine searches remain routed normally. No model/voice/config change. No attached-file/speech-revision takeover.
+- Seven new tests cover the exact menu heading/line break, Internet on/off, no tool/model calls, malformed/ambiguous inputs, quoted URLs, long chunking and cancellation before/between chunks. Full Python suite passes 474 tests with three optional skips. Initial reproducer fixture errors corrected; actual reported routing failure retained. M5 Gemma read-only review takes 5.089 s; its quoted-URL bypass objection is unsupported because stripping precedes the read-URL guard, verified in host tests. No model proposal applied as execution evidence.
+- TODO/euro/cancellation/living report updated before commit; 46/124 closed. Push scoped fix, refresh verified web workers on all three Macs preserving model PIDs/INIs/access controls, then run non-speaking actual Small readback with forbidden model calls. Owner retries the identical menu request after reload. No Intel audio retry/guard relaxation or overnight 119 start.
+
 ## Owner accepts playback Stop — 2026-12-23
 
 - Owner confirms after the update: pressing Stop stops speech. Record the post-refresh playback criterion as passed alongside prior currency pronunciation and Stop→Record recovery. Do not infer separately labelled Small/Intel audible tests.

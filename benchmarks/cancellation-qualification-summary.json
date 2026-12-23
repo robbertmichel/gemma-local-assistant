@@ -253,7 +253,11 @@
     "currency_pronunciation": "works perfectly",
     "stop_then_record_recovery": "passed",
     "playback_stop_button": "Passed after refresh: owner confirms pressing Stop stops speech",
-    "accepted_revision": "e267eb8, browser asset 50"
+    "accepted_revision": "e267eb8, browser asset 50",
+    "small_currency_pronunciation": "passed",
+    "small_playback_stop": "passed",
+    "intel_currency_pronunciation": "passed",
+    "intel_playback_stop": "passed"
   },
   "frontend_playback_repair": {
     "asset_version": 50,
@@ -276,12 +280,33 @@
     "guard_elapsed_seconds": 2.8803309579379857,
     "guard_stop_reason": null,
     "host_swap_growth_bytes": 0,
-    "remaining": "Whole-app memory/energy and unconfirmed peer-specific human checks remain open",
+    "remaining": "Whole-app memory/energy and wider unconfirmed desktop checks remain open; basic playback Stop accepted on all three Macs",
     "preserved_failures": [
       "Before-repair missing Stop, late resume and normal-end control failures",
       "Expanded start-error regression failed then repaired",
       "Optional browser fixture import/load-timing/immutable-helper errors corrected; logs retained privately"
     ],
     "owner_post_refresh_acceptance": "passed"
+  },
+  "inline_readback_repair": {
+    "status": "local_checks_passed_peer_rollout_pending",
+    "reported_request": "hay gemma please say \"Internet access\nSearch the web and read pages in Chrome. Find credited images on Wikimedia Commons.\"",
+    "reported_error": "What would you like me to look up online?",
+    "cause": "Quoted menu text matched explicit web lookup; classifier CLARIFY became an error",
+    "repair": "Recognise explicit inline recitation before tool/web routing; reuse bounded 450-character speech chunks",
+    "python_tests": 474,
+    "optional_skips": 3,
+    "readback_tests": 7,
+    "exact_singleline_multiline_fixture": "passed",
+    "internet_on_off_and_no_model_tool_calls": "passed",
+    "genuine_url_reads_and_lookups_preserved": "passed",
+    "precancel_and_between_chunk_stop": "passed",
+    "owner_retry": "pending after rollout",
+    "local_gemma_review": {
+      "model": "gemma-4-12b-it-qat-q4_0.gguf",
+      "elapsed_ms": 5089.45,
+      "disposition": "Quoted URL bypass objection rejected: quotes are removed before the read-URL guard; both quote forms verified in host tests"
+    },
+    "limits": "No language model/weight/config/voice change; no measured memory or speed gain claimed. Raw diagnostic and failed test attempts remain private."
   }
 }

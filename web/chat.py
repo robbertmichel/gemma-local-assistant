@@ -291,6 +291,21 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
         threading.Thread(target=_watch_stop, args=(cancelled, finished, speech),
                          daemon=True).start()
     try:
+        if not path and not speech_revision:
+            from web.readback import requested_readback
+
+            readback = requested_readback(prompt)
+            if readback is not None:
+                from mp3_export import speech_chunks
+
+                if cancelled and cancelled.is_set():
+                    raise InterruptedError("Chat request cancelled")
+                emit({"type": "token", "text": readback})
+                for chunk in speech_chunks(readback):
+                    if cancelled and cancelled.is_set():
+                        raise InterruptedError("Chat request cancelled")
+                    speech.add(chunk)
+                return readback
         if speech_revision:
             messages = [{"role": "system", "content": PERSONA_PROMPT + (
                 " A speech-recognition check arrived after the first transcription. "
