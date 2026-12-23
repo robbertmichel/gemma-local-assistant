@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Item 108 and machine subtasks complete — 2026-12-23
+
+- d7c66fe pushed, source synced and web-only rollout verified on all three Macs. Each passes 31 focused context/configuration/writing/readback/action checks; private INI/editor/profile hashes, model PIDs and existing context edits are preserved. Private starter files exist mode 600, non-overwriting preparation repeated successfully, feature remains disabled. All web services retain login form/unauthenticated API rejection, original model processes and private settings. Raw personal-context-source-sync-v1 / node-*-personal-context-v1 / personal-context-web-controller-v1 receipts remain ignored.
+- Full root suite 527 passes, three optional skips; prior Node 15 unchanged. TODO 108/109/110/111 close from actual functional checks; 52/127 closed. The answer-quality category still contains open work, so it remains in TODO rather than archiving individual completed tasks. Generic examples/README are public; actual personal files/guide/INI remain private. Owner can fill files/enable later; no preference adherence or inference speed/memory claim.
+- Next eligible owner security scope is now 116 (renumbered from 113). Source inspection finds configure_web_access.py already implements safe --install preservation/non-interactive locked guidance, but neither ARM full/core nor Intel installer invokes it. Verify the surrounding dependency/install sequence before adding shared hook/tests; never prompt for or read the owner's existing password here. Current 93/94–96 broader receipt/orchestration work and owner-only physical audio/power/Intel GUI permission gates remain open.
+
 ## Item 108: optional private context files implemented — 2026-12-23
 
 - 2b60c51 deployment notes pushed. New shared [personal_context] INI section defaults disabled with private web/data/personal-context directory. ARM full/core and Intel share configure_install.main, which seeds comment-only private starters without replacing existing edits. Existing installations can run python -m web.personal_context. Generic examples/skill are tracked; personal filenames are globally ignored. No private guide/facts are copied into public files or automatically shared.
