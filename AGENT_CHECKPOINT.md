@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Peer frontend resource guards preserved; next installer repair — 2026-12-23
+
+- 3d77c1a benchmark package pushed and both peer checkouts fast-forwarded, original model processes/configs preserved during source sync. No web restart for benchmark-only changes. Full regression is 482 Python tests (three skips), 15 Node checks.
+- Both peers pass secure-file silent-clock preflight then hit the unchanged host-swap guard before a complete workflow receipt. Small native sampler peak +315.875 MiB, outer final +333.0625 MiB, minimum available 0.84 GiB. Intel native peak +275.5 MiB, minimum available 12.85 GiB, outer final swap below start. Do not equate transient host paging to OOM or claim a completed browser/voice workflow. No automatic retry, guard change or model/profile change. Both original E2B services restore READY and private INI/editor hashes match.
+- Raw node-1/node-2-browser-workflow-peer-v1.json and controller logs stay ignored. Intel gets only an isolated .native-runtime/workflow-observer-venv with pinned psutil 7.2.2, not app dependency changes. Public summary is an explicit metric allowlist, no destinations/raw errors. M5 Gemma's third, separately scoped receipt interpretation succeeds in 6.65 s; host verifies its refusal to call failed inner work a pass. Earlier incomplete code reviews remain incomplete.
+- TODO updated/reconciled at 46/124; 45/46/47/48 remain open. Commit/push these evidence notes, then item 49. Concrete source defect: voice/build_apple_speech.py publishes the compiled executable to the live bundle before signing/verification. A codesign failure can damage the previous installation. Stage and verify the whole candidate bundle first, publish with rollback, add failure tests, then perform destination-local builds in ignored staging without replacing live helpers/bundles. Also test fresh alias app packaging into isolated output. No user/admin authentication required for these checks.
+- Manual gates unchanged: Intel Voice Assistant Local Network permission, physical audio-service memory/power; no sudo password, permission bypass, model asset download or overnight trial. Continue eligible work autonomously while owner is away.
+
 ## M5 frontend/voice resource trial; continue peer checks — 2026-12-23
 
 - Owner is away and authorises progressing down TODO. Intel Local Network permission check stays owner-only; no route/key/permission change. 81a8a23 source/web refresh completed on all three Macs, preserving model PIDs, settings and authentication. Current sidebar is left, fixed saved names/statuses.

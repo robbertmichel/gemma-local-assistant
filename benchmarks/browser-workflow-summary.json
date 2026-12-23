@@ -1,7 +1,7 @@
 {
   "date": "2026-12-23",
   "item": 45,
-  "status": "M5_silent_sink_workflow_passes_remaining_hardware_energy_gates_open",
+  "status": "M5_silent_sink_passes_both_peers_swap_guard_rejected",
   "machine": "M5 / 24 GiB",
   "model": "gemma-4-12b-it-qat-q4_0.gguf",
   "backend": "installed native, thinking off; installed batch/context/voice policy",
@@ -50,10 +50,49 @@
     "Diagnostic retry confirms clock stalled near 5 ms despite running state. Deliberately interrupted; guard runner also signalled, so no complete outer guard record. Selected model restored.",
     "Clock controls preserve default-mute and insecure-about:blank mistakes. Secure-file silent processing control advances and ends."
   ],
-  "gemma_review": "First invocation used wrong cancellation interface before inference; corrected invocation hit output limit. No completed review or independent-review claim.",
+  "gemma_review": "First invocation used wrong cancellation interface before inference; corrected invocation hit output limit. No completed review or independent-review claim. Third, separately scoped receipt-interpretation check correctly rejects failed workflow/exitcode despite null guard reason, 6.65 seconds; host verifies the evidence.",
   "remaining": [
-    "Small and Intel workflow trials",
-    "Physical audio-service memory and energy; administrator-local power capture",
+    "Peer workflow qualification; preserve guarded failures, no automatic retry",
+    "Physical audio-service memory and energy; administrator-local capture",
     "Intel owner Local Network permission check"
-  ]
+  ],
+  "peer_trials": [
+    {
+      "machine": "Small / 8 GiB",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "status": "host_swap_guard_rejection_not_a_workflow_pass",
+      "guard_elapsed_seconds": 17.84744574991055,
+      "clock_preflight_passed": true,
+      "host_swap_before_bytes": 774045696,
+      "native_guard_host_swap_peak_bytes": 1105264640,
+      "host_swap_after_bytes": 1123287040,
+      "minimum_host_available_bytes": 906690560,
+      "instrumented_group_peak_rss_bytes": 2827206656,
+      "instrumented_group_peak_charged_bytes": 1520436384,
+      "selected_model_restored": true,
+      "private_settings_preserved": true,
+      "retry_or_model_change": false
+    },
+    {
+      "machine": "Intel / 32 GiB",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "status": "host_swap_guard_rejection_not_a_workflow_pass",
+      "guard_elapsed_seconds": 17.893957138992846,
+      "clock_preflight_passed": true,
+      "host_swap_before_bytes": 367001600,
+      "native_guard_host_swap_peak_bytes": 655884288,
+      "host_swap_after_bytes": 304087040,
+      "minimum_host_available_bytes": 13794942976,
+      "instrumented_group_peak_rss_bytes": 5763657728,
+      "instrumented_group_peak_charged_bytes": 2173612032,
+      "selected_model_restored": true,
+      "private_settings_preserved": true,
+      "retry_or_model_change": false
+    }
+  ],
+  "validation": {
+    "python_tests": 482,
+    "optional_skips": 3,
+    "node_checks": 15
+  }
 }
