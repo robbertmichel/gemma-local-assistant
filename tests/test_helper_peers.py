@@ -15,6 +15,10 @@ import helper_presence as presence
 
 
 class PeerTest(unittest.TestCase):
+    def setUp(self):
+        recorder = patch.object(presence, '_record_status')
+        recorder.start(); self.addCleanup(recorder.stop)
+
     def test_registration_preserves_config_and_deduplicates_addresses(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/'gemma.ini'
@@ -32,17 +36,18 @@ class PeerTest(unittest.TestCase):
                 self.assertEqual(path.read_bytes(),original)
             gemma_config.load.cache_clear()
 
-    def test_offline_peers_disappear_without_blocking_status_request(self):
+    def test_offline_peers_remain_saved_without_blocking_status_request(self):
         peers=[{'id':'one'},{'id':'two'}]
         with patch.object(presence,'directory',return_value=peers), \
              patch.object(presence,'local_status',return_value={'available':True,'ready':False}), \
              patch.object(presence,'probe',side_effect=lambda row:dict(row,available=row['id']=='one',ready=True)):
             presence._refresh()
-            self.assertEqual(len(presence.snapshot()['servers']),2)
+            self.assertEqual(len(presence.snapshot()['servers']),3)
             self.assertEqual(presence.snapshot()['unavailable'],1)
             with patch.object(presence,'probe',return_value={'available':False}):
                 presence._refresh()
-                self.assertEqual(len(presence.snapshot()['servers']),1)
+                self.assertEqual(len(presence.snapshot()['servers']),3)
+                self.assertEqual(presence.snapshot()['unavailable'],2)
         with patch.object(presence,'_updated',0), patch.object(presence,'_running',True):
             began=time.perf_counter();self.assertTrue(presence.snapshot()['checking'])
             self.assertLess(time.perf_counter()-began,.1)

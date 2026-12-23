@@ -19,11 +19,14 @@ app.config["TRUSTED_HOSTS"] = ["127.0.0.1", "localhost"]
 
 @app.get("/")
 def index():
+    from helper_presence import saved_servers
+
     return render_template("index.html", model_name=PROFILE.target.stem,
                            model_repo=PROFILE.repo, default_voice=DEFAULT_VOICE,
                            default_speed=DEFAULT_SPEED,
                            flux_enabled=not cpu_only(),
-                           apple_speech=configured_backend() == "apple")
+                           apple_speech=configured_backend() == "apple",
+                           saved_servers=saved_servers())
 
 
 @app.get("/api/health")

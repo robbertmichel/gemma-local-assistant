@@ -10,6 +10,8 @@ import helper_presence as presence
 
 class PresenceValidationTest(unittest.TestCase):
     def setUp(self):
+        recorder = patch.object(presence, '_record_status')
+        recorder.start(); self.addCleanup(recorder.stop)
         self.peer={'id':'saved', 'label':'Saved label',
                    'address':'owner@peer.invalid', 'project':'/project'}
         self.valid={'available':True, 'ready':True,
@@ -25,7 +27,8 @@ class PresenceValidationTest(unittest.TestCase):
         for value in (None, [], True, 1, 'ready', {}, {'available':True},
                       dict(self.valid, available=1), dict(self.valid, ready=1)):
             with self.subTest(value=value):
-                self.assertEqual(self.probe(value), {'id':'saved','available':False})
+                self.assertEqual(self.probe(value), {'id':'saved','available':False,
+                                 'ready':False,'status':'invalid_response'})
         for field in ('model','context','ready','available'):
             value=dict(self.valid); del value[field]
             with self.subTest(missing=field):
@@ -65,15 +68,20 @@ class PresenceValidationTest(unittest.TestCase):
              patch.object(presence,'_snapshot',{}):
             peers[0]=dict(self.peer,address='bad')
             presence._refresh()
-            self.assertEqual([x['id'] for x in presence._snapshot['servers']],['local','healthy'])
+            self.assertEqual([x['id'] for x in presence._snapshot['servers']],['local','saved','healthy'])
+            self.assertFalse(presence._snapshot['servers'][1]['available'])
+            self.assertTrue(presence._snapshot['servers'][2]['available'])
             self.assertEqual(presence._snapshot['unavailable'],1)
 
     def test_transport_json_and_size_failures_stay_local_to_peer(self):
         for error in (OSError('offline'), subprocess.TimeoutExpired('ssh',5)):
             with self.subTest(error=type(error).__name__), \
                  patch.object(presence.subprocess,'run',side_effect=error):
-                self.assertEqual(presence.probe(self.peer),{'id':'saved','available':False})
-        for code,stdout in ((255,''),(0,'not JSON'),(0,'x'*4097)):
+                expected='timeout' if isinstance(error,subprocess.TimeoutExpired) else 'unavailable'
+                self.assertEqual(presence.probe(self.peer),{'id':'saved','available':False,
+                                 'ready':False,'status':expected})
+        for code,stdout in ((255,''),(0,'not JSON'),(0,'x'*4097),
+                            (0,'['*1500+'0'+']'*1500)):
             with self.subTest(code=code,stdout_length=len(stdout)), \
                  patch.object(presence.subprocess,'run') as run:
                 run.return_value.returncode=code;run.return_value.stdout=stdout

@@ -3,8 +3,35 @@
   const list=document.getElementById('serverList');
   const status=document.getElementById('serverStatus');
   const refresh=document.getElementById('refreshServers');
-  if (!list || !status || !refresh) return;
+  if (!list || !status) return;
   let busy=false, previous='';
+  const failures={network_blocked:'Network access blocked',ssh_auth:'SSH sign-in needed',
+    ssh_trust:'SSH trust needed',address_unavailable:'Address unavailable',ssh_unavailable:'SSH unavailable',
+    helper_unavailable:'Helper unavailable',invalid_response:'Status unavailable',timeout:'Unavailable',
+    invalid_connection:'Setup needed',check_failed:'Check unavailable',unavailable:'Unavailable'};
+  function detail(row) {
+    if (row.checking===true) return 'Checking…';
+    if (row.available!==true) return Object.hasOwn(failures,row.status)?failures[row.status]:'Unavailable';
+    return row.setup_pending===true ? 'Finish helper setup' : row.ready===true ? 'Gemma ready' : 'Gemma inactive';
+  }
+  function render(rows) {
+    const seen=new Set(),existing=new Map([...list.children].map(node=>[node.dataset.serverId,node]));
+    for (const row of rows) {
+      if (!row || typeof row.id!=='string' || !row.id || seen.has(row.id)) throw new Error('Invalid roster');
+      seen.add(row.id);
+    }
+    for (const row of rows) {
+      let item=existing.get(row.id);
+      if (!item) {
+        item=document.createElement('li');item.dataset.serverId=row.id;
+        item.append(document.createElement('strong'),document.createElement('small'));
+      }
+      item.querySelector('strong').textContent=typeof row.label==='string' && row.label ? row.label : 'Gemma computer';
+      item.querySelector('small').textContent=detail(row);
+      list.append(item);
+    }
+    for (const [id,node] of existing) if (!seen.has(id)) node.remove();
+  }
   async function update(force=false) {
     if (busy || document.hidden) return;
     busy=true;
@@ -14,29 +41,23 @@
       const response=await fetch('/api/helper/servers'+(force?'?refresh=1':''),{signal:controller.signal,cache:'no-store'});
       if (!response.ok) throw new Error('unavailable');
       const data=await response.json();
-      const rows=Array.isArray(data.servers) ? data.servers.filter(row=>row.available===true) : [];
+      if (!Array.isArray(data.servers) || !data.servers.length) throw new Error('Missing roster');
+      const rows=data.servers;
       const signature=JSON.stringify(rows);
       if (signature!==previous) {
-        list.replaceChildren();
-        for (const row of rows) {
-          const item=document.createElement('li');
-          const label=document.createElement('strong');
-          label.textContent=row.label || 'Gemma computer';
-          const detail=document.createElement('small');
-          detail.textContent=row.setup_pending ? 'Online · finish helper setup' : row.ready ? 'Gemma ready' : 'Online · Gemma inactive';
-          item.append(label,detail);list.append(item);
-        }
+        render(rows);
         previous=signature;
       }
       status.textContent=data.error ? 'Server checks unavailable.' : data.checking ? 'Checking available servers…' :
         data.unavailable ? `${data.unavailable} saved connection(s) unavailable or awaiting SSH setup.` :
         rows.length ? 'Available now. Other computers may be asleep or disconnected.' : 'No servers available now.';
     } catch (_) {
-      list.replaceChildren();previous='';
+      for (const item of list.children) item.querySelector('small').textContent='Check unavailable';
+      previous='';
       status.textContent='Server checks unavailable. Chat remains available.';
     } finally {clearTimeout(timeout);busy=false;}
   }
-  refresh.addEventListener('click',()=>update(true));
+  refresh?.addEventListener('click',()=>update(true));
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) update();});
   update();setInterval(update,10000);
 })();

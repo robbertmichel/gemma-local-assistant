@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-23",
+  "item": 45,
+  "scope": "Saved connection sidebar and Intel presence diagnosis",
+  "status": "local_validation_passed_rollout_pending",
+  "layout": {
+    "position": "Left sidebar, between Runs on your Mac and Open WebUI",
+    "contents": "Saved name with status underneath; no resizing explanatory card",
+    "saved_offline_rows_retained": true,
+    "poll_failures_keep_saved_names": true,
+    "first_render_seeds_names": true,
+    "status_rows_fixed_height": true
+  },
+  "validation": {
+    "python_tests": 479,
+    "optional_skips": 3,
+    "node_checks": 15,
+    "real_chrome": {
+      "literal_label": true,
+      "inactive_visible": true,
+      "offline_retained": true,
+      "connection_loss": true,
+      "sidebar_placement": true,
+      "pending_visible": true,
+      "stable_height": true,
+      "failure_retains_names": true
+    },
+    "guard_elapsed_seconds": 7.264104541041888,
+    "guard_stop_reason": null,
+    "host_swap_growth_bytes": 0
+  },
+  "intel_initial_readonly_diagnostic": {
+    "saved_count": 3,
+    "own_model_ready": true,
+    "both_remote_models_ready": true,
+    "ssh_agent_present": false,
+    "scope": "Direct SSH-launched process; actual GUI-context cache still to inspect"
+  },
+  "diagnostic_receipts": "Private mode-600 per-process state only; no SSH addresses or raw authentication errors in UI",
+  "gemma_review": {
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "elapsed_ms": 15138.81,
+    "disposition": "Rejected unsupported claim that known is None; code initialises an empty list and preserves the previous snapshot, verified by a failure-path test",
+    "earlier_input": "Full-source request rejected before inference; replaced with explicitly scoped excerpt"
+  },
+  "remaining": [
+    "Roll out and inspect Intel actual web-process status receipt",
+    "Item 45 whole-workflow memory and energy still open; sudo -n power probe requires local authentication",
+    "No model/voice/config changes or memory/speedup claim"
+  ]
+}

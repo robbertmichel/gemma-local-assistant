@@ -2,7 +2,9 @@
 
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import subprocess
+import tempfile
 import threading
 import time
 
@@ -13,6 +15,57 @@ _lock = threading.Lock()
 _updated = 0.0
 _running = False
 _snapshot = {'servers': [], 'unavailable': 0, 'checking': True}
+
+
+def saved_servers() -> list[dict]:
+    from gemma_config import setting
+    own = setting('helper', 'client_id')
+    rows = directory()
+    label = next((row.get('label') for row in rows if row['id'] == own), None)
+    return [{'id': 'local', 'label': label or 'This computer', 'checking': True}] + [
+        {'id': row['id'], 'label': row.get('label') or 'Gemma computer', 'checking': True}
+        for row in rows if row['id'] != own][:8]
+
+
+def _unavailable(peer: dict, reason: str) -> dict:
+    return {'id': peer.get('id', 'invalid'), 'available': False, 'ready': False, 'status': reason}
+
+
+def _ssh_failure(stderr: str) -> str:
+    if 'connect to host' in stderr and 'Operation not permitted' in stderr:
+        return 'network_blocked'
+    if 'Traceback' in stderr:
+        return 'helper_unavailable'
+    if 'Permission denied' in stderr:
+        return 'ssh_auth'
+    if 'Host key verification failed' in stderr:
+        return 'ssh_trust'
+    if 'Could not resolve hostname' in stderr:
+        return 'address_unavailable'
+    if 'Connection refused' in stderr:
+        return 'ssh_unavailable'
+    if 'Traceback' in stderr or 'No such file' in stderr:
+        return 'helper_unavailable'
+    return 'unavailable'
+
+
+def _record_status(value: dict) -> None:
+    """Keep a private per-process receipt for GUI-only network failures."""
+    from gemma_config import ROOT
+    store = ROOT / '.native-runtime' / 'gemma-helper'
+    temporary = None
+    try:
+        store.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(mode='w', dir=store, delete=False) as stream:
+            temporary = stream.name
+            json.dump(dict(value, checked_at=time.time()), stream)
+        os.replace(temporary, store / f'presence-{os.getpid()}.json')
+    except (OSError, TypeError, ValueError):
+        pass  # Diagnostics must not change availability or block the chat UI.
+    finally:
+        if temporary is not None:
+            try: os.unlink(temporary)
+            except OSError: pass
 
 
 def local_status() -> dict:
@@ -26,7 +79,7 @@ def probe(peer: dict) -> dict:
     try:
         settings = connection(peer['address'], peer.get('project') or '/')
     except (ValueError,KeyError):
-        return {'id':peer.get('id','invalid'),'available':False}
+        return _unavailable(peer, 'invalid_connection')
     arguments = settings['args']
     arguments = ['ConnectTimeout=3' if value=='ConnectTimeout=10' else value for value in arguments]
     arguments[-1] = arguments[-1].removesuffix('-m web.gemma_helper_mcp_server') + (
@@ -34,7 +87,9 @@ def probe(peer: dict) -> dict:
     if pending: arguments[-1]='/usr/bin/true'
     try:
         process = subprocess.run([settings['command'], *arguments], capture_output=True, text=True, timeout=5)
-        if process.returncode or len(process.stdout)>4096: raise ValueError('No verified response')
+        if process.returncode:
+            return _unavailable(peer, _ssh_failure(process.stderr))
+        if len(process.stdout)>4096: raise ValueError('No verified response')
         if pending:
             return {'id':peer['id'],'label':peer.get('label','Gemma computer'),
                     'available':True,'ready':False,'setup_pending':True}
@@ -48,33 +103,59 @@ def probe(peer: dict) -> dict:
             raise ValueError('Invalid presence model or context')
         return {'id':peer['id'], 'label':peer.get('label','Gemma computer'),
                 **{key:result[key] for key in ('available','ready','model','context')}}
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return {'id':peer['id'], 'available':False}
+    except subprocess.TimeoutExpired:
+        return _unavailable(peer, 'timeout')
+    except (ValueError, RecursionError):
+        return _unavailable(peer, 'invalid_response')
+    except (OSError, subprocess.SubprocessError):
+        return _unavailable(peer, 'unavailable')
 
 
 def _refresh() -> None:
     global _snapshot, _updated, _running
+    known, value = [], None
     try:
         from gemma_config import setting
         own = setting('helper','client_id')
+        known = saved_servers()
         peers = [row for row in directory() if row['id']!=own][:8]
         with ThreadPoolExecutor(max_workers=4) as pool:
             rows = list(pool.map(probe,peers))
-        servers = [{'id':'local', 'label':'This computer', **local_status()}]
-        servers += [row for row in rows if row['available']]
+        servers = [{'id':'local', 'label':known[0]['label'], **local_status()}]
+        for peer, result in zip(peers, rows):
+            row = {'id':peer['id'], 'label':peer.get('label') or 'Gemma computer',
+                   'available':False, 'ready':False}
+            row.update({key:result[key] for key in ('available','ready','model','context','setup_pending','status')
+                        if key in result})
+            servers.append(row)
         value = {'servers':servers, 'unavailable':sum(not row['available'] for row in rows), 'checking':False}
         with _lock: _snapshot=value;_updated=time.monotonic()
     except Exception:
-        with _lock: _snapshot={'servers':[], 'unavailable':0, 'checking':False, 'error':'Server discovery unavailable'}
+        with _lock:
+            known = known or _snapshot.get('servers', [])
+            value = {'servers':[{'id':row['id'], 'label':row['label'],
+                         'available':False, 'ready':False, 'status':'check_failed'} for row in known],
+                         'unavailable':0, 'checking':False, 'error':'Server discovery unavailable'}
+            _snapshot = value
+            _updated = time.monotonic()
     finally:
+        if value is not None:
+            _record_status(value)
         with _lock: _running=False
 
 
 def snapshot(force: bool = False) -> dict:
     global _running
+    try:
+        known = saved_servers()
+    except Exception:
+        known = None
     with _lock:
         elapsed = time.monotonic()-_updated
         if not _running and (elapsed>=20 or (force and elapsed>=3)):
             _running=True
             threading.Thread(target=_refresh,name='gemma-peer-presence',daemon=True).start()
-        return dict(_snapshot,checking=_running)
+        previous = {row['id']:row for row in _snapshot.get('servers', [])}
+        rows = [dict(previous.get(row['id'], row), id=row['id'], label=row['label'])
+                for row in known] if known is not None else [dict(row) for row in previous.values()]
+        return dict(_snapshot, servers=rows, checking=_running)

@@ -25,5 +25,7 @@ def watch_app_parent() -> None:
 
 if __name__ == "__main__":
     threading.Thread(target=watch_app_parent, daemon=True).start()
+    from helper_presence import snapshot
+    snapshot()  # Prepare saved connection states without delaying the listener.
     app.run(host="127.0.0.1", port=8765, debug=False,
             use_reloader=False, threaded=True)

@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 45: saved connections in the left sidebar — 2026-12-23
+
+Owner requests names/statuses between Runs on your Mac and Open WebUI, and reports Intel still shows only itself. Intel's private directory contains three computers; both outbound peer/model checks pass without an SSH agent in the diagnostic process. The former API/JS removed unavailable peers and cleared the list on polling failure, so an unavailable result also removed its explanation.
+
+The left sidebar now seeds saved names in the initial HTML and keeps each row mounted through ready, inactive, unavailable and failed-check states. Each name has one fixed-height status underneath; descriptive card text is removed. Unknown/malformed responses retain saved names. Backend identity stays local, snapshots do not alias, and generic status codes distinguish network permission, SSH authentication/trust, helper and timeout failures without displaying destinations or raw errors. A private mode-600 per-process receipt allows GUI-context diagnosis; background checking begins at web startup without blocking its listener. Credentials, keys and model settings are unchanged.
+
+479 Python tests (three optional skips), 15 Node checks and eight actual Chrome checks pass. Chrome verifies placement, literal unsafe-label rendering, inactive/pending states, stable height/DOM identity and retention after offline/poll failures. No observed new swap in that browser fixture; this is not whole-app resource qualification. Updated older tests deliberately replace the superseded disappear-offline contract. M5 Gemma's scoped review alleges lost identities on directory failure; source and an executed failure-path regression reject that unsupported finding. First oversized review input is retained as a pre-inference rejection. [Allowlisted evidence](saved-connections-summary.json).
+
+Rollout and actual Intel web-process status inspection follow this commit. Item 45 whole-workflow memory/power work remains open; noninteractive power sampling still requires local administrator authentication. No powersampler privilege change or fresh Intel inference/audio trial is part of this layout change.
+
 ## Item 53: copied text must not trigger its own instructions — 2026-12-23
 
 Small rejects the owner's quoted Internet-access menu text with "What would you like me to look up online?". The exact request, including its heading and line break, is now a regression: "Search the web" inside copied text previously matched explicit-lookup routing. A classifier CLARIFY response then became a failed chat request. Service health checks find Small's selected model running; this specific failure is reproduced in routing without a resource failure.

@@ -7,7 +7,7 @@
   <meta name="gemma-csrf" content="{{ csrf_token() }}">
   <title>Gemma · Your local assistant</title>
   <link rel="icon" type="image/png" href="/assets/gemma-avatar.png?v=3">
-  <link rel="stylesheet" href="/assets/styles.css?v=18">
+  <link rel="stylesheet" href="/assets/styles.css?v=19">
   {% if not flux_enabled %}<style>button[data-about-prompt="/draw "], .model-info p:has(a[href*="flux2-klein-4b-4bit"]) { display: none; }</style>{% endif %}
   <script src="/assets/visualizations.js?v=1" defer></script>
   <script src="/assets/voice_metrics.js?v=1" defer></script>
@@ -15,7 +15,7 @@
   <script src="/assets/recording_pause.js?v=1" defer></script>
   <script src="/assets/access.js?v=1" defer></script>
   <script src="/assets/app.js?v=50" defer></script>
-  <script src="/assets/servers.js?v=2" defer></script>
+  <script src="/assets/servers.js?v=3" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -38,6 +38,12 @@
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="local-card"><span class="live-dot"></span><div><strong>Runs on your Mac</strong><small>Gemma · Whisper · Kokoro</small></div></div>
+      <section id="serverCard" class="sidebar-servers" aria-label="Saved Gemma connections">
+        <ul id="serverList" class="server-list" aria-label="Saved Gemma connections">
+          {% for server in saved_servers %}<li data-server-id="{{ server.id }}"><strong>{{ server.label }}</strong><small>Checking…</small></li>{% endfor %}
+        </ul>
+        <p id="serverStatus" class="server-summary" role="status">Checking saved connections…</p>
+      </section>
       <button id="openWebUI" class="sidebar-link" type="button">↗ &nbsp;Open WebUI</button>
       <form method="post" action="/logout">
         <input type="hidden" name="csrf" value="{{ csrf_token() }}">
@@ -95,12 +101,6 @@
         <p><a href="https://huggingface.co/mlx-community/Kokoro-82M-bf16" target="_blank" rel="noopener noreferrer">Kokoro 82M</a> · Spoken replies and MP3s</p>
         <p>FLUX · <a href="https://huggingface.co/mlx-community/flux2-klein-4b-4bit" target="_blank" rel="noopener noreferrer">flux2-klein-4b-4bit</a></p>
         <p>Internet · Uses <a href="https://huggingface.co/{{ model_repo }}" target="_blank" rel="noopener noreferrer">Gemma 4</a> to browse</p>
-      </section>
-      <section id="serverCard" class="tool-card">
-        <div class="card-copy"><h3>Available servers</h3><p>Computers can come and go.</p></div>
-        <ul id="serverList" class="server-list" aria-label="Available Gemma servers"></ul>
-        <p id="serverStatus" class="card-hint" role="status">Checking available servers…</p>
-        <button id="refreshServers" class="tool-button" type="button">Refresh servers</button>
       </section>
     </aside>
   </div>
