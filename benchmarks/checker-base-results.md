@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 116: private web setup in every installer — 2026-12-23
+
+Both architecture installers now call the existing private --install setup after app dependencies and unified configuration/runtime checks. The shared ARM path covers full/core modes. Existing credentials stay byte-for-byte unchanged without a password prompt; a fresh interactive installation uses private terminal input, while unattended installation stays locked and prints how to finish setup. No owner password is read/reset and no listener/auth policy changes.
+
+Three new synthetic methods verify credential preservation, unattended locked/no-creation behaviour and interactive hash-only mode-600 storage with no password output. Focused 11 setup/access checks and full 530 Python tests pass (three optional skips); both shell scripts pass bash -n. Preceding Node 15 is unchanged. This validates the setup entry point and integration sequence, not a clean dependency installation or complete authenticated browser/tunnel workflow. Those acceptance gates remain open under 116–119.
+
 ## Item 108: optional private context files — 2026-12-23
 
 The three prompt files are optional and disabled by default through shared gemma.ini. Installation seeds comment-only private starters without replacing edits. Identity notes can personalise ordinary chat; writing rules apply to drafting; company facts apply to company/client/team/project questions. Each file has a 1,000-character limit, missing files are optional, comments add no facts and symlinks are refused. The generic skill adds no tool permissions or completion evidence. Dedicated browser/helper/file tools and earlier readback/speech-review routes are preserved. Private copies are ignored and not automatically shared; generic examples and README fill-in instructions are tracked.

@@ -250,13 +250,13 @@ To switch profiles, stop the running `web_server.py` process and rerun the insta
 
 ### How do I sign in to the browser interface?
 
-Set a browser password once on each computer serving Gemma. In that computer's project folder, run:
+Set a browser password once on each computer serving Gemma. The ARM full/core and Intel installers now run the private setup step after configuring the installation. They preserve existing credentials. A fresh interactive install asks for a password; an unattended install stays locked and prints the command to finish setup. For an existing installation, run this in its project folder:
 
 ```bash
 .venv-app/bin/python configure_web_access.py
 ```
 
-Enter a password or passphrase of at least12characters twice. Nothing appears while you type. The command saves a password hash and session settings in the private, Git-ignored `gemma.ini`. It never accepts a password as a command-line argument. Browser access stays locked until this setup is complete.
+Enter a password or passphrase of at least 12 characters twice. Nothing appears while you type. The command saves a password hash and session settings in the private, Git-ignored `gemma.ini`. It never accepts a password as a command-line argument. Browser access stays locked until this setup is complete.
 
 Quit and reopen Gemma after setting or changing the password. If you started `web_server.py` separately in Terminal, stop and restart that process too: quitting the app leaves a separately started server alone. Open <http://127.0.0.1:8765/login> and sign in. Use **Sign out** to end that browser session; restarting the server also invalidates existing authenticated sessions.
 
@@ -269,7 +269,7 @@ To check setup or verify a remembered password without changing it:
 
 Verification prompts privately and reports whether the password matches. Forgotten it? Run the setup command again and restart the server. Keep passwords, session secrets and the active INI out of GitHub.
 
-The web server remains on loopback. For another computer, use an SSH tunnel and sign in through its forwarded localhost address; the browser password belongs to the computer serving Gemma. Each server has its own credentials. Direct LAN/public access is not enabled. Installer integration and complete multi-computer browser workflow qualification remain pending.
+The web server remains on loopback. For another computer, use an SSH tunnel and sign in through its forwarded localhost address; the browser password belongs to the computer serving Gemma. Each server has its own credentials. Direct LAN/public access is not enabled. Complete multi-computer browser and tunnel workflow qualification remains pending.
 
 ### Verification on the 8 GB M1
 

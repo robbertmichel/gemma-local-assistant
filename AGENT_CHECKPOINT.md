@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Item 116: private web setup now connected to installers — 2026-12-23
+
+- f938f89 context-completion notes pushed. ARM full/core and Intel installers now invoke existing configure_web_access.py --install after app dependencies and unified configuration/runtime checks. Existing credentials are preserved without prompting; a fresh interactive install uses getpass, while unattended setup remains locked with an explicit completion command. No owner password is requested/read/reset by this work, no network listener or auth policy changes.
+- Three new synthetic credential tests cover existing-byte preservation/no prompt, unattended no credential creation, and interactive private/hash-only storage with no password output. Focused 11 setup/access tests pass; full 530 Python tests pass with three optional skips. bash -n passes both scripts; source sequence places setup after required dependencies on the shared ARM path before model downloads and on Intel before optional native/model work. No clean full installer rerun or dependency reinstall is claimed. Prior Node 15 unchanged.
+- TODO remains 52/127 with parent 116 and machine browser/tunnel workflow gates open. README removes stale installer-integration-pending claim but retains full workflow qualification. Next commit/push this scoped component, sync both peer sources and run safe existing-credential --install/no-change plus synthetic auth/setup regressions on all three with protected hashes/model PIDs checked. Setup-only change needs no live web restart; current deployed production web code is d7c66fe. Intel GUI Local Network permission and owner physical/audio/power/manual overnight gates remain unchanged.
+
 ## Item 108 and machine subtasks complete — 2026-12-23
 
 - d7c66fe pushed, source synced and web-only rollout verified on all three Macs. Each passes 31 focused context/configuration/writing/readback/action checks; private INI/editor/profile hashes, model PIDs and existing context edits are preserved. Private starter files exist mode 600, non-overwriting preparation repeated successfully, feature remains disabled. All web services retain login form/unauthenticated API rejection, original model processes and private settings. Raw personal-context-source-sync-v1 / node-*-personal-context-v1 / personal-context-web-controller-v1 receipts remain ignored.

@@ -95,6 +95,8 @@ config_mode=--full-install
 if [[ "$core_only" -eq 1 ]]; then config_mode=--core-only; fi
 printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
 .venv-app/bin/python configure_install.py --profile "$profile" "$config_mode" --check-runtime
+printf '%s\n' 'Preparing private browser sign-in; existing credentials are preserved.'
+.venv-app/bin/python configure_web_access.py --install
 if [[ "${GEMMA_BUILD_DORY:-0}" == 1 ]]; then
   printf '%s\n' 'Building the optional pinned Dory experiment for this Mac; installed Gemma models remain selected.'
   .venv-app/bin/python -m native_build --dory-experiment

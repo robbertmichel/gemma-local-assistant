@@ -64,3 +64,38 @@ class VerifyPasswordTest(unittest.TestCase):
             setup.main()
         self.assertEqual(error.exception.code,1);prompt.assert_not_called()
         self.assertFalse(self.path.exists())
+
+    def test_installer_preserves_existing_credentials_without_prompting(self):
+        with (patch('sys.argv', ['configure_web_access.py', '--install']),
+              patch('configure_web_access.getpass.getpass') as prompt):
+            setup.main()
+        prompt.assert_not_called()
+        self.assertEqual(self.path.read_bytes(), self.original)
+
+    def test_unattended_new_install_stays_locked_without_password_input(self):
+        self.path.unlink()
+        load.cache_clear()
+        output = io.StringIO()
+        with (patch('sys.argv', ['configure_web_access.py', '--install']),
+              patch('sys.stdin.isatty', return_value=False),
+              patch('configure_web_access.getpass.getpass') as prompt,
+              contextlib.redirect_stdout(output)):
+            setup.main()
+        prompt.assert_not_called()
+        self.assertFalse(self.path.exists())
+        self.assertIn('Browser access stays locked', output.getvalue())
+
+    def test_interactive_new_install_saves_only_private_credentials(self):
+        self.path.unlink()
+        load.cache_clear()
+        output = io.StringIO()
+        with (patch('sys.argv', ['configure_web_access.py', '--install']),
+              patch('sys.stdin.isatty', return_value=True),
+              patch('configure_web_access.getpass.getpass', return_value=self.password) as prompt,
+              contextlib.redirect_stdout(output)):
+            setup.main()
+        self.assertEqual(prompt.call_count, 2)
+        self.assertNotIn(self.password, output.getvalue())
+        self.assertNotIn(self.password, self.path.read_text())
+        self.assertEqual(self.path.stat().st_mode & 0o777, 0o600)
+        self.assertTrue(load(self.path)['web']['password_hash'])
