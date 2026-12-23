@@ -13,6 +13,9 @@ setup(
         "plist": {
             "CFBundleIdentifier": "com.gemma.voiceassistant",
             "CFBundleDisplayName": "Voice Assistant",
+            "NSLocalNetworkUsageDescription": (
+                "Gemma connects over SSH to Macs you save for shared local models and documents."
+            ),
             "NSAppleEventsUsageDescription": (
                 "Voice Assistant checks Chrome for an existing Gemma tab so it can reuse it."
             ),

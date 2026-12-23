@@ -5,7 +5,7 @@
   const refresh=document.getElementById('refreshServers');
   if (!list || !status) return;
   let busy=false, previous='';
-  const failures={network_blocked:'Network access blocked',ssh_auth:'SSH sign-in needed',
+  const failures={network_blocked:'Network access blocked',network_unreachable:'Network unavailable',ssh_auth:'SSH sign-in needed',
     ssh_trust:'SSH trust needed',address_unavailable:'Address unavailable',ssh_unavailable:'SSH unavailable',
     helper_unavailable:'Helper unavailable',invalid_response:'Status unavailable',timeout:'Unavailable',
     invalid_connection:'Setup needed',check_failed:'Check unavailable',unavailable:'Unavailable'};
@@ -28,6 +28,8 @@
       }
       item.querySelector('strong').textContent=typeof row.label==='string' && row.label ? row.label : 'Gemma computer';
       item.querySelector('small').textContent=detail(row);
+      item.querySelector('small').title=['network_blocked','network_unreachable'].includes(row.status) ?
+        'If Terminal can connect, check Voice Assistant under macOS Privacy & Security → Local Network.' : '';
       list.append(item);
     }
     for (const [id,node] of existing) if (!seen.has(id)) node.remove();
@@ -52,7 +54,9 @@
         data.unavailable ? `${data.unavailable} saved connection(s) unavailable or awaiting SSH setup.` :
         rows.length ? 'Available now. Other computers may be asleep or disconnected.' : 'No servers available now.';
     } catch (_) {
-      for (const item of list.children) item.querySelector('small').textContent='Check unavailable';
+      for (const item of list.children) {
+        item.querySelector('small').textContent='Check unavailable';item.querySelector('small').title='';
+      }
       previous='';
       status.textContent='Server checks unavailable. Chat remains available.';
     } finally {clearTimeout(timeout);busy=false;}

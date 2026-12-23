@@ -34,6 +34,8 @@ def _unavailable(peer: dict, reason: str) -> dict:
 def _ssh_failure(stderr: str) -> str:
     if 'connect to host' in stderr and 'Operation not permitted' in stderr:
         return 'network_blocked'
+    if 'No route to host' in stderr or 'Network is unreachable' in stderr:
+        return 'network_unreachable'
     if 'Traceback' in stderr:
         return 'helper_unavailable'
     if 'Permission denied' in stderr:

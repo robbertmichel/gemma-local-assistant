@@ -1,6 +1,10 @@
 # Source assessments for Gemma
 
-Last assessed: 2026-12-21. Living register; decisions apply to this project and can change.
+Last assessed: 2026-12-23. Living register; decisions apply to this project and can change.
+
+## macOS Local Network permission — assessed 2026-12-23
+
+[Apple TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) and [settings instructions](https://support.apple.com/en-gb/guide/mac-help/mchla4f49138/mac) explain app-child permission attribution and the Terminal/SSH exemption. Intel's app-only No route to host matches this distinction; its permission setting remains unverified. Add the usage explanation to common app packaging and owner instructions. Keep permission approval manual; no key, routing or privilege workaround. Recheck Intel from the app after the owner reviews Local Network.
 
 ## LiteRT adoption qualification resumed29–33 — 2026-12-21
 

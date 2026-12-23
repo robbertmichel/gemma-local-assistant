@@ -52,6 +52,7 @@ class SavedServersTests(unittest.TestCase):
             ('test: Permission denied (publickey).', 'ssh_auth'),
             ('Host key verification failed.', 'ssh_trust'),
             ('Traceback: PermissionError: Permission denied reading helper data', 'helper_unavailable'),
+            ('ssh: connect to host test port 22: No route to host', 'network_unreachable'),
         ):
             with self.subTest(reason=expected), patch.object(presence.subprocess, 'run',
                     return_value=subprocess.CompletedProcess([], 255, '', stderr)):

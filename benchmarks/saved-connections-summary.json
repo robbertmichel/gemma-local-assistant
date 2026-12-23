@@ -2,7 +2,7 @@
   "date": "2026-12-23",
   "item": 45,
   "scope": "Saved connection sidebar and Intel presence diagnosis",
-  "status": "deployed_intel_gui_transport_diagnosis_in_progress",
+  "status": "sidebar_deployed_intel_owner_permission_check_needed",
   "layout": {
     "position": "Left sidebar, between Runs on your Mac and Open WebUI",
     "contents": "Saved name with status underneath; no resizing explanatory card",
@@ -12,7 +12,7 @@
     "status_rows_fixed_height": true
   },
   "validation": {
-    "python_tests": 479,
+    "python_tests": 480,
     "optional_skips": 3,
     "node_checks": 15,
     "real_chrome": {
@@ -44,7 +44,7 @@
     "earlier_input": "Full-source request rejected before inference; replaced with explicitly scoped excerpt"
   },
   "remaining": [
-    "Inspect bounded actual GUI SSH errors after diagnostic refresh; no credentials or network permissions changed",
+    "Intel owner Local Network setting check/approval and app-context retest; no automatic bypass",
     "Item 45 whole-workflow memory and energy still open; sudo -n power probe requires local authentication",
     "No model/voice/config changes or memory/speedup claim"
   ],
@@ -85,5 +85,24 @@
     "regression": "passed",
     "python_tests": 480,
     "optional_skips": 3
+  },
+  "intel_actual_gui_failure": {
+    "ssh_program": "/usr/bin/ssh",
+    "exitcode": 255,
+    "message": "No route to host for both peers",
+    "comparison": "Same destinations reachable from SSH-launched checks, including app PATH prefix",
+    "permission_state": "Not queried or changed; app local-network privacy is a supported explanation requiring owner confirmation"
+  },
+  "platform_sources": [
+    "https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy",
+    "https://support.apple.com/en-gb/guide/mac-help/mchla4f49138/mac"
+  ],
+  "owner_handoff": "On Intel, review System Settings > Privacy & Security > Local Network for Voice Assistant, then reopen Gemma and recheck saved statuses.",
+  "packaging": {
+    "common_usage_description_added": true,
+    "build_validation_added": true,
+    "existing_live_bundles_rebuilt": false,
+    "installer_setup_guidance_all_variants": true,
+    "permission_grant_automatic": false
   }
 }

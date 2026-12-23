@@ -30,14 +30,16 @@ async function fixture(){
 }
 test('offline and inactive saved peers retain names and DOM identities',async()=>{
   const {list,update}=await fixture(),original=[...list.children],next=rows();
-  next[1].available=false;next[1].ready=false;next[1].status='network_blocked';
+  next[1].available=false;next[1].ready=false;next[1].status='network_unreachable';
   await update({servers:next});
   assert.deepEqual(list.children,original);
   assert.equal(list.children[1].querySelector('strong').textContent,'Laptop');
-  assert.equal(list.children[1].querySelector('small').textContent,'Network access blocked');
+  assert.equal(list.children[1].querySelector('small').textContent,'Network unavailable');
+  assert.ok(list.children[1].querySelector('small').title.includes('Local Network'));
   assert.equal(list.children[2].querySelector('small').textContent,'Gemma inactive');
   await update({servers:rows()});assert.deepEqual(list.children,original);
   assert.equal(list.children[1].querySelector('small').textContent,'Gemma ready');
+  assert.equal(list.children[1].querySelector('small').title,'');
 });
 test('polling and malformed responses preserve all saved rows',async()=>{
   const {list,update}=await fixture(),original=[...list.children];

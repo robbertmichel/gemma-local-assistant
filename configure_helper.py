@@ -123,6 +123,8 @@ def setup(args) -> bool:
     print('Shared RAG uses SSH. On each Mac accepting connections: System Settings > General > '
           'Sharing > Remote Login > Only these users. Leave Full Disk Access OFF. '
           'Use the SSH address shown there; no router port forwarding is required on the same LAN.')
+    print('For the Mac app, also allow Voice Assistant in System Settings > Privacy & Security > '
+          'Local Network. Terminal SSH access does not confirm the app permission.')
     host = '' if args.local else args.ssh_host
     root = '' if args.local else args.remote_root
     connection(host or None,root or None)

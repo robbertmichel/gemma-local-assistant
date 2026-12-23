@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Intel app-only No route; owner permission gate prepared — 2026-12-23
+
+- Actual bounded Intel GUI diagnostic (intel-gui-transport-details-v1.json, ignored): /usr/bin/ssh exits 255, No route to host for both saved peers. Same destinations work over SSH, including the app PATH prefix. Do not copy raw hostnames/accounts into public notes or repeat a PATH/key explanation. macOS Local Network is a supported explanation, not a directly queried permission verdict.
+- Read Apple TN3179 Markdown and current Mac settings help; source register updated. Owner handoff on Intel: System Settings > Privacy & Security > Local Network, review/allow Voice Assistant, reopen Gemma and check saved statuses. No permission/route/key modification or Terminal/root/daemon workaround. User is away; leave this manual gate pending and continue other eligible work.
+- Generic network-unreachable status + tooltip, servers JS v4. Common configure_helper installation directions mention app permission; setup_app declares NSLocalNetworkUsageDescription and setup_local validates it. These cover future ARM/full/core/optional Intel app builds; existing live bundles are not rebuilt or altered. Mocked packaging metadata check passes with stable bundle identifier. README updated without private facts.
+- 480 Python tests (three optional skips) and 15 Node checks pass. Earlier eight Chrome layout checks/screenshot remain valid; tooltip/status mapping does not alter fixed row geometry. Private GUI error details remain excluded from API and recorded mode 600. Public saved-connections-summary/report contain only generic outcome/source links.
+- TODO 46/124. Commit/push this supported permission guidance, align/refresh all three web workers preserving model PIDs/INIs/auth, and record live three-name statuses. Then continue the original 45 resource preparation and other eligible TODO work. No new whole-app memory run yet; sudo power prerequisite still requires owner authentication; do not launch overnight 119.
+
 ## Saved sidebar deployed; actual Intel app transport fails — 2026-12-23
 
 - c3f8909 is pushed/running on all three Macs, model PIDs/INIs/editor state/auth preserved. Actual per-web-PID receipts (not SSH-launched substitutes) show M5 and Small 3/3 ready, Intel three saved rows but only local ready. Both Intel peer states are generic unavailable. New layout keeps their names visible.

@@ -20,6 +20,8 @@ def build_app() -> Path:
         raise RuntimeError(f"App build is missing Info.plist: {info_path}")
     with info_path.open("rb") as source:
         info = plistlib.load(source)
+    if not isinstance(info.get("NSLocalNetworkUsageDescription"), str) or not info["NSLocalNetworkUsageDescription"].strip():
+        raise RuntimeError("App build is missing its local-network permission explanation")
     icon_name = info.get("CFBundleIconFile")
     icon = APP / "Contents" / "Resources" / str(icon_name)
     if not icon_name or not icon.is_file():
