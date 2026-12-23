@@ -489,6 +489,10 @@ For the focused M5 comparison, inspect the plan with `.venv-app/bin/python -m be
 
 The focused comparison now enables LiteRT's optional local-attention ring-buffer cache; the prototype's default remains unchanged. On the M5, both stacks scored 10/12 across two blocks. LiteRT took about 33% less time on matched correct tasks, with less measured server CPU work. Whole-system memory savings were not established. The run was interrupted and resumed after a startup failure; context implementation remained incomplete on both stacks. See the [full results and limits](benchmarks/checker-base-results.md). A recovered trial can use `--continue-from` only after recovery is verified and no SDK coding proposals were spent; it preserves the completed Native block and records the interruption, rather than replaying failed tasks.
 
+You can try the six local view commands by opening [the visual controls trial](benchmarks/visual_controls.html) in Chrome. Type “show original”, “show revised”, “show diff”, “show bar chart”, “show line chart” or “show chart data”. You can also paste a confirmed microphone transcript. The page uses the existing review and chart renderers, with buttons and a data table as fallbacks. It makes no model calls. Microphone capture is not connected on this trial page; independent screen-reader use still needs testing.
+
+Run the isolated browser checks with `.venv-stagehand315/bin/python -m benchmarks.visual_controls_browser --output .native-runtime/visual-controls/result-01.json`, choosing a new private result path each time. Use the existing resource observer for hardware memory trials. The check starts its own temporary Chrome profile and closes it afterward; it does not use your signed-in browser or change Gemma's model.
+
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 
 ## Upstream projects and model sources

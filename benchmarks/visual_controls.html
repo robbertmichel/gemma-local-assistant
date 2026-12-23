@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>Local view controls · Gemma trial</title>
+<style>
+body{font:18px/1.6 system-ui;max-width:950px;margin:2em auto;padding:20px;background:#191c30;color:#eeeefa}
+article,form{padding:20px;margin:20px 0;border:1px solid #676b88;border-radius:12px}
+button,input{font:inherit;min-height:44px;padding:8px 14px;margin:4px;color:inherit;background:#353952;border:1px solid #9a9db7;border-radius:8px}
+input{width:min(90%,650px)}button{cursor:pointer}button[aria-selected=true],button[aria-pressed=true]{background:#7057a8}
+:focus-visible{outline:3px solid #dbcaff;outline-offset:3px}
+[role=tabpanel],pre{white-space:pre-wrap;overflow-wrap:anywhere}del{background:#653b4a}ins{background:#285442}
+canvas{max-width:100%;height:auto}table{border-collapse:collapse}th,td{border:1px solid #777;padding:8px 18px}
+[hidden]{display:none}figcaption{font-weight:bold}
+</style>
+<h1>Local view controls</h1>
+<p>Trial: paste a confirmed microphone transcript, or type a command. Microphone capture is not connected on this page.</p>
+<form id="commands">
+  <label for="command">View command</label><br>
+  <input id="command" maxlength="160" aria-describedby="examples" autocomplete="off">
+  <button type="submit">Change view</button>
+  <p id="examples">Show original · Show revised · Show diff · Show bar chart · Show line chart · Show chart data</p>
+  <p id="commandStatus" role="status" aria-live="polite" aria-atomic="true">Ready.</p>
+</form>
+<article id="review" aria-label="Draft comparison"></article>
+<article aria-labelledby="chartHeading">
+  <h2 id="chartHeading">Example journey times</h2>
+  <div role="group" aria-label="Chart display">
+    <button type="button" data-chart-view="bar">Bar</button>
+    <button type="button" data-chart-view="line">Line</button>
+    <button type="button" data-chart-view="data">Data</button>
+  </div>
+  <div id="plot"></div>
+  <table id="chartData"><caption>Example journey times, in minutes</caption>
+    <thead><tr><th scope="col">Journey</th><th scope="col">Minutes</th></tr></thead>
+    <tbody><tr><th scope="row">A</th><td>12</td></tr><tr><th scope="row">B</th><td>17</td></tr><tr><th scope="row">C</th><td>9</td></tr></tbody>
+  </table>
+</article>
+<button id="stopUpdates" type="button">Stop incoming updates</button>
+<script src="intelligent_review.js"></script>
+<script src="../web/static/visualizations.js"></script>
+<script src="../web/static/visual_controls.js"></script>
+<script src="visual_controls.js"></script>
+</html>

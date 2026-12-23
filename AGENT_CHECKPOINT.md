@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Item 99 isolated visual-command trial prepared — 2026-12-24
+
+- 7c6913b item 98 results pushed and source-synced to both peers, preserving native processes/settings. Count is 60/127. Item 99 and machine children 100–102 stay open for live microphone routing, full-app integration and independent screen-reader acceptance.
+- New pure web/static/visual_controls.js validates six fixed English commands plus exact target/ID/revision/view objects. Prototype benchmarks/visual_controls.html/.js uses existing review/chart renderers, 44-pixel controls, status announcements and table/text fallback; no model/network/microphone call. Stop freezes incoming updates while existing views remain usable. This is an isolated trial, not a production feature rollout.
+- Four new Node tests (19 total) and actual M5 Chrome checks pass: source fidelity, focus, six commands, malformed/stale/partial/Stop rejection, reload and real keyboard arrows/End/Enter. Original array-as-target coercion failure retained and repaired with explicit string validation. The first browser invocation used the app environment and correctly failed absent Stagehand; existing isolated Stagehand environment passes. No dependencies installed.
+- M5 private item99-m5-ui-v2 and browser-v2 observer receipts confirm guard exit 0, no stop, no new swap and cleanup; construction 8.6 ms, command-to-two-frames approximately 33 ms. Isolated tree RSS/charged views exclude full-app/GPU/OS totals. Local Gemma review's missing-ID finding is withdrawn after supplied caller evidence; this is self-review, not independent review.
+- Next commit/push this prepared trial, source-sync both peers, run isolated synthetic browser/resource checks there without stopping their models or using owner browser credentials. Record private settings/PID preservation, cleanup, host memory/swap and limits. Keep human/microphone acceptance open; do not claim independent screen-reader or full 8 GB app qualification.
+
 ## Item 98 completed and reconciled — 2026-12-24
 
 - Continuation comparison-97e81dc1ccd74c9699e5c37a8d815f3e is complete; session 27135 exited 0. Both stacks score 10/12, first implementation 4/6, first repair 4/6 and final seeded repair 6/6. Matched correct means Native 54.61666 s / LiteRT 36.55712 s (33.07% less time). Server CPU means 3.53086 / 0.41285 s, excluding GPU work and unmeasured energy. Available memory overlaps; no whole-system RAM saving claim. Report/README retain the measured table and limits.
