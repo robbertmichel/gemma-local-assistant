@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Browser setup preserved on all Macs; real Chrome peer checks prepared — 2026-12-23
+
+- 88de859 pushed and both peer checkouts synced. Each Mac's actual configured --install entry point returns without a prompt/output or credential write; 11 synthetic auth/setup regressions pass per machine. Private INI/editor/profile hashes, model PIDs and existing context files remain unchanged, personal context stays disabled. Private web-install-auth-* receipts preserve results. No web restart needed for installer-only changes; production web remains d7c66fe.
+- Optional tests/test_web_access_browser.py now honours an external parent-owned fresh profile, refusing nonempty/symlink/non-temporary/non-owned-name targets. This lets the controller retain exact-profile cleanup even if a guarded fixture worker is terminated. M5 real-Chrome synthetic sign-in passes in 2.83 s with same-origin POST/302 and authenticated fixture DOM, guard exit 0/no stop/no ending swap growth, profile removed and private hashes/model PID preserved. SDK logs one navigation-context error before successful final receipt; no vendor patch/suppression. Synthetic nonempty-profile refusal also preserves its sentinel and leaves no owned Chrome.
+- Latest full normal suite 530/three skips, shell syntax and prior Node 15 pass; optional Chrome checks are separate and do not call Gemma or owner sessions/passwords. Next commit/push the optional fixture ownership hook, sync peers and run the same guarded real-browser synthetic login there. Only close Small/Intel local-login children if their actual login/API/config gates pass; keep parent 116/M5 tunnel workflows open. TODO 52/127. Preserve owner-only Intel GUI Local Network/physical audio/power/manual overnight gates.
+
 ## Item 116: private web setup now connected to installers — 2026-12-23
 
 - f938f89 context-completion notes pushed. ARM full/core and Intel installers now invoke existing configure_web_access.py --install after app dependencies and unified configuration/runtime checks. Existing credentials are preserved without prompting; a fresh interactive install uses getpass, while unattended setup remains locked with an explicit completion command. No owner password is requested/read/reset by this work, no network listener or auth policy changes.

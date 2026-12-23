@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,7 +19,13 @@ async def browser_check(url):
     from stagehand import Stagehand,local_browser
     async def forbidden_model(*args,**kwargs):raise AssertionError('No browser model calls')
     with tempfile.TemporaryDirectory(prefix='gemma-login-chrome-') as temporary:
-        browser=await local_browser.launch(headless=True,user_data_dir=Path(temporary)/'profile',
+        profile=Path(os.environ.get('GEMMA_BROWSER_PROFILE',str(Path(temporary)/'profile')))
+        if os.environ.get('GEMMA_BROWSER_PROFILE') and (
+                not profile.name.startswith('gemma-browser-') or profile.is_symlink()
+                or profile.parent.resolve()!=Path(tempfile.gettempdir()).resolve()
+                or not profile.is_dir() or any(profile.iterdir())):
+            raise ValueError('Login fixture requires a fresh parent-owned browser profile')
+        browser=await local_browser.launch(headless=True,user_data_dir=profile,
             preserve_user_data_dir=False,args=['--disable-background-networking','--disable-component-update'])
         client=None
         try:
