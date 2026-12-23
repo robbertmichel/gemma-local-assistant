@@ -461,6 +461,10 @@ The standalone runtime's smaller-model tests include 24 GB configurations. Its Q
 
 ### Not useful now: copying the article's deployment or headline settings
 
+**Rechecked 2026-12-24 (TODO 104–107):** the [served-family registry](https://github.com/incoai/splash/blob/main/install/families.py) still has no Gemma family. GGUF support does not by itself make our existing Gemma 4 targets compatible. The [current README](https://github.com/incoai/splash) describes an Apple Silicon runtime and an M3-or-newer desktop app; Intel therefore fails the published platform prerequisite. The app requirement alone does not establish the CLI's M1 support or an 8 GB fit.
+
+The [24 GB examples](https://github.com/incoai/splash/blob/main/docs/performance.md) offer different-model candidates, not a measured improvement for our Gemma setup. M5 remains eligible for a separately pinned model/quantisation experiment, with quality, speech overlap and whole-app memory still unmeasured; Small has no qualified 8 GB candidate here. No runtime/model was downloaded, executed or substituted. Intel's compatibility check closes with an unsupported-platform outcome; parent and Apple-machine performance tasks stay open. Revisit when Gemma support is published or a separate model comparison is deliberately selected. These are current main-branch documentation/source checks, not a pinned binary audit.
+
 [JetBrains Strata fork](https://github.com/JetBrains-Hardware/Strata): repository overview inspected; the article's optimized NVIDIA path is not a demonstrated Gemma-on-Metal speedup. Runtime portability claims are not a benchmark of our hardware or model.
 
 Decline an immediate Qwen4/Junie migration for Gemma. Our local memory and short voice-turn workloads differ; the 500K-context target is not a present requirement. Keep existing MTP and context settings pending an equivalent task/quality comparison. Prior [KV-cache results](../benchmarks/kv_cache_quantization-results.md) already show why a smaller cache representation should not be assumed faster locally.

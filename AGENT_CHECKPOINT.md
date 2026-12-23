@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Splash compatibility preflight and current handoff — 2026-12-24
+
+- 0b5fa41 item 103 definitions pushed and synced to both peers; native PIDs/settings preserved. Local policy review follow-up confirms speaker coverage and silence scoring are compatible. Item 103 is definitions only, not runtime enforcement or corpus/model qualification.
+- Current upstream Splash README, models documentation, performance notes and install/families.py rechecked. No Gemma family is listed. Intel fails the published Apple Silicon platform prerequisite; item 107 closes with that negative outcome, not a runtime benchmark. M5/Small and parent 104 stay open for a compatible selected candidate and measured fit; M3 desktop-app requirements alone do not prove M1 CLI support. Different-model 24 GB examples are not a Gemma improvement. No downloads, installs, model substitutions or Splash inference.
+- Source assessment and TODO record precise limits; count 62/127 closed. Item 98 is complete with interrupted-run/resource caveats; 99/100–102 have passing isolated three-machine checks but remain open for live microphone/full-app integration and independent screen-reader acceptance. Do not mark those passed or treat synthetic UI memory as whole-app qualification. All production backends remain native, with original private settings and no web restart.
+- Commit/push this bounded compatibility outcome, final source-sync peers and confirm native readiness/tracked state. Unrelated untracked programming summary files remain untouched. Future work: finish microphone-to-view routing before human acceptance, or a separately selected compatible Splash model experiment; no archived overnight/thinking-on run and no owner credential access.
+
 ## Item 103 pretrial definitions completed — 2026-12-24
 
 - 55dfc1f records verified item 99 synthetic results; independent microphone/full-app/screen-reader acceptance remains open. Item 103 now defines a versioned future quality release contract in benchmarks/quality-release-gates.json, linked from SKILLS.md/README and explained in the living report. It freezes format/critical/utility/WER/context gates, speaker-disjoint provenance, missing-case handling, immutable references and regression/repair rules before trials. No runtime enforcement, corpus collection, model training or qualification claim.

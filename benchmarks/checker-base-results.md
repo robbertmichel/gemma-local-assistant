@@ -1,5 +1,9 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Items 104–107: Splash prerequisite check — 2026-12-24
+
+Current primary documentation and served-family registry were rechecked; [the source assessment](../docs/SOURCE_ASSESSMENTS.md) records links and limits. Existing Gemma targets have no listed family; no Splash runtime/model download or benchmark occurred. Intel's Apple Silicon platform prerequisite fails, so 107 closes with a documented unsupported outcome. M5/Small and parent 104 stay open for a compatible selected candidate and measured fit. A different-model example is not a same-model improvement or an 8 GB qualification. Native defaults remain unchanged; current TODO count is 62/127 closed.
+
 ## Item 103: fixed pretrial quality release contract — 2026-12-24
 
 The versioned definitions in benchmarks/quality-release-gates.json apply before future English ASR, transcript-context and answer-quality trials. They do not qualify an existing model, collect recordings, start tuning or install runtime enforcement. SKILLS.md requires future trial preparation to bind policy, private fixture/reference labels, scorer/normalisation, model/runtime/prompts, task order, budgets, machine and speaker/reviewer provenance before generation. Semantic and utility labels require independent reference-based validation; model advice cannot certify its own answer.
