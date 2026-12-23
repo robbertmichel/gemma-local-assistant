@@ -269,7 +269,7 @@ To check setup or verify a remembered password without changing it:
 
 Verification prompts privately and reports whether the password matches. Forgotten it? Run the setup command again and restart the server. Keep passwords, session secrets and the active INI out of GitHub.
 
-The web server remains on loopback. For another computer, use an SSH tunnel and sign in through its forwarded localhost address; the browser password belongs to the computer serving Gemma. Each server has its own credentials. Direct LAN/public access is not enabled. Complete multi-computer browser and tunnel workflow qualification remains pending.
+The web server remains on loopback. For another computer, use an SSH tunnel and sign in through its forwarded localhost address; the browser password belongs to the computer serving Gemma. Each server has its own credentials. Direct LAN/public access is not enabled. Local API protection and isolated Chrome sign-in have been checked on Apple Silicon and Intel Macs, using synthetic credentials. Complete signed-in browser/tunnel workflows with voice, streaming and files remain pending.
 
 ### Verification on the 8 GB M1
 
