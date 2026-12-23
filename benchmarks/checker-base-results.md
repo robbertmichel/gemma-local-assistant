@@ -1,5 +1,23 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 45: real frontend/native/Kokoro resource trial — 2026-12-23
+
+M5's installed 12B thinking-off model passes fresh/repeated speech, active-generation Stop, no late playback and fresh-reply recovery through the real routes, HTML and JavaScript. Synthetic storage and an isolated browser protect owner data. Chrome uses its explicit silent processing sink: real WAV decoding, graph processing and queue events, with no physical speaker output. The original model is restored READY in 1.31 s. [Allowlisted results](browser-workflow-summary.json).
+
+| M5 observation | One guarded workflow |
+| --- | ---: |
+| First speech / repeated speech / recovery speech | 8.92 / 0.69 / 2.26 s |
+| Stop to client quiet / native idle | 0.012 / 0.454 s |
+| Instrumented process-group peak RSS / charged view | 10.44 / 6.12 GiB |
+| Minimum whole-host available memory | 2.48 GiB |
+| New host swap | 150.44 MiB |
+
+Process-group counters include Chrome and automation, can count shared pages more than once, and must not be added or called total physical app RAM. Available memory is headroom, not use. Ordinary desktop activity and uncontrolled filesystem caches limit attribution. This single run establishes no speedup, memory saving or energy improvement. The swap increase stays below the unchanged 256 MiB guard but remains a concern.
+
+The first default-output run times out after receiving valid audio; a diagnostic retry shows the audio clock stalled near 5 ms despite a running state. It is deliberately interrupted, including the outer guard runner, so that attempt has no complete outer resource receipt. Both restore the selected model. Local clock controls preserve an SDK-default mute mistake and an insecure about:blank control; a secure local-file silent sink advances and ends correctly. Production audio settings stay unchanged. These are separate conditions, not a retroactive pass for physical output.
+
+480 existing Python tests and 15 Node checks pass; two new evidence-preservation/exclusive-model preflight checks pass. The local Gemma review first fails before inference on the cancellation interface, then reaches its output limit; no completed or independent review is claimed. Small/Intel trials, physical output-service memory and administrator-local power capture remain pending. Item 45 stays open; continue eligible work while the owner is away.
+
 ## Item 45: saved connections in the left sidebar — 2026-12-23
 
 Owner requests names/statuses between Runs on your Mac and Open WebUI, and reports Intel still shows only itself. Intel's private directory contains three computers; both outbound peer/model checks pass without an SSH agent in the diagnostic process. The former API/JS removed unavailable peers and cleared the list on polling failure, so an unavailable result also removed its explanation.

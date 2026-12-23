@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-23",
+  "item": 45,
+  "status": "M5_silent_sink_workflow_passes_remaining_hardware_energy_gates_open",
+  "machine": "M5 / 24 GiB",
+  "model": "gemma-4-12b-it-qat-q4_0.gguf",
+  "backend": "installed native, thinking off; installed batch/context/voice policy",
+  "browser_output": "Chrome silent processing sink on loopback; no physical speaker output",
+  "scope": "Synthetic data with actual routes/templates/JS/model/Kokoro. No microphone, production authentication or physical output-device qualification. Automation belongs to measured process group; RSS and charged counters overlap and are not additive or total physical RAM. No baseline comparison or energy claim.",
+  "turns": [
+    {
+      "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+      "answer": "READY",
+      "first_playback_observed_seconds": 8.920613583060913,
+      "finished_seconds": 10.172351875109598
+    },
+    {
+      "label": "repeat; installed retention policy",
+      "answer": "READY",
+      "first_playback_observed_seconds": 0.6945518339052796,
+      "finished_seconds": 1.9477676670067012
+    },
+    {
+      "label": "fresh reply after Stop",
+      "answer": "READY",
+      "first_playback_observed_seconds": 2.259163249982521,
+      "finished_seconds": 3.495690374984406
+    }
+  ],
+  "checks": {
+    "no_late_playback": true,
+    "wav_audio": true,
+    "stop_and_recovery": true
+  },
+  "active_generation_at_stop": true,
+  "stop_seconds": 0.012272207997739315,
+  "native_idle_seconds_after_stop": 0.45408166595734656,
+  "elapsed_seconds": 30.658279749914072,
+  "resources": {
+    "sampled_process_tree_peak_rss_bytes": 11210326016,
+    "sampled_process_tree_peak_physical_bytes": 6567683296,
+    "whole_host_min_available": 2664022016,
+    "host_swap_start_bytes": 1464860672,
+    "host_swap_end_bytes": 1622605824
+  },
+  "restored_selected_model": true,
+  "restored_ready_seconds": 1.3091362909181044,
+  "failed_attempts": [
+    "Default-output trial timed out after first valid audio; no swap growth, selected model restored.",
+    "Diagnostic retry confirms clock stalled near 5 ms despite running state. Deliberately interrupted; guard runner also signalled, so no complete outer guard record. Selected model restored.",
+    "Clock controls preserve default-mute and insecure-about:blank mistakes. Secure-file silent processing control advances and ends."
+  ],
+  "gemma_review": "First invocation used wrong cancellation interface before inference; corrected invocation hit output limit. No completed review or independent-review claim.",
+  "remaining": [
+    "Small and Intel workflow trials",
+    "Physical audio-service memory and energy; administrator-local power capture",
+    "Intel owner Local Network permission check"
+  ]
+}

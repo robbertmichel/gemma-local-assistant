@@ -2,6 +2,10 @@
 
 Last assessed: 2026-12-23. Living register; decisions apply to this project and can change.
 
+## Chrome silent audio processing sink — assessed 2026-12-23
+
+[Chrome's Web Audio output documentation](https://developer.chrome.com/blog/audiocontext-setsinkid) describes a silent sink that processes the audio graph and advances its clock without speaker output. The constructor option needs a secure context. Local controls show an automated default-output clock stuck at about 5 ms, while a secure local-file silent-sink control advances about three seconds and fires the end event. Use this explicitly labelled fixture for automated queue/Stop/resource checks; preserve failed default-output trials. It cannot qualify physical audio output, OS audio-service memory or energy. Keep production audio settings unchanged and retain separate owner listening checks. Recheck capability on each destination before model trials.
+
 ## macOS Local Network permission — assessed 2026-12-23
 
 [Apple TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) and [settings instructions](https://support.apple.com/en-gb/guide/mac-help/mchla4f49138/mac) explain app-child permission attribution and the Terminal/SSH exemption. Intel's app-only No route to host matches this distinction; its permission setting remains unverified. Add the usage explanation to common app packaging and owner instructions. Keep permission approval manual; no key, routing or privilege workaround. Recheck Intel from the app after the owner reviews Local Network.
