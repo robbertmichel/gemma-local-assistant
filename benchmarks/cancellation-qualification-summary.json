@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "scope": "Item 45 runtime, app-server and browser playback qualification; owner retest, whole-app memory and energy still pending",
+  "scope": "Item 45 runtime, app-server and browser playback qualification; owner playback Stop accepted, whole-app memory and energy still pending",
   "status": "automated_checks_passed_remaining_gates_open",
   "app_routes": [
     {
@@ -252,7 +252,8 @@
     "context": "Follow-up to requested M5-first tests; machine not separately re-labelled",
     "currency_pronunciation": "works perfectly",
     "stop_then_record_recovery": "passed",
-    "playback_stop_button": "disappears before speech; reproduced and repaired, owner retest pending"
+    "playback_stop_button": "Passed after refresh: owner confirms pressing Stop stops speech",
+    "accepted_revision": "e267eb8, browser asset 50"
   },
   "frontend_playback_repair": {
     "asset_version": 50,
@@ -275,11 +276,12 @@
     "guard_elapsed_seconds": 2.8803309579379857,
     "guard_stop_reason": null,
     "host_swap_growth_bytes": 0,
-    "remaining": "Owner retest after refresh; whole-app memory and energy still open",
+    "remaining": "Whole-app memory/energy and unconfirmed peer-specific human checks remain open",
     "preserved_failures": [
       "Before-repair missing Stop, late resume and normal-end control failures",
       "Expanded start-error regression failed then repaired",
       "Optional browser fixture import/load-timing/immutable-helper errors corrected; logs retained privately"
-    ]
+    ],
+    "owner_post_refresh_acceptance": "passed"
   }
 }

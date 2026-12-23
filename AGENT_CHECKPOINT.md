@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Owner accepts playback Stop — 2026-12-23
+
+- Owner confirms after the update: pressing Stop stops speech. Record the post-refresh playback criterion as passed alongside prior currency pronunciation and Stop→Record recovery. Do not infer separately labelled Small/Intel audible tests.
+- Repair e267eb8/asset 50 is pushed and running on all three Macs. Verified web-only refresh preserved each model PID/private settings and login/API protection. Automated evidence remains 467 Python tests (three optional skips), all JavaScript checks including six playback cases, and six actual muted Chrome checks; documentation-only acceptance update requires reconciliation rather than rerunning models/tests.
+- TODO stays 46/124: 45/46 retain whole-app memory/energy gates, with other-machine manual checks where unconfirmed. Intel's guarded audio failure and overnight owner-start requirement remain unchanged. Evidence and TODO updated before this short commit/push; align peer source without restarting services for notes-only changes.
+
 ## Owner follow-up: playback Stop repair — 2026-12-23
 
 - Owner follows requested M5-first tests: currency pronunciation works perfectly; Stop followed by Record recovers; Stop is already gone when speech begins. No separately labelled Small/Intel audible acceptance is inferred. Record currency pass and recovery, retain item 45's playback UI defect and whole-app memory/power gates.
