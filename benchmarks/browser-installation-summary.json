@@ -246,6 +246,41 @@
       "host_swap_growth_bytes": 0,
       "replacement_build_seconds": 1.9137279579881579,
       "replacement_installed_state_preserved": true
+    },
+    {
+      "machine": "Small",
+      "status": "complete",
+      "architecture": "arm64",
+      "components": {
+        "audio-pcm-c": "compiled locally; exact PCM/non-mutation pass",
+        "apple-speech": "compiled/signed/verified locally; argument-error protocol pass",
+        "whisper-checker": "compiled locally against pinned installed source; dylib/argument-error pass; no transcription",
+        "whisper-small": "compiled locally against pinned installed source; dylib/argument-error pass; no transcription"
+      },
+      "app_package": "fresh alias bundle metadata/icon pass; not launched or installed",
+      "local_native_receipts": 4,
+      "installed_state_preserved": true,
+      "model_pid_preserved": true,
+      "elapsed_seconds": 11.526217958074994,
+      "guard_stop_reason": null,
+      "host_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Intel",
+      "status": "complete",
+      "architecture": "x86_64",
+      "components": {
+        "audio-pcm-c": "compiled locally; exact PCM/non-mutation pass",
+        "whisper-checker": "compiled locally against pinned installed source; dylib/argument-error pass; no transcription",
+        "whisper-small": "compiled locally against pinned installed source; dylib/argument-error pass; no transcription"
+      },
+      "app_package": "fresh alias bundle metadata/icon pass; not launched or installed",
+      "local_native_receipts": 3,
+      "installed_state_preserved": true,
+      "model_pid_preserved": true,
+      "elapsed_seconds": 4.974377801991068,
+      "guard_stop_reason": null,
+      "host_swap_growth_bytes": 0
     }
   ],
   "speech_publication_repair": {
@@ -261,5 +296,150 @@
     "red_tests_preserved": "Original signing/verification failure and first rollback revision interruption fail before correction",
     "gemma_review": "Initial scoped rollback wrapper reviewed in 11.63 seconds, no concrete finding. Later interruption repair validated by host regression; no independent review claim.",
     "initial_replacement_probe": "Import-path error before build preserved; corrected probe succeeds"
+  },
+  "peer_browser_trials": [
+    {
+      "machine": "Small",
+      "mode": "stop",
+      "attempt": 1,
+      "passed": true,
+      "measurement": {
+        "interrupted": true,
+        "status": "passed",
+        "elapsed_s": 4.083,
+        "owned_processes_observed": 13,
+        "profiles_observed": 1,
+        "owned_processes_left": 0,
+        "profiles_left": 0,
+        "preexisting_chrome_unchanged": true,
+        "mode": "stop",
+        "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence"
+      },
+      "guard_exitcode": 0,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Small",
+      "mode": "answer",
+      "attempt": 1,
+      "passed": true,
+      "measurement": {
+        "answer_protocol_passed": true,
+        "status": "passed",
+        "elapsed_s": 1.511,
+        "owned_processes_observed": 12,
+        "profiles_observed": 1,
+        "owned_processes_left": 0,
+        "profiles_left": 0,
+        "preexisting_chrome_unchanged": true,
+        "mode": "answer",
+        "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence"
+      },
+      "guard_exitcode": 0,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Small",
+      "mode": "forced-stop",
+      "attempt": 1,
+      "passed": true,
+      "measurement": {
+        "interrupted": true,
+        "status": "passed",
+        "elapsed_s": 11.413,
+        "owned_processes_observed": 10,
+        "profiles_observed": 1,
+        "owned_processes_left": 0,
+        "profiles_left": 0,
+        "preexisting_chrome_unchanged": true,
+        "mode": "forced-stop",
+        "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence"
+      },
+      "guard_exitcode": 0,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Intel",
+      "mode": "stop",
+      "attempt": 1,
+      "passed": true,
+      "measurement": {
+        "interrupted": true,
+        "status": "passed",
+        "elapsed_s": 4.024,
+        "owned_processes_observed": 13,
+        "profiles_observed": 1,
+        "owned_processes_left": 0,
+        "profiles_left": 0,
+        "preexisting_chrome_unchanged": true,
+        "mode": "stop",
+        "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence"
+      },
+      "guard_exitcode": 0,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Intel",
+      "mode": "answer",
+      "attempt": 1,
+      "passed": true,
+      "measurement": {
+        "answer_protocol_passed": true,
+        "status": "passed",
+        "elapsed_s": 1.997,
+        "owned_processes_observed": 12,
+        "profiles_observed": 1,
+        "owned_processes_left": 0,
+        "profiles_left": 0,
+        "preexisting_chrome_unchanged": true,
+        "mode": "answer",
+        "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence"
+      },
+      "guard_exitcode": 0,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Intel",
+      "mode": "forced-stop",
+      "attempt": 1,
+      "passed": false,
+      "measurement": null,
+      "guard_exitcode": 1,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0
+    },
+    {
+      "machine": "Intel",
+      "mode": "forced-stop",
+      "attempt": 2,
+      "passed": true,
+      "measurement": {
+        "interrupted": true,
+        "status": "passed",
+        "elapsed_s": 12.008,
+        "owned_processes_observed": 13,
+        "profiles_observed": 1,
+        "owned_processes_left": 0,
+        "profiles_left": 0,
+        "preexisting_chrome_unchanged": true,
+        "mode": "forced-stop",
+        "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence"
+      },
+      "guard_exitcode": 0,
+      "guard_stop_reason": null,
+      "ending_swap_growth_bytes": 0,
+      "all_prior_chrome_identities_preserved": true
+    }
+  ],
+  "peer_browser_failure": "First Intel forced-stop trial passes owned-process/profile cleanup assertions, then fails because a prior Chrome process exited. Its role/cause was not captured. Unchanged targeted repeat passes with all prior Chrome identities preserved; retain original failure, no production cleanup bug claimed or test weakened.",
+  "bounded_installed_system_children": {
+    "50": "closed: M5 installed configuration, ownership and fresh staged native/alias builds",
+    "51": "closed: Small installed configuration, cold/warm/release controls, ownership and fresh staged native/alias builds",
+    "52": "already closed: Intel installed configuration/ONNX controls; staged builds and ownership now add evidence"
   }
 }
