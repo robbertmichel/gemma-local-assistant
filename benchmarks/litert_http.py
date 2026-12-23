@@ -75,6 +75,13 @@ class Handler(BaseHTTPRequestHandler):
             finished.set();watcher.join(timeout=1)
 
 
+def engine_options(args, lm):
+    return {'backend': lm.Backend.GPU(), 'max_num_tokens': args.context,
+            'vision_backend': lm.Backend.GPU() if args.mmproj else None,
+            'enable_speculative_decoding': True,
+            'use_ringbuffers_local_attention': True if args.ringbuffers_local_attention else None}
+
+
 def main() -> None:
     import litert_lm as lm
     from benchmarks.dory_bf16_parity import sha256
@@ -82,6 +89,8 @@ def main() -> None:
     parser.add_argument('--model',type=Path,required=True)
     parser.add_argument('--port',type=int,required=True)
     parser.add_argument('--context',type=int,default=16384)
+    parser.add_argument('--ringbuffers-local-attention',action='store_true',
+                        help='Experimental lower-memory cache for supported local-attention models')
     parser.add_argument('--mmproj',type=Path,help='Bundled vision mode marker for the existing app lifecycle')
     parser.add_argument('--metrics',action='store_true');parser.add_argument('--slots',action='store_true')
     args=parser.parse_args()
@@ -90,9 +99,7 @@ def main() -> None:
     pinned=next(row for row in provenance['larger_models'] if row['file']==args.model.name)
     if sha256(args.model)!=pinned['sha256']:raise ValueError('Pinned SDK model checksum mismatch')
     cache=root/'.native-runtime/litert-qualification/http-cache';cache.mkdir(parents=True,exist_ok=True)
-    with lm.Engine(str(args.model),backend=lm.Backend.GPU(),max_num_tokens=args.context,
-                   vision_backend=lm.Backend.GPU() if args.mmproj else None,
-                   cache_dir=str(cache),enable_speculative_decoding=True) as engine:
+    with lm.Engine(str(args.model),cache_dir=str(cache),**engine_options(args,lm)) as engine:
         server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
         server.daemon_threads=True;server.engine=engine;server.lm=lm;server.state=State()
         try:server.serve_forever()

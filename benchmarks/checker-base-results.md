@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 98 interrupted trial and recovery — 2026-12-24
+
+Native block 0 completed with five of six tasks correct. Configuration implementation/repair took 50.93/36.90 s; tool ordering implementation/repair took 46.15/37.25 s. Context implementation reached the 120 s response limit and remains incomplete, with partial code unscored. Context repair passed after two proposals in 101.53 s; its first proposal failed. These are one block's task times, not comparative speed results.
+
+LiteRT stopped during startup before coding. Its cleanup signal raised PermissionError, leaving no observer receipt: the exact original stop reason cannot be recovered. Whole-host swap ended approximately 349 MiB above the original baseline, exceeding the 256 MiB allowance. Startup GPU allocation logs are not measured total RAM use. No LiteRT coding score or memory improvement is established. The original controller failure remains unchanged; a separate recovery receipt verifies experimental processes absent, then the original Native model restored and ready.
+
+The observer now retains stop evidence even when cleanup signaling fails and requires proven group absence. Seven actual observer checks and 609 Python tests pass (eleven dependency/optional skips); fifteen focused generation/controller/cache checks pass. Continuation tests reject fixture/generation drift, altered native budgets and already attempted SDK proposals. An initial macOS temporary-path test failure is retained, followed by its corrected passing rerun.
+
+The next SDK condition explicitly enables its optional local-attention ring-buffer cache, retaining model, 16K context, sampler and all resource guards. Only remaining blocks resume, preserving the original native reference and every proposal. This records an interrupted counterbalance and changed SDK cache configuration, not an uninterrupted ABBA comparison. No production default changes. Item 98 remains open at 59/127 closed pending the actual continuation and lifecycle/resource checks.
+
 ## Item 98 preparation: focused matched coding comparison — 2026-12-23
 
 Four M5 blocks are declared before inference: native, LiteRT, LiteRT, native. Each block reuses one loaded runtime for three implementation and three seeded-repair tasks. Same frozen fixture, 16K context, thinking off, temperature 0/top-k 64/top-p .95/seed 42, output cap 3,072, response cap 120 s, shared task cap 300 s and three proposals. Different quantised model packages and provider template/speculation/cache mechanisms mean this compares installed stacks rather than isolated backend causality. Native and pinned SDK assets/packages are verified; startup and checksum work remain separate from task latency. First/final correctness and real repair cost use item 97's stronger evaluator.

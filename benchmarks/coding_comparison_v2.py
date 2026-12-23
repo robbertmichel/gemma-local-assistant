@@ -1,10 +1,12 @@
 """M5 thinking-off native/LiteRT repeated blocks using one frozen coding bundle."""
 
 import argparse
+from contextlib import contextmanager
 import json
 from pathlib import Path
 import resource
 import time
+from unittest.mock import patch
 
 import local_gemma as gemma
 from benchmarks.coding_bundle_v2 import load, private_json
@@ -16,6 +18,20 @@ from benchmarks.qat_e2b import calibrate_cpu, cpu_total
 
 ORDER = ('installed', 'litert', 'litert', 'installed')
 BLOCK_SECONDS = 2100
+SDK_OPTIONS = {'use_ringbuffers_local_attention': True}
+
+
+@contextmanager
+def coding_configured(variant):
+    with configured(variant):
+        if variant != 'litert':
+            yield
+            return
+        original = gemma._server_command
+        def command(*, vision=False):
+            return original(vision=vision)+['--ringbuffers-local-attention']
+        with patch.object(gemma, '_server_command', command):
+            yield
 
 
 def children_cpu():
@@ -35,7 +51,8 @@ def run_block(bundle_directory, output, index):
         raise ValueError('Controller must exclusively release normal models first')
     output = Path(output); output.mkdir(mode=0o700, parents=True, exist_ok=False)
     report = {'status': 'running', 'block': index, 'variant': ORDER[index], 'thinking': False,
-              'context': 16384, 'sampling': SAMPLING, 'cases': [], 'cpu_calibration': calibrate_cpu(),
+              'context': 16384, 'sampling': SAMPLING, 'sdk_options': SDK_OPTIONS if ORDER[index]=='litert' else None,
+              'cases': [], 'cpu_calibration': calibrate_cpu(),
               'prompt_byte_cap': 10000, 'case_budget_seconds': 300, 'response_seconds': 120,
               'max_tokens': 3072, 'attempts': 3,
               'limits': 'Fresh backend process, warm filesystem; new conversations, no tool execution or app edits. Different quantized model packages; this compares installed stacks, not isolated backend causality.'}
@@ -45,7 +62,7 @@ def run_block(bundle_directory, output, index):
         private_json(output/f'checkpoint-{sequence:03d}.json', report); sequence += 1
     began = time.monotonic(); save()
     try:
-        with configured(ORDER[index]):
+        with coding_configured(ORDER[index]):
             with Runtime(http_timeout=30, deadline_seconds=BLOCK_SECONDS) as runtime:
                 try:
                     import hashlib

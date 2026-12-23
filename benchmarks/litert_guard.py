@@ -13,6 +13,36 @@ import time
 import psutil
 
 
+def cleanup_group(process):
+    failure = None
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+    except OSError as error:
+        failure = type(error).__name__
+    if process.poll() is None:
+        try:
+            process.wait(timeout=10)
+        except subprocess.TimeoutExpired:
+            return False, failure or 'CleanupTimeout'
+    if failure:
+        # Darwin can deny a signal after the group has disappeared. Prove that
+        # no live member remains instead of suppressing an ownership failure.
+        try:
+            listing = subprocess.check_output(['/bin/ps', '-ax', '-o', 'pid=,pgid=,stat='],
+                                              text=True, timeout=5)
+            for line in listing.splitlines():
+                fields = line.split()
+                if len(fields) != 3:
+                    return False, failure
+                if int(fields[1]) == process.pid and not fields[2].startswith('Z'):
+                    return False, failure
+        except (OSError, ValueError, subprocess.SubprocessError):
+            return False, failure
+    return True, failure
+
+
 def run(command, prefix, deadline_seconds=600):
     if type(deadline_seconds) is not int or not 1 <= deadline_seconds <= 3600:
         raise ValueError('Observer deadline must be an integer from 1 to 3600 seconds')
@@ -57,13 +87,9 @@ def run(command, prefix, deadline_seconds=600):
     finally:
         # A failed worker may exit before its inference child. Own the entire
         # group through cleanup, including when the group leader has exited.
-        try:
-            os.killpg(process.pid,signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        if process.poll() is None:
-            process.wait()
+        cleanup_confirmed, cleanup_error = cleanup_group(process)
         result=dict(command=command, elapsed_s=time.monotonic()-started, deadline_seconds=deadline_seconds,
+                    cleanup_confirmed=cleanup_confirmed, cleanup_error=cleanup_error,
                     exitcode=process.returncode, stop_reason=reason,
                     sampled_process_tree_peak_rss_bytes=peak_rss,
                     sampled_process_tree_peak_physical_bytes=peak_physical,

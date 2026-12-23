@@ -75,6 +75,39 @@ class CodingObserverTest(unittest.TestCase):
             if guard.psutil.pid_exists(pid):
                 self.assertEqual(guard.psutil.Process(pid).status(), guard.psutil.STATUS_ZOMBIE)
 
+    def test_permission_error_only_confirms_cleanup_after_proving_group_empty(self):
+        from unittest.mock import MagicMock, patch
+        process = MagicMock(); process.pid = 123; process.poll.return_value = 0
+        for listing, expected in (('999 456 S\n', True), ('999 123 R\n', False)):
+            with (patch.object(guard.os, 'killpg', side_effect=PermissionError('denied')),
+                  patch.object(guard.subprocess, 'check_output', return_value=listing)):
+                confirmed, error = guard.cleanup_group(process)
+            self.assertIs(confirmed, expected)
+            self.assertEqual(error, 'PermissionError')
+
+    def test_swap_stop_survives_post_exit_permission_error_with_full_receipt(self):
+        import signal
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        original = guard.os.killpg
+        def terminate(group, signum):
+            if signum == signal.SIGKILL:
+                raise PermissionError('post-exit group denied')
+            return original(group, signum)
+        samples = iter([0, 257*1024**2])
+        def swap():
+            return SimpleNamespace(used=next(samples, 257*1024**2))
+        with tempfile.TemporaryDirectory() as temporary, redirect_stdout(io.StringIO()), \
+             patch.object(guard.os, 'killpg', side_effect=terminate), \
+             patch.object(guard.psutil, 'swap_memory', side_effect=swap):
+            prefix = Path(temporary)/'memory-stop'
+            guard.run([sys.executable, '-c', 'import time; time.sleep(3)'], prefix)
+            result = json.loads(prefix.with_suffix('.json').read_text())
+        self.assertEqual(result['stop_reason'], 'host swap grew by more than 256 MiB')
+        self.assertTrue(result['cleanup_confirmed'])
+        self.assertEqual(result['cleanup_error'], 'PermissionError')
+        self.assertLess(result['exitcode'], 0)
+
 
 if __name__ == '__main__':
     unittest.main()
