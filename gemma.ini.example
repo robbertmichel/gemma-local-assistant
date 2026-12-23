@@ -38,6 +38,11 @@ ssh_project =
 client_id =
 client_address =
 
+[personal_context]
+; Fill the private files before enabling. No model training or tool permissions.
+enabled = false
+directory = web/data/personal-context
+
 [tts]
 ; auto retains between replies at 16 GiB+ saved RAM; off/on are explicit overrides.
 keep_warm = auto

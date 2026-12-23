@@ -87,6 +87,10 @@ def main() -> None:
         name = config['installation']['profile']
         if config[f'model.{name}']['draft'] and 'draft-mtp' not in help_text:
             raise RuntimeError('Selected model needs a llama-server build with draft-mtp')
+    from web.personal_context import prepare_files
+    from gemma_config import resolve_path
+
+    prepare_files(resolve_path(load(path)['personal_context']['directory']))
     row = load(path)['hardware']
     if row['memory_bytes'] == '0':
         print('Hardware RAM could not be read; memory-based warming stays disabled. Rerun configuration with hardware access.')

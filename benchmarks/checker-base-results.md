@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 108: optional private context files — 2026-12-23
+
+The three prompt files are optional and disabled by default through shared gemma.ini. Installation seeds comment-only private starters without replacing edits. Identity notes can personalise ordinary chat; writing rules apply to drafting; company facts apply to company/client/team/project questions. Each file has a 1,000-character limit, missing files are optional, comments add no facts and symlinks are refused. The generic skill adds no tool permissions or completion evidence. Dedicated browser/helper/file tools and earlier readback/speech-review routes are preserved. Private copies are ignored and not automatically shared; generic examples and README fill-in instructions are tracked.
+
+Nine synthetic methods pass, including disabled no-I/O, unfilled files, exact limits, file modes, non-overwriting preparation, symlink rejection, invalid/unknown INI settings, prompt scope, normal handler integration and shared installer hook. The existing configuration matrix covers 20 architecture/profile/core combinations (2 × 5 × 2). Full 527 Python tests pass with three optional skips; preceding Node 15 is unchanged. This establishes functional scope and bounded prompt input, not measured inference speed/memory or model adherence to every preference. Actual peer checks/preparation and web rollout follow before closing 108 and its three machine subtasks.
+
 ## Item 93: unsupported action claims — 2026-12-23
 
 The reported fileless calendar/payment/reminder request and its speech-review turn now receive an app-owned explanation before model text or speech: the app cannot make those external changes and has not done so. The reported follow-ups retract the earlier unsupported claim, without inventing reminder removal or blaming the user. Recognised declines do not create an automatic completed chat-task entry. Explicit readback, local commands and selected file/Excel workflows retain their existing paths. Stop is checked before emission and before speech.

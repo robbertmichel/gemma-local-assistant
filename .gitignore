@@ -52,3 +52,8 @@ ssh_host_*_key*
 *.pub
 authorized_keys*
 known_hosts*
+
+# Personal prompt files stay private even if copied outside web/data.
+about-me.md
+anti-ai-writing-style.md
+my-company.md

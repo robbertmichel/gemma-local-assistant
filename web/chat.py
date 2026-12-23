@@ -681,6 +681,10 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
         writing = writing_instructions(prompt)
         if writing:
             messages[0]["content"] += "\n\nPrivate writing preferences for this draft:\n" + writing
+        from web.personal_context import context_instructions
+        personal = context_instructions(prompt)
+        if personal:
+            messages[0]["content"] += "\n\n" + personal
         history = relevant_history(prompt, history, path)
         history_budget = 8_000 if content else 32_000
         recent = []

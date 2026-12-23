@@ -365,6 +365,35 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.gemma.pihole-
 
 The script writes absolute paths for your checkout. The schedule is optional and is activated only by the `launchctl` command. See the [browser agent guide](browser_agent/README.md) before enabling it when an older Gemma schedule is already installed.
 
+## Can Gemma use my preferences?
+
+Three optional Markdown files let you give Gemma a little background without repeating it in every chat. They are prompt context, not model training or permanent memory. Installation prepares private copies; for an existing installation, run:
+
+```bash
+.venv-app/bin/python -m web.personal_context
+open -e web/data/personal-context/*.md
+```
+
+Replace the commented examples with your own notes, keeping each file under 1,000 characters:
+
+| Private file | What to put in it | Example (fictional) |
+| --- | --- | --- |
+| `about-me.md` | Your background and everyday preferences | `Preferred name: Alex. Use metric units and explain unfamiliar terms.` |
+| `anti-ai-writing-style.md` | Your rules for drafts | `Use plain English. Keep paragraphs short. Do not invent personal experiences.` |
+| `my-company.md` | Current company or project facts and goals | `Example Studio serves local businesses. This quarter we need to finish two client projects.` |
+
+The [starter examples](docs/personal-context/) contain comments only, so they add no fictional facts until you replace them. Then edit the existing section in private `gemma.ini`, or add it once if absent:
+
+```ini
+[personal_context]
+enabled = true
+directory = web/data/personal-context
+```
+
+Restart Gemma after changing the INI. Later edits to the Markdown files apply to the next normal chat request. Identity notes can personalise chat; writing rules apply to drafting; company notes are included for company, client, team or project questions. Missing files are optional; oversized files produce an error asking you to shorten them. The generic [Gemma skill](web/skills/personal-context/SKILL.md) keeps these preferences separate from tool permissions and evidence of actions. Existing private writing guidance remains available for drafts.
+
+The feature starts disabled on every installation type. Private files are Git-ignored and are not automatically copied to other Macs; fill them separately where you want them. Keep passwords, keys and sensitive details out. Browsing, helper calls and file tools do not receive these files through this loader.
+
 ## Working with files
 
 Put files in `Gemma Files` or attach them in chat. Supported attachments include TXT, Markdown, CSV, JSON, HTML, XML, Python, PDF, DOCX, XLSX, PNG, JPG/JPEG, and WebP, up to 50 MB each. **Gemma Files**, uploads, task state, generated images, model weights, and caches are ignored by Git.

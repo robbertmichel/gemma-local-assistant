@@ -39,6 +39,11 @@ def validate(config: configparser.ConfigParser) -> None:
         raise ValueError('gemma.ini speech speed must be 0.8–1.6')
     config.getboolean('chat', 'cpu_only')
     config.getboolean('installation', 'core_only')
+    config.getboolean('personal_context', 'enabled')
+    if set(config['personal_context']) != {'enabled', 'directory'}:
+        raise ValueError('Unknown personal_context setting; use enabled and directory')
+    if not config['personal_context']['directory'].strip():
+        raise ValueError('Personal context directory must not be empty')
     if not 1 <= config.getint('web','session_hours') <= 24:
         raise ValueError('Web session_hours must be1–24')
     if config['web']['password_hash']:
