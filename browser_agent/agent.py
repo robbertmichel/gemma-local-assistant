@@ -112,7 +112,10 @@ async def run(url: str, task: str, max_steps: int = 5, *, headless: bool = False
                     break
             raise RuntimeError("The browser agent could not verify an answer from the page")
         finally:
-            await stagehand.close()
+            # A worker still handling navigation can stall its close RPC.
+            # Leave time for the outer finally to close our Chrome and remove
+            # its temporary profile before the bridge escalates termination.
+            await asyncio.wait_for(stagehand.close(), timeout=2)
     finally:
         await browser.close()
 

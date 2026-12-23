@@ -345,7 +345,7 @@ class InternetTests(unittest.TestCase):
         events = []
         with (patch("web.internet.browse_decision", return_value=("WEB", "Vane")),
               patch("web.internet.search_pages", return_value=results),
-              patch("browser_agent.bridge.browse", side_effect=lambda url, task: {
+              patch("browser_agent.bridge.browse", side_effect=lambda url, task, *, cancelled=None: {
                   "url": url, "answer": "Verified fact", "evidence": [],
               }),
               patch("web.chat._reply", return_value="Verified fact") as reply):

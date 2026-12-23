@@ -1,5 +1,17 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 49: browser Stop and installed configuration — 2026-12-23
+
+Fixed two browser Stop paths: direct browsing converted InterruptedError into a failure, while automatic source selection swallowed cancellation and tried another page. Both now preserve the Stop event through server readiness, the browser worker, fallback page-body reading and model inference. Cancelled or late answers are suppressed. The fallback keeps urllib's existing TLS checks and 25-second connection/headers timeout; that phase is not immediately interruptible.
+
+An actual fresh Stagehand/Chrome localhost trial exposed cleanup failures beyond the unit tests. First, signalling the whole agent group interrupted its SDK worker before cleanup; second, a stalled close RPC left the temporary profile. The repair interrupts Python first, keeps the SDK worker alive and bounds its close RPC so the outer browser cleanup runs. Both failed trials and exact-profile cleanup receipts remain private. Forced termination after failed SDK cleanup still does not guarantee removal of separately launched Chrome; that hard-failure boundary remains open under 49.
+
+Final actual browser trials use a deterministic local page/model fixture, not Gemma quality scoring. Stop completes the full trial in 3.219 s; normal answer/protocol/cleanup in 1.559 s. Neither leaves owned processes or profiles, and pre-existing Chrome processes remain intact. No observed swap growth. Sampled process-tree RSS/charged peaks are overlapping component views, not whole-app memory or savings. Reproduce with `benchmarks.browser_ownership` under the external guard and its installed optional runtime.
+
+All three machines also pass fresh full/core configuration generation in temporary INIs, custom-field preservation when flipping the core flag, hardware/schema/path/mode-600 checks, correct 16 GiB voice retention and installed native-artifact hashes. M5 checks six build records, Small five and Intel four. Their actual private INIs remain byte-identical. This does not install packages, rebuild native components or validate a fresh VM; 50/51 remain open. `benchmarks.installation_configuration` reproduces the matrix on the installed host.
+
+M5 Gemma supplied a bounded caller-patch proposal in 13.875 s. Only Stop forwarding and exception propagation were accepted after host review; the host implemented and validated process ownership. The full Python suite passes 458 tests with three optional skips. [Allowlisted evidence](browser-installation-summary.json). TODO progress remains 46/124; no unrun acceptance gate is closed.
+
 ## Item 45: app routes, cancellation edges and M5 batch selection — 2026-12-23
 
 Automated checks now cover all three installed recipes through the real app routes, model transport and configured Kokoro backend. A separate Flask test client uses isolated auth bypass; it does not change the live login/history. Each trial receives valid audio, rejects a duplicate active request ID, invokes /api/chat/stop, receives no queued audio after Stop, releases cancelled speech and recovers with a fresh valid spoken reply. Selected models are restored afterward. These route timings exclude browser/network transport.

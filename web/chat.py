@@ -520,9 +520,11 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
                 raise ValueError("Use /browse URL question")
             emit({"type": "status", "text": "Opening the page with Stagehand..."})
             try:
-                result = browse(parts[1], parts[2])
+                result = browse(parts[1], parts[2], cancelled=cancelled)
                 if not isinstance(result, dict) or not result.get("url") or not result.get("answer"):
                     raise ValueError("Browser result lacks a URL or answer")
+            except InterruptedError:
+                raise
             except Exception as exc:
                 host = urlparse(parts[1]).hostname or "page"
                 reason = _browser_failure_reason(exc)
@@ -570,7 +572,7 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
                             "as potentially narrower senses. Do not call them interchangeable."
                         )
                     try:
-                        result = browse(source["url"], page_task)
+                        result = browse(source["url"], page_task, cancelled=cancelled)
                         if not isinstance(result, dict) or not result.get("url") or not result.get("answer"):
                             raise ValueError("Browser result lacks a URL or answer")
                         if not result.get("evidence") and re.search(r"\b(?:does not state|doesn't state|does not contain|"
@@ -578,6 +580,8 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
                                      r"cannot determine|could not determine)\b",
                                      result["answer"], re.I):
                             raise RuntimeError("The page did not provide a verifiable answer")
+                    except InterruptedError:
+                        raise
                     except Exception as exc:
                         host = urlparse(source.get("url", "")).hostname or "source"
                         reason = _browser_failure_reason(exc)

@@ -20,7 +20,7 @@ class BrowserBridgeTest(unittest.TestCase):
                  patch("browser_agent.bridge.STAGEHAND_PYTHON"), \
                  patch("browser_agent.bridge.local_gemma.TARGET", profile.target), \
                  patch("browser_agent.bridge.local_gemma.ensure_server") as start, \
-                 patch("browser_agent.bridge.subprocess.run", return_value=SimpleNamespace(
+                 patch("browser_agent.bridge.run_agent", return_value=SimpleNamespace(
                      returncode=0, stdout='{"url":"https://example.com","answer":"ok"}')) as launch:
                 result = browse("https://example.com", "Read this page")
                 start.assert_called_once()

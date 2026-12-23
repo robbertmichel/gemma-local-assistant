@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-23",
+  "item": 49,
+  "status": "partial",
+  "installation_matrix": [
+    {
+      "machine": "M5",
+      "status": "passed",
+      "architecture": "arm64",
+      "memory_bytes": 25769803776,
+      "cores": 10,
+      "profile": "medium",
+      "configurations": [
+        {
+          "initial_core_only": false,
+          "fresh_configuration_passed": true,
+          "flip_preserved_custom_fields": true,
+          "mode_600": true
+        },
+        {
+          "initial_core_only": true,
+          "fresh_configuration_passed": true,
+          "flip_preserved_custom_fields": true,
+          "mode_600": true
+        }
+      ],
+      "native_records_checked": [
+        "apple-speech",
+        "audio-pcm-rust",
+        "audio-pcm-c",
+        "whisper-checker",
+        "whisper-small",
+        "dory-experiment"
+      ],
+      "original_ini_unchanged": true,
+      "limits": "Temporary configuration/installed-artifact smoke; no package installation, rebuild or fresh VM acceptance"
+    },
+    {
+      "machine": "Small",
+      "status": "passed",
+      "architecture": "arm64",
+      "memory_bytes": 8589934592,
+      "cores": 8,
+      "profile": "small",
+      "configurations": [
+        {
+          "initial_core_only": false,
+          "fresh_configuration_passed": true,
+          "flip_preserved_custom_fields": true,
+          "mode_600": true
+        },
+        {
+          "initial_core_only": true,
+          "fresh_configuration_passed": true,
+          "flip_preserved_custom_fields": true,
+          "mode_600": true
+        }
+      ],
+      "native_records_checked": [
+        "audio-pcm-c",
+        "apple-speech",
+        "whisper-checker",
+        "whisper-small",
+        "dory-experiment"
+      ],
+      "original_ini_unchanged": true,
+      "limits": "Temporary configuration/installed-artifact smoke; no package installation, rebuild or fresh VM acceptance"
+    },
+    {
+      "machine": "Intel",
+      "status": "passed",
+      "architecture": "x86_64",
+      "memory_bytes": 34359738368,
+      "cores": 6,
+      "profile": "small",
+      "configurations": [
+        {
+          "initial_core_only": false,
+          "fresh_configuration_passed": true,
+          "flip_preserved_custom_fields": true,
+          "mode_600": true
+        },
+        {
+          "initial_core_only": true,
+          "fresh_configuration_passed": true,
+          "flip_preserved_custom_fields": true,
+          "mode_600": true
+        }
+      ],
+      "native_records_checked": [
+        "audio-pcm-c",
+        "whisper-checker",
+        "whisper-small",
+        "dory-experiment"
+      ],
+      "original_ini_unchanged": true,
+      "limits": "Temporary configuration/installed-artifact smoke; no package installation, rebuild or fresh VM acceptance"
+    }
+  ],
+  "m5_browser_trials": [
+    {
+      "interrupted": true,
+      "status": "passed",
+      "elapsed_s": 3.219,
+      "owned_processes_observed": 12,
+      "profiles_observed": 1,
+      "owned_processes_left": 0,
+      "profiles_left": 0,
+      "preexisting_chrome_unchanged": true,
+      "mode": "stop",
+      "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence",
+      "guard_stop_reason": null,
+      "guard_elapsed_seconds": 3.3825260419980623,
+      "sampled_process_tree_peak_rss_bytes": 977305600,
+      "sampled_process_tree_peak_physical_bytes": 385577944,
+      "host_swap_growth_bytes": 0
+    },
+    {
+      "answer_protocol_passed": true,
+      "status": "passed",
+      "elapsed_s": 1.559,
+      "owned_processes_observed": 12,
+      "profiles_observed": 1,
+      "owned_processes_left": 0,
+      "profiles_left": 0,
+      "preexisting_chrome_unchanged": true,
+      "mode": "answer",
+      "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence",
+      "guard_stop_reason": null,
+      "guard_elapsed_seconds": 1.719694375002291,
+      "sampled_process_tree_peak_rss_bytes": 997621760,
+      "sampled_process_tree_peak_physical_bytes": 399455624,
+      "host_swap_growth_bytes": 0
+    }
+  ],
+  "failures_preserved": [
+    {
+      "trial": 1,
+      "result": "Owned Chrome/session profile remained after worker escalation"
+    },
+    {
+      "trial": 2,
+      "result": "Owned processes exited but temporary profile remained"
+    },
+    {
+      "cleanup": "Exact trial profiles removed after verifying their processes had exited"
+    }
+  ],
+  "local_gemma_review": {
+    "machine": "M5",
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "elapsed_ms": 13874.99,
+    "accepted_scope": "Cancellation forwarding and InterruptedError propagation only; host validated and implemented process cleanup"
+  },
+  "limits": [
+    "No fresh package installation or native rebuild performed",
+    "Browser ownership uses a deterministic localhost model fixture, not model-quality scoring",
+    "RSS and charged memory overlap; neither measures whole-app savings",
+    "Fallback urllib connection/headers phase retains existing 25-second timeout and TLS validation",
+    "Manual frontend/listening/whole-app memory and energy acceptance remains open",
+    "Forced agent termination after SDK cleanup fails does not guarantee a separately launched Chrome profile is removed"
+  ]
+}
