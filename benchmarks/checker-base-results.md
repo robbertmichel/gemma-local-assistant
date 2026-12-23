@@ -16,6 +16,8 @@ M5's installed 12B gives one bounded excerpt review with no concrete finding in 
 
 The intent/history guard is not a universal model-output filter. The Excel ledger covers write-enabled turns only and is held in memory for that request, not a persistent historical receipt store. Broader read-only/generated prose, durable evidence, source/page freshness and orchestration remain open under 93/94–96. No calendar/payment/reminder integration is added, no real user action is performed, and no model or voice setting changes.
 
+18e8937 is deployed on all three Macs. Both peers pass 41 focused action/readback/Excel/receipt checks, including real synthetic-folder MCP writes. Private configuration/editor/profile hashes and model PIDs remain unchanged. All three verified web-only restarts retain the login form and deny unauthenticated API access. These checks do not qualify new model reasoning, whole-app memory or physical audio/energy.
+
 ## Item 53: current M5 MTP ablation — 2026-12-23
 
 Keep the existing M5 MTP setting. Four fresh native processes per mode, ordered ABBAABBA, use the same installed 12B QAT target, 16K context, batch/ubatch 256, cache RAM 0 and thinking off. Three short literal/reference-AST controls run twice in each process with prompt caching enabled, temperature 0, seed 42 and a 96-token cap. All 48 controls pass; each case returns identical text across modes/repeats. This is inference timing and validation preservation, not an executed programming/repair score or microphone-to-voice comparison. [Allowlisted metrics and capability facts](mtp-current-summary.json).

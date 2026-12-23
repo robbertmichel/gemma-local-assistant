@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Excel receipt rollout verified; next independent P1 scope — 2026-12-23
+
+- 18e8937 pushed and deployed on all three Macs. Both peers pass 41 focused action/readback/Excel/receipt checks, including real synthetic-folder MCP create/preview/edit, with INI/editor/profile hashes and model PIDs unchanged. All three verified web-only restarts retain login form and unauthenticated API rejection, original model processes and private settings. Private excel-receipts-source-sync-v1 / peer-action-regressions-controller-v2 / excel-receipts-web-controller-v1 receipts remain ignored. Full root suite 518 passes, three optional skips; prior Node 15 unchanged.
+- TODO 48/124, 93/94–96 remain open for broader/durable orchestration, source/page freshness, model/resource qualification and generated/read-only prose. No broad security or model-quality guarantee. Owner-only Intel GUI Local Network permission, physical audio/microphone/power and manual overnight gates remain unchanged.
+- Next independent eligible P1 is 108 (after already-complete 24): bounded optional personal context files with tracked examples, ignored editable local copies, shared INI control and README examples. Inspect existing writing skill/config/installer paths before design; do not copy private writing facts or change ordinary chat defaults silently. Receipt persistence remains explicit future work under 93, not marked complete. Commit/push this deployment checkpoint first.
+
 ## Item 93: verified Excel write messages — 2026-12-23
 
 - 859d7ef pushed, both peer sources synced, each passes 27 focused action/readback/Excel checks. All three verified web-only rollouts preserve model PIDs, private INI/auth/editor settings, login form and unauthenticated API rejection. Private action-boundary-source-sync-v1 / peer-action-regressions-controller-v1 / action-boundary-web-controller-v1 receipts remain ignored. Intel GUI networking still awaits owner Local Network permission.
