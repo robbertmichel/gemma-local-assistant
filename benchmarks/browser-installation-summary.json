@@ -97,7 +97,34 @@
       "limits": "Temporary configuration/installed-artifact smoke; no package installation, rebuild or fresh VM acceptance"
     }
   ],
-  "m5_browser_trials": [
+  "failures_preserved": [
+    {
+      "trial": 1,
+      "result": "Owned Chrome/session profile remained after worker escalation"
+    },
+    {
+      "trial": 2,
+      "result": "Owned processes exited but temporary profile remained"
+    },
+    {
+      "cleanup": "Exact trial profiles removed after verifying their processes had exited"
+    }
+  ],
+  "local_gemma_review": {
+    "machine": "M5",
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "elapsed_ms": 13874.99,
+    "accepted_scope": "Cancellation forwarding and InterruptedError propagation only; host validated and implemented process cleanup"
+  },
+  "limits": [
+    "No fresh package installation or native rebuild performed",
+    "Browser ownership uses a deterministic localhost model fixture, not model-quality scoring",
+    "RSS and charged memory overlap; neither measures whole-app savings",
+    "Fallback urllib connection/headers phase retains existing 25-second timeout and TLS validation",
+    "Manual frontend/listening/whole-app memory and energy acceptance remains open",
+    "Parent fallback process matching qualified for current macOS Google Chrome; no general cross-platform/browser support claim"
+  ],
+  "initial_m5_browser_trials": [
     {
       "interrupted": true,
       "status": "passed",
@@ -133,31 +160,70 @@
       "host_swap_growth_bytes": 0
     }
   ],
-  "failures_preserved": [
+  "m5_browser_trials": [
     {
-      "trial": 1,
-      "result": "Owned Chrome/session profile remained after worker escalation"
+      "interrupted": true,
+      "status": "passed",
+      "elapsed_s": 4.575,
+      "owned_processes_observed": 13,
+      "profiles_observed": 1,
+      "owned_processes_left": 0,
+      "profiles_left": 0,
+      "preexisting_chrome_unchanged": true,
+      "mode": "stop",
+      "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence",
+      "guard_stop_reason": null,
+      "guard_elapsed_seconds": 4.834447207977064,
+      "sampled_process_tree_peak_rss_bytes": 981565440,
+      "sampled_process_tree_peak_physical_bytes": 391984520,
+      "host_swap_growth_bytes": 0
     },
     {
-      "trial": 2,
-      "result": "Owned processes exited but temporary profile remained"
+      "answer_protocol_passed": true,
+      "status": "passed",
+      "elapsed_s": 1.354,
+      "owned_processes_observed": 12,
+      "profiles_observed": 1,
+      "owned_processes_left": 0,
+      "profiles_left": 0,
+      "preexisting_chrome_unchanged": true,
+      "mode": "answer",
+      "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence",
+      "guard_stop_reason": null,
+      "guard_elapsed_seconds": 1.5097361670341343,
+      "sampled_process_tree_peak_rss_bytes": 920846336,
+      "sampled_process_tree_peak_physical_bytes": 382350392,
+      "host_swap_growth_bytes": 0
     },
     {
-      "cleanup": "Exact trial profiles removed after verifying their processes had exited"
+      "interrupted": true,
+      "status": "passed",
+      "elapsed_s": 11.393,
+      "owned_processes_observed": 13,
+      "profiles_observed": 1,
+      "owned_processes_left": 0,
+      "profiles_left": 0,
+      "preexisting_chrome_unchanged": true,
+      "mode": "forced-stop",
+      "scope": "Actual fresh Stagehand/Chrome ownership; localhost page/model fixture, not model-quality evidence",
+      "guard_stop_reason": null,
+      "guard_elapsed_seconds": 11.499328000005335,
+      "sampled_process_tree_peak_rss_bytes": 976879616,
+      "sampled_process_tree_peak_physical_bytes": 386085944,
+      "host_swap_growth_bytes": 0
     }
   ],
-  "local_gemma_review": {
-    "machine": "M5",
+  "local_gemma_ownership_review": {
     "model": "gemma-4-12b-it-qat-q4_0.gguf",
-    "elapsed_ms": 13874.99,
-    "accepted_scope": "Cancellation forwarding and InterruptedError propagation only; host validated and implemented process cleanup"
+    "elapsed_ms": 14408.12,
+    "status": "Advice only; no concrete bug identified; ps-parsing portability limitation retained"
   },
-  "limits": [
-    "No fresh package installation or native rebuild performed",
-    "Browser ownership uses a deterministic localhost model fixture, not model-quality scoring",
-    "RSS and charged memory overlap; neither measures whole-app savings",
-    "Fallback urllib connection/headers phase retains existing 25-second timeout and TLS validation",
-    "Manual frontend/listening/whole-app memory and energy acceptance remains open",
-    "Forced agent termination after SDK cleanup fails does not guarantee a separately launched Chrome profile is removed"
-  ]
+  "parent_owned_profile": {
+    "private_mode_700": true,
+    "exact_profile_and_main_executable_match": true,
+    "isolated_chrome_group_required": true,
+    "bounded_sigterm_sigkill_fallback": true,
+    "retains_profile_if_browser_will_not_exit": true,
+    "normal_stop_and_forced_stop_qualified": true
+  }
 }

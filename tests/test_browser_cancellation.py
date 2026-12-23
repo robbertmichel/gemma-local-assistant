@@ -60,6 +60,7 @@ class BrowserCancellationTests(unittest.TestCase):
         stop = Event()
         with (patch("browser_agent.bridge.STAGEHAND_PYTHON"),
               patch("browser_agent.bridge.local_gemma.ensure_server") as start,
+              patch("browser_agent.ownership._browser_groups", return_value=set()),
               patch("browser_agent.bridge.run_agent", return_value=SimpleNamespace(
                   returncode=0, stdout='{"answer":"ok"}')) as worker):
             browse("https://example.com", "Explain", cancelled=stop)

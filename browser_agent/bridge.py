@@ -4,6 +4,7 @@ import json
 import os
 from browser_agent.public_text import extract_public_text
 from browser_agent.process import check_cancelled, run_agent
+from browser_agent.ownership import browser_environment
 from model_transport import cancellable_response
 from urllib.request import Request, urlopen
 from pathlib import Path
@@ -62,10 +63,11 @@ def browse(url: str, task: str, *, cancelled=None) -> dict:
         return read_public_text(url, task, cancelled=cancelled)
     check_cancelled(cancelled)
     ensure_server(cancelled=cancelled)
-    result = run_agent(
-        [str(STAGEHAND_PYTHON), "-m", "browser_agent.agent", "--headless", "--", url, task],
-        cwd=ROOT, env=model_environment(), cancelled=cancelled, timeout=300,
-    )
+    with browser_environment(model_environment()) as environment:
+        result = run_agent(
+            [str(STAGEHAND_PYTHON), "-m", "browser_agent.agent", "--headless", "--", url, task],
+            cwd=ROOT, env=environment, cancelled=cancelled, timeout=300,
+        )
     if result.returncode:
         detail = result.stderr.strip() or result.stdout.strip()
         if "400 Bad Request" in detail or "Unterminated string" in detail:

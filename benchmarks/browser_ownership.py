@@ -3,12 +3,13 @@ import argparse,json,os,threading,time
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from browser_agent.process import run_agent
+from browser_agent.ownership import browser_environment
 
 def run(mode="stop"):
  import psutil
  if not Path(".venv-stagehand315/bin/python").is_file():
   raise RuntimeError("Installed Stagehand runtime required")
- if mode not in {'stop','answer'}:raise ValueError('Unknown mode')
+ if mode not in {'stop','answer','forced-stop'}:raise ValueError('Unknown mode')
  root=Path.cwd();stop=threading.Event();requested=threading.Event();release=threading.Event()
  before={p.pid:p.create_time() for p in psutil.process_iter(['name']) if 'chrome' in p.info['name'].lower()}
  owned={};profiles=set();errors=[];outcome={}
@@ -16,7 +17,7 @@ def run(mode="stop"):
   def log_message(self,*args):pass
   def do_GET(self):
    requested.set()
-   if mode=='stop':release.wait(30)
+   if mode!='answer':release.wait(30)
    try:self.send_response(200);self.end_headers();self.wfile.write(b'<html>Controlled cancellation page</html>')
    except (BrokenPipeError,ConnectionResetError):pass
   def do_POST(self):
@@ -38,7 +39,7 @@ def run(mode="stop"):
       if arg.startswith('--user-data-dir='):profiles.add(arg.split('=',1)[1])
     except psutil.Error:pass
    if requested.wait(.05):
-    if mode=='stop':stop.set()
+    if mode!='answer':stop.set()
     return
   errors.append('Controlled page was not reached');stop.set()
  watcher=threading.Thread(target=observe);watcher.start();started=time.monotonic()
@@ -49,16 +50,19 @@ def run(mode="stop"):
    # Use the actual SDK/browser with a deterministic local model response and
    # no ad-list refresh. This is ownership/protocol evidence, not model quality.
    code='from browser_agent import agent; agent.load_domains=lambda:set(); agent.main()'
-   result=run_agent([str(root/'.venv-stagehand315/bin/python'),'-c',code,'--headless','--',
+   if mode=='forced-stop':code='import signal; signal.signal(signal.SIGINT,signal.SIG_IGN); '+code
+   with browser_environment(environment) as environment:
+    profiles.add(environment['GEMMA_BROWSER_PROFILE'])
+    result=run_agent([str(root/'.venv-stagehand315/bin/python'),'-c',code,'--headless','--',
               f'http://127.0.0.1:{server.server_port}/','Read only this local test page'],
              cwd=root,env=environment,cancelled=stop,timeout=35)
-   if mode=='stop':errors.append('Worker returned an answer instead of cancellation')
+   if mode!='answer':errors.append('Worker returned an answer instead of cancellation')
    else:
     assert result.returncode==0,result.stderr
     assert json.loads(result.stdout)['answer']=='Controlled cancellation page'
     outcome['answer_protocol_passed']=True
   except InterruptedError:
-   if mode!='stop':raise
+   if mode=='answer':raise
    outcome['interrupted']=True
  except BaseException as e:errors.append(type(e).__name__+': '+str(e))
  finally:
@@ -81,6 +85,6 @@ def run(mode="stop"):
 
 if __name__ == "__main__":
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--mode',choices=('stop','answer'),default='stop')
+ parser.add_argument('--mode',choices=('stop','answer','forced-stop'),default='stop')
  args=parser.parse_args()
  print(json.dumps(run(args.mode)))

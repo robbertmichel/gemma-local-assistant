@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import os
 
 from pydantic import BaseModel
 from stagehand import Stagehand, local_browser
@@ -39,7 +40,8 @@ PLAN_SCHEMA = {
 async def run(url: str, task: str, max_steps: int = 5, *, headless: bool = False) -> dict:
     if max_steps < 1:
         raise ValueError("max_steps must be at least 1")
-    browser = await local_browser.launch(headless=headless)
+    browser = await local_browser.launch(
+        headless=headless, user_data_dir=os.environ.get("GEMMA_BROWSER_PROFILE"))
     try:
         stagehand = await Stagehand.create(browser=browser, model=stagehand_generate)
         try:
