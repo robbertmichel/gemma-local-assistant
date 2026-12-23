@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-23",
+  "item": 53,
+  "status": "partial",
+  "scope": "Speech-only conservative euro normalization; screen/history remain unchanged",
+  "fixtures": {
+    "amount_and_display_tests": "passed",
+    "dot_comma_one_two_decimal_digits": "passed",
+    "attached_signs_and_singular_plural": "passed",
+    "ambiguous_grouping_ranges_currencies_suffixes": "unchanged",
+    "cli_and_browser_queue": "passed"
+  },
+  "m5": {
+    "status": "passed",
+    "displayed": "Nora paid \u20ac17.50, not \u20ac70. The refund is -\u20ac1.01.",
+    "spoken": "Nora paid 17 euros and 50 cents, not 70 euros. The refund is minus 1 euro and 1 cent.",
+    "voice": "af_bella",
+    "speed": 1.1,
+    "runtime": "mlx",
+    "elapsed_seconds": 5.486,
+    "wav_shape": [
+      1,
+      2,
+      24000,
+      181200
+    ],
+    "audio_seconds": 7.55,
+    "wav_sha256": "9ad261ebd03965c16e5ee15e947ee3102f06ffac073479169b46bf7ec036e278",
+    "private_audio_mode_600": true,
+    "limits": "Valid actual Kokoro WAV and speech-input order; audible pronunciation requires owner listening. No playback, training or model/default changes.",
+    "guard_elapsed_seconds": 6.431571749970317,
+    "guard_stop_reason": null,
+    "host_swap_growth_bytes": 0
+  },
+  "peers": {
+    "Small": "pending rollout and actual Kokoro sample",
+    "Intel": "pending rollout and actual Kokoro sample"
+  },
+  "local_gemma_cases": {
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "elapsed_ms": 20981.35,
+    "accepted": "First four straightforward currency/sign cases",
+    "rejected": "Suggested retaining an unambiguous integer and incorrectly mapped a one-digit decimal to five instead of fifty cents"
+  },
+  "validation": {
+    "python_tests": 467,
+    "optional_skips": 3
+  },
+  "limits": [
+    "No audible pronunciation acceptance yet; owner listening required",
+    "No memory/CPU speedup or whole-app physical/energy claim",
+    "No change to weights, voices, speed or retention defaults",
+    "Grouped/ambiguous amounts, ranges and non-euro currencies are left for the existing backend"
+  ]
+}

@@ -6,6 +6,30 @@ import re
 _END = re.compile(r"[.!?]+[\"'”’)*_]*(?=\s)")
 _ABBREVIATIONS = {"mr.", "mrs.", "ms.", "dr.", "prof.", "sr.", "jr.", "vs.", "etc.", "e.g.", "i.e."}
 _EARLY_BREAK = re.compile(r"[,;:]\s+|\s+[—–]\s+")
+_EUROS = re.compile(
+    r"(?<![\w€$£.,+\-−])(?P<sign>[+\-−]?)€[ \t\u00a0\u202f]*"
+    r"(?P<inner>[+\-−]?)(?P<whole>[0-9]{1,15})"
+    r"(?:[.,](?P<cents>[0-9]{1,2}))?(?![\w€$£]|[.,][0-9])")
+
+
+def _spoken_euros(text: str) -> str:
+    """Expand unambiguous amounts; leave grouped numbers/ranges untouched."""
+    def replace(match):
+        sign, inner = match['sign'], match['inner']
+        before, after = text[:match.start()].rstrip(), text[match.end():].lstrip()
+        amount_before = r"€[ \t]*[+\-−]?[0-9][0-9.,]*[ \t]*"
+        if (sign and inner or re.match(r"[-–—][ \t]*€", after)
+                or re.search(amount_before + r"[-–—]$", before)
+                or sign and re.search(amount_before + r"$", before)):
+            return match[0]
+        whole = int(match['whole'])
+        cents = int((match['cents'] or '0').ljust(2, '0'))
+        prefix = {'+': 'plus ', '-': 'minus ', '−': 'minus ', '': ''}[sign or inner]
+        result = f"{prefix}{whole} {'euro' if whole == 1 else 'euros'}"
+        if cents:
+            result += f" and {cents} {'cent' if cents == 1 else 'cents'}"
+        return result
+    return _EUROS.sub(replace, text)
 
 
 def complete_sentences(pending: str) -> tuple[list[str], str]:
@@ -44,4 +68,5 @@ def prepare_for_speech(text: str) -> str:
     text = re.sub(r"(?m)^\s{0,3}(?:#{1,6}\s+|>\s+|[-*+]\s+|\d+[.)]\s+)", "", text)
     text = re.sub(r"(?m)^\s*[-*_]{3,}\s*$", " ", text)
     text = re.sub(r"[*_`~]", "", text)
+    text = _spoken_euros(text)
     return re.sub(r"\s+", " ", text).strip()

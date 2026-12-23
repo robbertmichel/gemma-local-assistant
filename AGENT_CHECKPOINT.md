@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Item 53 speech-only euro formatting — 2026-12-23
+
+- After pushing browser follow-up 7a15c6d and aligning both peer checkouts with models/settings preserved, started independent 53 (46/124 closed). Real UI/listening/power under 45 and fresh installer boundaries under 49 remain open while owner is away. Final verified web refresh can combine this speech change with the already aligned browser profile fallback.
+- Shared formatter now sends Euro amounts to English Kokoro in number/unit order, preserving displayed/history text. Dot/comma one/two-digit decimals, attached signs and singular/plural cents/euros pass; grouped/ambiguous amounts, ranges, word suffixes and other currencies remain unchanged. No voice/speed/weights/retention/config changes. New tests reproduce the missing conversion before repair, then validate exact amounts, CLI and actual browser SpeechQueue input while displayed tokens stay original.
+- M5 Gemma suggests bounded cases in 20.981 s. Accept four straightforward suggestions; reject its unambiguous-integer exclusion and incorrect one-digit-decimal cents. Host fixtures require 17.5 euros to mean 17 euros and 50 cents, never five. Mandatory validation catches the local model arithmetic error.
+- Full Python suite passes 467 tests with three optional skips. Actual M5 Bella/MLX sample at 1.1 is valid mono PCM16/24 kHz, 7.55 s audio, synthesis 5.486 s, no observed new swap; worker/pool release passes. Private audio .native-runtime/euro-speech-v1.wav mode 600, no playback. Valid audio/input order is not audible-pronunciation acceptance or a speed/memory claim. Public euro-speech-summary.json/living report contain allowlisted facts.
+- Update TODO then commit/push this scoped formatter/benchmark. Align peers and render the same guarded private sample on Small/Intel, preserving their own model PIDs/INIs. Give Intel heads-up before the short synthesis check. Refresh verified web workers once to load both code changes. Owner still needs to listen to the sample; leave 53 and its broader memory/MTP/energy children open. Do not start overnight 119 unattended.
+
 ## Item 49 forced browser cleanup qualified — 2026-12-23
 
 - Browser repair f827c53 pushed and installed on all three Macs. Verified web-only refresh preserves model PIDs, private INIs/editor state, password login/API protection and bottom-right server card. Both peers pass focused browser regressions and the public installation matrix; no model inference/restart required for those checks.
