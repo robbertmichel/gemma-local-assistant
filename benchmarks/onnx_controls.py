@@ -14,6 +14,12 @@ def wait(predicate,seconds=120):
         time.sleep(.01)
 
 def run():
+    from gemma_config import setting
+    import local_gemma as gemma
+    if setting('tts','runtime','KOKORO_RUNTIME').lower()!='onnx':
+        raise ValueError('This probe requires the installed ONNX speech backend')
+    if not gemma._healthy() or gemma._managed_pid(vision=False) is None:
+        raise RuntimeError('Start the selected text model before the ONNX overlap probe')
     entered=threading.Event();calls=[];audio=[];errors=[];report={}
     old_profile=threading.getprofile()
     def trace(frame,event,arg):
@@ -68,5 +74,9 @@ def run():
         release_idle()
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('label',nargs='?',choices=('run',))
+    parser.parse_args()
     with contextlib.redirect_stdout(io.StringIO()):result=run()
     print(json.dumps(result))

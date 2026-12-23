@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-23",
+  "machine": "M5/24 GiB",
+  "model": "gemma-4-12b-it-qat-q4_0.gguf",
+  "selection": {
+    "batch_size": 256,
+    "ubatch_size": 256,
+    "cache_ram": 0,
+    "scope": "M5 private gemma.ini only; other machines/template defaults unchanged",
+    "other_effective_settings_preserved": true,
+    "mode_600_backup_and_ini": true,
+    "saved_setting_smoke": "passed",
+    "live_native_flags_verified": true,
+    "web_worker_refreshed_model_preserved": true
+  },
+  "protocol": {
+    "order": [
+      512,
+      256,
+      512
+    ],
+    "fresh_server_per_group": true,
+    "cancellation_trials_per_group": 3,
+    "warm_full_prefill_trials_per_group": 3,
+    "native_idle_target_ms": 5000,
+    "client_return_target_ms": 250,
+    "quality_fixture_unchanged": true
+  },
+  "groups": [
+    {
+      "batch": 512,
+      "native_idle_ms": [
+        6873.0952920159325,
+        6906.6537079634145,
+        6785.184625012334
+      ],
+      "client_return_ms": [
+        55.38241704925895,
+        51.65587499504909,
+        44.97412499040365
+      ],
+      "latency_gates": [
+        false,
+        false,
+        false
+      ],
+      "full_prefill_ms": [
+        17605.98500003107,
+        17595.08266695775,
+        17497.700999956578
+      ],
+      "recovery_answers": [
+        "READY",
+        "READY",
+        "READY"
+      ],
+      "peak_server_rss_bytes": 9118171136,
+      "peak_server_charged_bytes": 1741299152,
+      "swap_growth_bytes": 0
+    },
+    {
+      "batch": 256,
+      "native_idle_ms": [
+        3150.3403749666177,
+        3187.2066669748165,
+        3307.747124985326
+      ],
+      "client_return_ms": [
+        55.42608298128471,
+        54.38104196218774,
+        53.61804197309539
+      ],
+      "latency_gates": [
+        true,
+        true,
+        true
+      ],
+      "full_prefill_ms": [
+        16592.05649996875,
+        16122.266791004222,
+        16597.990625014063
+      ],
+      "recovery_answers": [
+        "READY",
+        "READY",
+        "READY"
+      ],
+      "peak_server_rss_bytes": 9021898752,
+      "peak_server_charged_bytes": 1645124952,
+      "swap_growth_bytes": 0
+    },
+    {
+      "batch": 512,
+      "native_idle_ms": [
+        6555.639875004999,
+        6591.151374974288,
+        6648.2038329704665
+      ],
+      "client_return_ms": [
+        52.251000015530735,
+        51.738791982643306,
+        50.21766701247543
+      ],
+      "latency_gates": [
+        false,
+        false,
+        false
+      ],
+      "full_prefill_ms": [
+        17471.17795899976,
+        17572.337958030403,
+        17138.645708968397
+      ],
+      "recovery_answers": [
+        "READY",
+        "READY",
+        "READY"
+      ],
+      "peak_server_rss_bytes": 9117155328,
+      "peak_server_charged_bytes": 1741266360,
+      "swap_growth_bytes": 0
+    }
+  ],
+  "summary": {
+    "baseline_median_native_idle_ms": 6716.6942289914,
+    "selected_median_native_idle_ms": 3187.2066669748165,
+    "native_idle_wait_reduction_percent": 52.54798628143866,
+    "baseline_median_full_prefill_ms": 17535.01947899349,
+    "selected_median_full_prefill_ms": 16592.05649996875,
+    "prefill_duration_reduction_percent": 5.377598697021058
+  },
+  "quality": {
+    "cases_per_batch": 11,
+    "identical_responses": true,
+    "tool_correlation_ids_excluded_from_equality": true,
+    "strict_scores": {
+      "512": 1,
+      "256": 1
+    },
+    "strict_score_losses": [],
+    "complete_thinking_off_responses": true,
+    "gate_passed": true,
+    "interpretation": "Existing strict formatting/tool-fixture failures remain failures; this parameter change preserves outputs and does not qualify general model quality"
+  },
+  "limits": [
+    "Only the current M5 12B QAT recipe is selected; no claim for other models/hardware",
+    "Same model, context, MTP and cache settings; no weight training or model improvement",
+    "Local observed idle differs from native cancel-receipt/release and client Stop clocks",
+    "Memory values are overlapping model-server accounting views; not whole-app physical memory or remaining RAM",
+    "Three trials per fresh-server group; workload/order/background effects limit generalisation",
+    "Energy and direct frontend/listening/whole-app memory acceptance remain open"
+  ]
+}

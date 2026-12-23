@@ -1,5 +1,45 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 45: app routes, cancellation edges and M5 batch selection — 2026-12-23
+
+Automated checks now cover all three installed recipes through the real app routes, model transport and configured Kokoro backend. A separate Flask test client uses isolated auth bypass; it does not change the live login/history. Each trial receives valid audio, rejects a duplicate active request ID, invokes /api/chat/stop, receives no queued audio after Stop, releases cancelled speech and recovers with a fresh valid spoken reply. Selected models are restored afterward. These route timings exclude browser/network transport.
+
+| App-route trial | M5 | Small | Intel |
+| --- | ---: | ---: | ---: |
+| Route Stop return | 0.190 ms | 0.262 ms | 0.426 ms |
+| Native generation active at Stop | No | Yes | Yes |
+| Full trial | 25.294 s | 11.567 s | 24.894 s |
+| Host swap growth | None | 118.38 MiB | None |
+| Fresh audio / duplicate-ID rejection / cleanup | Pass | Pass | Pass |
+
+The M5 trial stopped queued speech after generation had finished; active native cancellation is covered separately. Small's swap growth passes the existing 256 MiB guard, but remains important evidence for real-frontend memory acceptance. Host swap includes unrelated activity. All three current profiles also pass startup cancellation, queued vision/image cancellation preserving the active chat, and a declared 2,495-content-token prefill fixture. All recovery replies are READY and owned startup processes exit. Image queue checks on Small/Intel use an inactive worker placeholder; actual FLUX work/Stop is measured separately on M5. [Consolidated evidence](cancellation-qualification-summary.json).
+
+M5 real 12B→E2B text/vision→12B weight switching passes in 10.094 s, including alternate-profile Stop and reaping previous processes. The existing pinned E2B model/projector was copied temporarily from Small over verified SSH, size/checksum verified, then all 4,093,565,248 temporary bytes removed after default restoration. No additional weights remain installed. Correct E2B vision counts inside fences still fail the strict JSON gate; earlier installed Small/Intel vision failures also remain recorded without rescoring.
+
+Current M5 batch 512 exposed a reproducible native Stop delay. A fresh-server 512→256→512 comparison uses three cancellation and three full-prefill observations per group. The return-to-baseline run reproduces the longer wait; no installed setting changes during comparison. Frozen text/tool/long-context/vision validation then gives identical responses in all 11 pairs, excluding tool correlation IDs. The strict score remains 1/11 in both settings: existing formatting/tool-fixture failures are unchanged, not repaired or counted as quality passes.
+
+| M5 fixed-workload observation | Batch 512 baseline | **Selected batch 256** |
+| --- | ---: | ---: |
+| Median Stop→observed native idle | 6,716.69 ms | **3,187.21 ms** |
+| Median full-prefill completion | 17,535.02 ms | **16,592.06 ms** |
+| Model-server peak RSS, representative group | 8.49 GiB | **8.40 GiB** |
+| Model-server peak charged footprint | 1.62 GiB | **1.53 GiB** |
+| Host swap growth | None | **None** |
+
+Native idle waiting is 52.55% shorter and fixed-workload completion time is 5.38% shorter in this comparison. Client Stop remains about 50 ms; it is a different clock. Memory accounting views overlap, exclude the browser/OS costs and cannot be added or described as remaining RAM. Results qualify only the current M5 12B QAT recipe, not other models/hardware or general model quality. [Batch evidence](m5-prefill-batch-summary.json).
+
+Applied 256/256 with cache 0 only to M5's private gemma.ini, under the shared INI lock with a private mode-600 rollback backup. All other effective settings/credentials are preserved. Other computers and template defaults stay at their existing values. The saved-setting Stop/vision smoke passes in 8.182 s; the restored live process command is verified as 256/256/cache 0. Only M5's verified web worker is refreshed; its model PID and private settings remain preserved. All 450 Python tests pass with three optional skips after the private change. M5 Gemma reviewed the bounded comparison plan; the host selected the metrics and executed validation. Reproducible protocols are in benchmarks/prefill_batch.py and benchmarks/batch_quality.py; their calculations match the executed probes, with safe CLI/output/preflight wrappers added. Intel Gemma's parallel source review did not identify a useful proven browser-cancellation issue, so it is not accepted as a finding or claimed as independent verification.
+
+**45 remains open.** Direct desktop/browser playback, Intel's menu confirmation, and whole-app memory/energy with the real frontend still need acceptance. Test-client bypass and server RSS do not replace them. The current unattended power probe exits 1 with “sudo: a password is required”; no privilege policy is changed. The previous manual speech-Stop check is 62; completed Intel ONNX/config check 52 supplies coverage to 48. Neither closes parent 45 by itself.
+
+When the owner returns, batch the remaining checks: use each real app, start a long spoken reply, press Stop, request a short fresh reply, and confirm no stale audio/restart is needed. Observe actual whole-app idle/peak memory and memory pressure; model RSS alone is insufficient. Confirm Intel's server card after refreshing/signing in. For a one-minute power trace on Apple Silicon, run locally from its project folder, using a fresh filename when repeating:
+
+```sh
+sudo /usr/bin/powermetrics --samplers cpu_power,gpu_power -i 1000 -n 60 > .native-runtime/cancellation-power.txt
+```
+
+Use `--samplers cpu_power` for Intel's CPU model. Keep the first 15 seconds idle, then perform the app Stop/recovery check during capture. Authenticate locally in Terminal. Raw traces remain ignored; foreground activity and shared system/GPU accounting limit attribution. This command prepares evidence; it does not by itself establish an energy improvement. Unsupported sampler output or incomplete captures must remain explicit rather than being scored as passed.
+
 ## Intel real ONNX cancellation and installed-config smoke — 2026-12-23
 
 Item 52's bounded installed-system checks pass. The saved INI validates, records 32 GiB/six physical cores and selects CPU chat plus ONNX speech. Selected model/projector and voice assets exist; INI mode 600 and contents are unchanged. Four local native build records match artifact hashes and x86_64 architecture. This validates the current installed setup, not a clean reinstall or every installer variant.

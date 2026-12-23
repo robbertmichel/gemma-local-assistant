@@ -1,0 +1,250 @@
+{
+  "date": "2026-12-23",
+  "scope": "Item 45 runtime and app-server qualification; frontend/listening/whole-app memory and energy still pending",
+  "status": "automated_checks_passed_remaining_gates_open",
+  "app_routes": [
+    {
+      "machine": "M5",
+      "elapsed_seconds": 25.293907124956604,
+      "native_busy_when_stopped": false,
+      "stop_route_ms": 0.190042017493397,
+      "app_request_and_native_idle_ms": 15.71620802860707,
+      "late_queued_audio_received": 0,
+      "initial_audio_shape": [
+        1,
+        2,
+        24000,
+        216600
+      ],
+      "recovery_audio_shapes": [
+        [
+          1,
+          2,
+          24000,
+          45600
+        ]
+      ],
+      "cancelled_voice_released": true,
+      "voice_worker_exited": true,
+      "duplicate_request_rejected": true,
+      "swap_growth_bytes": 0,
+      "restored_selected_model": true
+    },
+    {
+      "machine": "Intel",
+      "elapsed_seconds": 24.89391655701911,
+      "native_busy_when_stopped": true,
+      "stop_route_ms": 0.4255599924363196,
+      "app_request_and_native_idle_ms": 3086.1152660218067,
+      "late_queued_audio_received": 0,
+      "initial_audio_shape": [
+        1,
+        2,
+        24000,
+        52095
+      ],
+      "recovery_audio_shapes": [
+        [
+          1,
+          2,
+          24000,
+          30624
+        ]
+      ],
+      "cancelled_voice_released": true,
+      "voice_worker_exited": true,
+      "duplicate_request_rejected": true,
+      "swap_growth_bytes": 0,
+      "restored_selected_model": true
+    },
+    {
+      "machine": "Small",
+      "elapsed_seconds": 11.567017292021774,
+      "native_busy_when_stopped": true,
+      "stop_route_ms": 0.2624589833430946,
+      "app_request_and_native_idle_ms": 75.59154200134799,
+      "late_queued_audio_received": 0,
+      "initial_audio_shape": [
+        1,
+        2,
+        24000,
+        72600
+      ],
+      "recovery_audio_shapes": [
+        [
+          1,
+          2,
+          24000,
+          45600
+        ]
+      ],
+      "cancelled_voice_released": true,
+      "voice_worker_exited": true,
+      "duplicate_request_rejected": true,
+      "swap_growth_bytes": 124125184,
+      "restored_selected_model": true
+    }
+  ],
+  "edge_controls": [
+    {
+      "machine": "M5",
+      "elapsed_seconds": 15.520272249996196,
+      "startup_cancel_ms": 3.6134999827481806,
+      "owned_startup_process_exited": true,
+      "queued_vision_cancel_ms": 59.854666993487626,
+      "queued_vision_preserved_chat": true,
+      "vision_recovery": {
+        "ms": 649.9629170284607,
+        "answer": "READY"
+      },
+      "queued_image_cancel_ms": 58.23458300437778,
+      "queued_image_preserved_chat": true,
+      "image_recovery": {
+        "ms": 860.1976250065491,
+        "answer": "READY"
+      },
+      "bounded_prefill_tokens": 2495,
+      "prefill_client_stop_ms": 53.989874955732375,
+      "prefill_native_idle_ms": 6514.677250001114,
+      "prefill_recovery": {
+        "ms": 588.9778750133701,
+        "answer": "READY"
+      },
+      "swap_growth_bytes": 0,
+      "restored_selected_model": true
+    },
+    {
+      "machine": "Intel",
+      "elapsed_seconds": 57.99961831298424,
+      "startup_cancel_ms": 9.095959016121924,
+      "owned_startup_process_exited": true,
+      "queued_vision_cancel_ms": 59.344856010284275,
+      "queued_vision_preserved_chat": true,
+      "vision_recovery": {
+        "ms": 985.3631099686027,
+        "answer": "READY"
+      },
+      "queued_image_cancel_ms": 58.09903296176344,
+      "queued_image_preserved_chat": true,
+      "image_recovery": {
+        "ms": 5718.916933983564,
+        "answer": "READY"
+      },
+      "bounded_prefill_tokens": 2495,
+      "prefill_client_stop_ms": 52.195558964740485,
+      "prefill_native_idle_ms": 3259.953793953173,
+      "prefill_recovery": {
+        "ms": 2168.872262001969,
+        "answer": "READY"
+      },
+      "swap_growth_bytes": 0,
+      "restored_selected_model": true
+    },
+    {
+      "machine": "Small",
+      "elapsed_seconds": 8.110986041952856,
+      "startup_cancel_ms": 6.145541032310575,
+      "owned_startup_process_exited": true,
+      "queued_vision_cancel_ms": 51.27249995712191,
+      "queued_vision_preserved_chat": true,
+      "vision_recovery": {
+        "ms": 182.0322080166079,
+        "answer": "READY"
+      },
+      "queued_image_cancel_ms": 77.10579200647771,
+      "queued_image_preserved_chat": true,
+      "image_recovery": {
+        "ms": 178.84295800467953,
+        "answer": "READY"
+      },
+      "bounded_prefill_tokens": 2495,
+      "prefill_client_stop_ms": 45.429416990373284,
+      "prefill_native_idle_ms": 2102.5537499808706,
+      "prefill_recovery": {
+        "ms": 178.73391701141372,
+        "answer": "READY"
+      },
+      "swap_growth_bytes": 0,
+      "restored_selected_model": true
+    }
+  ],
+  "profile_switch": {
+    "machine": "M5",
+    "elapsed_seconds": 10.09415641601663,
+    "original_model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "alternate_model": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "original_process_exited": true,
+    "alternate_process_exited": true,
+    "original_return_answer": "READY",
+    "alternate_stop_recovery": "READY",
+    "alternate_vision_answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```",
+    "strict_vision_model_quality_pass": false,
+    "swap_growth_bytes": 0,
+    "temporary_bytes_removed": 4093565248,
+    "restored_selected_model": true
+  },
+  "energy": {
+    "measured": false,
+    "blocker": "Non-interactive powermetrics exits 1: sudo password required; no privilege change attempted"
+  },
+  "limits": [
+    "Flask test-client routes with isolated auth bypass; no live owner login/history/settings modified",
+    "Route timing excludes browser/network transport; M5 native generation was already idle when audio Stop was issued",
+    "Native process/model memory and host swap views do not establish whole-app browser/GPU physical memory",
+    "Queued image tests on Small/Intel use an inactive worker placeholder; actual FLUX and denoising Stop are separately measured on M5",
+    "Bounded prefill is a declared 2,495-content-token fixture within 8K; frozen quality fixtures unchanged",
+    "Strict E2B JSON quality fails because of fences; correct vision counts do not turn that gate into a pass",
+    "Only currently installed single-profile recipes on Small/Intel; no additional weights installed there",
+    "Single trials; no comparative latency, energy or memory-saving claim"
+  ],
+  "prior_installed_vision_evidence": [
+    {
+      "machine": "Small",
+      "rows": [
+        {
+          "id": "vision-ocr",
+          "passed": false,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```"
+        },
+        {
+          "id": "vision-count",
+          "passed": false,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```"
+        }
+      ],
+      "scope": "Earlier frozen suite, installed baseline only; not rerun or rescored"
+    },
+    {
+      "machine": "Intel",
+      "rows": [
+        {
+          "id": "vision-ocr",
+          "passed": false,
+          "answer": "```json\n{\n  \"name\": \"NORA\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}\n```"
+        },
+        {
+          "id": "vision-count",
+          "passed": false,
+          "answer": "```json\n{\n  \"blue_circles\": 3,\n  \"red_squares\": 2\n}\n```"
+        }
+      ],
+      "scope": "Earlier frozen suite, installed baseline only; not rerun or rescored"
+    }
+  ],
+  "m5_initial_measured_batch": 512,
+  "m5_followup": {
+    "selected_batch": 256,
+    "source": "m5-prefill-batch-summary.json",
+    "initial_observed_idle_ms": 6514.677250001114,
+    "native_log_cancel_to_release_ms": 2648.979000000001,
+    "selected_repeated_median_observed_idle_ms": 3187.2066669748165,
+    "installed_smoke_passed": true,
+    "temporary_assets_removed": true
+  },
+  "validation": {
+    "python_tests": 450,
+    "optional_skips": 3,
+    "benchmark_cli_preflights_checked": true,
+    "existing_primary_quality_scores_preserved": true
+  }
+}
