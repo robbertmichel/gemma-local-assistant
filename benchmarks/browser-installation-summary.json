@@ -117,7 +117,7 @@
     "accepted_scope": "Cancellation forwarding and InterruptedError propagation only; host validated and implemented process cleanup"
   },
   "limits": [
-    "No fresh package installation or native rebuild performed",
+    "Clean dependency installation and fresh full/core VM variants remain untested; staged native/alias rebuilds recorded separately",
     "Browser ownership uses a deterministic localhost model fixture, not model-quality scoring",
     "RSS and charged memory overlap; neither measures whole-app savings",
     "Fallback urllib connection/headers phase retains existing 25-second timeout and TLS validation",
@@ -225,5 +225,41 @@
     "bounded_sigterm_sigkill_fallback": true,
     "retains_profile_if_browser_will_not_exit": true,
     "normal_stop_and_forced_stop_qualified": true
+  },
+  "staged_builds": [
+    {
+      "machine": "M5",
+      "status": "complete",
+      "architecture": "arm64",
+      "components": {
+        "audio-pcm-c": "compiled locally; exact PCM/non-mutation pass",
+        "apple-speech": "compiled/signed/verified locally; argument-error protocol pass",
+        "whisper-checker": "compiled locally against pinned installed source; dylib/argument-error pass; no transcription",
+        "whisper-small": "compiled locally against pinned installed source; dylib/argument-error pass; no transcription"
+      },
+      "app_package": "fresh alias bundle metadata/icon pass; not launched or installed",
+      "local_native_receipts": 4,
+      "installed_state_preserved": true,
+      "model_pid_preserved": true,
+      "elapsed_seconds": 43.07475304102991,
+      "guard_stop_reason": null,
+      "host_swap_growth_bytes": 0,
+      "replacement_build_seconds": 1.9137279579881579,
+      "replacement_installed_state_preserved": true
+    }
+  ],
+  "speech_publication_repair": {
+    "stages_before_live_publication": true,
+    "compile_sign_verify_failure_preserves_working_bundle": true,
+    "publication_failure_or_interrupt_rolls_back": true,
+    "failed_rollback_retains_old_bundle_outside_temporary_cleanup": true,
+    "symlink_or_non_directory_refused": true,
+    "regression_methods": 6,
+    "full_python_tests": 488,
+    "optional_skips": 3,
+    "node_checks_unchanged": 15,
+    "red_tests_preserved": "Original signing/verification failure and first rollback revision interruption fail before correction",
+    "gemma_review": "Initial scoped rollback wrapper reviewed in 11.63 seconds, no concrete finding. Later interruption repair validated by host regression; no independent review claim.",
+    "initial_replacement_probe": "Import-path error before build preserved; corrected probe succeeds"
   }
 }

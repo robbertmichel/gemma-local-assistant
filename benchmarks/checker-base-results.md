@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 49: preserve working helpers during failed rebuilds — 2026-12-23
+
+The Apple speech builder previously replaced the installed executable before signing and verification. Executed signing/verification failure tests leave the new binary in place, reproducing a damaged-install risk. The builder now compiles, signs and verifies a complete candidate bundle in private staging, then publishes it with rollback. A failed rollback keeps the previous bundle outside temporary cleanup and reports its recovery path. Unexpected files/symlinks are refused. A subsequent interruption regression exposes the first repair's gap; publication now also restores the old bundle on interruption. Both failing versions are preserved privately.
+
+Six regression methods cover compile/sign/verify failure, first installation failure, successful replacement, publication failure, interrupted publication, failed rollback and invalid destinations. Full validation passes 488 Python tests with three optional skips; the preceding 15 Node checks are unchanged. M5 Gemma reviews the initial scoped rollback wrapper in 11.63 s without a concrete finding. The later interruption refinement is host-tested; this is not independent review.
+
+M5's real staged build passes four locally compiled native components: C PCM exact values/non-mutation, signed Swift helper and both C++ Whisper wrappers. The wrappers' no-model argument errors verify launch/link/protocol only, not transcription accuracy. A fresh alias app has the expected bundle ID, local-network usage explanation and icon. The complete staging run takes 43.07 s; a separate signed replacement of the already staged Apple bundle takes 1.91 s. Both guards pass with no new swap; installed native hashes/manifest, configuration, live app metadata and selected model PID are preserved. An initial private replacement probe fails on import path before building; its corrected run is separate evidence.
+
+`benchmarks.installer_staging` accepts a fresh directory inside ignored .native-runtime, streams protected file hashes and records per-component results without publishing to the live installation. It uses installed dependencies/pinned sources. No model download, recording, native inference or app launch occurs. Small/Intel staged checks and clean full/core dependency installation remain open; keep 49 open. [Allowlisted installation evidence](browser-installation-summary.json).
+
 ## Item 45: real frontend/native/Kokoro resource trial — 2026-12-23
 
 M5's installed 12B thinking-off model passes fresh/repeated speech, active-generation Stop, no late playback and fresh-reply recovery through the real routes, HTML and JavaScript. Synthetic storage and an isolated browser protect owner data. Chrome uses its explicit silent processing sink: real WAV decoding, graph processing and queue events, with no physical speaker output. The original model is restored READY in 1.31 s. [Allowlisted results](browser-workflow-summary.json).

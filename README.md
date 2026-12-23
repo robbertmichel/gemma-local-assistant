@@ -28,6 +28,14 @@ See [Model architecture](MODEL_ARCHITECTURE.md) for what each model does, which 
 
 Native project components compile on the destination Mac during installation. Full ARM and Intel installers build the selected C PCM audio converter with `python -m native_build --pcm-backend c`, plus the Swift speech helper with `--apple-speech` on macOS 26+. Intel also builds its pinned CPU llama.cpp locally. Native helper builds verify the local architecture and record source/compiler details in ignored `.native-runtime/builds.json`. App startup and requests do not compile these helpers. Apple Command Line Tools are required; missing builds should be repaired by rerunning installation. Package-manager dependencies and Apple's internal runtime/shader compilation retain their own behaviour. Rust joins the Homebrew installation requirements only when an adopted module needs it. Follow the [module benchmark table](benchmarks/checker-base-results.md), where the chosen implementation is **bold** and both latency and memory are recorded.
 
+Apple speech rebuilds are signed and checked in a separate folder before replacing the working helper. Compilation, signing or verification failures leave the old helper in place. Publication failures trigger rollback; if that also fails, the error gives the location of the retained recovery copy. You can check the current toolchain and build fresh native helpers and an app wrapper in a private staging folder:
+
+```sh
+.venv-app/bin/python -m benchmarks.installer_staging --directory .native-runtime/install-check-1
+```
+
+Use a new folder name each time to preserve earlier results. This uses the dependencies already installed on that Mac. It does not replace the live app, download models or test a clean installation.
+
 ```mermaid
 ---
 config:
