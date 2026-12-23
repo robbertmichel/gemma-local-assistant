@@ -1,5 +1,21 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 97: coding fixture version two verified — 2026-12-23
+
+The successor is separate from the archived evaluator, overnight119 fixtures and previous score files; hashes confirm those files, including unrelated untracked summaries, are unchanged. Three contracts cover configuration overlay, tool-result ordering and prefix-preserving context budgets. The fixture has 26 public checks and 18 fresh host-side held-out checks, plus independent reference sources and three explicit seeded defects. Missing/malformed inputs, exact bool/int/float types, unknown sections/fields, duplicate IDs, content types, budget/order boundaries, non-mutation and nested output/input aliases are checked. Candidate execution remains confined to the AST/builtin-restricted macOS sandbox, with 2-second CPU/5-second wall/192 MiB RSS limits and bounded 64 KiB output capture.
+
+| Acceptance | Verified result |
+| --- | --- |
+| References and meaningful repair seeds | All 44 distinct checks pass references; all three valid seed functions fail named public checks. |
+| Frozen provenance | Private non-overwriting public/held-out/reference/seed artifacts, fresh canaries and dependency hashes; drift, invalid modes, symlinks, duplicate/non-finite manifest data rejected. |
+| Repair lifecycle | At most three generated proposals; public expected-versus-actual feedback only, with every prompt/attempt preserved. |
+| First/final correctness | Held-out checks score first and final proposals only after generation ends; no hidden results enter subsequent feedback. Seed baseline, first implementation and first repair remain separate. |
+| Failure accounting | Incomplete, unexpected reasoning/tool output, cancellation, exhausted repairs and held-out failures cannot pass. Test-double preflight/checkers are labelled and cannot substitute for real sandbox qualification. |
+
+Full suite: 587 Python tests, four optional skips. Separate real-sandbox run: all twelve new methods pass, including references, seed failures, three controlled seeded-repair trajectories, exact types, alias/mutation checks, CPU timeout and output limits. These controlled callbacks prove harness behaviour, not model repair ability. One test initially constructed malformed trailing JSON instead of a duplicate-key object; its oracle construction was corrected, with the original failure retained. Bandit is unavailable. The bounded M5 Gemma design review restates the isolation requirement without a concrete counterexample; host phase/leakage checks verify it. Guard exit 0/no stop/zero ending swap growth and preserved native PID. No independent review or measured token-saving claim.
+
+The verified private qualified-v3 bundle is frozen before any new model trial. Source review reproduced a NaN diagnostic serialization crash: failed proposal values now use JSON-safe bounded diagnostics, including size summaries for very large integers. Host and actual-sandbox regressions pass; the original item97-nonfinite-before-repair-v1 evidence and superseded frozen bundles remain unchanged. Revision hashes correctly reject those earlier bundles after the repair. README documents its no-inference preparation command and identifies the old overnight commands as archival. TODO 97 closes at 59/127; native versus LiteRT thinking-off comparison is the next separate item 98. Production web/model defaults and owner-only overnight start are unchanged.
+
 ## Item 93 acceptance and rollout complete — 2026-12-23
 
 Source b824a85 is deployed on all three Macs. Verified web-only restarts preserve native model PIDs, private settings and browser credentials; login forms and anonymous API denial pass everywhere. Each own native model stays ready. Actual synthetic workbook creation, preview-dependent edit, original preservation and host-reopened/journal agreement pass on all three, alongside root 575 Python checks (three optional skips), each peer's 104 critical regressions, Node 15 and valid MCP schemas.

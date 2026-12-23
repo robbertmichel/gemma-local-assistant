@@ -449,7 +449,7 @@ Run a focused Python module with `.venv-app/bin/python -m unittest tests.test_ge
 
 ### Can I leave the coding comparison running overnight?
 
-The prepared experiment compares the installed16K Gemma model with Dory1.0-4B BF16 at four loops. It needs the verified BF16 files and the locally compiled Dory runtime already staged on the development Mac. Check the plan first:
+This is the archived item 119 experiment, retained to reproduce its original scores. New coding comparisons use the version-two checks below with thinking off. Do not start the archived run automatically. It compares the installed 16K Gemma model with Dory 1.0-4B BF16 at four loops, using the verified BF16 files and locally compiled runtime already staged on the development Mac. Its original plan can still be inspected:
 
 ```bash
 .venv-app/bin/python overnight_coding.py
@@ -470,6 +470,20 @@ Check progress from another terminal:
 ```bash
 .venv-app/bin/python overnight_coding.py --status
 ```
+
+### How do we check coding repairs now?
+
+A reply that passes two simple examples can still fail on malformed input or return data tied to the original object. The version-two fixture checks exact types, missing and unknown fields, duplicates, ordering, budget boundaries, input changes and nested aliases. It has separate implementation tasks and deliberately defective starting functions, so repair ability is actually exercised.
+
+Prepare a fresh private fixture before a comparison:
+
+```bash
+.venv-app/bin/python -m benchmarks.coding_bundle_v2 --freeze .native-runtime/coding-v2/run-01
+```
+
+This verifies the reference functions and seeded failures in the macOS sandbox, then records hashes for public checks, fresh held-out values and the evaluator revision. It does not call a model. Choose a new directory each time; existing evidence is preserved. Changing a frozen fixture or evaluator blocks scoring.
+
+The `benchmarks.coding_trial_v2.solve` interface accepts a generation callback and allows at most three proposals. Repairs receive concrete public expected-versus-actual failures. Held-out checks score the first and final proposals only after generation has ended, and never enter repair feedback. Reports distinguish implementation, seeded repair, incomplete answers, exhausted repairs and held-out failures. Candidate code runs in the bounded sandbox; it is not applied to Gemma. The native/LiteRT comparison is a separate step, using the same frozen fixture and thinking off. Original overnight files and scores stay unchanged.
 
 The [development checkpoint](AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](flux/README.md) and [browser agent guide](browser_agent/README.md) cover those optional workers in more detail.
 
