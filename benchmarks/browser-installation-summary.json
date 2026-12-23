@@ -477,5 +477,57 @@
       "node_checks_unchanged": 15
     },
     "limits": "RSS/charged overlap and cannot be summed. Native before/after are snapshots, not peaks. CPU counter delta is not energy. No phase timing or comparative speed claim. Failed answers would stay failed; no artificial repair cycle on this passed task."
-  }
+  },
+  "generated_staging_cleanup": [
+    {
+      "machine": "M5",
+      "status": "complete",
+      "allocated_kib_removed": 222404,
+      "removed_generated_directories": [
+        ".native-runtime",
+        "dist",
+        "build"
+      ],
+      "receipt_archives": [
+        "native-build-receipts.json",
+        "alias-package-info.plist",
+        "apple-candidate-info.plist"
+      ],
+      "original_results_and_logs_retained": true,
+      "live_state_and_model_pid_preserved": true
+    },
+    {
+      "machine": "Small",
+      "status": "complete",
+      "allocated_kib_removed": 68376,
+      "removed_generated_directories": [
+        ".native-runtime",
+        "dist",
+        "build"
+      ],
+      "receipt_archives": [
+        "native-build-receipts.json",
+        "alias-package-info.plist",
+        "apple-candidate-info.plist"
+      ],
+      "original_results_and_logs_retained": true,
+      "live_state_and_model_pid_preserved": true
+    },
+    {
+      "machine": "Intel",
+      "status": "complete",
+      "allocated_kib_removed": 136,
+      "removed_generated_directories": [
+        ".native-runtime",
+        "dist",
+        "build"
+      ],
+      "receipt_archives": [
+        "native-build-receipts.json",
+        "alias-package-info.plist"
+      ],
+      "original_results_and_logs_retained": true,
+      "live_state_and_model_pid_preserved": true
+    }
+  ]
 }
