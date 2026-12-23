@@ -40,7 +40,7 @@ class PeerTest(unittest.TestCase):
         peers=[{'id':'one'},{'id':'two'}]
         with patch.object(presence,'directory',return_value=peers), \
              patch.object(presence,'local_status',return_value={'available':True,'ready':False}), \
-             patch.object(presence,'probe',side_effect=lambda row:dict(row,available=row['id']=='one',ready=True)):
+             patch.object(presence,'probe',side_effect=lambda row,**kwargs:dict(row,available=row['id']=='one',ready=True)):
             presence._refresh()
             self.assertEqual(len(presence.snapshot()['servers']),3)
             self.assertEqual(presence.snapshot()['unavailable'],1)

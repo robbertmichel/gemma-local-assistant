@@ -34,7 +34,7 @@ class SavedServersTests(unittest.TestCase):
 
     def test_offline_peers_stay_in_roster_and_snapshots_do_not_alias(self):
         original = copy.deepcopy(self.rows)
-        with patch.object(presence, 'probe', side_effect=lambda row: presence._unavailable(row, 'timeout')):
+        with patch.object(presence, 'probe', side_effect=lambda row, **kwargs: presence._unavailable(row, 'timeout')):
             presence._refresh()
         with patch.object(presence, '_running', True):
             first = presence.snapshot()
@@ -75,7 +75,7 @@ class SavedServersTests(unittest.TestCase):
             self.assertEqual(list(store.iterdir()), [path])
 
     def test_directory_read_failure_preserves_previous_saved_identities(self):
-        with patch.object(presence, 'probe', side_effect=lambda row: presence._unavailable(row, 'timeout')):
+        with patch.object(presence, 'probe', side_effect=lambda row, **kwargs: presence._unavailable(row, 'timeout')):
             presence._refresh()
         with patch.object(presence, 'directory', side_effect=ValueError('temporary read failure')):
             presence._refresh()
@@ -84,3 +84,16 @@ class SavedServersTests(unittest.TestCase):
         self.assertEqual([row['id'] for row in result['servers']], ['local', 'one', 'two'])
         self.assertEqual([row['label'] for row in result['servers']], ['This Mac', 'Laptop', 'Desktop'])
         self.assertTrue(all(row['status'] == 'check_failed' for row in result['servers']))
+
+    def test_transport_details_stay_in_private_receipt_not_status_api(self):
+        stderr = 'owner@private.invalid: Permission denied (publickey).'
+        with patch.object(presence.subprocess, 'run',
+                return_value=subprocess.CompletedProcess([], 255, '', stderr)):
+            presence._refresh()
+        receipt = presence._record_status.call_args.args[0]
+        self.assertEqual(receipt['diagnostics']['one']['stderr'], stderr)
+        with patch.object(presence, '_running', True):
+            public = presence.snapshot()
+        self.assertNotIn('diagnostics', public)
+        self.assertNotIn('private.invalid', json.dumps(public))
+        self.assertEqual(public['servers'][1]['status'], 'ssh_auth')

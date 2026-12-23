@@ -2,7 +2,7 @@
   "date": "2026-12-23",
   "item": 45,
   "scope": "Saved connection sidebar and Intel presence diagnosis",
-  "status": "local_validation_passed_rollout_pending",
+  "status": "deployed_intel_gui_transport_diagnosis_in_progress",
   "layout": {
     "position": "Left sidebar, between Runs on your Mac and Open WebUI",
     "contents": "Saved name with status underneath; no resizing explanatory card",
@@ -44,8 +44,46 @@
     "earlier_input": "Full-source request rejected before inference; replaced with explicitly scoped excerpt"
   },
   "remaining": [
-    "Roll out and inspect Intel actual web-process status receipt",
+    "Inspect bounded actual GUI SSH errors after diagnostic refresh; no credentials or network permissions changed",
     "Item 45 whole-workflow memory and energy still open; sudo -n power probe requires local authentication",
     "No model/voice/config changes or memory/speedup claim"
-  ]
+  ],
+  "rollout": {
+    "source_commit": "c3f8909",
+    "all_three_same_code": true,
+    "fresh_web_processes": true,
+    "original_model_pids_preserved": true,
+    "private_settings_preserved": true,
+    "auth_checks_passed": true
+  },
+  "actual_web_process_receipts": [
+    {
+      "machine": "M5",
+      "saved_rows": 3,
+      "ready_rows": 3
+    },
+    {
+      "machine": "Small",
+      "saved_rows": 3,
+      "ready_rows": 3
+    },
+    {
+      "machine": "Intel",
+      "saved_rows": 3,
+      "ready_rows": 1,
+      "peer_states": "unavailable"
+    }
+  ],
+  "intel_app_path_comparison": {
+    "system_ssh_selected_with_and_without_app_prefix": true,
+    "both_peers_reachable_with_app_path": true,
+    "disposition": "PATH-only hypothesis not supported"
+  },
+  "private_transport_diagnostics": {
+    "program_and_bounded_stderr_recorded_privately": true,
+    "excluded_from_status_api": true,
+    "regression": "passed",
+    "python_tests": 480,
+    "optional_skips": 3
+  }
 }

@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Saved sidebar deployed; actual Intel app transport fails — 2026-12-23
+
+- c3f8909 is pushed/running on all three Macs, model PIDs/INIs/editor state/auth preserved. Actual per-web-PID receipts (not SSH-launched substitutes) show M5 and Small 3/3 ready, Intel three saved rows but only local ready. Both Intel peer states are generic unavailable. New layout keeps their names visible.
+- Recreated Intel app PATH prefix in SSH-launched Python: still /usr/bin/ssh, both peers reachable. PATH-only hypothesis is unsupported; do not change SSH selection, keys/trust or network permissions on that basis. Raw intel-gui-path-comparison-v1.json and node-*-saved-sidebar-live-v1.json stay private.
+- Follow-up adds bounded program/stderr/OS error detail to the private mode-600 per-process receipt only. Public snapshot/API excludes diagnostics and raw destinations/errors, tested explicitly. No behavior/permission/config change. 480 Python tests pass with three optional skips; preceding Node 15/Chrome eight remain valid, no JS/layout change.
+- TODO remains 46/124. Commit/push the bounded diagnostic, refresh Intel web only for actual app-context failure evidence, then fix the supported cause or save a genuine owner-only gate. Bring all checkouts/runtimes to the final fix afterward. User is away and wants continuation; resume 45 memory/browser measurements or 49 independent checks after this priority fix, not a final stop at commit. Power probe still needs local authentication; no overnight 119.
+
 ## Saved sidebar connections; Intel GUI diagnosis prepared — 2026-12-23
 
 - User authorises continuing down TODO, then prioritises moving servers from right to left between Runs on your Mac/Open WebUI, saved names with statuses underneath, and says Intel sees only itself. User is now away: continue eligible work without stopping at commits. Original 45 work has only been inspected/planned; no new whole-workflow memory trial has run. sudo -n power prerequisite v2 fails because local authentication is required; do not claim power measured or start overnight 119.
