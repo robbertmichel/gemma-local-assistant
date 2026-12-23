@@ -25,6 +25,23 @@ from web.custom_actions import delete_action, expand_action, list_actions, upser
 chat_api = Blueprint("chat_api", __name__)
 
 
+@chat_api.get('/api/executions/<identifier>')
+def execution_receipt(identifier):
+    from web import execution_store as store
+
+    try:
+        store.identifier(identifier)
+    except store.EvidenceError:
+        return {'error': 'Invalid execution identifier'}, 400
+    try:
+        record = store.read(identifier)
+    except store.EvidenceError:
+        return {'error': 'Execution evidence unavailable'}, 503
+    if record is None:
+        return {'error': 'No execution evidence for this request'}, 404
+    return dict(record, limitation='Recorded evidence is not worker liveness or proof that files are still unchanged.')
+
+
 @chat_api.get("/api/actions")
 def actions_list():
     return {"actions": list_actions()}
@@ -113,15 +130,15 @@ def chat():
         return {"error": "Invalid chat request ID"}, 400
     from web.action_boundary import boundary_for_request
 
-    unsupported = boundary_for_request(prompt, history, path, payload.get("speech_revision", False))
+    unsupported = boundary_for_request(prompt, history, path, payload.get("speech_revision") is True)
     tracked = (unsupported is None and not status_intent(prompt, history) and
                bool(path or len(prompt) >= 140 or re.search(r"\b(DAMA|PDF|document|chapter)\b", prompt, re.I)))
-    task = (add_task(prompt[:180] or "Read document", source="Gemma", state="doing")
-            if tracked and not prompt.startswith("/todo") else None)
-    task_id = task["id"] if task else None
     with _active_lock:
         if identifier in _active:
             return {"error": "Chat request is already active"}, 409
+        task = (add_task(prompt[:180] or "Read document", source="Gemma", state="doing")
+                if tracked and not prompt.startswith("/todo") else None)
+        task_id = task["id"] if task else None
         _active[identifier] = (cancelled, events, task_id)
 
     def emit(event: dict) -> None:
@@ -140,18 +157,23 @@ def chat():
         if task_id:
             threading.Thread(target=pulse, daemon=True).start()
         try:
-            answer = run_chat(prompt, history, path, payload.get("voice", DEFAULT_VOICE),
-                              bool(payload.get("speak", False)), emit,
-                              allow_web=payload.get("internet") is True,
-                              speed=payload.get("speed", DEFAULT_SPEED), cancelled=cancelled,
-                              **({"speech_revision": True} if payload.get("speech_revision") is True else {}))
+            from web.execution_scope import execution_scope
+
+            with execution_scope(identifier, cancelled) as execution:
+                answer = run_chat(prompt, history, path, payload.get("voice", DEFAULT_VOICE),
+                                  bool(payload.get("speak", False)), emit,
+                                  allow_web=payload.get("internet") is True,
+                                  speed=payload.get("speed", DEFAULT_SPEED), cancelled=cancelled,
+                                  **({"speech_revision": True} if payload.get("speech_revision") is True else {}))
             if not cancelled.is_set():
                 if task_id:
-                    update_task(task_id, state="done", progress="Finished")
+                    state, progress = execution.task_status()
+                    update_task(task_id, state=state, progress=progress)
                 events.put({"type": "done", "answer": answer})
         except InterruptedError:
             if task_id:
-                update_task(task_id, state="stopped", progress="Stopped by you")
+                update_task(task_id, state="stopped", progress="Request stopped; any saved files and evidence are retained.")
+            events.put({"type": "stopped"})
         except Exception as exc:
             _logger.exception("Chat request %s failed (%s)", identifier, type(exc).__name__)
             message = str(exc)

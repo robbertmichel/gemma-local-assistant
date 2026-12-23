@@ -146,6 +146,8 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                         emit({"type": "status", "text": f"Excel: {name.replace('_', ' ')}"})
                         try:
                             request = ledger.prepare(name, arguments) if writing and ledger is not None else None
+                            if ledger is not None:
+                                ledger.execution.check_cancelled()
                             result = await session.call_tool(name, arguments=arguments)
                             result_text = json.dumps(result.structuredContent, default=str) if result.structuredContent else "\n".join(
                                 block.text for block in result.content if block.type == "text")
@@ -155,6 +157,8 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                                 result_text = "Tool error: " + result_text
                             elif request is not None:
                                 ledger.accept(request, result_payload(result))
+                        except InterruptedError:
+                            raise
                         except Exception as exc:
                             if writing and ledger is not None:
                                 ledger.failed = True

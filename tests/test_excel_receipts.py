@@ -13,9 +13,19 @@ from local_gemma import _ChatResponse
 from web.excel_mcp_client import run_excel
 from web import excel_mcp_server as excel
 from web.excel_receipts import WriteLedger, prepare_write, verify_write, result_payload
+from web.execution_scope import execution_scope, current_execution
+from web import execution_store as store
+from uuid import uuid4
 
 
 class ExcelCompletionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        patcher = patch('web.execution_store.DATABASE', Path(temporary.name)/'receipts/receipts.sqlite')
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def test_write_request_without_tool_result_cannot_claim_saved(self):
         false_claim = 'I have saved and verified your new workbook.'
         response = _ChatResponse({'message': {'content': false_claim}})
@@ -32,6 +42,9 @@ class ExcelReceiptFileTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.folder = Path(temporary.name)
+        patcher = patch('web.execution_store.DATABASE', self.folder/'receipts/receipts.sqlite')
+        patcher.start()
+        self.addCleanup(patcher.stop)
         for field, value in (('FOLDER', self.folder), ('OUTPUT', self.folder/'excel-output')):
             patcher = patch.object(excel, field, value)
             patcher.start()
@@ -162,6 +175,9 @@ class ExcelReceiptFileTests(unittest.TestCase):
                                              (False, True, False), (False, False, True)):
             with self.subTest(error=error, duplicate=duplicate, model_error=model_error):
                 async def call_tool(name, arguments):
+                    record = store.read(current_execution().id)
+                    self.assertEqual(record['attempts'][-1]['status'], 'pending')
+                    self.assertNotIn('Task', json.dumps(record))
                     result = None if error else excel.create_workbook(**arguments)
                     return SimpleNamespace(isError=error, structuredContent=result, content=[])
 
@@ -191,7 +207,8 @@ class ExcelReceiptFileTests(unittest.TestCase):
                 if model_error:
                     final = RuntimeError('Model disconnected after saving')
                 events = []
-                with (patch('web.excel_mcp_client.stdio_client', connection),
+                with (execution_scope(uuid4().hex) as execution,
+                      patch('web.excel_mcp_client.stdio_client', connection),
                       patch('web.excel_mcp_client.ClientSession', client),
                       patch('web.excel_mcp_client.ollama.chat', side_effect=[first, final])):
                     answer = run_excel('Create an Excel workbook.', [], events.append)
@@ -204,6 +221,9 @@ class ExcelReceiptFileTests(unittest.TestCase):
                 if duplicate or model_error:
                     self.assertIn('remain unverified or unfinished', answer)
                 self.assertEqual(events[-1], {'type': 'token', 'text': answer})
+                record = store.read(execution.id)
+                expected = 'unverified' if error else 'partial' if duplicate or model_error else 'verified'
+                self.assertEqual(record['status'], expected)
 
     def test_real_mcp_transport_returns_verifiable_create_and_edit_results(self):
         import asyncio

@@ -151,7 +151,12 @@ class WriteLedger:
     """One chat turn; no assistant history or model-provided receipts are accepted."""
 
     def __init__(self):
+        from web.execution_scope import current_execution
+
+        self.execution = current_execution()
+        self.execution.begin()
         self._attempts = {}
+        self._sequences = {}
         self._receipts = []
         self.failed = False
 
@@ -161,7 +166,14 @@ class WriteLedger:
         if key in self._attempts:
             self.failed = True
             raise ValueError('This write was already attempted; no automatic retry')
+        from web import execution_store as store
+
+        self.execution.check_cancelled()
+        arguments_sha256 = hashlib.sha256(request.arguments_json.encode('utf-8')).hexdigest()
+        sequence = store.start_attempt(self.execution.id, operation, arguments_sha256,
+            json.loads(request.arguments_json)['name'] if request.source else None, request.source_sha256)
         self._attempts[key] = request
+        self._sequences[key] = sequence
         return request
 
     def accept(self, request, result):
@@ -173,11 +185,17 @@ class WriteLedger:
             receipt = verify_write(request, result)
         except Exception:
             self.failed = True
+            from web import execution_store as store
+            store.invalidate(self.execution.id, self._sequences[key])
             raise
+        from web import execution_store as store
+        store.verify_attempt(self.execution.id, self._sequences[key], receipt.saved_as,
+                             receipt.output_sha256, receipt.count)
         self._receipts.append(receipt)
 
     def answer(self):
         from web import excel_mcp_server as excel
+        from web import execution_store as store
 
         lines = []
         stale = False
@@ -192,12 +210,25 @@ class WriteLedger:
                     raise ValueError('Stale write evidence')
             except (OSError, ValueError):
                 stale = True
+                key = (receipt.request.operation, receipt.request.arguments_json)
+                try:
+                    store.invalidate(self.execution.id, self._sequences[key], stale=True)
+                except store.EvidenceError:
+                    self.execution.storage_failed = True
                 continue
             unit = 'cell' if receipt.request.operation == 'write_cells' else 'row'
             if receipt.count != 1:
                 unit += 's'
             lines.append(f'Saved a new workbook copy: {receipt.saved_as}. '
                          f'Reopened and verified {receipt.count} {unit}.')
+        try:
+            if self.execution.storage_failed:
+                raise store.EvidenceError('Execution evidence unavailable')
+            self.execution.finish(failed=self.failed or stale)
+        except store.EvidenceError:
+            self.execution.storage_failed = True
+            return ("I couldn't persist or read execution evidence. Saved files may exist; "
+                    "inspect the output folder before retrying. I have not confirmed completion.")
         if not lines:
             return ('There is no verified saved workbook from this request. '
                     'Any proposed changes remain unverified; I have not confirmed completion.')

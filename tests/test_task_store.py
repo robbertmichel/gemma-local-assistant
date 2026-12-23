@@ -45,7 +45,7 @@ class TaskStoreTest(unittest.TestCase):
             reply = app.test_client().post("/api/chat", json={"prompt": "Analyse the DAMA document", "history": []})
             self.assertIn(b'"type": "done"', reply.data)
             self.assertEqual(list_tasks()[0]["state"], "done")
-            self.assertEqual(list_tasks()[0]["progress"], "Finished")
+            self.assertEqual(list_tasks()[0]["progress"], "Reply finished; no external action confirmed.")
 
     def test_heartbeat_does_not_count_as_progress_and_completed_job_is_reported(self):
         with tempfile.TemporaryDirectory() as temporary, \
