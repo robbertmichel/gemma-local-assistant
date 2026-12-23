@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Browser and euro rollout finished; Intel resource guard retained — 2026-12-23
+
+- Code 9ec4e94 pushed/aligned on M5, Small and Intel. Verified final web-only refresh loads both forced-browser-profile cleanup and euro formatting; all model PIDs/private settings preserved, login form 200/API 401, speed 1.1 and server card bottom right. Owner may need to sign in again after service refresh. Both peers pass 62 focused browser/ownership/currency/streaming/internet tests.
+- Small actual Bella/MLX at 1.1 passes guarded synthesis, 3.726 s for 7.55 s WAV; original model/INI unchanged, worker/pool release passes. M5 prior valid sample remains. Both private files .native-runtime/euro-speech-v1.wav are mode 600; no playback. Full M5 suite: 467 tests, three optional skips. No new production changes after that run.
+- Intel synthesis fails the unchanged host-swap guard after 1.636 s, return -9: sampled swap 578,551,808→949,223,424 bytes (+353.5 MiB); after termination 1,023,934,464 bytes. No WAV saved. Original Intel model PID/INI retained; follow-up health passes. System counters include background activity and do not isolate an ONNX/formatter cause. Preserve raw node-1-euro-synthesis-v1.json and intel-after-euro-guard-v1.json; no automatic retry, guard relaxation or model replacement. Intel remains a pending quiet-window synthesis/listening gate.
+- Public euro-speech-summary.json and living report now contain actual peer outcomes and rollout. TODO remains 46/124; 45, 49–51 and 53–56 are not falsely closed. Remaining owner checks: real frontend Stop/recovery/listening plus whole-app memory/power capture (requires local sudo authentication, not a password sent here); listen to the euro sample/ordinary reply. Fresh package/native-rebuild boundaries and unavailable Apple hardware remain explicitly unqualified. Overnight 119 still needs owner start.
+- Update TODO before this evidence commit, push it, then fast-forward peer source without restarting services for documentation-only changes. No credentials, private audio, raw connection details or writing data enter Git. Unrelated older thinking-on summaries stay untracked/excluded.
+
 ## Item 53 speech-only euro formatting — 2026-12-23
 
 - After pushing browser follow-up 7a15c6d and aligning both peer checkouts with models/settings preserved, started independent 53 (46/124 closed). Real UI/listening/power under 45 and fresh installer boundaries under 49 remain open while owner is away. Final verified web refresh can combine this speech change with the already aligned browser profile fallback.

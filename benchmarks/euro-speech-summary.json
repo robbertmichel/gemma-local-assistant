@@ -33,8 +33,49 @@
     "host_swap_growth_bytes": 0
   },
   "peers": {
-    "Small": "pending rollout and actual Kokoro sample",
-    "Intel": "pending rollout and actual Kokoro sample"
+    "Small": {
+      "status": "passed",
+      "focused_tests": 62,
+      "private_ini_unchanged": true,
+      "original_model_preserved": true,
+      "guard_returncode": 0,
+      "guard_stop_reason": null,
+      "guard_elapsed_seconds": 4.051035500015132,
+      "host_swap_before_bytes": 906493952,
+      "host_swap_peak_bytes": 906493952,
+      "host_swap_after_bytes": 906493952,
+      "measurement": {
+        "status": "passed",
+        "displayed": "Nora paid \u20ac17.50, not \u20ac70. The refund is -\u20ac1.01.",
+        "spoken": "Nora paid 17 euros and 50 cents, not 70 euros. The refund is minus 1 euro and 1 cent.",
+        "voice": "af_bella",
+        "speed": 1.1,
+        "runtime": "mlx",
+        "elapsed_seconds": 3.726,
+        "wav_shape": [
+          1,
+          2,
+          24000,
+          181200
+        ],
+        "audio_seconds": 7.55,
+        "wav_sha256": "ec2a055bc8c56a2baaef9f5d340befd3da677a48176591be5d876161f0f25bf3",
+        "private_audio_mode_600": true,
+        "limits": "Valid actual Kokoro WAV and speech-input order; audible pronunciation requires owner listening. No playback, training or model/default changes."
+      }
+    },
+    "Intel": {
+      "status": "resource_guard_stopped",
+      "focused_tests": 62,
+      "private_ini_unchanged": true,
+      "original_model_preserved": true,
+      "guard_returncode": -9,
+      "guard_stop_reason": "Host swap grew >256MiB",
+      "guard_elapsed_seconds": 1.6360154339927249,
+      "host_swap_before_bytes": 578551808,
+      "host_swap_peak_bytes": 949223424,
+      "host_swap_after_bytes": 1023934464
+    }
   },
   "local_gemma_cases": {
     "model": "gemma-4-12b-it-qat-q4_0.gguf",
@@ -50,6 +91,16 @@
     "No audible pronunciation acceptance yet; owner listening required",
     "No memory/CPU speedup or whole-app physical/energy claim",
     "No change to weights, voices, speed or retention defaults",
-    "Grouped/ambiguous amounts, ranges and non-euro currencies are left for the existing backend"
-  ]
+    "Grouped/ambiguous amounts, ranges and non-euro currencies are left for the existing backend",
+    "Intel ONNX sample stopped after 1.636 s at 353.5 MiB sampled host-swap growth; no WAV saved. Post-guard chat service healthy; cause not isolated. No automatic retry or guard relaxation."
+  ],
+  "rollout": {
+    "source_commit": "9ec4e94",
+    "all_three_same_code": true,
+    "fresh_web_processes": true,
+    "original_model_pids_preserved": true,
+    "private_settings_preserved": true,
+    "login_and_unauthenticated_api_checks_passed": true,
+    "raw_audio_private": true
+  }
 }
