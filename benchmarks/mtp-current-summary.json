@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-23",
+  "item": 53,
+  "scope": "ABBAABBA, four fresh processes per MTP mode, three fixed controls twice per process. Same target/context/batch/cache; repeated prompt caching enabled. AST/literal checks only, no code execution or voice/audio qualification. No default change.",
+  "model": "gemma-4-12b-it-qat-q4_0.gguf",
+  "context": 16384,
+  "batch_size": "256",
+  "ubatch_size": "256",
+  "cache_ram": "0",
+  "fixture_sha256": "2df685c831114d9077cdedcc43d8e47ed6c33a8eb9de7e9bb5b7563673a174c1",
+  "sampling": {
+    "max_tokens": 96,
+    "temperature": 0,
+    "seed": 42,
+    "cache_prompt": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "mode_summaries": [
+    {
+      "mtp_enabled": true,
+      "processes": 4,
+      "responses": 24,
+      "all_reference_checks_passed": true,
+      "median_six_request_ms": 13952.449707547203,
+      "median_native_cpu_seconds_per_six_requests": 0.4188712916666666,
+      "median_first_token_ms": 854.5798539998941,
+      "median_peak_model_rss_bytes": 8395857920.0,
+      "median_peak_model_charged_bytes": 1018665872.0
+    },
+    {
+      "mtp_enabled": false,
+      "processes": 4,
+      "responses": 24,
+      "all_reference_checks_passed": true,
+      "median_six_request_ms": 20267.12977013085,
+      "median_native_cpu_seconds_per_six_requests": 0.711953625,
+      "median_first_token_ms": 717.1245000208728,
+      "median_peak_model_rss_bytes": 7650975744.0,
+      "median_peak_model_charged_bytes": 595073384.0
+    }
+  ],
+  "group_metrics": [
+    {
+      "index": 0,
+      "mtp_enabled": true,
+      "six_request_ms": 14551.646874053404,
+      "native_cpu_seconds": 0.38350045833333324,
+      "peak_model_rss_bytes": 8396062720,
+      "peak_model_charged_bytes": 1018731432
+    },
+    {
+      "index": 1,
+      "mtp_enabled": false,
+      "six_request_ms": 20532.98399806954,
+      "native_cpu_seconds": 0.8163540833333331,
+      "peak_model_rss_bytes": 7650852864,
+      "peak_model_charged_bytes": 595040616
+    },
+    {
+      "index": 2,
+      "mtp_enabled": false,
+      "six_request_ms": 20036.887123947963,
+      "native_cpu_seconds": 0.7192672083333332,
+      "peak_model_rss_bytes": 7651098624,
+      "peak_model_charged_bytes": 595269992
+    },
+    {
+      "index": 3,
+      "mtp_enabled": true,
+      "six_request_ms": 13959.316208027303,
+      "native_cpu_seconds": 0.41357037500000005,
+      "peak_model_rss_bytes": 8395407360,
+      "peak_model_charged_bytes": 1018698592
+    },
+    {
+      "index": 4,
+      "mtp_enabled": true,
+      "six_request_ms": 13890.630331938155,
+      "native_cpu_seconds": 0.42417220833333313,
+      "peak_model_rss_bytes": 8396144640,
+      "peak_model_charged_bytes": 1018551184
+    },
+    {
+      "index": 5,
+      "mtp_enabled": false,
+      "six_request_ms": 20307.76787409559,
+      "native_cpu_seconds": 0.647030875,
+      "peak_model_rss_bytes": 7650328576,
+      "peak_model_charged_bytes": 595106152
+    },
+    {
+      "index": 6,
+      "mtp_enabled": false,
+      "six_request_ms": 20226.491666166112,
+      "native_cpu_seconds": 0.7046400416666667,
+      "peak_model_rss_bytes": 7651229696,
+      "peak_model_charged_bytes": 594958696
+    },
+    {
+      "index": 7,
+      "mtp_enabled": true,
+      "six_request_ms": 13945.583207067102,
+      "native_cpu_seconds": 0.45058358333333326,
+      "peak_model_rss_bytes": 8395653120,
+      "peak_model_charged_bytes": 1018633152
+    }
+  ],
+  "all_answers_identical_across_modes_and_repeats": true,
+  "six_request_wait_reduction_percent": 31.157248876405053,
+  "native_cpu_work_reduction_percent": 41.165930341787835,
+  "whole_matrix_minimum_host_available_bytes": 5662048256,
+  "ending_host_swap_growth_bytes": 0,
+  "restored_selected_model": true,
+  "restored_ready_seconds": 1.8418407919816673,
+  "decision": "Keep existing M5 MTP enabled; no default or asset changes. Current native Small/Intel E2B profiles have no configured drafter, so no applicable on/off arm without changing assets.",
+  "limitations": "Only direct inference controls; no code execution or broad coding/repair score, no full voice overlap, whole-app physical RAM, GPU energy or battery claim. RSS and charged views overlap and cannot be summed. First-token median is higher with MTP. Four fresh processes per mode, uncontrolled OS caches/desktop activity.",
+  "validation": {
+    "python_tests": 497,
+    "optional_skips": 3,
+    "node_checks_unchanged": 15
+  },
+  "local_gemma_test_authoring": "First proposal fails list lookup and requested counterexample. Concrete feedback produces a corrected valid counterexample/test; host executes assertions and checks installed method AST against proposal. Two attempts, not independent review or measured token savings.",
+  "protected_state_preserved": true,
+  "live_mtp_mode_restored": true,
+  "installed_capabilities": [
+    {
+      "machine": "M5",
+      "profile": "medium",
+      "architecture": "arm64",
+      "model": "gemma-4-12b-it-qat-q4_0.gguf",
+      "context": 16384,
+      "cpu_only": false,
+      "draft_configured": true,
+      "configured_draft_installed": true,
+      "source_mtp_flag": true,
+      "live_spec_type": "draft-mtp",
+      "live_draft_length": "2",
+      "live_gpu_layers": "all",
+      "model_ready": true
+    },
+    {
+      "machine": "Small",
+      "profile": "small",
+      "architecture": "arm64",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "context": 8192,
+      "cpu_only": false,
+      "draft_configured": false,
+      "configured_draft_installed": false,
+      "source_mtp_flag": false,
+      "live_spec_type": null,
+      "live_draft_length": null,
+      "live_gpu_layers": "all",
+      "model_ready": true
+    },
+    {
+      "machine": "Intel",
+      "profile": "small",
+      "architecture": "x86_64",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "context": 8192,
+      "cpu_only": true,
+      "draft_configured": false,
+      "configured_draft_installed": false,
+      "source_mtp_flag": false,
+      "live_spec_type": null,
+      "live_draft_length": null,
+      "live_gpu_layers": "0",
+      "model_ready": true
+    }
+  ]
+}

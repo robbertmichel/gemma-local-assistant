@@ -1,5 +1,24 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 53: current M5 MTP ablation — 2026-12-23
+
+Keep the existing M5 MTP setting. Four fresh native processes per mode, ordered ABBAABBA, use the same installed 12B QAT target, 16K context, batch/ubatch 256, cache RAM 0 and thinking off. Three short literal/reference-AST controls run twice in each process with prompt caching enabled, temperature 0, seed 42 and a 96-token cap. All 48 controls pass; each case returns identical text across modes/repeats. This is inference timing and validation preservation, not an executed programming/repair score or microphone-to-voice comparison. [Allowlisted metrics and capability facts](mtp-current-summary.json).
+
+| M5 observation | **Existing MTP on, draft length 2** | MTP off |
+| --- | ---: | ---: |
+| Median sum of six response waits | **13.95 s** | 20.27 s |
+| Median native CPU work during six requests | **0.419 CPU s** | 0.712 CPU s |
+| Median first content token | 0.855 s | **0.717 s** |
+| Median fresh-process readiness | 2.03 s | **1.53 s** |
+| Median per-process peak model RSS | 7.819 GiB | **7.126 GiB** |
+| Median per-process peak charged view | 0.949 GiB | **0.554 GiB** |
+
+The fixed six-response wait is 31.16% shorter with MTP, and sampled native CPU work is 41.17% lower. MTP raises the model-server RSS view by about 710 MiB and the separate charged view by about 404 MiB. Those counters overlap, omit other app/OS/GPU-service costs and must not be added or called total physical app RAM. CPU work is not energy. Whole-matrix minimum host available is 5.27 GiB; ending swap is unchanged and no guard triggers. Ordinary desktop activity and filesystem caches are uncontrolled. First-token/readiness waits are higher with MTP, so no universal latency claim follows.
+
+The unchanged 256 MiB/600 s outer guard and per-runtime guards remain active. The original model returns READY in 1.84 s; actual live flags confirm MTP length 2 restored, and all protected INI/editor/native/app metadata hashes match after full tests. No default, weight, context or voice change. Actual Small GPU and Intel CPU E2B installations have no configured drafter or live MTP flag; on/off is not applicable to their current profiles, not a universal backend incompatibility verdict.
+
+Five validator tests pass, including one local Gemma-authored method. Its first proposal incorrectly indexes a list and uses a null answer; concrete failure feedback yields a valid changed-function counterexample in the second proposal. Host checks its oracle, executes the method and verifies the installed AST matches the reviewed proposal. Independent host tests first expose malformed-row acceptance/crashes, which are repaired with failures retained. Full 497-test Python suite passes (three optional skips); earlier Node 15 is unchanged. No independent review or measured token saving is claimed. Full voice overlap, physical memory/energy and peer resource qualification remain open under 53/54–56; no overnight trial is started.
+
 ## Item 49: preserve working helpers during failed rebuilds — 2026-12-23
 
 The Apple speech builder previously replaced the installed executable before signing and verification. Executed signing/verification failure tests leave the new binary in place, reproducing a damaged-install risk. The builder now compiles, signs and verifies a complete candidate bundle in private staging, then publishes it with rollback. A failed rollback keeps the previous bundle outside temporary cleanup and reports its recovery path. Unexpected files/symlinks are refused. A subsequent interruption regression exposes the first repair's gap; publication now also restores the old bundle on interruption. Both failing versions are preserved privately.
