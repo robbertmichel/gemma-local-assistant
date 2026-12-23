@@ -1,5 +1,16 @@
 # Gemma agent checkpoint
 
+## Item 98 completed and reconciled — 2026-12-24
+
+- Continuation comparison-97e81dc1ccd74c9699e5c37a8d815f3e is complete; session 27135 exited 0. Both stacks score 10/12, first implementation 4/6, first repair 4/6 and final seeded repair 6/6. Matched correct means Native 54.61666 s / LiteRT 36.55712 s (33.07% less time). Server CPU means 3.53086 / 0.41285 s, excluding GPU work and unmeasured energy. Available memory overlaps; no whole-system RAM saving claim. Report/README retain the measured table and limits.
+- All completed blocks have no guard stop or ending swap growth; new receipts confirm cleanup. Controller verifies original Native restored, private settings preserved and no uncertain cleanup. Reconciliation checks inherited block bytes, task counts, guard gates and arithmetic. Seven archived baseline hashes remain unchanged. Preserve original startup failure, separate recovery receipt and interrupted counterbalance/cache-change caveat. Context implementations remain incomplete: Native deadline; LiteRT public failures followed by repair prompts exceeding the frozen 10,000-byte cap. No replay or default change.
+- 609 Python tests pass (eleven skips), separate seven observer checks and fifteen focused checks pass. Local summary review v1 hits output cap; narrowed v2 confirms the arithmetic and no RAM-saving conclusion in 9.58 s, preserving the native PID; this is local self-review, not independent evidence. TODO 98 checked; current 60/127 closed. Commit/push results, source-sync peers preserving configuration/model processes, then inspect next eligible item. Earlier live entries below are historical. No archived overnight or thinking-on runs.
+
+## Item 98 continuation live — 2026-12-24
+
+- cb4f3a6 committed and pushed. Authorised continuation runs in exec session 27135, private comparison-97e81dc1ccd74c9699e5c37a8d815f3e; log item98-live-controller-v2.log and reader item98-progress-v2.py under .native-runtime/gemma-helper. Preserve source/fixture hashes while running. Earlier native block 0 is inherited untouched, not replayed.
+- SDK block 1 completed five of six correct, with no new swap and cleanup confirmed. Context implementation first proposal failed public checks; repair prompt hit the fixed size cap, so final outcome is incomplete. Context seeded repair passed on proposal three. Minimum host available 4.46 GiB is remaining memory, not used memory. SDK block 2 is active; final native block 3 and restoration are still required. No production default switch. Item 98 remains open at 59/127.
+
 ## Item 98 recovered; cache qualification and continuation prepared — 2026-12-24
 
 - The earlier live-run entry is historical: comparison-f1037761f3a74c65b5175c877770f5cd stopped. Native block 0 scored five of six tasks correct; context implementation timed out unscored. Context seeded repair needed two proposals. LiteRT reached startup but produced no coding proposals. Its observer cleanup raised PermissionError and lost the receipt; the exact original stop reason is unknown. Host swap ended about 349 MiB above the initial baseline, beyond the unchanged 256 MiB allowance.

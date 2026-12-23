@@ -1,5 +1,28 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 98 completed: thinking-off coding comparison — 2026-12-24
+
+Two Native and two LiteRT blocks each score 5/6, giving **10/12 correct per stack**. Each has 4/6 first-pass implementations, 4/6 first-pass seeded repairs and 6/6 final seeded repairs. Configuration and tool-ordering tasks pass first proposal throughout. Native context repair needs two proposals each time; LiteRT needs three. Native context implementations time out at 120 s. LiteRT first context proposals complete but fail public checks; both repair prompts are 11,394 UTF-8 bytes and are rejected by the fixed 10,000-byte collector limit. Their final outcomes are incomplete, retaining the actual incorrect first proposals and blocked repairs. No proposal budget is reset or failed cell excluded from the correctness denominator.
+
+| Measured quantity | Native | LiteRT with local-attention ring buffers |
+| --- | ---: | ---: |
+| Final correctness across both blocks | 10/12 | 10/12 |
+| Mean time, ten matched correct tasks, including checks/repairs | 54.62 s | **36.56 s** |
+| Mean time across all twelve task outcomes | 65.58 s | 49.11 s |
+| Server CPU time per matched correct task | 3.531 CPU s | 0.413 CPU s |
+| Client CPU / verification-worker CPU per correct task | 0.195 / 0.103 s | 0.120 / 0.110 s |
+| Sampled tree peak RSS, two blocks | 8.47 / 8.36 GiB | 0.78 / 0.81 GiB |
+| Sampled tree peak charged footprint | 1.58 / 1.65 GiB | 2.61 / 2.60 GiB |
+| Minimum whole-host available memory | 4.70 / 4.54 GiB | 4.46 / 4.79 GiB |
+| Ending swap growth within each completed block | 0 / 0 MiB | 0 / 0 MiB |
+| Load-to-ready, excluding checksum work | 2.05 / 2.54 s | 5.10 / 4.08 s |
+
+LiteRT takes 33.07% less time on matched correct tasks and 88.31% less server CPU time. These CPU counters exclude GPU work; energy is unmeasured. RSS and charged footprint are overlapping OS accounting views with different backend allocation paths, not additive totals or GPU-complete measurements. **No whole-system memory saving is established**: available memory overlaps and charged footprint is higher for LiteRT. All available-memory figures mean remaining memory, not used memory. Different quantised model packages, template/speculation/cache mechanisms and only two repeats limit generalisation.
+
+The first SDK startup failed before coding; its missing observer receipt and separate verified recovery remain intact. The continuation preserves Native block 0 byte-for-byte, explicitly changes only the SDK cache choice and recovery machinery, then runs LiteRT/LiteRT/Native. This is interrupted counterbalancing with different host swap baselines, not an uninterrupted ABBA run or an isolated cache/backend causal test. Completed blocks have no guard stop; new receipts confirm cleanup, and the controller confirms original Native model restoration and unchanged private settings. No production model/backend change or Small/Intel qualification follows.
+
+Private evidence: comparison-97e81dc1ccd74c9699e5c37a8d815f3e controller/continuation, four block results and reconciliation-v1.json under .native-runtime/coding-v2; the inherited observer and original failure are in comparison-f1037761f3a74c65b5175c877770f5cd. Host reconciliation verifies inherited bytes, all lifecycle gates and arithmetic. Seven archived fixture/score files retain original hashes. The 609-test suite and separate seven-observer/15-focused checks pass. Item 98 closes at 60/127; bounded prompt handling remains a documented comparison limitation, not a successful repair claim.
+
 ## Item 98 interrupted trial and recovery — 2026-12-24
 
 Native block 0 completed with five of six tasks correct. Configuration implementation/repair took 50.93/36.90 s; tool ordering implementation/repair took 46.15/37.25 s. Context implementation reached the 120 s response limit and remains incomplete, with partial code unscored. Context repair passed after two proposals in 101.53 s; its first proposal failed. These are one block's task times, not comparative speed results.
