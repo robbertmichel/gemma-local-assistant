@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "scope": "Item 45 runtime and app-server qualification; frontend/listening/whole-app memory and energy still pending",
+  "scope": "Item 45 runtime, app-server and browser playback qualification; owner retest, whole-app memory and energy still pending",
   "status": "automated_checks_passed_remaining_gates_open",
   "app_routes": [
     {
@@ -246,5 +246,40 @@
     "optional_skips": 3,
     "benchmark_cli_preflights_checked": true,
     "existing_primary_quality_scores_preserved": true
+  },
+  "owner_followup": {
+    "date": "2026-12-23",
+    "context": "Follow-up to requested M5-first tests; machine not separately re-labelled",
+    "currency_pronunciation": "works perfectly",
+    "stop_then_record_recovery": "passed",
+    "playback_stop_button": "disappears before speech; reproduced and repaired, owner retest pending"
+  },
+  "frontend_playback_repair": {
+    "asset_version": 50,
+    "node_playback_regressions": 6,
+    "all_node_checks_passed": true,
+    "python_tests": 467,
+    "optional_skips": 3,
+    "real_chrome": {
+      "status": "passed",
+      "checks": {
+        "visibleDuringPlayback": true,
+        "playing": true,
+        "stopped": true,
+        "freshVisible": true,
+        "endedHidden": true,
+        "localStopOnly": true
+      },
+      "scope": "Actual app DOM and Chrome WebAudio; synthetic muted WAV, no live model/microphone"
+    },
+    "guard_elapsed_seconds": 2.8803309579379857,
+    "guard_stop_reason": null,
+    "host_swap_growth_bytes": 0,
+    "remaining": "Owner retest after refresh; whole-app memory and energy still open",
+    "preserved_failures": [
+      "Before-repair missing Stop, late resume and normal-end control failures",
+      "Expanded start-error regression failed then repaired",
+      "Optional browser fixture import/load-timing/immutable-helper errors corrected; logs retained privately"
+    ]
   }
 }

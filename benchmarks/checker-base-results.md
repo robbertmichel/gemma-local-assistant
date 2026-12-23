@@ -1,10 +1,18 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 45: owner follow-up and playback Stop — 2026-12-23
+
+Following the M5-first instructions, the owner confirms the currency pronunciation test works perfectly and Stop followed by Record recovers. The owner also finds Stop has disappeared by the time speech begins. This is a separate frontend defect: server completion clears the generation busy flag while browser speech remains queued/playing, and Stop previously required that flag.
+
+Stop now remains available for generation, pending audio or an active source. Playback-only Stop cancels local audio without posting an expired/null request ID; generation Stop retains its owned backend request. A second generation check after AudioContext.resume prevents cancelled audio from starting late. Audio-start failures clear the source so Stop does not remain stuck. Asset version 50 ensures a fresh page loads the repair.
+
+Six production-code Node regressions cover playing/queued speech, decode/resume cancellation, fresh-reply recovery, owned request targeting and normal/error cleanup. All JavaScript checks pass; Python suite passes 467 tests with three optional skips. Actual Chrome/DOM/WebAudio passes six checks using synthetic muted audio, without microphone/model calls or new swap. Initial browser-fixture import/loading/immutable-helper failures are retained and corrected. Owner post-refresh playback retest, whole-app memory and power acceptance remain open. [Evidence](cancellation-qualification-summary.json). No category is falsely closed; progress remains 46/124.
+
 ## Item 53: speech-only euro ordering — 2026-12-23
 
 The shared speech formatter now sends `€17` to Kokoro as `17 euros`, while the original answer stays on screen/in history. It preserves attached signs, handles singular/plural euros/cents and one/two decimal digits with dot or comma. For example, `€17.5` becomes `17 euros and 50 cents`, and `-€1.01` becomes `minus 1 euro and 1 cent`. Grouped/ambiguous amounts, ranges, word suffixes and non-euro currencies are left untouched rather than guessed. No voice, speed, retention or model setting changes.
 
-Focused amount fixtures and real CLI/browser speech-queue integration tests pass, with displayed tokens unchanged. Full Python suite: 467 tests, three optional skips. M5 actual Bella/MLX at 1.1 produces a valid private 7.55-second WAV in 5.486 s, releases the voice worker/pool and stays inside the existing swap guard without observed growth. This proves valid audio and the input sent to synthesis; it does not prove audible pronunciation or any speed/memory improvement. Owner listening remains required. `benchmarks.euro_speech` prepares an ignored mode-600 sample without playback; reruns must first archive the previous sample.
+Focused amount fixtures and real CLI/browser speech-queue integration tests pass, with displayed tokens unchanged. Full Python suite: 467 tests, three optional skips. M5 actual Bella/MLX at 1.1 produces a valid private 7.55-second WAV in 5.486 s, releases the voice worker/pool and stays inside the existing swap guard without observed growth. Automated evidence proves valid audio and synthesis input, with no speed/memory claim. The owner subsequently confirms the requested pronunciation test works perfectly; Small/Intel listening remains open. `benchmarks.euro_speech` prepares an ignored mode-600 sample without playback; reruns must first archive the previous sample.
 
 M5 Gemma proposes six bounded edge cases in 20.981 s. The first four straightforward cases are useful. Two suggestions are rejected: keeping an unambiguous integer unchanged and treating a one-digit decimal as five rather than fifty cents. Host validation preserves correct amounts. [Allowlisted evidence](euro-speech-summary.json).
 

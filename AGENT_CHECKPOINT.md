@@ -1,5 +1,13 @@
 # Gemma agent checkpoint
 
+## Owner follow-up: playback Stop repair — 2026-12-23
+
+- Owner follows requested M5-first tests: currency pronunciation works perfectly; Stop followed by Record recovers; Stop is already gone when speech begins. No separately labelled Small/Intel audible acceptance is inferred. Record currency pass and recovery, retain item 45's playback UI defect and whole-app memory/power gates.
+- Reproduced actual app JS: server completion calls setBusy(false), hiding Stop despite queued/playing browser audio; stopChat also rejects non-busy playback. Stop now follows generation/pending/source state and handles local-only audio without sending a stale request ID. Added generation check after AudioContext.resume to suppress late cancelled audio; clear source on start error. HTML asset version 50.
+- Six new production-code Node tests pass: playing/queued, decode/resume cancellation, fresh recovery, backend request ownership and normal/error cleanup. Pre-repair failures and expanded audio-start error retained; first unbounded test runner explicitly terminated and fixture now has timeouts. All JS checks pass. Python suite: 467 tests, three optional skips. A mistyped focused Python module command failed before discovery; no production defect inferred.
+- Actual isolated Chrome/DOM/WebAudio passes six muted synthetic-audio checks in guarded trial v4, no new swap or microphone/model calls. Earlier fixture failures (stagehand environment lacks Flask bootstrap; deferred script loading; immutable helper reassignment) corrected without installing dependencies or weakening assertions. Direct optional runner: .venv-stagehand315/bin/python tests/test_playback_chrome.py. Raw guard/logs remain ignored.
+- TODO/euro/cancellation evidence updated before commit; 46/124 closed. Commit/push the scoped UI fix, refresh verified web workers on all three Macs preserving model PIDs/INIs and access controls, then ask owner to reload and repeat only speech Stop. Actual human confirmation of the repaired button and whole-app energy/memory remain open; no unattended Intel audio retry or overnight 119.
+
 ## Browser and euro rollout finished; Intel resource guard retained — 2026-12-23
 
 - Code 9ec4e94 pushed/aligned on M5, Small and Intel. Verified final web-only refresh loads both forced-browser-profile cleanup and euro formatting; all model PIDs/private settings preserved, login form 200/API 401, speed 1.1 and server card bottom right. Owner may need to sign in again after service refresh. Both peers pass 62 focused browser/ownership/currency/streaming/internet tests.

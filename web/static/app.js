@@ -110,10 +110,12 @@ function stopSpeech() {
   state.audioGeneration++;
   try { state.audioSource?.stop(); } catch { /* Already finished. */ }
   state.audioSource=null;
+  updateStopButton();
 }
 function queueAudio(encoded, timing=null) {
   const generation=state.audioGeneration;
   state.audioPending++;
+  updateStopButton();
   if (state.wake) wakeStatus('Gemma is speaking. Listening is paused.');
   state.audioQueue=state.audioQueue.then(async()=>{
     if (generation!==state.audioGeneration) return;
@@ -123,15 +125,18 @@ function queueAudio(encoded, timing=null) {
     const buffer=await state.audioContext.decodeAudioData(bytes.buffer);
     if (generation!==state.audioGeneration) return;
     await state.audioContext.resume();
+    if (generation!==state.audioGeneration) return;
     await new Promise(resolve=>{
       const source=state.audioContext.createBufferSource(); source.buffer=buffer;
       source.connect(state.audioContext.destination); state.audioSource=source;
       source.onended=()=>{ if (state.audioSource===source) state.audioSource=null; resolve(); };
-      source.start();
+      try { source.start(); }
+      catch(error) { if (state.audioSource===source) state.audioSource=null; throw error; }
       timing?.mark('first_playback_scheduled_ms');
     });
   }).catch(error=>toast(`Voice playback failed: ${error.message}`,true)).finally(()=>{
     state.audioPending--;
+    updateStopButton();
     state.wakeResumeAt=Date.now()+700;
     if (state.wake && !state.audioPending) wakeStatus('Listening for “Hey Gemma”…');
   });
@@ -294,8 +299,13 @@ function openTasks() { $('tasksModal').classList.remove('hidden'); $('toolsPanel
 function setBusy(value) {
   state.busy=value; $('sendButton').disabled=value;
   $('sendButton').textContent=value?'···':'➤';
-  $('stopButton').classList.toggle('hidden',!value); $('stopButton').disabled=!value;
+  updateStopButton();
   $('steerButton').classList.toggle('hidden',!value); $('steerButton').disabled=!value;
+}
+function updateStopButton() {
+  const active=state.busy || state.audioPending>0 || !!state.audioSource;
+  $('stopButton').classList.toggle('hidden',!active);
+  $('stopButton').disabled=!active || state.stopRequested;
 }
 async function steerChat() {
   if (!state.busy || state.stopRequested) return;
@@ -306,12 +316,13 @@ async function steerChat() {
   await stopChat();
 }
 async function stopChat(options=null) {
-  if (!state.busy || state.stopRequested) return;
+  if ((!state.busy && !state.audioPending && !state.audioSource) || state.stopRequested) return;
   if (options?.speechCheck!==true && state.currentTurn) state.currentTurn.userStopped=true;
   state.currentTurn?.timing?.mark('stop_requested_ms');
   stopSpeech();
   state.currentTurn?.timing?.mark('playback_stop_called_ms');
-  state.stopRequested=true; $('stopButton').disabled=true;
+  state.stopRequested=true; updateStopButton();
+  if (!state.busy) return;
   if (state.replyStatus) state.replyStatus.textContent='Stopping…';
   try {
     const result=await jsonPost('/api/chat/stop',{request_id:state.requestId});

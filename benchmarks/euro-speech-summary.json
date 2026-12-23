@@ -88,7 +88,7 @@
     "optional_skips": 3
   },
   "limits": [
-    "No audible pronunciation acceptance yet; owner listening required",
+    "Owner confirms requested pronunciation test; Small/Intel listening and remaining hardware gates stay open",
     "No memory/CPU speedup or whole-app physical/energy claim",
     "No change to weights, voices, speed or retention defaults",
     "Grouped/ambiguous amounts, ranges and non-euro currencies are left for the existing backend",
@@ -102,5 +102,11 @@
     "private_settings_preserved": true,
     "login_and_unauthenticated_api_checks_passed": true,
     "raw_audio_private": true
+  },
+  "owner_audible_followup": {
+    "date": "2026-12-23",
+    "result": "Pronunciation test works perfectly",
+    "context": "Follow-up to M5-first instructions; no separate machine label",
+    "small_and_intel_listening": "unconfirmed"
   }
 }
