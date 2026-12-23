@@ -57,7 +57,7 @@ class Execution:
         if self.status == 'partial':
             return 'error', f'Partially verified: {self.verified_count} saved workbook(s); other changes unfinished.'
         if self.status == 'unverified':
-            return 'error', 'No verified saved workbook; changes remain unverified.'
+            return 'error', 'Requested work remains unverified; inspect any saved outputs before retrying.'
         if self.status == 'stopped':
             return 'stopped', 'Stopped; existing saved files and execution evidence retained.'
         return 'done', 'Reply finished; no external action confirmed.'

@@ -113,6 +113,7 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                 except Exception as exc:
                     result_text = "Tool error: " + str(exc)
                 messages.append({"role": "system", "content": "Read-only full-workbook audit result follows. Report its findings and limits accurately: " + result_text[:24000]})
+            invalid_calls = 0
             for _ in range(10):
                 try:
                     response = ollama.chat(model=MODEL_NAME, messages=messages, tools=tools,
@@ -134,7 +135,8 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                 messages.append(message.model_dump(exclude_none=True))
                 for index, call in enumerate(message.tool_calls):
                     name = call.function.name
-                    arguments, error = validate_call(name, call.function.arguments or {}, schemas)
+                    arguments, error = validate_call(name, call.function.arguments, schemas)
+                    invalid_calls += bool(error or index >= 4)
                     writing = name in WRITE_TOOLS
                     if writing and ledger is not None and (index >= 4 or error):
                         ledger.failed = True
@@ -164,6 +166,14 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                                 ledger.failed = True
                             result_text = "Tool error: " + str(exc)
                     messages.append({"role": "tool", "tool_name": name, "content": result_text[:16000]})
+                    if invalid_calls >= 3:
+                        if ledger is not None:
+                            return _limit_answer(messages, emit, ledger)
+                        from web.execution_scope import current_execution
+                        current_execution().status = 'unverified'
+                        answer = 'I stopped after three invalid tool calls. The requested checks remain unverified; no further tool ran.'
+                        emit({"type": "token", "text": answer})
+                        return answer
             return _limit_answer(messages, emit, ledger)
 
 

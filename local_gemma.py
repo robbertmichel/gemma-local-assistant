@@ -258,14 +258,29 @@ class _Message:
         self.content = raw.get("content") or ""
         self.tool_calls = []
         self.reasoning_content = raw.get("reasoning_content") or raw.get("reasoning") or raw.get("thinking") or ""
-        for call in raw.get("tool_calls") or []:
+        calls = raw.get('tool_calls')
+        calls = [] if calls is None else calls
+        if type(calls) is not list or len(calls) > 40:
+            raise RequestError('Invalid or excessive tool-call batch')
+        identifiers = set()
+        for call in calls:
+            if type(call) is not dict or type(call.get('function')) is not dict:
+                raise RequestError('Invalid tool-call object')
             function = call["function"]
-            arguments = function.get("arguments") or {}
-            if isinstance(arguments, str):
-                try:
-                    arguments = json.loads(arguments)
-                except json.JSONDecodeError:
-                    pass  # The tool boundary reports invalid JSON to Gemma for repair.
+            name, identifier = function.get('name'), call.get('id')
+            if type(name) is not str or not 0 < len(name) <= 128:
+                raise RequestError('Invalid tool name')
+            if identifier is not None:
+                if type(identifier) is not str or not 0 < len(identifier) <= 128 or identifier in identifiers:
+                    raise RequestError('Invalid or duplicate tool-call identity')
+                identifiers.add(identifier)
+            from tool_arguments import copy_object
+
+            arguments = function.get("arguments", {})
+            try:
+                arguments = copy_object(arguments)
+            except ValueError:
+                pass  # Preserve invalid input so the tool boundary can report it for repair.
             self.tool_calls.append(_ToolCall(function["name"], arguments, call.get("id")))
 
     def model_dump(self, exclude_none=True):

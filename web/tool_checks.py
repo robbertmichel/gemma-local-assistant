@@ -1,7 +1,7 @@
 """Checks for tool definitions and model supplied arguments."""
 
-import json
 import asyncio
+from tool_arguments import copy_object
 
 from jsonschema import Draft202012Validator
 
@@ -37,15 +37,14 @@ def lint_tools(tools):
 
 def validate_call(name, arguments, schemas):
     """Return parsed arguments or an error Gemma can use to repair its call."""
+    if type(name) is not str or not 0 < len(name) <= 128:
+        return None, 'Unknown tool: invalid name'
     if name not in schemas:
         return None, f"Unknown tool: {name}"
-    if isinstance(arguments, str):
-        try:
-            arguments = json.loads(arguments)
-        except json.JSONDecodeError as exc:
-            return None, f"Invalid JSON arguments: {exc.msg}"
-    if not isinstance(arguments, dict):
-        return None, "Tool arguments must be a JSON object"
+    try:
+        arguments = copy_object(arguments)
+    except ValueError as exc:
+        return None, 'Invalid JSON arguments: '+getattr(exc, 'msg', str(exc))
     schema = schemas[name]
     unknown = set(arguments) - set(schema.get("properties", {}))
     if unknown:
