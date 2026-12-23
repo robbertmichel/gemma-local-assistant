@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 93 acceptance and rollout complete — 2026-12-23
+
+Source b824a85 is deployed on all three Macs. Verified web-only restarts preserve native model PIDs, private settings and browser credentials; login forms and anonymous API denial pass everywhere. Each own native model stays ready. Actual synthetic workbook creation, preview-dependent edit, original preservation and host-reopened/journal agreement pass on all three, alongside root 575 Python checks (three optional skips), each peer's 104 critical regressions, Node 15 and valid MCP schemas.
+
+The two-revision native grounding oracle also passes everywhere: correct current amount 17 then 70, S1/page 7 evidence and changed source hashes despite identical source size/timestamp. Small takes 0.78/0.69 s with 1.12/0.71 native CPU s; Intel 1.63/1.48 s with 8.72/8.11 CPU s; M5 3.44/2.20 s with 1.47/0.69 CPU s. Different installed models and warm/cache/desktop states prevent a matched speed ranking. All workbook/grounding guards exit 0 without stops or ending host-swap growth. Native process memory views in the table below remain overlapping, incomplete accounting rather than total app/physical use or memory remaining. Energy is unmeasured.
+
+TODO 93/94–96 close from the declared supported-workflow checks, taking the score to 58/127. The category remains active with its unfinished peers. Code owns write receipts, deterministic calculations, tool permissions and document assembly; model advice is not proof of execution or universal factual correctness. Generated English claims retain the documented lexical/quoted-example limitations, and document hashing retains collection-dependent disk cost and possible private extraction snapshots after forced termination. Raw failures, corrections and item93-* rollout/model/resource evidence remain private. No owner files/actions, model/default changes, thinking-on or overnight trials were involved. Completion-note/source sync is documentation-only and requires no further web restart.
+
 ## Item 93: own-model tool qualification on three Macs — 2026-12-23
 
 Both peers are source-synced to d08dfed and each passes 104 critical regressions. Real installed-model proposals go through production MCP/ledger against synthetic private workbooks. Host reopening verifies all four created cells, preview-token-dependent B2 edit from 17 to 13, original preservation and truthful journal/task status. No uncertain write is retried.
