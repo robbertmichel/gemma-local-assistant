@@ -143,7 +143,8 @@ class ExcelMCPTest(unittest.TestCase):
         final = _ChatResponse({"message": {"content": "Done"}})
         events = []
         with patch("web.excel_mcp_client.ollama.chat", side_effect=[first, final]) as model:
-            self.assertEqual(run_excel("list Excel workbooks", [], events.append), "Done")
+            from web.generated_reply import UNVERIFIED
+            self.assertEqual(run_excel("list Excel workbooks", [], events.append), UNVERIFIED)
         messages = model.call_args.kwargs["messages"]
         tool_messages = [item for item in messages if item.get("role") == "tool"]
         self.assertEqual(len(tool_messages), 5)

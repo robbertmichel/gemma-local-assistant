@@ -15,12 +15,13 @@ from web.bookkeeping_skill import review_instructions
 from web.context_filter import relevant_history
 from web.tool_checks import validate_call
 from web.excel_receipts import WRITE_TOOLS, WriteLedger, result_payload
+from web.generated_reply import checked_reply
 
 
 ROOT = Path(__file__).resolve().parents[1]
 EXCEL_INTENT = re.compile(r"\bexcel\b|\bspreadsheet\b|\bworkbook\b|\.xlsx\b|^/excel\b", re.I)
 WRITE_INTENT = re.compile(r"\b(?:create|build|edit|change|update|write|fill|add|correct|fix)\b", re.I)
-READ_ONLY = re.compile(r"\b(?:do not|don't|never)\s+(?:alter|edit|change|modify|write)\b|\bread[ -]?only\b|\bjust report\b", re.I)
+READ_ONLY = re.compile(r"\b(?:do not|don['’]t|never)\s+(?:alter|create|build|edit|change|update|modify|write|fill|add|correct|fix|save|delete|remove)\b|\bread[ -]?only\b|\bjust report\b", re.I)
 AUDIT_INTENT = re.compile(r"\b(?:audit|discrepanc(?:y|ies)|mistakes?|errors?|reconcil(?:e|iation)|check (?:this|the) (?:file|workbook|spreadsheet))\b", re.I)
 
 
@@ -44,9 +45,14 @@ def _limit_answer(messages: list[dict], emit, ledger=None) -> str:
         "State clearly which parts of the request remain unverified or unfinished. "
         "Do not imply that another workbook check was run."
     )})
+    from web.execution_scope import current_execution
+    execution = current_execution()
+    execution.check_cancelled()
     response = ollama.chat(model=MODEL_NAME, messages=messages, tools=[],
-                           think=False, options={"num_ctx": 8192, "num_predict": 600})
-    answer = (response.message.content or "").strip()
+                           think=False, options={"num_ctx": 8192, "num_predict": 600},
+                           cancelled=execution.cancelled)
+    execution.check_cancelled()
+    answer = checked_reply((response.message.content or "").strip())
     if not answer:
         answer = "I reached the Excel check limit before finishing. Please ask about a smaller part of the workbook."
     emit({"type": "token", "text": answer})
@@ -54,6 +60,9 @@ def _limit_answer(messages: list[dict], emit, ledger=None) -> str:
 
 
 async def _run(prompt: str, history: list[dict], emit, path: str | None = None) -> str:
+    from web.execution_scope import current_execution
+    execution = current_execution()
+    execution.check_cancelled()
     params = StdioServerParameters(command=sys.executable, args=["-m", "web.excel_mcp_server"], cwd=str(ROOT))
     async with stdio_client(params) as (read, write):
         async with ClientSession(read, write) as session:
@@ -117,7 +126,9 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
             for _ in range(10):
                 try:
                     response = ollama.chat(model=MODEL_NAME, messages=messages, tools=tools,
-                                           think=False, options={"num_ctx": 8192, "num_predict": 600})
+                                           think=False, options={"num_ctx": 8192, "num_predict": 600},
+                                           cancelled=execution.cancelled)
+                    execution.check_cancelled()
                 except InterruptedError:
                     raise
                 except Exception:
@@ -129,7 +140,7 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                     return answer
                 message = response.message
                 if not message.tool_calls:
-                    answer = ledger.answer() if ledger is not None else (message.content or "").strip()
+                    answer = ledger.answer() if ledger is not None else checked_reply((message.content or "").strip())
                     emit({"type": "token", "text": answer})
                     return answer
                 messages.append(message.model_dump(exclude_none=True))
@@ -145,6 +156,7 @@ async def _run(prompt: str, history: list[dict], emit, path: str | None = None) 
                     elif error:
                         result_text = "Tool argument error: " + error
                     else:
+                        execution.check_cancelled()
                         emit({"type": "status", "text": f"Excel: {name.replace('_', ' ')}"})
                         try:
                             request = ledger.prepare(name, arguments) if writing and ledger is not None else None

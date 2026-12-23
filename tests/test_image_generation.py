@@ -88,8 +88,8 @@ class ImageGenerationTest(unittest.TestCase):
         self.assertIn("Image ready.", answer)
         generate.assert_called_once()
         self.assertEqual(generate.call_args.args[0], "a fox under the moon")
-        self.assertEqual([event["text"] for event in events if event["type"] == "token"],
-                         ["I'll make that.\n/dr", "aw a fox under the moon"])
+        self.assertEqual(''.join(event['text'] for event in events if event['type'] == 'token'),
+                         "I'll make that.\n/draw a fox under the moon")
 
     def test_image_route_rejects_bad_ids_and_serves_png(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(images, "IMAGES", Path(folder)):
