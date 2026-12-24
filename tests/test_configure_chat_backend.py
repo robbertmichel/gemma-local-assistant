@@ -82,3 +82,13 @@ class ConfigureBackendTest(unittest.TestCase):
                 self.assertEqual(gemma_config.load(path)['chat']['backend'],'llama')
                 self.assertEqual(gemma_config.load(path)['installation']['profile'],'small')
                 gemma_config.load.cache_clear()
+
+    def test_latest_private_values_are_loaded_after_lock_not_reused_from_cache(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            path=Path(temporary)/'gemma.ini';path.write_text('[tts]\nvoice=bf_emma\n')
+            cached=gemma_config.load(path)
+            path.write_text('[tts]\nvoice=af_heart\n')
+            configure.configure(path,'llama','')
+            self.assertEqual(gemma_config.load(path)['tts']['voice'],'af_heart')
+            self.assertEqual(cached['tts']['voice'],'bf_emma')
+            gemma_config.load.cache_clear()

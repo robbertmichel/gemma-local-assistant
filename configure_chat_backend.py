@@ -2,6 +2,7 @@
 
 import argparse
 import configparser
+import fcntl
 import hashlib
 import json
 import os
@@ -9,11 +10,20 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from gemma_config import config_path, load, resolve_path, validate
+from gemma_config import ROOT, config_path, load, resolve_path, validate
 from inference_backends.selection import pinned_model
 
 
 def configure(path, backend, work_backend=None):
+    store=ROOT/'.native-runtime/gemma-helper'
+    store.mkdir(parents=True,exist_ok=True)
+    with (store/'ini.lock').open('a') as lock:
+        fcntl.flock(lock,fcntl.LOCK_EX)
+        load.cache_clear()
+        _configure(path,backend,work_backend)
+
+
+def _configure(path, backend, work_backend=None):
     if backend not in ('llama','litert'):
         raise ValueError('Choose llama or litert')
     source=load(path)

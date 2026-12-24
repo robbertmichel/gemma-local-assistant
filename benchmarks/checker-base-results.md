@@ -1,5 +1,9 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Backend-policy INI write serialization — 2026-12-24
+
+After routing commit 0ec722d, a regression demonstrates that a cached parser could overwrite an unrelated setting changed since the previous read. The backend configurator now uses the shared peer-registration/password ini.lock and reloads after acquiring it. All six atomic/routing-config methods pass, including latest-value preservation, non-mutation, SDK preflight, rollback and portable installer cases. Original failure and passing receipts remain private. This repair changes no model/request behaviour or private INI; no inference phases are repeated. M5 activation and peer checks follow the repair commit.
+
 ## Item 128: M5 task routing prepared and functionally checked — 2026-12-24
 
 The owner requests Native conversation and LiteRT file, bookkeeping and coding work, with later calibration as final task 132. An explicit, default-disabled chat.work_backend policy scopes the existing model lease across a whole task. Direct/lazy-stream chat, Excel and browser model calls, Helper template/tokenization/review and document work share the selection. Only user task/file/follow-up context selects work; generic system/tool text does not. This is a deterministic intent rule, not semantic classification of every paraphrase. Matching workers are reused; a different owned backend is stopped before reload. Shared PID-managed workers survive short-lived clients, while explicit release still finds SDK before FLUX. Status and peer replies report the actual resident/answering model. Small/Intel stay Native; no SDK import/download/autoload. Atomic CLI preflight verifies pinned assets/packages and preserves unrelated INI values; portable/core reinstall behaviour is tested.

@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Routing package committed; final INI-write repair — 2026-12-24
+
+- 0ec722d pushed; shared routing package is source-syncing to both peers. M5 still globally SDK until activation, peers Native; 62/132 closed. Current production no-timeout rollout remains active everywhere. Native/file split is not yet applied.
+- Before activation, a new regression reproduces stale cached config overwriting a newer unrelated voice setting. Backend configurator now takes the same ini.lock as peer registration/password setup, clears cached config only after acquisition, then preserves fresh values. Original failing task-routing-config-cache-failure-v1 log retained; all six atomic-config/routing-config methods pass in lock-pass-v2. No model or private INI changed for this test. Source change is installer/configuration only, outside frozen functional inference inputs; no successful workbook/RAG phase replay.
+- Next update TODO/report, commit/push this small repair, then continue peer checks and activate M5 via prepared activate-m5-hybrid-v1.py (requires clean tracked checkout). Actual current backend is SDK, work blank; script preserves other parsed values and Native rollback assets, selects llama+litert work and restarts verified project web/model. Check standard production MCP client exit/readiness and Native return after activation. Previous 645 Python/26 Node/15 Chrome source package checks and both guarded inference receipts remain as below. Preserve unrelated untracked summaries and paused web_tunnel.py.
+
 ## Item 128 preparation verified; deployment pending — 2026-12-24
 
 - Latest pushed HEAD b8824c7; hybrid source remains uncommitted. Production M5 INI STILL globally LiteRT, work_backend disabled; Small/Intel Native. TODO 62/132. Owner policy is Native conversation / LiteRT files, bookkeeping and coding; final calibration 132 stays last. Do not claim mixed policy active before transaction and deployment checks.
