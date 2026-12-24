@@ -47,7 +47,9 @@ flowchart TD
     A --> D["Kokoro · Text to speech"]
     A --> E["FLUX.2 Klein · Images"]
     B --> F["Small: E2B · Medium: 12B · Full: 26B A4B"]
-    G["Intern · MTP draft model · Medium and full text chat"] --> B
+    B --> H["Native / llama.cpp · all profiles"]
+    B --> I["Optional LiteRT GPU · qualified 12B local trial"]
+    G["Native MTP draft · Medium and full text chat"] --> H
 ```
 
 Ask Gemma to **show me a diagram of the models used by Gemma** to see this diagram in chat. For bar charts, line charts, scatter plots, and two- or three-set Venn diagrams, provide the values or set relationships in chat or in a readable attachment. Gemma prepares the labels and data, and the chat renders the result locally. Flowcharts and Venn diagrams use a hand-drawn style. FLUX handles illustrations and photos.
@@ -93,6 +95,22 @@ bash install_arm.sh --profile medium
 Fresh configurations install the pinned12B QAT Q4_0 target (about7.0GB), its175MB image projector and matching323MB QAT draft. Installation verifies hashes and prepares the draft from Google's matching checkpoint using pinned conversion sources in an isolated Python3.12 environment. This may download substantial conversion dependencies on first installation; the app never converts weights during startup or chat. A verified cached draft is reused. ARM full/core and Intel use the same preparation entry point; fresh conversion on Intel remains unqualified and may lack compatible dependencies. A hash/dependency failure stops installation rather than substituting an incompatible draft. Other-machine qualification is scheduled with the RAG/VM rollout.
 
 A fresh `bash install_arm.sh` selects `medium`; reinstalling preserves existing INI model choices, including legacy Q5. To opt an existing installation into QAT, back up `gemma.ini`, copy the `[model.medium]` section from `gemma.ini.example` while retaining your directory/context, then rerun the installer. To roll back, restore that section from the backup and restart Gemma. This Mac's pre-adoption backup is `.native-runtime/qat12b/rollback-gemma.ini`; Q5 files are retained. The owner selected QAT after the [measured comparison](benchmarks/checker-base-results.md#official-qat12b-comparison--2026-12-20). Its8.51GiB peak serverRSS is not evidence of8GB fit: keep the small profile on8GB machines until separately tested.
+
+### Can I use LiteRT instead?
+
+LiteRT is an optional backend for a separately qualified Apple Silicon medium/16K installation. Fresh installations still select Native (llama.cpp); Small and Intel keep their existing Native paths. The current experiment uses the pinned 12B LiteRT bundle, GPU/speculative decoding and local-attention ring buffers. It reuses one bundle for text and images. The app process does not import the SDK. It requires the already-qualified isolated SDK environment; this option is not a request for the normal installer to download or adopt it on other Macs.
+
+On a computer with the qualified runtime and model already installed, quit Gemma and select it with:
+
+```bash
+.venv-app/bin/python configure_chat_backend.py --backend litert
+```
+
+Open Gemma again. The command verifies the model checksum and pinned package versions, then changes only the backend choice in private `gemma.ini`. It does not install dependencies, download models or start inference. Keep the Native weights: rolling back uses `.venv-app/bin/python configure_chat_backend.py --backend llama`, followed by restarting Gemma. No failed request is silently replayed on another backend.
+
+The M5 coding trial took about 33% less time on matched correct tasks, with equal scores. Actual app checks show a tradeoff: LiteRT handled image/chart requests faster, while Native's cached follow-ups were faster. The shared near-capacity extraction and exact tool-note failures remain open. This supports an owner-controlled local trial, not a general quality or memory-saving claim. See the [complete measurements and failures](benchmarks/checker-base-results.md).
+
+Helper token budgeting uses the SDK's own template/tokenizer. Output counters distinguish a natural completion from a token limit, and incomplete streams remain incomplete. The optional worker allows bounded long replies rather than imposing the old experimental 512-token default. Normal resource guards, application-owned tools, browser authentication and the existing Kokoro voice remain in place. Automated browser playback uses an explicit silent sink where the headless output clock stalls; that check does not establish physical speaker playback.
 
 ### Optional RAG helper and SSH across computers
 

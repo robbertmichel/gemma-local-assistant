@@ -26,6 +26,7 @@ def validate(config: configparser.ConfigParser) -> None:
     if ALIASES.get(name, name) not in {'small', 'medium', 'full'}:
         raise ValueError('gemma.ini profile must be small, medium or full')
     for section, key, choices in (
+        ('chat', 'backend', {'llama', 'litert'}),
         ('tts', 'runtime', {'mlx', 'onnx'}),
         ('tts', 'keep_warm', {'auto', 'on', 'off'}),
         ('tts', 'voice', {'af_bella', 'af_heart', 'bf_emma'}),
@@ -38,6 +39,14 @@ def validate(config: configparser.ConfigParser) -> None:
     if not 0.8 <= config.getfloat('tts', 'speed') <= 1.6:
         raise ValueError('gemma.ini speech speed must be 0.8–1.6')
     config.getboolean('chat', 'cpu_only')
+    if config['chat']['backend'] == 'litert':
+        if (ALIASES.get(name, name) != 'medium' or config.getboolean('chat', 'cpu_only')
+                or config['hardware']['architecture'] != 'arm64'
+                or config.getint('hardware', 'memory_bytes') < 16*1024**3
+                or config.getint('model.medium', 'context') != 16384):
+            raise ValueError('LiteRT requires a qualified ARM medium/16K GPU installation with at least 16 GiB')
+        if any(not config['litert'][key].strip() for key in ('python', 'model')):
+            raise ValueError('LiteRT interpreter/model paths must not be empty')
     config.getboolean('installation', 'core_only')
     config.getboolean('personal_context', 'enabled')
     if set(config['personal_context']) != {'enabled', 'directory'}:

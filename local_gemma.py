@@ -19,8 +19,9 @@ import ollama as native_ollama
 from gemma_config import cpu_only, setting
 from model_profiles import FULL, PROFILES, ROOT, active_profile
 from model_transport import acquire_file_lock, cancellable_lock, cancellable_response, open_cancellable
+from inference_backends import selection as backend_selection
 
-PROFILE = active_profile()
+PROFILE = backend_selection.profile(active_profile())
 TARGET = PROFILE.target
 DRAFT = PROFILE.directory / PROFILE.draft if PROFILE.draft else None
 MMPROJ = PROFILE.directory / PROFILE.projector if PROFILE.projector else None
@@ -98,6 +99,9 @@ def _managed_pid(target=None, *, vision=None):
         pid = int(PID_FILE.read_text().strip())
         command = subprocess.run(["ps", "-p", str(pid), "-o", "command="],
                                  capture_output=True, text=True, timeout=3)
+        if command.returncode == 0 and backend_selection.owns(
+                command.stdout.strip(), target, port=int(BASE.rsplit(':', 1)[1])):
+            return pid  # The qualified bundle handles both text and vision.
         if command.returncode == 0 and "llama-server" in command.stdout and str(target) in command.stdout:
             if vision is None or (" --mmproj " in command.stdout) == vision:
                 return pid
@@ -107,6 +111,8 @@ def _managed_pid(target=None, *, vision=None):
 
 
 def _server_command(*, vision=False):
+    if TARGET == backend_selection.target():
+        return backend_selection.command()
     command = [setting("chat", "llama_server"), "--model", str(TARGET)]
     if DRAFT and not vision:
         command += ["--spec-type", "draft-mtp", "--spec-draft-model", str(DRAFT),
@@ -354,6 +360,7 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
                 ensure_server(vision=vision, cancelled=cancelled)
                 if cancelled is not None and cancelled.is_set():
                     raise InterruptedError("Gemma response cancelled")
+                finish = None
                 with _request("/v1/chat/completions", payload, cancelled=cancelled) as response, cancellable_response(response, cancelled):
                     for line in response:
                         if cancelled is not None and cancelled.is_set():
@@ -364,10 +371,17 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
                         if data == b"[DONE]":
                             break
                         event = json.loads(data)
+                        if event.get('error'):
+                            raise RequestError('Model stream failed; partial response is incomplete')
                         for choice in event.get("choices", []):
+                            finish = choice.get('finish_reason') or finish
                             content = choice.get("delta", {}).get("content") or ""
                             if content:
                                 yield {"message": {"content": content}}
+                            if finish == 'length':
+                                raise RequestError('Reply reached its output limit; partial response is incomplete')
+                if finish not in ('stop','tool_calls'):
+                    raise RequestError('Model stream ended without a complete response')
         return chunks()
     with exclusive_model_runtime(cancelled=cancelled):
         if cancelled is not None and cancelled.is_set():
@@ -377,6 +391,8 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
             raise InterruptedError("Gemma response cancelled")
         with _request("/v1/chat/completions", payload, cancelled=cancelled) as response, cancellable_response(response, cancelled):
             result = json.load(response)
+    if result.get('error') or not result.get('choices') or result['choices'][0].get('finish_reason') not in ('stop','tool_calls'):
+        raise RequestError('Model response is incomplete; no complete answer or tool request was accepted')
     return _ChatResponse({"message": result["choices"][0]["message"]})
 
 

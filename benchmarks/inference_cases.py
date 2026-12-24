@@ -44,7 +44,8 @@ class Job:
 
 def slots(runtime) -> list[dict]:
     return [{key:row[key] for key in ('id','id_task','is_processing','n_prompt_tokens',
-        'n_prompt_tokens_processed','next_token') if key in row} for row in runtime.get('/slots')]
+        'n_prompt_tokens_processed','next_token','n_decoded','decoded_unit') if key in row}
+        for row in runtime.get('/slots')]
 
 
 def wait_busy(runtime,job: Job,*,prefill=False,min_decoded=8,timeout=30) -> list[dict]:
@@ -53,7 +54,9 @@ def wait_busy(runtime,job: Job,*,prefill=False,min_decoded=8,timeout=30) -> list
         if runtime.reason: raise RuntimeError(runtime.reason)
         rows=slots(runtime)
         active=[row for row in rows if row['is_processing']]
-        decoded=max((row.get('next_token',[{}])[0].get('n_decoded',0) for row in active),default=0)
+        decoded=max((row.get('next_token',[{}])[0].get('n_decoded',
+            row.get('n_decoded',0) if row.get('decoded_unit')=='stream_fragments' else 0)
+            for row in active),default=0)
         if active and (prefill and decoded==0 or not prefill and decoded>=min_decoded): return rows
         if job.done.is_set(): raise RuntimeError(f'Request ended before observed generation: {job.error}')
         time.sleep(.01)

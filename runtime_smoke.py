@@ -28,8 +28,8 @@ def log_tail(path: Path) -> str:
 
 
 def preflight() -> None:
-    for profile in gemma.PROFILES.values():
-        if gemma._managed_pid(profile.target) is not None:
+    for target in dict.fromkeys([gemma.TARGET, *(profile.target for profile in gemma.PROFILES.values())]):
+        if gemma._managed_pid(target) is not None:
             raise RuntimeError('Quit Gemma before testing; rerun runtime_smoke.py afterward.')
     if gemma.MMPROJ is None or not gemma.MMPROJ.is_file():
         raise RuntimeError('Selected profile needs its vision projector; rerun installation.')
@@ -54,12 +54,17 @@ def exercise(runtime) -> dict:
             raise RuntimeError('Smoke client did not exit')
     announce('Smoke test: switching to vision mode and back to chat...')
     previous = gemma._process
+    bundled = gemma.TARGET == gemma.backend_selection.target()
     results['vision_load'] = runtime.start(vision=True)
-    if previous.poll() is None:
+    if bundled and (gemma._process is not previous or previous.poll() is not None):
+        raise RuntimeError('Bundled vision worker was not reused')
+    if not bundled and previous.poll() is None:
         raise RuntimeError('Previous chat server did not exit')
     previous = gemma._process
     results['text_load'] = runtime.start()
-    if previous.poll() is None:
+    if bundled and (gemma._process is not previous or previous.poll() is not None):
+        raise RuntimeError('Bundled chat worker was not reused')
+    if not bundled and previous.poll() is None:
         raise RuntimeError('Previous vision server did not exit')
     results['switch_recovery'] = recover()
     results['shutdown'] = runtime.stop()

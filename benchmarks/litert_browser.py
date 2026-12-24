@@ -10,10 +10,12 @@ import tempfile
 ROOT=Path(__file__).resolve().parents[1]
 
 
-async def probe(url: str,output: Path) -> None:
+async def probe(url: str,output: Path, *, silent_sink=False) -> None:
     from stagehand import Stagehand,local_browser
     async def no_browser_model(*args,**kwargs):raise AssertionError('Browser automation must not call an AI model')
-    report={'status':'running','checks':[]};browser=None;client=None;page=None
+    report={'status':'running','checks':[],
+            'audio_output':'explicit silent sink' if silent_sink else 'default muted output',
+            'physical_audio_verified':False};browser=None;client=None;page=None
     def save():output.write_text(json.dumps(report,indent=2)+'\n')
     async def check(name,prompt,predicate):
         before=await page.evaluate('state.history.length')
@@ -42,6 +44,8 @@ async def probe(url: str,output: Path) -> None:
             await page.add_init_script("localStorage.setItem('gemma.speak','false');localStorage.setItem('gemma.internet','false');")
             await page.goto(url)
             await page.wait_for_function("typeof state!=='undefined'",timeout=15000)
+            if silent_sink:
+                await page.evaluate("state.audioContext=new AudioContext({sinkId:{type:'none'}})")
             await check('streaming','Reply with exactly READY and nothing else.',lambda text:'READY' in text)
             await check('history-seed','Memo token: MINT-42. Reply only SAVED.',lambda text:'SAVED' in text)
             await check('history-recall','What was the memo token? Reply only that token.',lambda text:'MINT-42' in text)
@@ -82,7 +86,7 @@ async def probe(url: str,output: Path) -> None:
         except BaseException as error:
             report.update(status='failed',error=type(error).__name__+': '+str(error))
             if page is not None:
-                try:report['diagnostic']=await page.evaluate("({lastReply:state.lastReply,busy:state.busy,toast:document.getElementById('toast').textContent})")
+                try:report['diagnostic']=await page.evaluate("({lastReply:state.lastReply,busy:state.busy,toast:document.getElementById('toast').textContent,audioProbe:window.__audioProbe,audioPending:state.audioPending,audioState:state.audioContext?.state,audioTime:state.audioContext?.currentTime,speak:document.getElementById('speakToggle').checked})")
                 except Exception:pass
             raise
         finally:
@@ -96,6 +100,7 @@ async def probe(url: str,output: Path) -> None:
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--url',required=True);parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--silent-sink',action='store_true')
     args=parser.parse_args()
     if args.output.exists():raise ValueError('Preserve earlier browser results')
-    asyncio.run(probe(args.url,args.output))
+    asyncio.run(probe(args.url,args.output,silent_sink=args.silent_sink))

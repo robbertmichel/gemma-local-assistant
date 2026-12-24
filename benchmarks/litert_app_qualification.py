@@ -41,17 +41,18 @@ def isolated_app():
     return app
 
 
-def run(path: Path) -> None:
+def run(path: Path, *, silent_sink=False) -> None:
     from werkzeug.serving import make_server
     if path.exists():raise ValueError('Preserve earlier acceptance results')
     if any(gemma._managed_pid(profile.target) for profile in gemma.PROFILES.values()):
         raise RuntimeError('Use the exclusive model job controller first')
-    report={'status':'running','checks':{},'scope':'Actual app routes/templates/JS with local-only auth fixture; security111 is separate. Real SDK inference/Chrome/Kokoro; synthetic data only. No production config switch.'}
+    report={'status':'running','checks':{},'scope':'Actual app routes/templates/JS with local-only auth fixture; security111 is separate. Real selected-model inference/Chrome/Kokoro; synthetic data only. No production config switch.'}
     def save():path.write_text(json.dumps(report,indent=2)+'\n')
     def stop(signum,frame):raise KeyboardInterrupt('Acceptance interrupted')
     signal.signal(signal.SIGTERM,stop);save()
     original={name:getattr(gemma,name) for name in ('PROFILE','TARGET','DRAFT','MMPROJ','_server_command','_managed_pid')}
     with configured(),Runtime(http_timeout=30) as runtime,ExitStack() as stack:
+        report['backend_under_test']='litert' if gemma.TARGET.suffix=='.litertlm' else 'llama'
         server=None;browser=None
         try:
             report['load']=runtime.start()
@@ -68,6 +69,7 @@ def run(path: Path) -> None:
             output=path.with_name(path.stem+'-browser.json')
             command=[str(ROOT/'.venv-stagehand315/bin/python'),'-m','benchmarks.litert_browser',
                      '--url',f'http://127.0.0.1:{server.server_port}','--output',str(output)]
+            if silent_sink:command.append('--silent-sink')
             with path.with_suffix('.browser.log').open('w') as log:
                 browser=subprocess.Popen(command,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
                 code=browser.wait(timeout=480)
@@ -120,4 +122,6 @@ def run(path: Path) -> None:
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
-    run(parser.parse_args().output)
+    parser.add_argument('--silent-sink',action='store_true')
+    args=parser.parse_args()
+    run(args.output,silent_sink=args.silent_sink)

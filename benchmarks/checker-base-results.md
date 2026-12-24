@@ -1,5 +1,31 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## M5 optional LiteRT runtime: functional checks and local-trial preparation — 2026-12-24
+
+The owner requested M5 default adoption after application checks, retaining Native on Small/Intel. The adapter is promoted into inference_backends with compatibility benchmark entry points, private INI selection and an explicit Native rollback. Fresh installation defaults remain Native. No SDK framework is imported into the app process. This prepares a reversible owner-local trial; broader item 29 quality/energy/controlled-memory gates remain open.
+
+Thirty frozen new backend-level name/amount/time/negation/adversarial/read-only cases pass on both stacks. These are not ASR/speaker/WER trials. The initial SDK run retains its later lifecycle failure; the thirty answers were not replayed for a new score. A separately frozen 14,998-token extraction control fails on both backends, both user-only and with the actual persona: both echo record/filler instead of extracting the identifier. The older exact tool-note failure remains shared. Neither is repaired or a quality pass.
+
+Actual Helper prompt rendering/tokenization uses the public SDK method and preserves complete evidence. Real short cap/normal-stop tests prove SDK stop is overloaded: one output token is length, while READY naturally ends after two tokens. Counter instrumentation is now enabled; the earlier 33% coding timing was measured before this change. Broken, truncated and unterminated streams remain incomplete, including nonstream tool requests. The old 512-token default is removed; a real default-budget reply returns all 250 exact integers with 1,141 generated tokens and a natural stop. No model/sampler/context/cache reduction or extra runtime dependency was introduced.
+
+All eleven real app/Chrome checks pass on both stacks, including history, uploads, Stop/recovery, Kokoro WAV decode/playback clock, charts and managed release/restart. SDK bundled text/vision smoke reuses its worker; Native still reloads modes. Final controllers confirm cleanup, restored Native and unchanged private settings. These serial single-workflow timings are informative, not a repeated latency ranking:
+
+| Actual app elapsed time | Native | LiteRT |
+| --- | ---: | ---: |
+| First READY | 7.34 s | 5.97 s |
+| History seed / recall | 1.31 / 1.81 s | 5.77 / 5.84 s |
+| Text upload | 2.28 s | 6.17 s |
+| Image question | 17.12 s | 8.85 s |
+| Recovery after Stop | 0.92 s | 6.37 s |
+| Spoken reply, including server-side speech work | 5.76 s | 2.02 s |
+| Chart request | 9.71 s | 5.04 s |
+
+The coding improvement does not imply uniformly faster voice chat: cached follow-ups favour Native, while the image/chart samples favour LiteRT. Cold/warm speech effects are not isolated. Whole-workflow minimum available memory is 3.13 GiB Native / 4.48 GiB LiteRT, with 0 / 1 MiB ending swap growth. This includes browser/speech and provider handoffs, is not GPU-complete process accounting or a controlled physical-memory saving. Energy and physical-device audio remain unverified.
+
+The default headless muted audio clock stalls at 0.0053 s over three wall seconds. An explicit silent sink advances 3.01 s and ends correctly; the final automated playback check uses that declared sink. No Core Audio/device reset, owner browser profile or credential access. Original failures are retained: package-name collision, macOS framework-launcher ownership, a Helper citation oracle, SDK counter-disabled probe, Native-only smoke barrier, stalled headless clock and a legacy mock stream missing a terminal frame. Host unit checks repair the concrete code/test defects; shared model failures stay open. Small's own E2B review preserves its PID and is labelled model advice, not independent review.
+
+Private evidence under .native-runtime/coding-v2 includes SDK functional comparison-39c8f63539f746bc92e35fbae31b2426, Native app control comparison-9ba9a2e03808441b966061747b8f2568, completion proof comparison-ec04ccc0913547dfbb1c388746c3740b and long-answer proof comparison-e005e31dadd34b71af8997cb1a2f69c0. Checkpoint retains earlier failures and immutable control hashes. Final source tests: 629 Python methods pass (eleven skips), 19 Node checks pass. Peer rollout and private M5 selection are separate next steps; no switch is claimed here.
+
 ## Items 104–107: Splash prerequisite check — 2026-12-24
 
 Current primary documentation and served-family registry were rechecked; [the source assessment](../docs/SOURCE_ASSESSMENTS.md) records links and limits. Existing Gemma targets have no listed family; no Splash runtime/model download or benchmark occurred. Intel's Apple Silicon platform prerequisite fails, so 107 closes with a documented unsupported outcome. M5/Small and parent 104 stay open for a compatible selected candidate and measured fit. A different-model example is not a same-model improvement or an 8 GB qualification. Native defaults remain unchanged; current TODO count is 62/127 closed.

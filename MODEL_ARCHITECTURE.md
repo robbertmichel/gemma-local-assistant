@@ -1,5 +1,7 @@
 # Model architecture
 
+Native (llama.cpp) remains the portable installation default and rollback backend. The optional M5/24 GiB experiment can select the pinned 12B LiteRT GPU bundle through private `gemma.ini`; it uses speculative decoding and local-attention ring buffers, with one bundle for text and images. Small and Intel retain their own Native models. App-owned tools, speech recognition and Kokoro are shared across the backend choice. See the [backend selection and rollback instructions](README.md#can-i-use-litert-instead) and [measured limits](benchmarks/checker-base-results.md); a local trial is not general release qualification.
+
 Gemma runs on my Mac. I use Gemma 4 for chat and image understanding, Apple speech with a Whisper base second pass for browser recordings on macOS 26+, Kokoro to speak the reply, and FLUX to make new images. Each model has its own job.
 
 ```mermaid

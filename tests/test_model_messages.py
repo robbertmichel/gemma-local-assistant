@@ -81,7 +81,7 @@ class MessageBoundaryTest(unittest.TestCase):
 
     def test_text_part_chat_stays_text_and_stream_never_emits_reasoning(self):
         frames=[{'choices':[{'delta':{'reasoning_content':'SYNTHETIC_PRIVATE'}}]},
-                {'choices':[{'delta':{'content':'Final'}}]}]
+                {'choices':[{'delta':{'content':'Final'},'finish_reason':'stop'}]}]
         body=b''.join(b'data: '+json.dumps(frame).encode()+b'\n' for frame in frames)+b'data: [DONE]\n'
         with patch.object(gemma,'exclusive_model_runtime',return_value=nullcontext()), \
              patch.object(gemma,'ensure_server') as ensure, \

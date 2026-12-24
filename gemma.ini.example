@@ -14,11 +14,17 @@ cores = 0
 memory_bytes = 0
 
 [chat]
+; Optional LiteRT is enabled only after qualification on this computer.
+backend = llama
 cpu_only = false
 llama_server = llama-server
 batch_size = 512
 ubatch_size = 512
 cache_ram = 0
+
+[litert]
+python = .native-runtime/litert-qualification/venv/bin/python
+model = .native-runtime/litert-qualification/assets/gemma-4-12B-it-gpu.litertlm
 
 [web]
 ; Web stays on loopback. Set credentials locally with configure_web_access.py.
