@@ -207,6 +207,26 @@ For developer qualification while a local model is already active, `python -m be
 
 The full physical-client suite is `python -m benchmarks.helper_ssh --peer <registered-peer-id> --restart-host --output .native-runtime/ssh-new.json`. Run through the app virtual environment. This explicitly restarts the selected peer's text model and checks recovery, so schedule it when that peer is free; the flag is required. It uses isolated synthetic documents, verifies queue/Stop/disconnect/timeout isolation, voice cleanup and a surviving/reconnected client. Each result filename must be new. SSH destinations/keys/trust and generated connection details remain private; the suite does not change installed model/voice choices.
 
+### Bootstrap preparation preview
+
+The copyable installer app, source-fetch/resume and key-enrolment stages are still planned. The preparation tool can already record a committed source version and inspect an installation plan. These commands write private files; they do not fetch code, install packages or enrol SSH keys.
+
+On a fully installed source Mac with clean committed `main`, run:
+
+```bash
+.venv-app/bin/python -m bootstrap_install --prepare --output .native-runtime/bootstrap/first/gemma-bootstrap.json
+```
+
+It reuses this Mac's saved return SSH address and reads its **public** ED25519 host key. The metadata pins the source commit and host fingerprint. Keep it private: `gemma-bootstrap.json` is ignored even if copied elsewhere in the checkout. The preparer rejects known private/runtime paths in the committed source tree and never packages your active INI, models or private keys. Uncommitted changes are not transferred.
+
+From an existing checkout on the intended destination, inspect a dry plan with:
+
+```bash
+python3 -B -m bootstrap_install --plan .native-runtime/bootstrap/first/gemma-bootstrap.json --destination "$HOME/GitHub/gemma-new" --output .native-runtime/bootstrap/first/plan.json
+```
+
+Copy the private metadata there first and choose a fresh destination. The read-only planning code works on Apple's system Python 3.9 without app/model dependencies. It reads that Mac's OS, architecture and physical RAM, selects Small for Intel or 8 GB Apple Silicon and Medium for Apple Silicon with at least 16 GiB, and uses the existing installer. Intel core-only is unsupported and rejected. The plan includes strict pinned host verification and separate command arguments; it refuses an existing destination. No destination checkout is created. Real installation, reciprocal registration and model-fit acceptance remain separate work.
+
 ### Full profile
 
 ```bash

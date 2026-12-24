@@ -53,6 +53,9 @@ ssh_host_*_key*
 authorized_keys*
 known_hosts*
 
+# Copied bootstrap metadata contains private SSH destinations; never publish it.
+gemma-bootstrap.json
+
 # Personal prompt files stay private even if copied outside web/data.
 about-me.md
 anti-ai-writing-style.md
