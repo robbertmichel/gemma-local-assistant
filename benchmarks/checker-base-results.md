@@ -1,5 +1,21 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 99: three-Mac chart rollout verified — 2026-12-24
+
+Commit 152cb18 is pushed and all three source checkouts match. Actual full-app synthetic Chrome passes thirteen checks on every Mac, with zero chart-command model requests/input tokens and exact source/history preservation. M5 and Small pass all 23 Node methods; Intel has no Node test runner, so its Node suite is explicitly unavailable rather than passed. Intel's two preflight failures were the missing runner, not an inactive model; later inspection confirms the restored E2B service ready. No dependency installation or guard change.
+
+| Full-app chart UI run | M5 | Small | Intel |
+| --- | ---: | ---: | ---: |
+| Command to two frames, six-sample median | 33.15 ms | 34.50 ms | 33.35 ms |
+| Sampled tree peak RSS | 1.18 GiB | 0.95 GiB | 0.72 GiB |
+| Sampled tree peak charged footprint | 0.63 GiB | 0.51 GiB | 0.33 GiB |
+| Minimum whole-host available memory | 5.17 GiB | 2.09 GiB | 12.82 GiB |
+| Ending swap growth / guard stop | 0 / none | 0 / none | 0 / none |
+
+These are synthetic UI-only runs with already-running models, not full microphone/speech workloads or controlled physical-memory comparisons. Concurrent local review affects M5 host readings. Each guard confirms cleanup; private settings and each selected model process remain unchanged. Review v2 withdraws its v1 finding after caller evidence; this is local self-review. Raw peer receipts are node-2-item99-production-v1 and node-1-item99-production-v3, with original preflight failures retained.
+
+Verified web-only restart on all three loads the new committed source and preserves settings/model PIDs. Production login forms and anonymous speech API denial pass everywhere. M5 stays on LiteRT, Small/Intel on their own Native E2B. No owner credentials or browser profile were used. Item 99 and machine children remain open for live microphone, production draft review and independent screen-reader acceptance; TODO stays 62/127. Private rollout receipts: node-0/1/2-litert-chart-controls-v1-web.
+
 ## Item 99: production chart view routing prepared — 2026-12-24
 
 Bar/line charts now have local Bar, Line and Data buttons, a semantic table and status announcements. Exact English view commands use the ordinary send path, including submitted transcripts, without model requests or conversation-history changes. Charts become eligible only after the terminal completion event; failed/Stopped requests reject late completion and never fall back to an older target. Rendering copies the validated source, preserving labels, amounts and input/renderer independence. Malformed fields, unknown keys, non-finite numbers, bool/number confusion and 16-point bounds reject. Literal, compound, attached-file and continuation requests retain ordinary handling. Reload preserves the selected view and exact source; 44-pixel controls support keyboard activation. Original/Revised/Diff remains an isolated prototype, not a deployed review feature.
