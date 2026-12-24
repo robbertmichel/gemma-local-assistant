@@ -1,5 +1,19 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 99 PDF view component deployed everywhere — 2026-12-24
+
+Source a774488 is pushed and all three web processes now run it with current app/styles/review assets. Actual static review script matches source byte-for-byte everywhere. Production login form/API denial, private hashes and resident models survive the web-only rollout. M5's first asset probe fails in system Python 3.9 before HTTP because tomllib is unavailable; retained failure, only that probe rerun in app environment and passes. No extra successful restart or peer probe repeated.
+
+| Peer final-source checks | Small | Intel |
+| --- | --- | --- |
+| Full Python methods | 660, 11 skips, 13.019 s | 660, 11 skips, 23.339 s |
+| Actual Chrome review / chart | 27 / 15 pass | 27 / 15 pass |
+| Node | Pass | Runner unavailable; skipped |
+| Resource guard / cleanup | No stop / confirmed | No stop / confirmed |
+| Ending swap growth | 0 MiB | 19.25 MiB |
+
+Both retain own E2B GPU/CPU model, private settings and readiness; no SDK framework import or new fixture profile. UI commands use no model calls. Root final checks remain 31 Node, 660 Python (eleven skips), review 27/chart 15; new generic draft rendering or whole-app physical voice/memory/energy is not qualified. Raw node-1/2-review-views-v1 and node-0/1/2 web/asset receipts stay private. Current component uses the real PDF table-review surface; generic draft prototype remains separate. Live microphone, physical playback and independent screen-reader acceptance leave 99–102 open at 66/132. README explains explicit approval and private unsaved-edit limits.
+
 ## Item 99: PDF Original/Revised/Diff component — 2026-12-24
 
 **App-owned local controls** now extend the existing PDF table-review pane. Original/proposed extraction supplies exact source strings; a bounded linear common-prefix/suffix diff uses text nodes, never model markup. Tabs and local commands change views without model calls, history mutation or approval. Diff cannot save; the original save/skip API remains explicit. Unsaved edits survive tab/page navigation in a bounded eight-page in-memory cache: reject new drafts when full, never evict existing unsaved work, free only a matching acknowledged save. Only 24 id/view choices persist across reload; private drafts do not. Closed/changed/revisited page/scan/save contexts reject late responses and preserve edits made while saving.
