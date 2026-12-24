@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Routing 128–131 deployed and peer-qualified — 2026-12-24
+
+Commit 932a656 is pushed and all three source checkouts match. M5 uses Native conversation and LiteRT work; actual standard SSH/MCP, file/coding/bookkeeping/RAG/image/Stop and retained service readiness are verified with the limits below. Small/Intel retain their own Native E2B GPU/CPU and existing voice/memory policy; no SDK framework import, download or autoload. Their full 648-method Python suites pass with eleven explicit skips in 12.78/20.32 s. Each passes fifteen real isolated Chrome checks with zero UI model requests. M5/Small Node 26 pass; Intel Node runner unavailable is skipped, not passed.
+
+Both peer observers exit 0 with no guard stop, confirmed cleanup and zero ending swap growth. Private settings and model PIDs remain unchanged. Production web-only rollout loads this commit everywhere and preserves actual resident models, login forms and anonymous API denial. Intel's first redundant fetch fails before web shutdown; retained failure is followed by exact-HEAD-verified successful restart. No other successful server restart is repeated. Raw node-1/2-task-routing-v1 and hybrid-final-v1/v2 rollout receipts remain ignored.
+
+Tasks 128–131 close at 66/132. Calibration 132 remains the final pending task, so the category is retained in TODO. Shared model-format/near-capacity failures, broad quality/energy/controlled-memory and independent microphone/screen-reader/SSH-browser workflow gates remain open. No universal speed/memory claim, new model quality score or archived overnight/Dory/thinking-on run.
+
 ## M5 production policy and shared-worker lifetime — 2026-12-24
 
 The actual M5 INI now selects Native conversation and LiteRT work; other values are preserved. Activation confirms Native ready, zero startup swap growth and production login/anonymous API protection. A real standard SSH/MCP review from Small switches the M5 to SDK and returns 4 [S1] with the correct SDK identity, preserving Small's own Native worker/settings. Conversation then returns READY on Native and confirms SDK exit. No file write or successful workbook/RAG phase is replayed.
