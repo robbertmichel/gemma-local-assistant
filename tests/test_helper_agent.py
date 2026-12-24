@@ -22,7 +22,7 @@ def helper_status():
     return {"ready":os.environ.get("SSH_AUTH_SOCK")=="/tmp/synthetic-agent.sock","model":"synthetic"}
 @mcp.tool()
 def review_excerpt(question:str,excerpt:str):
-    return {"answer":"4","unrelated_secret_present":"GEMMA_TEST_SECRET" in os.environ}
+    return {"answer":"4","model":"synthetic-work","unrelated_secret_present":"GEMMA_TEST_SECRET" in os.environ}
 mcp.run(transport="stdio")
 '''
         with tempfile.TemporaryDirectory() as temp:
@@ -33,6 +33,7 @@ mcp.run(transport="stdio")
                 self.assertEqual(stdio_environment(),{'SSH_AUTH_SOCK':'/tmp/synthetic-agent.sock'})
                 result=await exercise()
             self.assertTrue(result['arithmetic_preserved'])
+            self.assertEqual(result['model'],'synthetic-work')
             self.assertFalse(result['synthetic_answer']['unrelated_secret_present'])
 
     def test_codex_refresh_keeps_existing_forwarded_names_and_uses_no_socket_path(self):

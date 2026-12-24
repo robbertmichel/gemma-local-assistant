@@ -31,6 +31,7 @@ LOG_FILE = ROOT / "benchmarks" / "gemma_mtp" / "app-server.log"
 _lock = threading.RLock()
 _process = None
 _runtime_locked = False
+_detach_shared_worker = True
 CPU_ONLY = cpu_only()
 
 
@@ -182,8 +183,10 @@ def ensure_server(*, vision=False, cancelled=None):
         if cancelled is not None and cancelled.is_set():
             raise InterruptedError("Model startup wait cancelled")
         with LOG_FILE.open("a") as log:
+            lifecycle = ({'start_new_session': True} if _detach_shared_worker
+                         and setting('chat', 'work_backend') == 'litert' else {})
             _process = subprocess.Popen(command, cwd=ROOT, stdin=subprocess.DEVNULL,
-                                        stdout=log, stderr=subprocess.STDOUT)
+                                        stdout=log, stderr=subprocess.STDOUT, **lifecycle)
         started_process = _process
         try:
             PID_FILE.write_text(str(started_process.pid))

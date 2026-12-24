@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## M5 production policy and shared-worker lifetime — 2026-12-24
+
+The actual M5 INI now selects Native conversation and LiteRT work; other values are preserved. Activation confirms Native ready, zero startup swap growth and production login/anonymous API protection. A real standard SSH/MCP review from Small switches the M5 to SDK and returns 4 [S1] with the correct SDK identity, preserving Small's own Native worker/settings. Conversation then returns READY on Native and confirms SDK exit. No file write or successful workbook/RAG phase is replayed.
+
+The first command-created Native worker fails the later client-exit readiness probe. That failed receipt is retained and a normal helper host is separately restored. Hybrid workers now start in an independent service session and remain PID-managed across client exit; Native-only portable behaviour stays unchanged. Benchmark Runtime disables detachment so experimental workers remain under observer cleanup. Two added methods cover production/benchmark/disabled choices and restored lifecycle state. Real production SDK coding and Native conversation subsequently each use their own service group and survive their creating clients; actual post-client probes confirm Native ready. This lifecycle repair changes no weights, sampling or reply budgets. Raw m5-hybrid-client-exit-failure-v1 and detached-sdk/native/retention-v2 receipts remain private.
+
+The helper-check utility also now records the actual answering model rather than stale preflight identity; its expanded real synthetic MCP test passes. Full 648 Python methods pass with eleven skips, and 26 Node checks pass. Peer source/config/UI checks and fresh web-only rollout still follow the commit; 128–131 remain open at 62/132. Calibration 132 remains the final pending task. These production checks do not replace general quality, controlled-memory, energy or full SSH-browser acceptance.
+
 ## Backend-policy INI write serialization — 2026-12-24
 
 After routing commit 0ec722d, a regression demonstrates that a cached parser could overwrite an unrelated setting changed since the previous read. The backend configurator now uses the shared peer-registration/password ini.lock and reloads after acquiring it. All six atomic/routing-config methods pass, including latest-value preservation, non-mutation, SDK preflight, rollback and portable installer cases. Original failure and passing receipts remain private. This repair changes no model/request behaviour or private INI; no inference phases are repeated. M5 activation and peer checks follow the repair commit.

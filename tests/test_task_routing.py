@@ -131,3 +131,30 @@ class TaskRoutingTest(unittest.TestCase):
                 self.assertFalse(gemma._healthy())
         with patch.object(gemma,'_request',side_effect=InterruptedError('Cancelled')):
             with self.assertRaises(InterruptedError):gemma._healthy()
+
+    def test_only_shared_production_workers_detach_from_short_lived_clients(self):
+        for work,detach,expected in [('litert',True,True),('litert',False,False),('',True,False)]:
+            with self.subTest(work=work,detach=detach),tempfile.TemporaryDirectory() as name:
+                root=Path(name);target=root/'native.gguf';target.touch()
+                with patch.multiple(gemma,TARGET=target,DRAFT=None,MMPROJ=None,_process=None,
+                        _detach_shared_worker=detach,PID_FILE=root/'server.pid',LOG_FILE=root/'server.log'), \
+                     patch.object(gemma,'setting',return_value=work), \
+                     patch.object(gemma,'_managed_pid',return_value=None), \
+                     patch.object(gemma,'_healthy',side_effect=[False,True]), \
+                     patch.object(gemma,'_server_command',return_value=['fake-server','--port','18082']), \
+                     patch.object(gemma.shutil,'which',return_value='/synthetic/fake-server'), \
+                     patch.object(gemma.subprocess,'Popen') as launch:
+                    launch.return_value.pid=42;launch.return_value.poll.return_value=None
+                    gemma.ensure_server()
+                    self.assertEqual(launch.call_args.kwargs.get('start_new_session',False),expected)
+
+    def test_benchmark_runtime_disables_detachment_and_restores_production_policy(self):
+        from benchmarks import inference_runtime
+        original=gemma._detach_shared_worker
+        with tempfile.TemporaryDirectory() as name,patch.object(inference_runtime,'ROOT',Path(name)), \
+             patch.object(inference_runtime,'swap_bytes',return_value=0), \
+             patch.object(inference_runtime.socket,'socket') as sock, \
+             patch.object(inference_runtime.Runtime,'stop'):
+            sock.return_value.__enter__.return_value.getsockname.return_value=('127.0.0.1',12345)
+            with inference_runtime.Runtime():self.assertFalse(gemma._detach_shared_worker)
+        self.assertEqual(gemma._detach_shared_worker,original)

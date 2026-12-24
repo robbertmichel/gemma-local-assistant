@@ -74,7 +74,7 @@ class Runtime:
             return result+['--metrics','--slots']
         self.patch=patch.multiple(gemma,BASE=self.base,PID_FILE=self.store/'server.pid',
             LOG_FILE=self.store/'server.log',_lock=threading.RLock(),_runtime_locked=False,
-            _process=None,_server_command=command)
+            _process=None,_detach_shared_worker=False,_server_command=command)
         self.patch.start();self.started=time.monotonic()
         self.guard=threading.Thread(target=self._guard,name='inference-resource-guard',daemon=True)
         self.guard.start()

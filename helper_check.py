@@ -26,7 +26,10 @@ async def exercise(*, local=False, host=None, remote_root=None) -> dict:
             result=unpack(await session.call_tool('review_excerpt',{
                 'question':'What does this function return? Reply briefly.',
                 'excerpt':'def answer():\n    return2+2\n'.replace('return2','return 2')}))
-            return {'ready':True,'model':status['model'],'synthetic_answer':result,
+            actual_model=result.get('model',status['model'])
+            if not isinstance(actual_model,str) or not actual_model.strip() or len(actual_model)>200:
+                raise RuntimeError('Invalid helper model identity')
+            return {'ready':True,'model':actual_model,'synthetic_answer':result,
                     'arithmetic_preserved':'4' in result['answer']}
 
 
@@ -70,6 +73,9 @@ def main() -> int:
         try:
             result['mcp_trial']=asyncio.run(asyncio.wait_for(
                 exercise(local=args.local,host=host or None,remote_root=root),timeout=120))
+            result['model']=result['mcp_trial']['model']
+            if 'backend' in result['mcp_trial']['synthetic_answer']:
+                result['backend']=result['mcp_trial']['synthetic_answer']['backend']
             output.write_text(json.dumps(result,indent=2)+'\n')
             if not result['mcp_trial']['arithmetic_preserved']:return 1
         except Exception as exc:
