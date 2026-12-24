@@ -463,7 +463,7 @@ node --test tests/test_*.js
 .venv-app/bin/python -m web.tool_checks
 ```
 
-Run a focused Python module with `.venv-app/bin/python -m unittest tests.test_gemma_runtime`. Add future regression tests under `tests/`; keep runtime validation and installation commands such as `runtime_smoke.py` at their documented entry points. Optional real Chrome checks use `.venv-stagehand315/bin/python -m tests.test_recording_chrome`; manual Kokoro playback uses `.venv-app/bin/python -m tests.test_voice`. These optional checks are not started by standard discovery.
+Run a focused Python module with `.venv-app/bin/python -m unittest tests.test_gemma_runtime`. Add future regression tests under `tests/`; keep runtime validation and installation commands such as `runtime_smoke.py` at their documented entry points. Optional real Chrome checks use `.venv-stagehand315/bin/python -m tests.test_recording_chrome`; manual Kokoro playback uses `.venv-app/bin/python -m tests.test_voice`. The legacy desktop Tk window check requires working Tk and an active desktop session: run `GEMMA_TEST_TK=1 .venv-app/bin/python -m unittest tests.test_update_window`. These optional checks are not started by standard discovery. Intel currently lacks a usable Tk library; that optional window is not qualified there.
 
 ### Can I leave the coding comparison running overnight?
 

@@ -33,6 +33,8 @@ class FakeProcess:
 
 
 class WindowTest(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get("GEMMA_TEST_TK") == "1",
+                         "Optional real Tk window: set GEMMA_TEST_TK=1 on a Mac with working Tk")
     @unittest.skipIf(os.environ.get("CODEX_SANDBOX") == "seatbelt",
                      "Tk cannot register a macOS application inside the Codex seatbelt sandbox")
     def test_sending_text_starts_no_listen_mode(self):

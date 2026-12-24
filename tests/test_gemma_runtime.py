@@ -24,17 +24,20 @@ class GemmaRuntimeTest(unittest.TestCase):
         self.addCleanup(environment.stop)
 
     def test_full_server_command_preserves_model_context_and_bounded_runtime_settings(self):
-        with patch.multiple(local_gemma, PROFILE=FULL, TARGET=FULL.target,
-                            DRAFT=FULL.directory / FULL.draft, MMPROJ=FULL.directory / FULL.projector):
-            self.assertEqual(local_gemma._server_command(), [
-                "llama-server", "--model", str(FULL.target),
-                "--spec-type", "draft-mtp", "--spec-draft-model",
-                str(FULL.directory / FULL.draft), "--spec-draft-n-max", "2",
-                "--spec-draft-ngl", "all", "--host", "127.0.0.1",
-                "--port", "18082", "--ctx-size", "16384", "--parallel", "1",
-                "--batch-size", "512", "--ubatch-size", "512", "--cache-ram", "0",
-                "--gpu-layers", "all", "--flash-attn", "on", "--jinja", "--no-webui", "--no-mmproj",
-            ])
+        for cpu_only in (False, True):
+            layers = "0" if cpu_only else "all"
+            with patch.multiple(local_gemma, PROFILE=FULL, TARGET=FULL.target,
+                                DRAFT=FULL.directory / FULL.draft, MMPROJ=FULL.directory / FULL.projector,
+                                CPU_ONLY=cpu_only), self.subTest(cpu_only=cpu_only):
+                self.assertEqual(local_gemma._server_command(), [
+                    "llama-server", "--model", str(FULL.target),
+                    "--spec-type", "draft-mtp", "--spec-draft-model",
+                    str(FULL.directory / FULL.draft), "--spec-draft-n-max", "2",
+                    "--spec-draft-ngl", layers, "--host", "127.0.0.1",
+                    "--port", "18082", "--ctx-size", "16384", "--parallel", "1",
+                    "--batch-size", "512", "--ubatch-size", "512", "--cache-ram", "0",
+                    "--gpu-layers", layers, "--flash-attn", "on", "--jinja", "--no-webui", "--no-mmproj",
+                ])
 
     def test_previous_small_profile_names_select_e2b(self):
         with TemporaryDirectory() as directory:

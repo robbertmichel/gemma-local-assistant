@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## M5 local trial activated; peer checks in progress — 2026-12-24
+
+Preparation commit 95584b4 is pushed and source-synchronised to both peers. The private M5 selection is now LiteRT, with the qualified ring-buffer bundle, 16K context and thinking off. Verified project web/model restart preserves every unrelated parsed INI value, keeps Native fallback files, adds zero startup swap and retains login/anonymous API protection. A real selected-worker Helper request passes without replacing its process. This is the owner's reversible local experiment; item 29 stays open for retained shared quality failures, energy and controlled whole-app memory.
+
+Small's own Native E2B regression/smoke/Helper controller completes, confirms guard cleanup, restores its original state and preserves private settings (comparison-c4a8ac239c364ff099c636f1c7d4db3e). Intel's first controller fails before smoke on two pre-existing test portability assumptions and restores its original Native state (comparison-365ff8b66cce499fa17c505dec23fd81). The exact command test now explicitly covers both CPU and GPU settings. The legacy real Tk GUI test becomes an explicitly documented opt-in, retaining every original assertion; Intel's missing Tk library remains unqualified, not repaired or counted as a pass. No runtime/package installation or peer model change.
+
 ## M5 optional LiteRT runtime: functional checks and local-trial preparation — 2026-12-24
 
 The owner requested M5 default adoption after application checks, retaining Native on Small/Intel. The adapter is promoted into inference_backends with compatibility benchmark entry points, private INI selection and an explicit Native rollback. Fresh installation defaults remain Native. No SDK framework is imported into the app process. This prepares a reversible owner-local trial; broader item 29 quality/energy/controlled-memory gates remain open.

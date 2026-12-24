@@ -36,7 +36,8 @@ class RuntimeSmokeTest(unittest.TestCase):
         runtime.start.side_effect=start
         runtime.stop.return_value={'exited': True}
         job=Mock();job.thread.is_alive.return_value=False
-        with patch.object(smoke.gemma, '_process', None), \
+        with patch.object(smoke.gemma, 'TARGET', Path('/synthetic/native.gguf')), \
+             patch.object(smoke.gemma, '_process', None), \
              patch.object(smoke, 'Job', return_value=job), \
              patch.object(smoke, 'wait_busy', return_value=['busy']), \
              patch.object(smoke, 'stop_job', return_value={'watcher_left': False}), \

@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## M5 selected; Native peer validation underway — 2026-12-24
+
+- Preparation commit 95584b4 is pushed and source-synchronised. Private M5 now selects LiteRT for the authorised reversible owner-local trial. Verified web/model restart preserves unrelated parsed INI values; owned SDK ready, real selected Helper passes, Native fallback assets remain, login/anonymous API protection pass, startup swap growth zero. Private activation receipt m5-litert-activation-v1 and selected-helper receipt retain details. First activation preflight failed on missing load(path) argument before any mutation; corrected script succeeds. Broader release gates remain open, not waived. Count 62/127.
+- Small own Native controller comparison-c4a8ac239c364ff099c636f1c7d4db3e completes regression, Stop/vision/text smoke and Helper; cleanup/restoration/settings preservation confirmed. Intel comparison-365ff8b66cce499fa17c505dec23fd81 fails before smoke on CPU/GPU test assumptions and missing optional real Tk library; restored Native/settings preserved. Repair explicitly tests both layer modes; real Tk becomes documented opt-in with unchanged assertions. Intel Tk stays unqualified, not fixed or passed. No package installation.
+- Post-selection full M5 suite exposes a Native smoke fixture inheriting actual SDK target. Fixture now explicitly selects synthetic Native; existing bundled tests cover SDK reuse and wrong reload. Original failing log retained. Focused 20 checks and full post-selection rerun v2 pass: 629 methods, 11 explicit skips. Next commit/push portability fixes and state, source-sync both peers, rerun Intel guarded own-Native smoke and verify web-only rollout on peers. Preserve first failures and compare settings. Then continue production visual-command integration under item 99; do not close human/screen-reader gates.
+
 ## Current verified checkpoint — 2026-12-24
 
 - Preparation is ready for commit; private M5 selection is still Native. Optional owner steering about cached-follow-up latency is pending. The authorised scope is a reversible owner-local M5 trial, not broad release qualification. Small and Intel keep their own Native models. TODO remains 62/127; parent 29 remains open.
