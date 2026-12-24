@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Owner steering: remove automatic browser session timeout — 2026-12-24
+
+- Owner explicitly confirms M5 LiteRT default trial. Existing M5 selection remains; Small/Intel Native unchanged. Owner additionally requires no elapsed-time lock because it would impede planned Hey Gemma activity. Implemented no-timeout in-memory session directory and standard Flask signed-cookie deserialization without its implicit age limit. Session cookies have no explicit expiry; browser closure may clear them. Sign-out/restart revocation, capacity bound, signature/password/origin/CSRF checks remain. No credentials or private INI rewritten; legacy session_hours ignored and removed from template/validation. SKILLS and README record the rule for all installation types.
+- Four new executed checks verify forty-day wall/monotonic advancement, no cookie expiry, explicit logout/replayed cookie rejection, tampered cookie/restart rejection and exact bounded directory behaviour. Full 633 Python methods pass, 11 optional skips. Previous 23 Node suite unchanged/pass. No claim that browser closure persists a session or that restart avoids the one required sign-in.
+- Next update TODO/report, commit/push this owner-priority fix, source-sync both peers, run each machine's fifteen auth/setup checks and actual synthetic Chrome login under resource guards. Then web-only restart all three, preserving models/settings/login/API protection. Inform owner one fresh sign-in is needed after this update restart, with no later elapsed lock.
+- Remote-access item 112 read-only SSH tunnel checker is partially prepared, untracked benchmarks/web_tunnel.py, not run or included in this security commit. Resume CLI/tests/instructions and actual forwarded login/API/disconnect checks after rollout. It must not read owner credentials or claim signed-in/audio/upload qualification. Count remains 62/127, parent 116 and machine 117 remain open for broader workflows.
+
 ## Item 99 deployed on all three Macs — 2026-12-24
 
 - 152cb18 pushed/source-synced. M5 stays LiteRT; Small and Intel retain their own Native E2B. Actual full-app synthetic Chrome passes 13 checks on all three, zero chart-command model requests/tokens, source/history/settings/PIDs preserved, guards no stop/zero ending swap/cleanup confirmed. M5/Small Node 23 pass; Intel Node runner unavailable and explicitly skipped, not passed. Two Intel preflight failures were missing Node; service-ready follow-up disproves the initial inactive-service interpretation. Original receipts retained.

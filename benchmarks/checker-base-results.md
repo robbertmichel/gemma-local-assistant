@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Owner-requested no-timeout browser sessions — 2026-12-24
+
+The owner wants password protection for new remote access without a timer interrupting planned Hey Gemma sessions. The web session directory now has no elapsed deadline. Flask's signed-cookie verification remains, with no implicit cookie-age timeout; login issues a browser-session cookie with no explicit expiry. Sign-out/restart revocation, the 64-session bound, password checks and origin/CSRF boundaries remain. Browser closure may clear its session cookie. Existing private passwords/settings need no changes: legacy web.session_hours is ignored and fresh templates omit it.
+
+Four added methods verify forty-day wall/monotonic advancement, no cookie expiry, logout/replayed-cookie rejection, tampered-cookie/restart rejection and exact bounded directory behaviour. Full 633 Python methods pass with eleven explicit optional skips. This is a functional authentication-policy change, not a speed or universal security claim. M5 LiteRT/Small Native/Intel Native choices remain unchanged; broader signed-in SSH/audio/file acceptance stays open. Source sync, per-machine auth/Chrome checks and verified web-only restart follow this commit; one fresh sign-in is required after that restart, without a later elapsed lock.
+
 ## Item 99: three-Mac chart rollout verified — 2026-12-24
 
 Commit 152cb18 is pushed and all three source checkouts match. Actual full-app synthetic Chrome passes thirteen checks on every Mac, with zero chart-command model requests/input tokens and exact source/history preservation. M5 and Small pass all 23 Node methods; Intel has no Node test runner, so its Node suite is explicitly unavailable rather than passed. Intel's two preflight failures were the missing runner, not an inactive model; later inspection confirms the restored E2B service ready. No dependency installation or guard change.

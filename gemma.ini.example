@@ -31,7 +31,7 @@ model = .native-runtime/litert-qualification/assets/gemma-4-12B-it-gpu.litertlm
 password_hash =
 session_secret =
 instance_id =
-session_hours = 8
+; No timed session lock. Sign out or restart the server to end a session.
 
 [helper]
 documents = Gemma Files

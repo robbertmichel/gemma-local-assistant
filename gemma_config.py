@@ -53,8 +53,7 @@ def validate(config: configparser.ConfigParser) -> None:
         raise ValueError('Unknown personal_context setting; use enabled and directory')
     if not config['personal_context']['directory'].strip():
         raise ValueError('Personal context directory must not be empty')
-    if not 1 <= config.getint('web','session_hours') <= 24:
-        raise ValueError('Web session_hours must be1–24')
+    # Legacy web.session_hours is ignored: owner sessions have no elapsed timeout.
     if config['web']['password_hash']:
         identity=config['web']['instance_id']
         if (len(config['web']['session_secret'])<32 or len(identity)!=16

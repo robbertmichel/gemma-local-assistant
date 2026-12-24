@@ -93,3 +93,42 @@ class WebAccessTest(unittest.TestCase):
         output='\n'.join(logs.output)
         self.assertIn('reason=csrf',output)
         for secret in (token,cookie,submitted,self.password):self.assertNotIn(secret,output)
+
+    def test_signed_in_session_survives_elapsed_time_without_cookie_expiry(self):
+        self.login()
+        cookie=self.client.get_cookie('gemma_0123456789abcdef')
+        self.assertIsNone(cookie.expires)
+        with patch('time.time',return_value=time.time()+40*86400), \
+             patch('web.access_sessions.time.monotonic',return_value=time.monotonic()+40*86400):
+            self.assertEqual(self.client.get('/api/private',base_url=self.origin).status_code,200)
+        self.assertEqual(self.actions,1)
+
+    def test_explicit_sign_out_revokes_replayed_cookie(self):
+        token=self.login()
+        old=self.client.get_cookie('gemma_0123456789abcdef').value
+        response=self.client.post('/logout',base_url=self.origin,
+            data={'csrf':token},headers={'Origin':self.origin})
+        self.assertEqual(response.status_code,302)
+        self.client.set_cookie('gemma_0123456789abcdef',old)
+        self.assertEqual(self.client.get('/api/private',base_url=self.origin).status_code,401)
+        self.assertEqual(self.actions,0)
+
+    def test_tampered_unknown_and_restart_sessions_remain_locked(self):
+        self.login()
+        old=self.client.get_cookie('gemma_0123456789abcdef').value
+        self.client.set_cookie('gemma_0123456789abcdef','invalid.'+old)
+        self.assertEqual(self.client.get('/api/private',base_url=self.origin).status_code,401)
+        self.client.set_cookie('gemma_0123456789abcdef',old)
+        # A restarted process creates a fresh empty session directory.
+        self.app.extensions['gemma_sessions'].active.clear()
+        self.assertEqual(self.client.get('/api/private',base_url=self.origin).status_code,401)
+        self.assertEqual(self.actions,0)
+
+    def test_session_directory_is_bounded_and_revocation_is_exact(self):
+        from web.access_sessions import Sessions
+        sessions=Sessions();first=sessions.issue();last=None
+        for _ in range(64):last=sessions.issue()
+        self.assertEqual(len(sessions.active),64)
+        self.assertFalse(sessions.valid(first));self.assertTrue(sessions.valid(last))
+        for invalid in (None,False,[],{},'unknown'):self.assertFalse(sessions.valid(invalid))
+        sessions.revoke(last);self.assertFalse(sessions.valid(last))

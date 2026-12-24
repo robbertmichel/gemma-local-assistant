@@ -1,12 +1,11 @@
 """Owner authentication for the loopback/SSH-tunnel interface; no LAN listener."""
 
-from datetime import timedelta
 import hmac
 import secrets
 
 from flask import abort,jsonify,redirect,render_template,request,session
 from gemma_config import setting
-from web.access_sessions import PasswordChecks,Sessions
+from web.access_sessions import NoTimeoutCookieSession,PasswordChecks,Sessions
 
 
 def install(app) -> None:
@@ -14,8 +13,8 @@ def install(app) -> None:
     app.config.update(SECRET_KEY=setting('web','session_secret') or None,
         SESSION_COOKIE_NAME='gemma_'+(setting('web','instance_id') or 'unconfigured'),
         SESSION_COOKIE_HTTPONLY=True,SESSION_COOKIE_SAMESITE='Strict',
-        SESSION_COOKIE_SECURE=False,SESSION_REFRESH_EACH_REQUEST=False,
-        PERMANENT_SESSION_LIFETIME=timedelta(hours=int(setting('web','session_hours'))))
+        SESSION_COOKIE_SECURE=False,SESSION_REFRESH_EACH_REQUEST=False)
+    app.session_interface=NoTimeoutCookieSession()
     sessions=Sessions();passwords=PasswordChecks()
     app.extensions['gemma_sessions']=sessions
 
@@ -77,8 +76,8 @@ def install(app) -> None:
         if request.method=='POST':
             accepted=passwords.check(request.form.get('password',''),app.config['GEMMA_WEB_PASSWORD_HASH'])
             if accepted:
-                session.clear();session.permanent=True
-                session['sid']=sessions.issue(app.permanent_session_lifetime.total_seconds())
+                session.clear();session.permanent=False
+                session['sid']=sessions.issue()
                 csrf_token()
                 return redirect('/')
             error='Too many attempts. Wait a minute and try again.' if accepted is None else 'Password not recognised.'

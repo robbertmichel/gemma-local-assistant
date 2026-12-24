@@ -278,7 +278,7 @@ Set a browser password once on each computer serving Gemma. The ARM full/core an
 
 Enter a password or passphrase of at least 12 characters twice. Nothing appears while you type. The command saves a password hash and session settings in the private, Git-ignored `gemma.ini`. It never accepts a password as a command-line argument. Browser access stays locked until this setup is complete.
 
-Quit and reopen Gemma after setting or changing the password. If you started `web_server.py` separately in Terminal, stop and restart that process too: quitting the app leaves a separately started server alone. Open <http://127.0.0.1:8765/login> and sign in. Use **Sign out** to end that browser session; restarting the server also invalidates existing authenticated sessions.
+Quit and reopen Gemma after setting or changing the password. If you started `web_server.py` separately in Terminal, stop and restart that process too: quitting the app leaves a separately started server alone. Open <http://127.0.0.1:8765/login> and sign in. There is no elapsed-time or idle-session lock, so a signed-in “Hey Gemma” session keeps working. Use **Sign out** to end that browser session; restarting the server also invalidates existing authenticated sessions. The browser uses a session cookie, which it may clear when you close it. Old `web.session_hours` values are ignored; passwords and other private settings do not need changing.
 
 To check setup or verify a remembered password without changing it:
 
