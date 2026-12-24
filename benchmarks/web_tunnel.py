@@ -89,7 +89,9 @@ def check(host,project,report=None):
                     ('foreign_host_denied','/api/health',{'Host':'foreign.invalid'},400)]:
                 try:get(port,path,extra)
                 except HTTPError as error:
-                    if error.code!=expected:raise RuntimeError('Forwarded access boundary failed') from None
+                    try:
+                        if error.code!=expected:raise RuntimeError('Forwarded access boundary failed') from None
+                    finally:error.close()
                 else:raise RuntimeError('Forwarded access boundary failed')
                 row[key]=True
         row['tunnel_closed']=True

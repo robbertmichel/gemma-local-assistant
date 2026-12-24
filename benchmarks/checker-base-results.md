@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Signed-in transport fixture for 113–115 — 2026-12-24
+
+An isolated fixture uses actual Gemma login/templates/upload/chat-stream/Stop routes with synthetic credentials, temporary files/journals and a deterministic worker. Real local Chrome passes fourteen checks, including pre-login denial, sign-in, deliberate CSRF rejection, exact upload identity/bytes, first token before released completion, final answer, active Stop, disconnect cleanup and logout revocation. No actual model, microphone or audio generation is involved. Three new target/isolation/cleanup methods pass; complete 659 Python methods pass in 12.910 s with eleven skips.
+
+Original dependency/import and test-oracle failures remain private. Browser v1 cannot import an unnecessary MCP dependency; v2 encounters the app fetch wrapper repairing the deliberately invalid token. Lazy imports and a captured original fetch correct the fixture checks; v3 passes. Initial unit failures distinguish invalid route/method expectations from a fixture guard masking Flask's bad-Host routing; the corrected guard preserves 400 and unit v3 passes. Expected HTTP denial response bodies now explicitly close, with regression coverage. Production authentication is unchanged. The prior local Gemma socket-leak suggestion is rejected by an actual reserved-socket spawn-failure test; after receiving this evidence the model retracts it. This is host-validated self-review, not independent review.
+
+Small/Intel signed-in SSH fixture checks follow source deployment. Physical audio, real-model signed-in workflows and clients with no local model remain unqualified; TODO 112–117 stay open at 66/132. Raw local-v1/v2/v3 and unit-v1/v2/v3 artifacts preserve failures and repairs.
+
 ## SSH tunnel boundary component for 112 — 2026-12-24
 
 A read-only saved-connection checker opens an owned localhost-only SSH forward, verifies Gemma health/login headers, anonymous API denial and unexpected Host rejection, then closes and reconnects. Batch/key/host verification and disabled agent forwarding remain; independent non-forking SSH prevents shared-master lifetime confusion. HTTP proxies and redirects are disabled, response/startup bounds enforced, and failures stay in fresh private results. README gives the actual forwarding command, separate browser password, sign-out/closure and saved-peer check instructions. No owner credential/session, LAN listener, model generation or upload is used by these boundary checks.

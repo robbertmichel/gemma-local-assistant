@@ -91,14 +91,16 @@ class WebTunnelTest(unittest.TestCase):
         from urllib.error import HTTPError
         headers={'Cache-Control':'no-store','X-Frame-Options':'DENY'}
         report={}
+        denied=io.BytesIO();wrong_host=io.BytesIO()
         replies=[(200,b'name="password"',headers),
-                 HTTPError('synthetic',401,'denied',{},None),
-                 HTTPError('synthetic',400,'host',{},None)]*2
+                 HTTPError('synthetic',401,'denied',{},denied),
+                 HTTPError('synthetic',400,'host',{},wrong_host)]*2
         with patch.object(tunnel,'tunnel',side_effect=lambda *a:__import__('contextlib').nullcontext(8766)), \
                 patch.object(tunnel,'get',side_effect=replies):
             self.assertIs(tunnel.check('host.invalid','/project',report),report)
             self.assertTrue(report['disconnect_reconnect']);self.assertEqual(len(report['connections']),2)
             self.assertTrue(all(all(row.values()) for row in report['connections']))
+            self.assertTrue(denied.closed);self.assertTrue(wrong_host.closed)
         with patch.object(tunnel,'tunnel',side_effect=lambda *a:__import__('contextlib').nullcontext(8766)) as connect, \
                 patch.object(tunnel,'get',side_effect=[(200,b'name="password"',headers),(200,b'bad',{})]):
             with self.assertRaisesRegex(RuntimeError,'boundary'):tunnel.check('host.invalid','/project',report)
