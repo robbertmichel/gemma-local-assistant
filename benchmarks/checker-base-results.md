@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Final model-free client recheck for 112–117 — 2026-12-24
+
+Source 3c9c76b is pushed and deployed on all three checkouts. Final Small and Intel runs each pass fourteen signed-in SSH/browser transport checks on both connection cycles while local model-file access and local inference-runtime imports are blocked in the browser process. Twelve focused methods pass per client. Both guards exit 0 with no stop, confirmed cleanup and zero ending swap growth. Native PIDs/settings/readiness remain unchanged; no new fixture Chrome process or profile remains. M5 fixture exits cleanly and preserves its Native worker/settings. Full M5 suite passes 660 methods in 14.008 s with eleven explicit skips. Raw node-1/2-tunnel-workflow-v3 and host-v3 receipts remain private; earlier v1/v2 failures and passes are retained.
+
+This establishes signed-in transport and a browser client that needs no access to local model weights/runtime. It does not establish real-model answer quality, microphone or audible remote speech; the audit guard is not a general OS sandbox and existing owner models were not removed. Production model/web listeners are separately confirmed localhost-only on all three. Human live-M5 voice/Stop checks on both clients have been requested without asking for a password. Full production file/stream/disconnect and untested full-install acceptance remain explicit. Tasks 112–117 remain open at 66/132 until their complete criteria pass; calibration 132 stays last. No further production restart, Intel heavy inference or archived trial.
+
 ## Both physical clients pass signed-in synthetic SSH transport — 2026-12-24
 
 Source 25dbd57 is deployed to all three checkouts. Actual client Chrome reaches the isolated M5 fixture over real SSH and exercises Gemma's real authentication, upload, streaming and Stop endpoints with synthetic data/worker; this is not live-model or audible-speech qualification.
