@@ -55,6 +55,7 @@ async function main() {
   const pendingReview=new Review({fetchJob:()=>new Promise(()=>{}),onUpdate:()=>{}});
   pendingReview.start({text:primary.value,check:{job:'running'}});
   const sandbox={GemmaTranscriptionReview:Review,state,transcriptionReview:pendingReview,$:()=>primary,stopSpeech(){},unlockAudio(){},formatText:text=>text,
+    GemmaVisualControls:require('../web/static/visual_controls.js'),
     addMessage:()=>({timestamp:'now',body:element(),content:{}}),document:{createElement:element},
     showWorking(){},GemmaVoiceMetrics:{start:()=>({mark(){},finish(){}})},crypto:require('node:crypto'),AbortController,
     setBusy:value=>{state.busy=value;},fetch:(_url,options)=>{posted=JSON.parse(options.body);return new Promise(()=>{});},

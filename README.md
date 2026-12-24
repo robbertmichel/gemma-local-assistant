@@ -471,6 +471,10 @@ Gemma has no calendar, payment-account or scheduled-reminder integration. Recogn
 
 Before a long PDF read or MP3 export, use **Review PDF tables** to check pages where extracted reading order looks uncertain. Choices are saved for that PDF. Long jobs resume from the last completed chapter; a stopped chapter starts again. Exports can take hours for a book-length document.
 
+In PDF review, **Original** shows the extracted text, **Revised** lets you edit the proposed reading order, and **Diff** shows what changed. Use the arrow keys between tabs, or type `show original`, `show revised` or `show diff` in the view-command box. These commands change the view locally. To save a reading, choose Original or Revised and use the explicit save button; viewing Diff does not approve it.
+
+Unsaved edits survive view changes and page navigation for up to eight edited pages in the open document. Save an edited page before editing more; existing drafts are not evicted to make room. Save before reloading or changing documents. Only your selected view is remembered across a reload, not unsaved text.
+
 ## Project layout and checks
 
 For setup diagnostics, run `.venv-app/bin/python -m web.diagnostics`, or read `/api/diagnostics` from the local web app after restarting it. The summary checks the selected profile, native checker, speech/browser worker files and model assets, with repair actions for missing files. It does not start workers, load models, build or download anything. File readiness does not establish Apple locale-asset readiness, package/ABI compatibility or running-service health. Memory counters distinguish total RAM, free/inactive pages and this process's peak RSS; they are not a guaranteed model budget or whole-app physical footprint. The summary does not dump environment variables or credentials.

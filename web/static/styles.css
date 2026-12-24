@@ -168,3 +168,15 @@ html[data-theme="dark"] .action-row small{color:#b8b7cc}
 html[data-theme="dark"] .server-list small { color: #adb3cd; }
 .server-summary { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media(max-width:650px) { .sidebar-servers { display: none; } }
+.review-panel{display:flex;flex:1;min-height:0;overflow:auto;border-radius:11px}
+.review-panel textarea{min-height:180px}
+.review-diff{white-space:pre-wrap;overflow-wrap:anywhere;width:100%;padding:12px;background:#fbfaff;color:#39374f;font-size:14px;line-height:1.55}
+.review-diff del{background:#ffe0e4;color:#752536}
+.review-diff ins{background:#d7f4df;color:#1b5931;text-decoration:none}
+.review-text [hidden]{display:none!important}
+.review-tabs button{min-height:44px;font-size:14px}
+.review-commands{display:flex;align-items:end;gap:8px;flex-wrap:wrap}
+.review-commands label{flex:1;font-size:12px;color:#686279}
+.review-commands input{display:block;width:100%;min-height:44px;border:1px solid #d5cee5;border-radius:8px;padding:8px;font:inherit;background:#fff;color:#39374f}
+.review-commands button{min-height:44px;padding:8px 14px;border:1px solid #d5cee5;border-radius:8px;background:#f4efff;color:#51436b;font:inherit}
+.review-tabs button:focus-visible,.review-commands :focus-visible,.review-panel:focus-visible{outline:3px solid #7754b3;outline-offset:2px}

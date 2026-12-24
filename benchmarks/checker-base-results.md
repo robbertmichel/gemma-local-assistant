@@ -1,5 +1,20 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 99: PDF Original/Revised/Diff component — 2026-12-24
+
+**App-owned local controls** now extend the existing PDF table-review pane. Original/proposed extraction supplies exact source strings; a bounded linear common-prefix/suffix diff uses text nodes, never model markup. Tabs and local commands change views without model calls, history mutation or approval. Diff cannot save; the original save/skip API remains explicit. Unsaved edits survive tab/page navigation in a bounded eight-page in-memory cache: reject new drafts when full, never evict existing unsaved work, free only a matching acknowledged save. Only 24 id/view choices persist across reload; private drafts do not. Closed/changed/revisited page/scan/save contexts reject late responses and preserve edits made while saving.
+
+| Local executed check | Result |
+| --- | --- |
+| Actual isolated full-app PDF review | 27 pass; zero model calls/input tokens |
+| Existing full-app chart regression | 15 pass |
+| Node, including five strict controller/diff cases | 31 pass |
+| Complete Python suite | 660 methods, 11 explicit skips, 15.272 s |
+
+Review includes exact currency/newlines/Unicode/source reconstruction, literal markup, 44 px controls, real keyboard Arrow/Escape/focus return, local send/confirmed-text commands with attachment, page/edit/reload retention and delayed page/scan/save/return/edit scenarios. Existing settings/current model PID preserved in actual UI runs. No new whole-app memory/energy or physical-audio measurement is claimed. Generic draft prototype remains separate from this PDF surface; live microphone and independent screen-reader acceptance stay open.
+
+Original Node fixture-parser dependency and browser reload-readiness failures are retained and repaired without removing assertions. Browser v2 passes 25, v3/v4 pass final 27; partial progress is retained before reload. Host source review strengthens cache overflow to prevent data loss. Local Gemma SDK 12B suggests already-covered cache cases, 17.607 s/no new swap/Native restored; no model proposal applied, self-review only. Raw artifacts remain ignored. Next: peer qualification and web-only rollout, preserving each Mac's own Native selection; TODO remains 66/132 until human gates pass.
+
 ## Final model-free client recheck for 112–117 — 2026-12-24
 
 Source 3c9c76b is pushed and deployed on all three checkouts. Final Small and Intel runs each pass fourteen signed-in SSH/browser transport checks on both connection cycles while local model-file access and local inference-runtime imports are blocked in the browser process. Twelve focused methods pass per client. Both guards exit 0 with no stop, confirmed cleanup and zero ending swap growth. Native PIDs/settings/readiness remain unchanged; no new fixture Chrome process or profile remains. M5 fixture exits cleanly and preserves its Native worker/settings. Full M5 suite passes 660 methods in 14.008 s with eleven explicit skips. Raw node-1/2-tunnel-workflow-v3 and host-v3 receipts remain private; earlier v1/v2 failures and passes are retained.

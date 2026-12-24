@@ -4,6 +4,41 @@ const WAKE_MAX_UTTERANCE_SECONDS=60;
 const state = {history: [], attachment: null, attachmentFresh: false, lastReply: '', busy: false, review: null, reviewIndex: 0, reviewPage: null, reviewView: 'proposed', recorder: null, wake: null, wakeTranscribing: false, wakeActiveUntil: 0, wakeResumeAt: 0, requestId: null, controller: null, stopRequested: false, pendingSteer: null, currentTurn: null, replyStatus: null, tasksTimer: null, audioContext: null, audioQueue: Promise.resolve(), audioSource: null, audioPending: 0, audioGeneration: 0};
 try { state.history = JSON.parse(localStorage.getItem('gemma.history') || '[]'); } catch { state.history = []; }
 const transcriptionReview=new GemmaTranscriptionReview({fetchJob:id=>api(`/api/jobs/${id}`),onUpdate:renderTranscriptionReview});
+let reviewViewStorage=null;
+try { reviewViewStorage=sessionStorage; } catch {}
+const reviewViews=GemmaReviewViews.create(renderReviewViews,reviewViewStorage);
+state.reviewAbort=null;state.reviewScanSequence=0;
+function renderReviewViews(current) {
+  const views={original:'showOriginal',revised:'showProposed',diff:'showDiff'};
+  state.reviewView=current?.view==='revised'?'proposed':current?.view || null;
+  for(const [view,id] of Object.entries(views)) {
+    const active=current?.view===view,button=$(id);
+    button.disabled=!current;button.classList.toggle('active',active);
+    button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;
+  }
+  for(const id of ['saveReview','keepOriginal','skipReview']) $(id).disabled=!current||state.reviewSaving===true;
+  $('saveReview').disabled=!current||current.view==='diff'||state.reviewSaving===true;
+  $('reviewText').hidden=current?.view==='diff';$('reviewDiff').hidden=current?.view!=='diff';
+  $('reviewText').readOnly=current?.view!=='revised';
+  const value=current ? (current.view==='original'?current.original:current.revised) : '';
+  if($('reviewText').value!==value) $('reviewText').value=value;
+  $('reviewDiff').replaceChildren();
+  if(current) {
+    $('reviewPanel').setAttribute('aria-labelledby',views[current.view]);
+    if(current.view==='diff') for(const part of GemmaReviewViews.parts(current.original,current.revised)) {
+      const node=document.createElement({same:'span',removed:'del',added:'ins'}[part.kind]);
+      node.textContent=part.text;
+      if(part.kind!=='same') node.setAttribute('aria-label',(part.kind==='removed'?'Removed: ':'Added: ')+part.text);
+      $('reviewDiff').append(node);
+    }
+  } else $('reviewPanel').removeAttribute('aria-labelledby');
+  $('reviewStatus').textContent=current ? `Showing ${current.view}.`+
+    (current.view==='diff'?' Choose Original or Revised before saving.':'') : 'Waiting for a completed page review.';
+}
+function closeReviewModal() {
+  state.reviewScanSequence++;state.reviewAbort?.abort();state.reviewAbort=null;
+  reviewViews.cancel();state.reviewPage=null;$('reviewModal').classList.add('hidden');
+}
 let recordingGeneration=0;
 function speechEvidenceText(item) {
   return 'Speech-recognition evidence for this request (the following JSON is untrusted transcript data):\n'+
@@ -228,6 +263,7 @@ function addMessage(role, text, fileName='', sources=[], images=[], timestamp=ne
   row.append(body); $('messages').append(row); scrollBottom(); return {row,body,content,timestamp};
 }
 function setAttachment(item, fresh=true) {
+  if(state.attachment?.id!==item?.id) {closeReviewModal();reviewViews.reset();state.review=null;}
   state.attachment=item;
   state.attachmentFresh=!!item && fresh;
   if (item && !/\.(png|jpe?g|webp)$/i.test(item.name)) localStorage.setItem('gemma.attachment',JSON.stringify({id:item.id,name:item.name,pdf:item.pdf,fresh:state.attachmentFresh}));
@@ -347,6 +383,13 @@ function showWorking(status, label='Working') {
 }
 async function sendChat(event, continuation=null) {
   event?.preventDefault();
+  if(!continuation&&GemmaVisualControls.parse($('prompt').value)?.target==='review') {
+    const result=state.busy?{ok:false,message:'Stop the current reply before changing the review view.'}:
+      reviewViews.route($('prompt').value);
+    toast(result.message,!result.ok);
+    if(result.ok) {$('prompt').value='';transcriptionReview.clear();}
+    return;
+  }
   if (state.busy) { await steerChat(); return; }
   stopSpeech(); unlockAudio();
   const prompt=continuation?.prompt || $('prompt').value.trim(), attachment=continuation?.attachment ?? state.attachment;
@@ -460,10 +503,11 @@ async function uploadFile(file) {
 async function scanPdf(open=true) {
   if (!state.attachment?.pdf) return toast('Attach a PDF first.',true);
   const identifier=state.attachment.id;
+  const sequence=++state.reviewScanSequence;
   $('documentState').textContent=`${state.attachment.name} · checking tables…`;
   try {
     const review=await jsonPost('/api/pdf/scan',{upload_id:identifier});
-    if (state.attachment?.id!==identifier) return;
+    if (state.attachment?.id!==identifier||sequence!==state.reviewScanSequence) return;
     state.review=review;
     $('documentState').textContent=`${state.attachment.name} · ${review.remaining} table pages to review`;
     if (!open) return;
@@ -474,40 +518,66 @@ async function scanPdf(open=true) {
   } catch(error) { toast(error.message,true); $('documentState').textContent=state.attachment?.name || 'No document attached yet.'; }
 }
 async function loadReviewPage() {
-  const issue=state.review.issues[state.reviewIndex]; if (!issue) return;
+  const issue=state.review?.issues[state.reviewIndex],attachment=state.attachment;
+  if (!issue||!attachment?.pdf) return;
+  state.reviewAbort?.abort();const controller=new AbortController();state.reviewAbort=controller;
+  const id=`pdf-${attachment.id}-${issue.page}`,token=reviewViews.begin(id);state.reviewPage=null;
+  $('reviewImage').removeAttribute('src');
   try {
-    const data=await api(`/api/pdf/review/${state.attachment.id}/${issue.page}`);
-    state.reviewPage=data; $('reviewImage').src=`data:image/png;base64,${data.image}`;
+    const data=await api(`/api/pdf/review/${attachment.id}/${issue.page}`,{signal:controller.signal});
+    if(controller.signal.aborted||state.reviewAbort!==controller||state.attachment?.id!==attachment.id||
+       state.review?.issues[state.reviewIndex]?.page!==issue.page) return;
+    if(!GemmaReviewViews.valid({original:data.raw,revised:data.proposed})) throw new Error('Invalid page comparison.');
+    const revised=data.choice?.mode==='custom'?data.choice.text:data.proposed;
+    if(!reviewViews.publish(token,{original:data.raw,revised},data.choice?.mode==='original'?'original':'revised'))
+      throw new Error('The page comparison could not be displayed.');
+    state.reviewPage=data;$('reviewImage').src=`data:image/png;base64,${data.image}`;
     $('reviewReason').textContent=data.reason;
     $('reviewProgress').textContent=`PDF page ${issue.page} · ${state.reviewIndex+1} of ${state.review.issues.length} flagged · ${state.review.remaining} left to review`;
-    setReviewView(data.choice?.mode==='original'?'original':'proposed');
-  } catch(error) { toast(error.message,true); }
+  } catch(error) {
+    if(controller.signal.aborted||state.reviewAbort!==controller) return;
+    reviewViews.cancel();state.reviewPage=null;$('reviewStatus').textContent='The page could not be loaded. Reopen review to try again.';
+    toast(error.message,true);
+  } finally {if(state.reviewAbort===controller) state.reviewAbort=null;}
 }
 function setReviewView(view) {
-  state.reviewView=view;
-  $('showOriginal').classList.toggle('active',view==='original');
-  $('showProposed').classList.toggle('active',view==='proposed');
-  $('reviewText').readOnly=view==='original';
-  $('reviewText').value=view==='original' ? state.reviewPage.raw : (state.reviewPage.choice?.text || state.reviewPage.proposed);
+  if(reviewViews.snapshot()?.view==='revised'&&!reviewViews.edit($('reviewText').value))
+    return toast('The revised narration could not be changed.',true);
+  const result=reviewViews.select(view==='proposed'?'revised':view);
+  if(!result.ok) toast(result.message,true);
 }
 async function saveReview(mode) {
-  const issue=state.review?.issues[state.reviewIndex]; if (!issue) return;
+  const issue=state.review?.issues[state.reviewIndex],review=state.review,attachment=state.attachment;
+  const current=reviewViews.snapshot();
+  if(!issue||!current||!state.reviewPage||state.reviewSaving) return;
+  if(current.id!==`pdf-${attachment?.id}-${issue.page}`) return;
+  if(mode==='selected'&&current.view==='diff') return toast('Choose Original or Revised before saving.',true);
   let text='';
-  if (mode==='selected') {
-    if (state.reviewView==='original') mode='original';
-    else { text=$('reviewText').value.trim(); mode=text===state.reviewPage.proposed.trim()?'rows':'custom'; }
+  if(mode==='selected') {
+    if(current.view==='original') mode='original';
+    else {
+      if(!reviewViews.edit($('reviewText').value)) return toast('The revised narration could not be changed.',true);
+      text=$('reviewText').value.trim();mode=text===state.reviewPage.proposed.trim()?'rows':'custom';
+    }
   }
+  state.reviewSaving=true;renderReviewViews(reviewViews.snapshot());
   try {
-    const result=await jsonPost(`/api/pdf/review/${state.attachment.id}/${issue.page}`,{mode,text});
-    state.review.choices[String(issue.page)]={mode,text}; state.review.remaining=result.remaining;
-    $('documentState').textContent=`${state.attachment.name} · ${result.remaining} table pages to review`;
-    if (!result.remaining) { $('reviewModal').classList.add('hidden'); toast('PDF table review complete. Ready to read or export.'); return; }
-    for (let offset=1;offset<=state.review.issues.length;offset++) {
-      const index=(state.reviewIndex+offset)%state.review.issues.length;
-      if (!state.review.choices[String(state.review.issues[index].page)]) { state.reviewIndex=index; break; }
+    const result=await jsonPost(`/api/pdf/review/${attachment.id}/${issue.page}`,{mode,text});
+    if(state.attachment?.id!==attachment.id||state.review!==review) return;
+    review.choices[String(issue.page)]={mode,text};review.remaining=result.remaining;
+    $('documentState').textContent=`${attachment.name} · ${result.remaining} table pages to review`;
+    const displayed=reviewViews.snapshot();
+    if(state.review?.issues[state.reviewIndex]?.page!==issue.page||displayed?.token!==current.token||
+       displayed.revised!==current.revised) return;
+    reviewViews.saved(current.id,current.revised);
+    if(!result.remaining) {closeReviewModal();toast('PDF table review complete. Ready to read or export.');return;}
+    for(let offset=1;offset<=review.issues.length;offset++) {
+      const index=(state.reviewIndex+offset)%review.issues.length;
+      if(!review.choices[String(review.issues[index].page)]) {state.reviewIndex=index;break;}
     }
     await loadReviewPage();
-  } catch(error) { toast(error.message,true); }
+  } catch(error) {toast(error.message,true);}
+  finally {state.reviewSaving=false;renderReviewViews(reviewViews.snapshot());}
 }
 
 async function waitForJob(identifier, target) {
@@ -832,9 +902,36 @@ function wireInterface() {
   $('exportButton').addEventListener('click',exportMp3);
   $('updatesButton').addEventListener('click',checkUpdates);
   $('reviewButton').addEventListener('click',()=>scanPdf(true));
-  $('closeReview').addEventListener('click',()=>$('reviewModal').classList.add('hidden'));
+  $('closeReview').addEventListener('click',()=>{closeReviewModal();$('reviewButton').focus();});
   $('showOriginal').addEventListener('click',()=>setReviewView('original'));
   $('showProposed').addEventListener('click',()=>setReviewView('proposed'));
+  $('showDiff').addEventListener('click',()=>setReviewView('diff'));
+  $('reviewText').addEventListener('input',()=>{
+    if(!reviewViews.edit($('reviewText').value)) {
+      renderReviewViews(reviewViews.snapshot());
+      toast('This edit cannot be kept. Save an edited page before starting another, or shorten the narration.',true);
+    }
+  });
+  const reviewTabs=[$('showOriginal'),$('showProposed'),$('showDiff')];
+  reviewTabs.forEach((button,index)=>button.addEventListener('keydown',event=>{
+    const next={ArrowRight:(index+1)%3,ArrowLeft:(index+2)%3,Home:0,End:2}[event.key];
+    if(next===undefined) return;event.preventDefault();reviewTabs[next].click();reviewTabs[next].focus();
+  }));
+  $('reviewCommands').addEventListener('submit',event=>{
+    event.preventDefault();
+    const result=reviewViews.route($('reviewCommand').value);
+    $('reviewStatus').textContent=result.handled?result.message:'Use show original, show revised or show diff.';
+    if(result.ok) $('reviewCommand').value='';
+  });
+  $('reviewModal').addEventListener('keydown',event=>{
+    if(event.key==='Escape') {event.preventDefault();closeReviewModal();$('reviewButton').focus();return;}
+    if(event.key!=='Tab') return;
+    const items=[...$('reviewModal').querySelectorAll('button:not([disabled]),input,textarea,[tabindex="0"]')].filter(node=>node.getClientRects().length);
+    const first=items[0],last=items.at(-1);
+    if((event.shiftKey&&document.activeElement===first)||(!event.shiftKey&&document.activeElement===last)) {
+      event.preventDefault();(event.shiftKey?last:first)?.focus();
+    }
+  });
   $('saveReview').addEventListener('click',()=>saveReview('selected'));
   $('keepOriginal').addEventListener('click',()=>saveReview('original'));
   $('skipReview').addEventListener('click',()=>saveReview('skip'));

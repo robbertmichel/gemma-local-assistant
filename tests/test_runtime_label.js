@@ -39,6 +39,7 @@ test('actual stream handler renders selected backend and saves it with the answe
  const events=[{type:'backend',backend:'litert'},{type:'token',text:'4'},{type:'done',answer:'4'}];
  const bytes=new TextEncoder().encode(events.map(e=>JSON.stringify(e)+'\n').join(''));let read=false;
  Object.assign(scope,{state,$:()=>input,stopSpeech(){},unlockAudio(){},toast(){},
+  GemmaVisualControls:require('../web/static/visual_controls.js'),
   transcriptionReview:{markSent:()=>null},speechShown:text=>text,
   addMessage:()=>{const result={body,content:{},timestamp:'synthetic'};messages.push(result);return result;},
   showWorking(){},formatText:text=>text,scrollBottom(){},crypto:require('node:crypto'),AbortController,TextDecoder,
