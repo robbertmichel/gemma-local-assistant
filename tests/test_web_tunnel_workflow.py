@@ -56,3 +56,15 @@ class TunnelWorkflowTest(unittest.TestCase):
             try:self.assertEqual(error.exception.code,400)
             finally:error.exception.close()
         with socket.socket() as connection:self.assertNotEqual(connection.connect_ex(('127.0.0.1',port)),0)
+
+    def test_browser_audit_guard_blocks_model_files_and_runtime_imports(self):
+        for name in ('local_gemma','torch.nn','mlx.core','ai_edge_litert','litert_lm'):
+            with self.subTest(name=name),self.assertRaises(RuntimeError):
+                workflow.no_local_models('import',(name,))
+        for path in (workflow.ROOT/'models/gemma-profile','/tmp/model.gguf',
+                b'/tmp/model.safetensors','/tmp/model.litertlm'):
+            with self.subTest(path=path),self.assertRaises(RuntimeError):
+                workflow.no_local_models('open',(path,'rb',0))
+        for event,args in [('import',('json',)),('import',('local_gemma_extra',)),
+                ('open',(__file__,'r',0)),('open',(4,'rb',0)),('unrelated',())]:
+            workflow.no_local_models(event,args)

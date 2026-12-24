@@ -1,5 +1,18 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Both physical clients pass signed-in synthetic SSH transport — 2026-12-24
+
+Source 25dbd57 is deployed to all three checkouts. Actual client Chrome reaches the isolated M5 fixture over real SSH and exercises Gemma's real authentication, upload, streaming and Stop endpoints with synthetic data/worker; this is not live-model or audible-speech qualification.
+
+| Client | Checks per connection | Reconnected cycle | Guard / cleanup | Ending new swap |
+| --- | ---: | --- | --- | ---: |
+| Small | 14 | All 14 pass again | No stop / confirmed | 0 bytes |
+| Intel | 14 | All 14 pass again | No stop / confirmed | 0 bytes |
+
+Each client also passes eleven focused methods; native model/settings stay unchanged and healthy, and no new fixture Chrome process/profile remains. M5 fixture exits and preserves its Native worker/settings. Initial private launcher import failure occurs before fixture or peer starts; corrected v2 succeeds, retaining all original evidence. Independent actual listener inspection finds web/model sockets on localhost only on all three Macs. Raw node-1/2-tunnel-workflow-v2, host-v2 and node-0/1/2-tunnel-listeners-v1 stay ignored.
+
+A new audit guard blocks local weight files and inference-runtime imports in the fresh browser process. Local fourteen-check Chrome run still passes; four fixture methods pass including guard boundaries, and full 660 Python methods pass in 14.008 s with eleven skips. This test guard is not a general OS sandbox and does not uninstall or stop existing models. Client source rollout/recheck with this guard follows; physical speaker playback and complete live-model tunnel acceptance remain open. TODO stays 66/132; calibration 132 stays last.
+
 ## Signed-in transport fixture for 113–115 — 2026-12-24
 
 An isolated fixture uses actual Gemma login/templates/upload/chat-stream/Stop routes with synthetic credentials, temporary files/journals and a deterministic worker. Real local Chrome passes fourteen checks, including pre-login denial, sign-in, deliberate CSRF rejection, exact upload identity/bytes, first token before released completion, final answer, active Stop, disconnect cleanup and logout revocation. No actual model, microphone or audio generation is involved. Three new target/isolation/cleanup methods pass; complete 659 Python methods pass in 12.910 s with eleven skips.

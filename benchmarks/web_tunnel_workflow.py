@@ -17,6 +17,18 @@ from gemma_config import ROOT
 PASSWORD='synthetic tunnel fixture passphrase'
 
 
+def no_local_models(event,args):
+    """Browser-only audit guard; this is not a general OS sandbox."""
+    if event=='import' and args and isinstance(args[0],str):
+        if args[0].split('.')[0] in {'local_gemma','torch','mlx','ai_edge_litert','litert_lm'}:
+            raise RuntimeError('Local inference runtime forbidden in client browser check')
+    if event=='open' and args and isinstance(args[0],(str,bytes,Path)):
+        import os
+        path=Path(os.fsdecode(args[0])).absolute()
+        if path.is_relative_to(ROOT/'models') or path.suffix.lower() in {'.gguf','.litertlm','.safetensors'}:
+            raise RuntimeError('Local model file forbidden in client browser check')
+
+
 @contextmanager
 def fixture():
     from flask import Flask,abort,request
@@ -86,6 +98,10 @@ def fixture():
 
 
 async def browser(url,profile,output):
+    forbidden={'local_gemma','torch','mlx','ai_edge_litert','litert_lm'}
+    if any(name.split('.')[0] in forbidden for name in sys.modules):
+        raise RuntimeError('Use a fresh model-free browser process')
+    sys.addaudithook(no_local_models)
     from stagehand import Stagehand,local_browser
     async def forbidden(*args,**kwargs):raise AssertionError('No browser model')
     chrome=await local_browser.launch(headless=True,user_data_dir=profile,
@@ -103,6 +119,7 @@ async def browser(url,profile,output):
         await page.wait_for_function('document.querySelector("meta[name=gemma-csrf]")!==null',timeout=15000)
         data=await page.evaluate((ROOT/'tests/web_tunnel_browser_checks.js').read_text())
         data['checks'].insert(0,'anonymous access denied before actual browser sign-in')
+        data['local_model_access_blocked']=True
         with output.open('x') as stream:json.dump(data,stream,indent=2)
     finally:
         try:
