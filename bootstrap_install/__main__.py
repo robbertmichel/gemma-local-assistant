@@ -1,4 +1,4 @@
-"""Prepare private bootstrap metadata or inspect a plan; never installs or connects."""
+"""Prepare private bootstrap metadata, inspect a plan or approve a source-only copy."""
 
 import argparse
 from pathlib import Path
@@ -28,6 +28,9 @@ def main(argv=None):
     mode=parser.add_mutually_exclusive_group(required=True)
     mode.add_argument('--prepare',action='store_true',help='Use this fully installed host and its public host key')
     mode.add_argument('--plan',type=Path,help='Read a private gemma-bootstrap.json; no installation')
+    mode.add_argument('--fetch',type=Path,help='Copy pinned source using existing SSH access; no installation')
+    parser.add_argument('--approve-source-copy',action='store_true',help='Explicitly approve source transfer only')
+    parser.add_argument('--state',type=Path,help='Private resume state outside the destination; --fetch only')
     parser.add_argument('--output',type=Path,help='Fresh private file inside this checkout .native-runtime')
     parser.add_argument('--destination',type=Path,help='Proposed fresh destination checkout')
     parser.add_argument('--known-hosts',type=Path,help='Proposed temporary pinned-trust file outside the new checkout')
@@ -36,6 +39,8 @@ def main(argv=None):
     parser.add_argument('--public-key',type=Path)
     args=parser.parse_args(argv)
     try:
+        if not args.fetch and (args.approve_source_copy or args.state is not None):
+            parser.error('--approve-source-copy and --state belong to --fetch')
         if args.prepare:
             if args.destination is not None or args.known_hosts is not None:
                 parser.error('--destination and --known-hosts belong to --plan')
@@ -50,8 +55,17 @@ def main(argv=None):
         else:
             if args.host is not None or args.public_key is not None or args.mode is not None:
                 parser.error('--host, --public-key and --mode belong to --prepare')
-            if args.destination is None:parser.error('--plan requires an absolute --destination')
+            if args.destination is None:parser.error('--plan/--fetch requires an absolute --destination')
             target=args.destination.expanduser()
+            if args.fetch:
+                if args.output is not None or args.known_hosts is not None:
+                    parser.error('--fetch records private resume state; --output/--known-hosts belong to planning')
+                from .fetch import fetch
+                fetch(read(args.fetch.expanduser()),target,
+                      (args.state or ROOT/'.native-runtime/bootstrap/fetch-state').expanduser(),
+                      hardware(),approved=args.approve_source_copy)
+                print('Pinned source ready. No installer started and no SSH keys enrolled.')
+                return 0
             if target.exists() or target.is_symlink():raise ValueError('Choose a fresh destination; existing checkouts are preserved')
             destination=str(target)
             trust=str((args.known_hosts or ROOT/'.native-runtime/bootstrap/known_hosts').expanduser())
@@ -61,7 +75,7 @@ def main(argv=None):
             print('Wrote a private plan only. No checkout, installation or key enrolment performed.')
     except ModuleNotFoundError:
         parser.error('Run --prepare with .venv-app/bin/python on the installed source Mac')
-    except (OSError,ValueError) as error:
+    except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:
         parser.error(str(error))
     return 0
 

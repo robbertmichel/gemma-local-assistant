@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 123 approved source-only fetch and resume component — 2026-12-24
+
+The bootstrap CLI now offers an explicit --fetch/--approve-source-copy stage using existing SSH key access. No installer or key enrolment runs. A private pinned trust file, strict host checking, batch authentication and no agent forwarding/control sharing protect the connection. Private locked receipts bind the source manifest, canonical destination and device/inode; existing unowned/replaced/symlink folders are refused. Git processes have bounded waits, retained private attempt logs and owned process-group cleanup, including stubborn descendants.
+
+Clone happens without checkout. The exact pinned commit and regular-file tree pass the shared known-private-path audit before checkout. Retry preserves completed copies, resumes an owned Git-only partial transfer and refuses changed origins/revisions, tracked edits, untracked or ignored work. Global Git configuration/templates, hooks, fsmonitor and non-SSH transports are disabled for this stage. Git history is retained for normal update ancestry; the current-tree path audit is explicitly not a content audit of every historical commit.
+
+Twenty-seven focused checks pass in system Python 3.9, including eleven new fetch methods using real disposable Git with a clearly labelled fake local SSH transport. No authentication qualification is claimed from those fakes. Approval/types/bad hardware/timeouts, literal shell characters in paths, exact pinned older revision, offline retry/log retention, interrupted clone, private/symlink tree refusal, local work, changed trust/origin and descendant cancellation are covered. Two test-fixture errors (missing info directory with empty templates, sandbox-denied ps) are recorded; fixtures repaired without weakening assertions, heartbeat proves descendant stops. Raw system v2–v4 and initial finding remain private.
+
+Full 687 Python methods pass with eleven skips in 17.275 s. Initial sandbox run fails two existing real-loopback fixture checks because bind is denied; retained raw v1, unchanged suite rerun with loopback permission passes v2. No live web/model/configuration change. Actual SSH source-transfer trials on authorised peers follow commit/source sync; copyable app, installer execution, first-login enrolment, registration and full hardware acceptance remain pending. TODO remains 66/132.
+
 ## Item 123 preparation-only checks on actual machines — 2026-12-24
 
 Source 257fe50 is pushed and source-synced to all three. The fully installed M5 privately prepares mode-600 metadata from its saved own address, exact committed version and local PUBLIC host key; independent OpenSSH fingerprint comparison passes. The same private manifest is copied only to authorised peers' ignored runtime folders. No private metadata value is committed or printed in this report.

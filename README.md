@@ -209,7 +209,7 @@ The full physical-client suite is `python -m benchmarks.helper_ssh --peer <regis
 
 ### Bootstrap preparation preview
 
-The copyable installer app, source-fetch/resume and key-enrolment stages are still planned. The preparation tool can already record a committed source version and inspect an installation plan. These commands write private files; they do not fetch code, install packages or enrol SSH keys.
+The copyable installer app and key-enrolment stages are still planned. The preparation tool can record a committed source version, inspect an installation plan and, with explicit approval, copy that version into a fresh folder. None of these commands installs packages or enrols SSH keys.
 
 On a fully installed source Mac with clean committed `main`, run:
 
@@ -226,6 +226,16 @@ python3 -B -m bootstrap_install --plan .native-runtime/bootstrap/first/gemma-boo
 ```
 
 Copy the private metadata there first and choose a fresh destination. The read-only planning code works on Apple's system Python 3.9 without app/model dependencies. It reads that Mac's OS, architecture and physical RAM, selects Small for Intel or 8 GB Apple Silicon and Medium for Apple Silicon with at least 16 GiB, and uses the existing installer. Intel core-only is unsupported and rejected. The plan includes strict pinned host verification and separate command arguments; it refuses an existing destination. No destination checkout is created. Real installation, reciprocal registration and model-fit acceptance remain separate work.
+
+If SSH key access to the first Mac already works, you can copy the pinned source:
+
+```bash
+python3 -B -m bootstrap_install --fetch .native-runtime/bootstrap/first/gemma-bootstrap.json --destination "$HOME/GitHub/gemma-new" --state "$PWD/.native-runtime/bootstrap/first/resume" --approve-source-copy
+```
+
+This is a source copy only. It checks the host against the metadata's public key, fetches Git history and inspects the exact pinned revision before checkout. It does not copy the host's uncommitted files, active configuration or models. The known-path audit covers that revision; it is not a content audit of every historical commit. Use a source repository whose history you trust.
+
+Keep the private resume folder. If the host is asleep or the transfer stops, run the same command again. Existing folders are accepted only when the matching receipt proves this tool created them; changed revisions, local edits, ignored files or a replaced directory stop the retry without resetting your work. Private logs retain failed attempts. A ready source folder is not an installed Gemma: the app wrapper, first-login enrolment, installer execution and registration still need their own rollout checks.
 
 ### Full profile
 

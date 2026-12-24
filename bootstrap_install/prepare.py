@@ -13,15 +13,7 @@ def _git(root,*arguments):
     return result.stdout.decode('utf-8').strip()
 
 
-def _source(root):
-    if Path(_git(root,'rev-parse','--show-toplevel')).resolve()!=root:
-        raise ValueError('Choose the top-level Gemma source checkout')
-    if _git(root,'symbolic-ref','--short','HEAD')!='main':
-        raise ValueError('Prepare the shared installer from committed main')
-    if _git(root,'diff','--name-only','HEAD','--'):
-        raise ValueError('Commit tracked source changes before preparing a bootstrap')
-    commit=_git(root,'rev-parse','--verify','HEAD^{commit}')
-    names=_git(root,'ls-tree','-r','--name-only','-z',commit).split('\0')
+def audit_paths(names):
     if not {'install_arm.sh','Install_intel.sh','gemma.ini.example'}<=set(names):
         raise ValueError('Pinned source lacks the shared installation entry points')
     private_prefixes=('models/','.native-runtime/','.venv','dist/','build/','Gemma Files/',
@@ -36,6 +28,18 @@ def _source(root):
                 or (base.startswith('ssh_host_') and '_key' in base)
                 or path.suffix.lower() in {'.pem','.key','.ppk','.pub','.gguf','.safetensors','.litertlm'}):
             raise ValueError('Pinned source includes private/runtime material; do not export it')
+
+
+def _source(root):
+    if Path(_git(root,'rev-parse','--show-toplevel')).resolve()!=root:
+        raise ValueError('Choose the top-level Gemma source checkout')
+    if _git(root,'symbolic-ref','--short','HEAD')!='main':
+        raise ValueError('Prepare the shared installer from committed main')
+    if _git(root,'diff','--name-only','HEAD','--'):
+        raise ValueError('Commit tracked source changes before preparing a bootstrap')
+    commit=_git(root,'rev-parse','--verify','HEAD^{commit}')
+    names=_git(root,'ls-tree','-r','--name-only','-z',commit).split('\0')
+    audit_paths(names)
     return commit
 
 
