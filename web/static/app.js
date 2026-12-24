@@ -170,10 +170,10 @@ function addSource(body, source) {
     link.textContent=`↗ Source: ${source.title || url.hostname}`; body.append(link);
   } catch { /* Ignore malformed source links. */ }
 }
-function addImage(body, item) {
+function addImage(body, item, complete=true) {
   if (item.type==='visualization') {
     try {
-      window.addGemmaVisualization(body, item.spec);
+      window.addGemmaVisualization(body, item.spec, {complete});
     } catch (error) {
       console.error('Could not render the diagram', error);
       const message = document.createElement('p');
@@ -342,6 +342,14 @@ async function sendChat(event, continuation=null) {
   stopSpeech(); unlockAudio();
   const prompt=continuation?.prompt || $('prompt').value.trim(), attachment=continuation?.attachment ?? state.attachment;
   const attachmentFresh=continuation?.attachmentFresh ?? state.attachmentFresh;
+  if (!continuation && !attachment) {
+    const view=globalThis.GemmaChartViews?.route(prompt);
+    if (view?.handled) {
+      toast(view.message,!view.ok);
+      if (view.ok) { $('prompt').value=''; transcriptionReview.clear(); }
+      return;
+    }
+  }
   const imageFile=/\.(png|jpe?g|webp)$/i.test(attachment?.name || '');
   const useAttachment=!!attachment && (!imageFile || attachmentFresh || /\b(image|photo|picture|diagram|screenshot|attached|attachment)\b/i.test(prompt));
   if (!prompt && !attachment) return;
@@ -377,7 +385,7 @@ async function sendChat(event, continuation=null) {
         if (!line.trim()) continue; const item=JSON.parse(line);
         if (item.type==='status') { showWorking(status,item.text); if (item.text.startsWith('Reading section')) visible+=`\n\n${item.text}\n`; }
         if (item.type==='source') { sources.push(item); addSource(reply.body,item); }
-        if (item.type==='image' || item.type==='generated_image' || item.type==='visualization') { images.push(item); addImage(reply.body,item); }
+        if (item.type==='image' || item.type==='generated_image' || item.type==='visualization') { images.push(item); addImage(reply.body,item,false); }
         if (item.type==='token') { timing.mark('first_token_ms'); visible+=item.text; status.replaceChildren(); status.classList.remove('working-status'); }
         if (item.type==='speech_error') toast(item.message,true);
         if (item.type==='audio') { timing.mark('first_audio_received_ms'); queueAudio(item.data,timing); }
@@ -410,6 +418,7 @@ async function sendChat(event, continuation=null) {
     toast(`${reason}: ${error.message}`,true);
   }
   finally {
+    globalThis.GemmaChartViews?.finish(reply.body,succeeded);
     timing.finish(succeeded ? 'done' : state.stopRequested ? 'stopped' : 'error');
     if (imageFile && !state.pendingSteer && state.attachment?.id===attachment.id) setAttachment(null);
     setBusy(false); state.requestId=null; state.controller=null; state.replyStatus=null; state.stopRequested=false;

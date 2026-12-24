@@ -54,6 +54,8 @@ flowchart TD
 
 Ask Gemma to **show me a diagram of the models used by Gemma** to see this diagram in chat. For bar charts, line charts, scatter plots, and two- or three-set Venn diagrams, provide the values or set relationships in chat or in a readable attachment. Gemma prepares the labels and data, and the chat renders the result locally. Flowcharts and Venn diagrams use a hand-drawn style. FLUX handles illustrations and photos.
 
+Once a bar or line chart is finished, use its **Bar**, **Line** or **Data** buttons. You can also send “show bar chart”, “show line chart” or “show chart data” to change the latest chart. The same route accepts a microphone transcript after you send it. This changes the view locally, with no model request or change to the values. The data table works with a keyboard and keeps the original labels and amounts. Commands against an unfinished chart ask you to retry; quoted commands stay ordinary chat. Remove an attachment before using a view command. Live microphone and independent screen-reader acceptance are still pending on each Mac.
+
 ### Voice input
 
 Current speech testing and acceptance are **English only**. Dutch is kept as future reference; Slovak belongs to a separate project.

@@ -179,7 +179,12 @@
     ctx.restore();
   }
 
-  window.addGemmaVisualization = function (body, spec) {
+  window.addGemmaVisualization = function (body, spec, options={}) {
+    if (['bar','line'].includes(spec.kind) && window.GemmaChartViews)
+      return window.GemmaChartViews.mount(body,spec,render,options);
+    return render(body,spec);
+  };
+  function render(body, spec) {
     const figure = document.createElement('figure');
     figure.className = 'message-visualization';
     const caption = document.createElement('figcaption');
