@@ -1,5 +1,28 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 128: M5 task routing prepared and functionally checked — 2026-12-24
+
+The owner requests Native conversation and LiteRT file, bookkeeping and coding work, with later calibration as final task 132. An explicit, default-disabled chat.work_backend policy scopes the existing model lease across a whole task. Direct/lazy-stream chat, Excel and browser model calls, Helper template/tokenization/review and document work share the selection. Only user task/file/follow-up context selects work; generic system/tool text does not. This is a deterministic intent rule, not semantic classification of every paraphrase. Matching workers are reused; a different owned backend is stopped before reload. Shared PID-managed workers survive short-lived clients, while explicit release still finds SDK before FLUX. Status and peer replies report the actual resident/answering model. Small/Intel stay Native; no SDK import/download/autoload. Atomic CLI preflight verifies pinned assets/packages and preserves unrelated INI values; portable/core reinstall behaviour is tested.
+
+| Synthetic functional phase | Observed time | Outcome |
+| --- | ---: | --- |
+| Native conversation, already loaded | 0.68–0.75 s | Correct READY |
+| Native to SDK, actual MCP review | 7.64–8.17 s | Correct cited number, actual SDK identity; worker survives client exit |
+| Warm SDK coding | 0.95–1.13 s | Correct integer; same worker |
+| File chat plus Kokoro WAV | 12.97 s | Exact receipt, valid WAV clips; physical speakers unverified |
+| Excel create/preview/edit | 77.38 s | Exact cells, source retained, verified persisted receipts |
+| Two-revision RAG | 3.21 s | Current amounts/citations and changed source hashes |
+| SDK generation start, busy barrier and Stop | 1.08–1.11 s | Settled cancellation/recovery |
+| Return to Native after Stop | 3.60 s | Correct READY |
+| Image-file SDK switch | 9.73 s | Correct shapes/counts |
+| Final Native conversation | 3.74 s | Correct READY |
+
+These are one or two workflow samples, not matched speed rankings or calibration thresholds. Native/SDK share context and thinking-off policy but use different packages; prior exact-format/near-capacity failures remain open. The first run fails after the successful Excel/RAG/Stop phases on ConnectionResetError from the SDK shutdown health probe. The client now treats connection failures on health checks as unhealthy while propagating cancellation. A focused repair run verifies the remaining handoff/image/recovery gates without replaying successful workbook writes or reporting a new quality score.
+
+Original failed comparison-bca740e14dfe4beeaacbf50e53f88176 and successful targeted comparison-a75dfbb3daf848c4a3f36a559950a0cc both confirm cleanup, restored original SDK service, unchanged private settings, zero ending swap growth and no resource-guard stop. Minimum available memory is 4.25/4.32 GiB. Every phase snapshot checks exactly one owned worker at the private endpoint. The fixture keeps MCP child groups under its observer; production uses the normal stdio grouping, with deployment checks still required. Parent Native/descendant samplers exclude SDK after its MCP parent exits; direct worker snapshots and whole-host guard are retained, with no total-memory or RAM-saving claim.
+
+Full 645 Python methods pass (11 skips), 26 Node checks pass; final additional follow-up cases pass. New unit bootstrap isolates standard unittest from owner configuration while direct optional hardware checks retain their settings. A bootstrap oracle exposes unittest's rewritten argv[0]; corrected detection passes both isolation/direct-entry checks. Local model review's disabled-None concern is rejected by explicit caller guards and executed default-path regressions; self-review only. Persistent app-owned Selected: Native/LiteRT labels are enum-checked and survive history reload; they identify selection without claiming model execution for local operations. The final actual isolated Chrome run passes fifteen synthetic UI checks with zero model calls/new swap, preserved settings/model PID and confirmed cleanup (task-routing-ui-browser-v1/guard-v1). No private M5 policy switch yet: production remains globally SDK until commit, peer checks and the verified activation transaction. Count stays 62/132; tasks 128–131 remain open, calibration 132 stays last.
+
 ## No-timeout policy verified on all three Macs — 2026-12-24
 
 Commit e7243a7 is pushed and source-synchronised. M5, Small and Intel each pass fifteen auth/setup methods and an actual isolated synthetic Chrome sign-in; all guards confirm cleanup with zero ending swap growth. Private settings and selected model PIDs remain unchanged. Verified web-only restart on all three applies the policy and retains production login forms and anonymous API denial. Passwords and private INIs were not rewritten; the one update restart requires fresh sign-in, with no later elapsed lock. Raw node-0/1/2-no-timeout-v1 and no-timeout-v1-web receipts remain ignored.

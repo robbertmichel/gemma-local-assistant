@@ -82,7 +82,7 @@ def _healthy(cancelled=None):
     try:
         with _request("/health", timeout=2, cancelled=cancelled) as response, cancellable_response(response, cancelled):
             return json.load(response).get("status") == "ok"
-    except (RequestError, ResponseError, TimeoutError, ValueError):
+    except (RequestError, ResponseError, ConnectionError, TimeoutError, ValueError):
         return False
 
 
@@ -142,6 +142,10 @@ def _server_command(*, vision=False):
 def ensure_server(*, vision=False, cancelled=None):
     global _process
     with exclusive_model_runtime(cancelled=cancelled):
+        if setting('chat', 'work_backend') == 'litert' and TARGET != backend_selection.target():
+            candidate = backend_selection.target()
+            if _managed_pid(candidate) is not None:
+                stop_server(candidate)
         for profile in PROFILES.values():
             if profile.target != TARGET and _managed_pid(profile.target) is not None:
                 stop_server(profile.target)
@@ -217,6 +221,9 @@ def stop_server(target=None):
     global _process
     with _lock:
         pid = _managed_pid(target)
+        if pid is None and target is None and setting('chat', 'work_backend') == 'litert':
+            target = backend_selection.target()
+            pid = _managed_pid(target)
         if pid is None:
             return
         try:
@@ -240,8 +247,17 @@ def stop_server(target=None):
 
 
 def _on_exit():
-    if _process is not None:
-        stop_server()
+    # Hybrid workers are shared by app and short-lived MCP clients. Keep the
+    # single PID-managed worker available; explicit switch/stop still owns it.
+    # Do not detach its process group: benchmark guards must retain cleanup.
+    if setting('chat', 'work_backend') == 'litert':
+        return
+    if _process is not None and _process.poll() is None:
+        targets = dict.fromkeys([TARGET, backend_selection.target(), *(p.target for p in PROFILES.values())])
+        for target in targets:
+            if _managed_pid(target) == _process.pid:
+                stop_server(target)
+                break
 
 
 atexit.register(_on_exit)
@@ -315,6 +331,22 @@ def _messages_for_api(messages):
 
 
 def chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, **_kwargs):
+    from inference_backends import routing
+    arguments = dict(model=model, messages=messages, stream=stream, think=think,
+                     options=options, tools=tools, cancelled=cancelled, **_kwargs)
+    if routing.current() is not None or not setting('chat', 'work_backend'):
+        return _chat(**arguments)
+    prompt, path, history = routing.message_task(messages)
+    if stream:
+        def routed():
+            with routing.scope(prompt, path, history, cancelled=cancelled):
+                yield from _chat(**arguments)
+        return routed()
+    with routing.scope(prompt, path, history, cancelled=cancelled):
+        return _chat(**arguments)
+
+
+def _chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, **_kwargs):
     if cancelled is not None and cancelled.is_set():
         raise InterruptedError("Gemma response cancelled")
     options = options or {}

@@ -105,12 +105,22 @@ LiteRT is an optional backend for a separately qualified Apple Silicon medium/16
 On a computer with the qualified runtime and model already installed, quit Gemma and select it with:
 
 ```bash
-.venv-app/bin/python configure_chat_backend.py --backend litert
+.venv-app/bin/python configure_chat_backend.py --backend litert --work-backend ''
 ```
 
-Open Gemma again. The command verifies the model checksum and pinned package versions, then changes only the backend choice in private `gemma.ini`. It does not install dependencies, download models or start inference. Keep the Native weights: rolling back uses `.venv-app/bin/python configure_chat_backend.py --backend llama`, followed by restarting Gemma. No failed request is silently replayed on another backend.
+Open Gemma again. The command verifies the model checksum and pinned package versions, then changes only the requested backend choices in private `gemma.ini`. It does not install dependencies, download models or start inference. Keep the Native weights: rolling back uses `.venv-app/bin/python configure_chat_backend.py --backend llama --work-backend ''`, followed by restarting Gemma. No failed request is silently replayed on another backend.
 
 The M5 coding trial took about 33% less time on matched correct tasks, with equal scores. Actual app checks show a tradeoff: LiteRT handled image/chart requests faster, while Native's cached follow-ups were faster. The shared near-capacity extraction and exact tool-note failures remain open. This supports an owner-controlled local trial, not a general quality or memory-saving claim. See the [complete measurements and failures](benchmarks/checker-base-results.md).
+
+For the qualified M5, the task policy can keep **Native for conversation** and use **LiteRT for file work, bookkeeping and coding**:
+
+```bash
+.venv-app/bin/python configure_chat_backend.py --backend llama --work-backend litert
+```
+
+This policy is opt-in; the installers leave it disabled on other computers. Attached files, explicit work requests and recognised work follow-ups select LiteRT. Helper document and excerpt reviews use LiteRT too, switching only when an owned model service is already active. Ordinary conversation uses Native. The app shows the selected task runtime; local operations that need no inference still run directly in code. Keep the file attached or name the task when a short follow-up is ambiguous: this is a deterministic intent rule, not a model that understands every paraphrase.
+
+Only one owned model runs at a time. A matching loaded worker is reused; switching confirms the previous worker stopped before loading the replacement. The shared worker can remain ready after a short-lived client exits, and explicit release still stops it before FLUX image generation. No failed request is replayed on another backend. Small and Intel retain their own Native models and voice policy. The final calibration task compares loading overhead, warm reuse, cached context, memory and correctness before proposing more adaptive switching. The MTP intern drafts tokens; it does not select runtimes or set reply-length limits.
 
 Helper token budgeting uses the SDK's own template/tokenizer. Output counters distinguish a natural completion from a token limit, and incomplete streams remain incomplete. The optional worker allows bounded long replies rather than imposing the old experimental 512-token default. Normal resource guards, application-owned tools, browser authentication and the existing Kokoro voice remain in place. Automated browser playback uses an explicit silent sink where the headless output clock stalls; that check does not establish physical speaker playback.
 
@@ -464,6 +474,8 @@ Run checks from the repository root:
 node --test tests/test_*.js
 .venv-app/bin/python -m web.tool_checks
 ```
+
+Standard unittest commands use temporary default configuration, keeping your installed backend policy and credentials out of unit fixtures. Tests that exercise configuration provide their own fixtures; direct optional hardware/browser/audio entry points keep their real installation settings.
 
 Run a focused Python module with `.venv-app/bin/python -m unittest tests.test_gemma_runtime`. Add future regression tests under `tests/`; keep runtime validation and installation commands such as `runtime_smoke.py` at their documented entry points. Optional real Chrome checks use `.venv-stagehand315/bin/python -m tests.test_recording_chrome`; manual Kokoro playback uses `.venv-app/bin/python -m tests.test_voice`. The legacy desktop Tk window check requires working Tk and an active desktop session: run `GEMMA_TEST_TK=1 .venv-app/bin/python -m unittest tests.test_update_window`. These optional checks are not started by standard discovery. Intel currently lacks a usable Tk library; that optional window is not qualified there.
 

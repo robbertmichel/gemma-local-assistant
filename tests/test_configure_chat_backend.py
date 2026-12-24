@@ -40,6 +40,19 @@ class ConfigureBackendTest(unittest.TestCase):
             self.assertEqual(path.stat().st_mode&0o777,0o600)
             configure.configure(path,'llama')
             self.assertEqual(gemma_config.load(path)['chat']['backend'],'llama')
+            with patch.object(configure,'pinned_model',return_value=pinned), \
+                 patch.object(configure.subprocess,'check_output',return_value=json.dumps(expected)):
+                configure.configure(path,'llama','litert')
+            hybrid=gemma_config.load(path)
+            self.assertEqual(hybrid['chat']['backend'],'llama')
+            self.assertEqual(hybrid['chat']['work_backend'],'litert')
+            for section,items in values.items():
+                for key,value in items.items():
+                    if (section,key) not in {('chat','backend'),('chat','work_backend')}:
+                        self.assertEqual(hybrid[section][key],value)
+            with patch.object(configure,'pinned_model',side_effect=AssertionError('Rollback must not need SDK')):
+                configure.configure(path,'llama','')
+            self.assertEqual(gemma_config.load(path)['chat']['work_backend'],'')
             gemma_config.load.cache_clear()
 
     def test_unsupported_selection_and_missing_assets_leave_original_bytes(self):

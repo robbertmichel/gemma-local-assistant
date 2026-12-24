@@ -75,7 +75,10 @@ async def delegate(identifier: str, name: str, arguments: dict) -> dict:
                         raise RuntimeError('Selected peer model is inactive; start its local helper host')
                     # Omit peer_id: destination always runs its own local model.
                     result = await request(session, name, arguments, timeout)
-                    answer = {'peer_id': identifier, 'model': status['model'], 'result': result}
+                    actual_model = result.get('model', status['model'])
+                    if not isinstance(actual_model, str) or not actual_model.strip() or len(actual_model)>200:
+                        raise RuntimeError('Invalid peer model identity')
+                    answer = {'peer_id': identifier, 'model': actual_model, 'result': result}
                 except BaseException as exc:
                     # Close SDK task groups normally before re-raising cancellation.
                     failure = exc

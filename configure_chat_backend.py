@@ -13,15 +13,17 @@ from gemma_config import config_path, load, resolve_path, validate
 from inference_backends.selection import pinned_model
 
 
-def configure(path, backend):
+def configure(path, backend, work_backend=None):
     if backend not in ('llama','litert'):
         raise ValueError('Choose llama or litert')
     source=load(path)
     config=configparser.ConfigParser(interpolation=None)
     config.read_dict({name:dict(source[name]) for name in source.sections()})
     config['chat']['backend']=backend
+    if work_backend is not None:
+        config['chat']['work_backend']=work_backend
     validate(config)
-    if backend=='litert':
+    if 'litert' in (backend,config['chat']['work_backend']):
         asset=resolve_path(config['litert']['model']);python=resolve_path(config['litert']['python'])
         pinned=pinned_model()
         if not python.is_file() or not asset.is_file() or asset.name!=pinned['file'] or asset.stat().st_size!=pinned['bytes']:
@@ -37,9 +39,10 @@ def configure(path, backend):
         if actual!=expected:
             raise ValueError('LiteRT package versions differ from qualification')
     # All unrelated private settings retain their values. Cached config is never mutated.
+    intended={('chat','backend')} | ({('chat','work_backend')} if work_backend is not None else set())
     for section in source.sections():
         for key,value in source[section].items():
-            if (section,key)!=('chat','backend') and config[section][key]!=value:
+            if (section,key) not in intended and config[section][key]!=value:
                 raise ValueError('Unrelated configuration changed')
     temporary=None
     try:
@@ -54,6 +57,8 @@ def configure(path, backend):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backend',choices=('llama','litert'),required=True)
+    parser.add_argument('--work-backend',choices=('', 'litert'),default=None,
+                        help='Optional M5 work routing; empty string disables it')
     args=parser.parse_args()
-    configure(config_path(),args.backend)
-    print('Chat backend saved:',args.backend+'. Restart Gemma; use --backend llama to roll back. No model was started.')
+    configure(config_path(),args.backend,args.work_backend)
+    print('Chat backend saved:',args.backend+'. Restart Gemma. To disable work routing use --backend llama --work-backend '+repr('')+'. No model was started.')

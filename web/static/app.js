@@ -201,7 +201,15 @@ function addImage(body, item, complete=true) {
     link.append(img,caption); figure.append(link); body.append(figure);
   } catch { /* Ignore malformed image results. */ }
 }
-function addMessage(role, text, fileName='', sources=[], images=[], timestamp=new Date().toISOString()) {
+function showRuntime(body,backend) {
+  if (!['llama','litert'].includes(backend)) return;
+  const heading=body.querySelector('.message-heading'); if (!heading) return;
+  let label=heading.querySelector('.message-runtime');
+  if (!label) { label=document.createElement('span'); label.className='message-runtime'; heading.append(label); }
+  label.textContent='Selected: '+(backend==='litert'?'LiteRT':'Native');
+  label.title='Selected task runtime. Local operations may finish without model inference.';
+}
+function addMessage(role, text, fileName='', sources=[], images=[], timestamp=new Date().toISOString(), runtimeBackend=null) {
   $('welcome').classList.add('hidden');
   const row = document.createElement('article'); row.className = `message ${role}`;
   if (role === 'assistant') { const image=document.createElement('img'); image.className='message-avatar'; image.src='/assets/gemma-avatar.png?v=3'; image.alt=''; row.append(image); }
@@ -213,6 +221,7 @@ function addMessage(role, text, fileName='', sources=[], images=[], timestamp=ne
   heading.append(name,time);
   const content=document.createElement('div'); content.className='message-content'; content.innerHTML=formatText(text);
   body.append(heading,content);
+  if (role==='assistant') showRuntime(body,runtimeBackend);
   if (fileName) { const chip=document.createElement('span'); chip.className='message-file'; chip.textContent=`▤ ${fileName}`; body.append(chip); }
   for (const source of sources) addSource(body,source);
   for (const item of images) addImage(body,item);
@@ -373,7 +382,7 @@ async function sendChat(event, continuation=null) {
   state.currentTurn={prompt:requestPrompt,shown,previous,attachment,attachmentFresh,userMessage,reply,timing,speech,speechEvidence:evidence,speechAlternative:alternative,speechFollowup:continuation?.speechFollowup || false,userStopped:continuation?.userStopped || false};
   state.lastSpeechTurn=speech ? state.currentTurn : null;
   state.requestId=crypto.randomUUID().replaceAll('-',''); state.controller=new AbortController(); state.stopRequested=false; state.replyStatus=status;
-  setBusy(true); let visible='', finalAnswer='', succeeded=false; const sources=[], images=[];
+  setBusy(true); let visible='', finalAnswer='', succeeded=false, runtimeBackend=null; const sources=[], images=[];
   try {
     const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,body:JSON.stringify({request_id:state.requestId,prompt:requestPrompt,speech_revision:!!evidence,history:previous,upload_id:useAttachment ? attachment.id : null,image_fresh:imageFile && attachmentFresh,voice:$('voiceSelect').value,speed:Number($('speedSlider').value),speak:$('speakToggle').checked,internet:$('internetToggle').checked})});
     if (!response.ok) { const data=await response.json(); throw new Error(data.error || 'Chat failed'); }
@@ -383,6 +392,7 @@ async function sendChat(event, continuation=null) {
       buffer+=decoder.decode(value,{stream:true}); const lines=buffer.split('\n'); buffer=lines.pop();
       for (const line of lines) {
         if (!line.trim()) continue; const item=JSON.parse(line);
+        if (item.type==='backend' && ['llama','litert'].includes(item.backend)) { runtimeBackend=item.backend; showRuntime(reply.body,runtimeBackend); }
         if (item.type==='status') { showWorking(status,item.text); if (item.text.startsWith('Reading section')) visible+=`\n\n${item.text}\n`; }
         if (item.type==='source') { sources.push(item); addSource(reply.body,item); }
         if (item.type==='image' || item.type==='generated_image' || item.type==='visualization') { images.push(item); addImage(reply.body,item,false); }
@@ -399,7 +409,7 @@ async function sendChat(event, continuation=null) {
     if (!succeeded) throw new Error('Connection closed before Gemma finished');
     if (!state.pendingSteer) {
       if (!continuation?.speechFollowup) state.history.push({role:'user',content:shown,timestamp:userMessage.timestamp,speechEvidence:evidence,speechAlternative:alternative});
-      state.history.push({role:'assistant',content:finalAnswer,sources,images,timestamp:reply.timestamp,speechEvidence:continuation?.speechFollowup ? evidence : ''});
+      state.history.push({role:'assistant',content:finalAnswer,sources,images,timestamp:reply.timestamp,speechEvidence:continuation?.speechFollowup ? evidence : '',...(runtimeBackend?{runtimeBackend}:{})});
       state.currentTurn.historyCommitted=true;
       state.history=state.history.slice(-24); localStorage.setItem('gemma.history',JSON.stringify(state.history));
       state.lastReply=finalAnswer;
@@ -725,7 +735,7 @@ function beginNewChat() {
 }
 function restoreChat() {
   if (!state.history.length) return;
-  for (const message of state.history) addMessage(message.role,speechShown(message.content,message.speechAlternative),'',message.sources || [],message.images || [],message.timestamp || new Date().toISOString());
+  for (const message of state.history) addMessage(message.role,speechShown(message.content,message.speechAlternative),'',message.sources || [],message.images || [],message.timestamp || new Date().toISOString(),message.runtimeBackend);
   state.lastReply=[...state.history].reverse().find(item=>item.role==='assistant')?.content || '';
 }
 function setTheme(theme) {

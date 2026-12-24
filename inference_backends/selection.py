@@ -20,8 +20,11 @@ def pinned_model():
     return next(row for row in data['larger_models'] if row['file'] == 'gemma-4-12B-it-gpu.litertlm')
 
 
-def profile(native):
-    if setting('chat', 'backend') != 'litert':
+def profile(native, backend=None):
+    backend = setting('chat', 'backend') if backend is None else backend
+    if backend not in {'llama', 'litert'}:
+        raise ValueError('Unknown inference backend')
+    if backend != 'litert':
         return native
     if cpu_only():
         raise ValueError('LiteRT GPU selection conflicts with CPU-only mode; select Native')

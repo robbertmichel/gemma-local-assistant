@@ -52,13 +52,29 @@ def generate(payload: dict, cancelled) -> dict:
     return result
 
 
-def infer(question: str, evidence: list[dict], cancelled) -> dict:
+def _messages(question, evidence):
     checked(question, 500, 'Question')
     prompt_evidence = [{key: row[key] for key in ('id', 'file', 'page', 'location', 'excerpt') if key in row}
                        for row in evidence]
     body = json.dumps({'question': question, 'evidence': prompt_evidence}, ensure_ascii=False)
     checked(body, 10000, 'Question and evidence')
-    messages = [{'role': 'system', 'content': POLICY}, {'role': 'user', 'content': body}]
+    return [{'role': 'system', 'content': POLICY}, {'role': 'user', 'content': body}]
+
+
+def infer(question: str, evidence: list[dict], cancelled) -> dict:
+    messages=_messages(question,evidence)
+    from inference_backends.routing import scope
+    began=time.perf_counter()
+    with scope(work=True,cancelled=cancelled,attach_only=True) as backend:
+        ready_ms=(time.perf_counter()-began)*1000
+        result=_infer(evidence,cancelled,messages)
+        if backend:
+            result.update(backend=backend,switch_and_queue_ms=round(ready_ms,2),
+                          elapsed_ms=round((time.perf_counter()-began)*1000,2))
+        return result
+
+
+def _infer(evidence: list[dict], cancelled, messages) -> dict:
     began = time.perf_counter()
     with gemma.exclusive_model_runtime(cancelled=cancelled):
         queued_ms = (time.perf_counter() - began)*1000

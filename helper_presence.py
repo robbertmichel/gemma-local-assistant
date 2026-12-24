@@ -72,8 +72,12 @@ def _record_status(value: dict) -> None:
 
 def local_status() -> dict:
     import local_gemma as gemma
-    return {'available': True, 'ready': gemma._healthy() and gemma._managed_pid(vision=False) is not None,
-            'model': gemma.TARGET.name, 'context': gemma.PROFILE.context}
+    from inference_backends.routing import resident
+    info=resident(gemma)
+    return {'available': True, 'ready': gemma._healthy() and info is not None,
+            'model': info['model'] if info else gemma.TARGET.name,
+            'context': info['context'] if info else gemma.PROFILE.context,
+            'backend': info['backend'] if info else None}
 
 
 def probe(peer: dict, *, diagnostics: dict | None = None) -> dict:

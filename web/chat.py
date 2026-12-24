@@ -306,6 +306,20 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
              allow_web: bool = False, speed: float = DEFAULT_SPEED,
              cancelled: threading.Event | None = None,
              speech_revision: bool = False) -> str:
+    from inference_backends.routing import scope
+    with scope(prompt, path, history, cancelled=cancelled) as backend:
+        if backend:
+            emit({'type':'backend','backend':backend})
+        return _run_chat(prompt, history, path, voice, speak, emit,
+                         allow_web=allow_web, speed=speed, cancelled=cancelled,
+                         speech_revision=speech_revision)
+
+
+def _run_chat(prompt: str, history: list[dict], path: str | None,
+             voice: str, speak: bool, emit: Emit,
+             allow_web: bool = False, speed: float = DEFAULT_SPEED,
+             cancelled: threading.Event | None = None,
+             speech_revision: bool = False) -> str:
     if voice not in VOICES:
         raise ValueError("Unknown voice")
     prompt = prompt.strip()

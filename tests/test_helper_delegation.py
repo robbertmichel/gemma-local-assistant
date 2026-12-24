@@ -27,7 +27,7 @@ m=FastMCP("Synthetic peer")
 @m.tool()
 def helper_status():return {"ready":True,"model":sys.argv[1]}
 @m.tool()
-def review_excerpt(question:str,excerpt:str):return {"answer":"4","question":question}
+def review_excerpt(question:str,excerpt:str):return {"answer":"4","question":question,**({"model":sys.argv[1]+"-work"} if question=="work" else {})}
 @m.tool()
 def ask_documents(question:str):return {"answer":"13 [S1]","sources":[{"file":"fixture.md"}]}
 m.run(transport="stdio")
@@ -41,7 +41,9 @@ m.run(transport="stdio")
                 first,second=await asyncio.gather(
                     server.review_excerpt('returns?','return 2+2',peer_id='small'),
                     server.ask_documents('amount?',peer_id='intel'))
+                switched=await server.review_excerpt('work','synthetic code',peer_id='small')
             self.assertEqual(first['model'],'small-model')
+            self.assertEqual(switched['model'],'small-model-work')
             self.assertEqual(second['model'],'intel-model')
             self.assertEqual(first['result']['answer'],'4')
             self.assertEqual(second['result']['sources'][0]['file'],'fixture.md')

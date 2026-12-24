@@ -16,6 +16,9 @@ memory_bytes = 0
 [chat]
 ; Optional LiteRT is enabled only after qualification on this computer.
 backend = llama
+; Optional qualified M5 policy: keep backend=llama and set work_backend=litert.
+; Blank keeps the selected backend for every task; never enables LiteRT on peers.
+work_backend =
 cpu_only = false
 llama_server = llama-server
 batch_size = 512

@@ -60,11 +60,11 @@ def available_helpers() -> dict:
 @mcp.tool(annotations=READ_ONLY)
 def helper_status() -> dict:
     """Check host model availability without loading, switching or indexing anything."""
-    gemma = helper_service.gemma
-    return {'ready': gemma._healthy() and gemma._managed_pid(vision=False) is not None,
-            'model': gemma.TARGET.name, 'context': gemma.PROFILE.context,
-            'cpu_only': gemma.CPU_ONLY, 'transport': 'stdio; SSH may carry this stream',
-            'service': 'Attach-only. Start helper_host.py on the model host if needed.'}
+    from helper_presence import local_status
+    status=local_status()
+    return {**status, 'cpu_only': helper_service.gemma.CPU_ONLY,
+            'transport': 'stdio; SSH may carry this stream',
+            'service': 'Attach-only when inactive; configured M5 file work may switch an active own runtime.'}
 
 
 if __name__ == '__main__':

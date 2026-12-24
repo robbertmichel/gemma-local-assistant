@@ -27,6 +27,7 @@ def validate(config: configparser.ConfigParser) -> None:
         raise ValueError('gemma.ini profile must be small, medium or full')
     for section, key, choices in (
         ('chat', 'backend', {'llama', 'litert'}),
+        ('chat', 'work_backend', {'', 'litert'}),
         ('tts', 'runtime', {'mlx', 'onnx'}),
         ('tts', 'keep_warm', {'auto', 'on', 'off'}),
         ('tts', 'voice', {'af_bella', 'af_heart', 'bf_emma'}),
@@ -39,7 +40,9 @@ def validate(config: configparser.ConfigParser) -> None:
     if not 0.8 <= config.getfloat('tts', 'speed') <= 1.6:
         raise ValueError('gemma.ini speech speed must be 0.8–1.6')
     config.getboolean('chat', 'cpu_only')
-    if config['chat']['backend'] == 'litert':
+    if config['chat']['work_backend'] and config['chat']['backend'] != 'llama':
+        raise ValueError('Work routing requires Native conversation backend')
+    if 'litert' in (config['chat']['backend'], config['chat']['work_backend']):
         if (ALIASES.get(name, name) != 'medium' or config.getboolean('chat', 'cpu_only')
                 or config['hardware']['architecture'] != 'arm64'
                 or config.getint('hardware', 'memory_bytes') < 16*1024**3

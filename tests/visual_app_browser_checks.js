@@ -8,6 +8,8 @@
    const message=addMessage('assistant','Synthetic chart.');addImage(message.body,{type:'visualization',spec},complete);return message;
  };
  let message=create();
+ showRuntime(message.body,'litert');
+ assert(message.body.querySelector('.message-runtime').textContent==='Selected: LiteRT','selected task runtime is visible');
  const chart=()=>[...document.querySelectorAll('.gemma-chart-controls')].at(-1);
  assert(chart().querySelectorAll('button').length===3,'three chart controls');
  assert([...chart().querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=44),'44-pixel targets');
@@ -28,7 +30,7 @@
  assert(!GemmaChartViews.route('say "show line chart"').handled,'quoted literal does not route');
  assert(!GemmaChartViews.route('show line chart and delete it').handled,'compound request does not route');
  message=create();$('prompt').value='show chart data';await sendChat();
- localStorage.setItem('gemma.history',JSON.stringify([{role:'assistant',content:'Synthetic chart.',images:[{type:'visualization',spec}],timestamp:new Date().toISOString()}]));
+ localStorage.setItem('gemma.history',JSON.stringify([{role:'assistant',content:'Synthetic chart.',images:[{type:'visualization',spec}],timestamp:new Date().toISOString(),runtimeBackend:'litert'}]));
  return {checks,modelRequests:requests,modelInputTokens:0,sourceUnchanged:true,
    limits:'Synthetic full-app route/confirmed transcript; no live microphone, physical audio or independent screen-reader acceptance.'};
 })()

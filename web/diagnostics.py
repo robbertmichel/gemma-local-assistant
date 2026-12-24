@@ -77,7 +77,8 @@ def snapshot() -> dict:
             sections["chat"].append(asset(filename, profile.directory/filename,
                 filename != profile.projector, "Install the selected Gemma profile; no download was attempted."))
     chat_backend = setting('chat', 'backend')
-    if chat_backend == 'litert':
+    work_backend = setting('chat', 'work_backend')
+    if 'litert' in (chat_backend, work_backend):
         sections['chat'].append(asset('LiteRT worker Python', path_setting('litert','python'),
             True, 'Restore the qualified LiteRT environment or select Native.', executable=True))
         sections['chat'].append(asset('LiteRT bundled model', path_setting('litert','model'),
@@ -148,6 +149,7 @@ def snapshot() -> dict:
     return {"platform": {"system": platform.system(), "architecture": platform.machine(), "os": platform.release()},
             "configured": {"profile": profile_name, "context_tokens": profile.context if profile else None,
                 "chat_backend": chat_backend,
+                "work_backend": work_backend or None,
                 "transcription": backend if backend in {"apple", "whisper"} else "invalid",
                 "checker": checker_backend if checking and checker_backend in {"cpp", "python"} else "disabled" if not checking else "invalid",
                 "speech": runtime if runtime in {"mlx", "onnx"} else "invalid",

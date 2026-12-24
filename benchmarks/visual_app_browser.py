@@ -29,6 +29,8 @@ async def browser(url,output):
             data=await page.evaluate((ROOT/'tests/visual_app_browser_checks.js').read_text())
             await page.reload()
             await page.wait_for_function("document.querySelector('.gemma-chart-controls')",timeout=10000)
+            assert await page.evaluate("document.querySelector('.message-runtime').textContent")=='Selected: LiteRT'
+            data['checks']+=['history reload retains selected runtime label']
             assert await page.evaluate("document.querySelector('.gemma-chart-controls details').open")
             assert await page.evaluate("[...document.querySelectorAll('.gemma-chart-controls tbody tr')].map(r=>r.textContent).join('|')")=='Utrecht17|Amsterdam30'
             await page.evaluate("document.querySelector('[data-chart-view=line]').focus()")
@@ -58,7 +60,10 @@ def run(output):
     from benchmarks.litert_app_qualification import isolated_app
     import local_gemma as gemma
     from benchmarks.coding_compare_control import protected
-    before=protected();pid=gemma._managed_pid()
+    from inference_backends.routing import resident
+    def model_pid():
+        info=resident(gemma);return info['pid'] if info else None
+    before=protected();pid=model_pid()
     app=isolated_app()
     @app.before_request
     def no_actions():
@@ -76,7 +81,7 @@ def run(output):
                 'benchmarks.visual_app_browser','--url',f'http://127.0.0.1:{server.server_port}',
                 '--output',str(output)],timeout=120)
             if result.returncode:raise RuntimeError('Full-app browser checks failed')
-            assert protected()==before and gemma._managed_pid()==pid
+            assert protected()==before and model_pid()==pid
             data=json.loads(output.read_text())
             data.update(private_settings_preserved=True,model_process_preserved=True)
             output.write_text(json.dumps(data,indent=2)+'\n')

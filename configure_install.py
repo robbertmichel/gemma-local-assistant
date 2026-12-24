@@ -46,6 +46,7 @@ def configure(path: Path, *, profile: str | None = None,
     config['installation']['profile'] = ALIASES.get(selected, selected)
     if config['installation']['profile'] != 'medium':
         config['chat']['backend'] = 'llama'
+        config['chat']['work_backend'] = ''
     if core_only is not None:
         config['installation']['core_only'] = str(core_only).lower()
     if not existing:
