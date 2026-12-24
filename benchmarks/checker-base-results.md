@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## No-timeout policy verified on all three Macs — 2026-12-24
+
+Commit e7243a7 is pushed and source-synchronised. M5, Small and Intel each pass fifteen auth/setup methods and an actual isolated synthetic Chrome sign-in; all guards confirm cleanup with zero ending swap growth. Private settings and selected model PIDs remain unchanged. Verified web-only restart on all three applies the policy and retains production login forms and anonymous API denial. Passwords and private INIs were not rewritten; the one update restart requires fresh sign-in, with no later elapsed lock. Raw node-0/1/2-no-timeout-v1 and no-timeout-v1-web receipts remain ignored.
+
+The owner's subsequent routing request is queued separately: M5 Native conversation / LiteRT file, bookkeeping and coding work, with one resident model and no silent replay. It is not implemented yet; current M5 remains globally LiteRT, peers Native. Tasks 128–131 cover implementation and machine checks; final task 132 calibrates cold/warm/cached crossover, switch overhead, memory and correctness. Count is 62/132 closed. Existing broad quality/energy/tunnel acceptance stays open.
+
 ## Owner-requested no-timeout browser sessions — 2026-12-24
 
 The owner wants password protection for new remote access without a timer interrupting planned Hey Gemma sessions. The web session directory now has no elapsed deadline. Flask's signed-cookie verification remains, with no implicit cookie-age timeout; login issues a browser-session cookie with no explicit expiry. Sign-out/restart revocation, the 64-session bound, password checks and origin/CSRF boundaries remain. Browser closure may clear its session cookie. Existing private passwords/settings need no changes: legacy web.session_hours is ignored and fresh templates omit it.
