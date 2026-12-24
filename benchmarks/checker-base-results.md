@@ -1,5 +1,17 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 123 preparation-only checks on actual machines — 2026-12-24
+
+Source 257fe50 is pushed and source-synced to all three. The fully installed M5 privately prepares mode-600 metadata from its saved own address, exact committed version and local PUBLIC host key; independent OpenSSH fingerprint comparison passes. The same private manifest is copied only to authorised peers' ignored runtime folders. No private metadata value is committed or printed in this report.
+
+| Actual planning machine | Physical RAM | Planned fresh profile | App/system focused tests |
+| --- | ---: | --- | --- |
+| M5 ARM64 | 24 GiB | Medium | 10 / 10 pass |
+| Small ARM64 | 8 GiB | Small | 10 / 10 pass |
+| Intel x86_64 | 32 GiB | Small | 10 / 10 pass |
+
+Every plan leaves the proposed destination absent and preserves real model PID/readiness plus INI/profile/MCP hashes. Metadata contains only the defined public-key/source/connection fields and stays ignored/private. Root full suite passes 670 methods with eleven skips in 14.277 s; root system Python 3.9 focused compatibility is executed, not inferred. Raw bootstrap-source-verification-v1, node-0/1/2-bootstrap-plan-v1 and private source-v1 logs retain evidence. Planning does not establish model fit or an actual installation. Executable bootstrap app, source fetch/resume, enrolment and reverse registration remain unfinished, so 123–127 stay open and count remains 66/132. No web restart, package install, key change or actual source fetch in these checks.
+
 ## Item 123 independent metadata/plan preparation — 2026-12-24
 
 The new stdlib bootstrap_install package prepares private metadata and installation plans only. It does not fetch code, create a destination checkout, install packages or enrol keys. The copyable app/fetch-resume/registration engine remains future late work. Strict seven-field JSON is bounded and duplicate/non-finite safe; exact type/path/Git-ID/public-key/fingerprint gates reject malformed input. Public ED25519 fingerprint calculation interoperates with the installed OpenSSH tool. Preparation pins clean committed main, audits known private/runtime tree paths case-insensitively and writes fresh mode-600 ignored output without overwriting/following existing symlinks. gemma-bootstrap.json is additionally ignored if copied elsewhere.
