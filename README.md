@@ -299,7 +299,25 @@ To check setup or verify a remembered password without changing it:
 
 Verification prompts privately and reports whether the password matches. Forgotten it? Run the setup command again and restart the server. Keep passwords, session secrets and the active INI out of GitHub.
 
-The web server remains on loopback. For another computer, use an SSH tunnel and sign in through its forwarded localhost address; the browser password belongs to the computer serving Gemma. Each server has its own credentials. Direct LAN/public access is not enabled. Local API protection and isolated Chrome sign-in have been checked on Apple Silicon and Intel Macs, using synthetic credentials. Complete signed-in browser/tunnel workflows with voice, streaming and files remain pending.
+### How do I open another Mac's Gemma page?
+
+Start Gemma on the Mac that will do the work. On the other Mac, complete the [SSH setup above](#optional-rag-helper-and-ssh-across-computers), then open a Terminal and run this command, replacing `user@host` with that Mac's saved SSH destination:
+
+```bash
+ssh -N -T -o ExitOnForwardFailure=yes -o ForwardAgent=no -o StrictHostKeyChecking=yes -o ServerAliveInterval=15 -o ServerAliveCountMax=2 -L 127.0.0.1:8766:127.0.0.1:8765 user@host
+```
+
+Leave that Terminal open. Open <http://127.0.0.1:8766/login> in your browser and use the **Gemma browser password from the serving Mac**. That is separate from its SSH login password. Each server keeps its own credentials. Port 8766 lets your own local Gemma keep using 8765; choose another unused local port in both the command and browser address if needed. Press Ctrl-C in the tunnel Terminal when you finish. Closing the tunnel does not sign you out; use **Sign out** first on a shared browser.
+
+The web server and the forwarded port listen on localhost. SSH carries the connection between computers; Full Disk Access and router port forwarding are not required. Direct LAN/public web access is not enabled. Keep SSH destinations, keys and browser credentials out of GitHub.
+
+To check a saved helper connection without entering a browser password or sending model work:
+
+```bash
+.venv-app/bin/python -m benchmarks.web_tunnel --output .native-runtime/web-tunnel-first.json
+```
+
+Use a new result filename each time. Add `--peer <registered-peer-id>` to select another saved peer. This checks the login form, anonymous API denial and unexpected Host rejection, then closes and reopens its own tunnel. It preserves failures in private results. Local API protection and isolated Chrome sign-in have been checked on Apple Silicon and Intel Macs using synthetic credentials. Complete signed-in browser/tunnel workflows with voice, streaming and files remain pending.
 
 ### Verification on the 8 GB M1
 

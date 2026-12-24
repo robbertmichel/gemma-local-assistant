@@ -1,5 +1,18 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## SSH tunnel boundary component for 112 — 2026-12-24
+
+A read-only saved-connection checker opens an owned localhost-only SSH forward, verifies Gemma health/login headers, anonymous API denial and unexpected Host rejection, then closes and reconnects. Batch/key/host verification and disabled agent forwarding remain; independent non-forking SSH prevents shared-master lifetime confusion. HTTP proxies and redirects are disabled, response/startup bounds enforced, and failures stay in fresh private results. README gives the actual forwarding command, separate browser password, sign-out/closure and saved-peer check instructions. No owner credential/session, LAN listener, model generation or upload is used by these boundary checks.
+
+| Actual route | Two connection/check/closure cycles | Settings/model preserved |
+| --- | ---: | --- |
+| M5 to Intel | 1.905 s | Yes |
+| M5 to Small | 0.722 s | Yes |
+| Small to M5 | 1.045 s | Yes |
+| Intel to M5 | 0.880 s | Yes |
+
+All four routes pass; seven initial checker methods pass on every Mac, with no SDK framework imported. Final additional real-socket spawn-failure method passes locally. Full regression results and retained local review are recorded in the checkpoint. Raw node-0/1/2-tunnel-boundary-v1 receipts remain ignored. These component passes do not establish signed-in audio/file/stream/cancellation acceptance; 112–117 remain open and progress stays 66/132. Calibration 132 remains last; no heavy Intel inference retry or archived trial.
+
 ## Routing 128–131 deployed and peer-qualified — 2026-12-24
 
 Commit 932a656 is pushed and all three source checkouts match. M5 uses Native conversation and LiteRT work; actual standard SSH/MCP, file/coding/bookkeeping/RAG/image/Stop and retained service readiness are verified with the limits below. Small/Intel retain their own Native E2B GPU/CPU and existing voice/memory policy; no SDK framework import, download or autoload. Their full 648-method Python suites pass with eleven explicit skips in 12.78/20.32 s. Each passes fifteen real isolated Chrome checks with zero UI model requests. M5/Small Node 26 pass; Intel Node runner unavailable is skipped, not passed.
