@@ -386,4 +386,3 @@ launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/com.gemma.pihole-
 ```
 
 The script writes absolute paths for your checkout. The schedule is optional and is activated only by the `launchctl` command. See the [browser agent guide](../browser_agent/README.md) before enabling it when an older Gemma schedule is already installed.
-

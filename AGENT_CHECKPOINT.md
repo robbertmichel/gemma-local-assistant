@@ -1,5 +1,7 @@
 # Gemma agent checkpoint
 
+- Documentation follow-up: a723541 pushed. Its staged whitespace check reported one terminal blank line in newly tracked INSTALL.md; commit had already proceeded. Remove that terminal blank only, retain manual-install-format-finding-v1, preserve all 31 code blocks and 34 link checks, validate staged check explicitly before the small follow-up commit. No history rewrite; task count remains 69/151. Matplotlib 3.11.2 isolated install-v2 succeeds; no base/app package installation. Dory build/Q5 conversion verified, inference still pending frozen fixtures.
+
 ## README-INSTALL-01 verified; DORY2-01 and charts active — 2026-12-26
 
 - Latest steering preserves Dory comparison, adds stacked charts, standing chart upkeep and separate manual install. Queue now 69/151 (61 main/90 subtasks), task 15 manual move closed; Dory 6–9, chart 10–13 and standing 14 open; calibration last at 151. Added mandatory chart data/evidence/render/status/percent/regression upkeep rule to SKILLS.md. Current source-only documentation package inventory: README.md, docs/INSTALL.md, MODEL_ARCHITECTURE.md, SKILLS.md, this checkpoint. Stage/commit only these, preserving uncommitted Dory builder/native flag/tests and unrelated summaries.
