@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 123 real SSH source-copy staging — 2026-12-24
+
+05530b6 is pushed/source-synced to all three Macs. Both peers copy the earlier privately pinned 257fe50 source from M5 into fresh ignored staging checkouts, verify its exact Git ID and reject a deliberately mismatched public host key. No installer/key enrolment runs, and no active installation is overwritten. Small transfers a 15.43 MiB checkout in 2.017 s and checks its ready copy in 0.260 s; its model/settings/SSH files are unchanged. Both app and system Python pass all 27 focused methods on each peer (Intel 9.061/8.270 s).
+
+Intel's first controller times out after 300 s despite retained logs confirming both source-copy attempts, wrong-key rejection and both suites completed. No final result is claimed from that controller. Read-only inspection finds no remaining stdin test worker. A short v2 verification saves a durable receipt on Intel before returning over SSH; it verifies the pinned checkout and prior logs, repeats only the ready-copy check (0.323 s), and confirms unchanged model/settings/SSH files during verification. The initial transfer's timing and final observer assertion are unavailable. Original timeout, stage logs and new receipt are retained privately as node-1-bootstrap-fetch-v1/v2 and remote source-fetch-v1; Small receipt is node-2-bootstrap-fetch-v1. No inference trial or web restart. App packaging/installation/enrolment/registration acceptance still remains; TODO stays 66/132.
+
 ## Item 123 approved source-only fetch and resume component — 2026-12-24
 
 The bootstrap CLI now offers an explicit --fetch/--approve-source-copy stage using existing SSH key access. No installer or key enrolment runs. A private pinned trust file, strict host checking, batch authentication and no agent forwarding/control sharing protect the connection. Private locked receipts bind the source manifest, canonical destination and device/inode; existing unowned/replaced/symlink folders are refused. Git processes have bounded waits, retained private attempt logs and owned process-group cleanup, including stubborn descendants.
