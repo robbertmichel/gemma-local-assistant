@@ -1,5 +1,23 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Codex open-source harness compatibility/resource trial — 2026-12-26
+
+Owner-authorised trial uses installed Codex 0.179.0-alpha.5.1, binary SHA256 `0fe4ede02297ff07539be00c74e08812ad817c19e04ad355156d533fe6db5393`. Provider/app-server source references are pinned at `f8cc658d4616a071489aa0d2d67a04b57cb20412`; exact extension-build-to-source correspondence is not established, so this is not a locally rebuilt-source benchmark. Separate child configuration homes contain no owner authentication. Synthetic temporary workspace only, existing Native 12B QAT/16K model, thinking off, no cloud fallback/new weights/configuration changes. Original scripts, configurations, events, fixture hashes and observer receipts remain ignored in codex-harness/trial-v1.
+
+| Check | Observed result |
+| --- | --- |
+| Native /v1/models and /v1/responses | HTTP 200; one-token capped response explicitly incomplete, not an answer-quality pass |
+| Actual Codex streamed tool loop | Four completed shell calls: list fixture, failing unittest (120 versus expected 80), read source and tests; no completed repair |
+| Isolated app-server MCP discovery | Initialize succeeds; real helper stdio connection advertises only enabled helper_status with capabilities; tool execution through a model not tested |
+| LiteRT protocol | Actual current Handler in a loopback contract fixture returns 404 for /v1/models and /v1/responses before SDK work; production SDK/model not loaded for this check |
+| Guarded trial | Stopped after 21.723 s: sampled host swap growth 411.50 MiB exceeds unchanged 256 MiB threshold; polling can overshoot |
+| Harness/driver process tree peak | RSS 462.81 MiB; charged/physical 368.49 MiB; overlapping counters, not a pure Codex-only measurement |
+| Existing model charged footprint | 949.77 MiB before / 4188.45 MiB after; endpoint observations, not the sampled peak |
+| Host available memory | 4.12 GiB before; sampled minimum 2.62 GiB; ordinary desktop activity, not isolated causal attribution |
+| Cleanup/restoration | Guard confirms owned-group cleanup; same model PID, healthy and idle slot; private INI/profile/MCP hashes unchanged |
+
+The host public test still fails because the repair was not completed; no hidden checks were fed back or quality score inferred from the interruption. The model's footprint/KV growth and the harness/driver overhead are separate; do not add overlapping counters or claim all host swap came from the harness. Native supports a real tool transport, but **retain the existing MCP Helper workflow**: full coding/cancellation/recovery/resource acceptance is unqualified. Direct LiteRT use needs Responses support or an explicitly qualified adapter. No same-load inference retry after the guard. App-server discovery exits normally; full descendant/cancellation qualification remains a separate requirement. Missing psutil in the first observer environment is retained as a preflight failure; using the existing observer environment and native app counters requires no installation. First CLI warns that Gemma model metadata falls back; future compact metadata/instruction/tool-budget work needs fresh headroom and the original guard, not a reset hidden behind a warm retry. Items 11–14 stay open.
+
 ## Item 123 real SSH source-copy staging — 2026-12-24
 
 05530b6 is pushed/source-synced to all three Macs. Both peers copy the earlier privately pinned 257fe50 source from M5 into fresh ignored staging checkouts, verify its exact Git ID and reject a deliberately mismatched public host key. No installer/key enrolment runs, and no active installation is overwritten. Small transfers a 15.43 MiB checkout in 2.017 s and checks its ready copy in 0.260 s; its model/settings/SSH files are unchanged. Both app and system Python pass all 27 focused methods on each peer (Intel 9.061/8.270 s).
