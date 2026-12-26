@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Source-bootstrap preview copied and verified on all three — 2026-12-26
+
+ba2210a is pushed/source-synced everywhere. From clean M5 main, prepare fresh private metadata and build the real source-only app. The 39,050-byte/17-file payload is copied only to ignored private peer staging folders. All three verify exact pin, receipt, file modes and unchanged payload; actual system Python with real hardware facts selects Medium on M5/24 GiB and Small on ARM/8 GiB and Intel/32 GiB. Each decline-only UI exits without checkout/resume-state changes. Each app and system Python passes all 36 bootstrap methods.
+
+Private INI/profile/project MCP and SSH-file hashes plus resident model identities remain unchanged. M5/Small retain their running models; Intel remains inactive. No desktop automation launch, source fetch, installer, enrolment or model inference runs in these app checks. Durable on-machine verification-v1 and node-0/1/2-bootstrap-app-v1 receipts remain private. First controller invocation fails on its repository import path before copying; retained preflight finding, corrected repository-root invocation succeeds without production edits. Preview path on source is ignored bootstrap/app-preview-v1/GemmaSourceSetup.app; peers use bootstrap/app-client-preview-v1/GemmaSourceSetup.app. Runtime/app acceptance remains incomplete: full 696-method root regression and component/decline checks do not qualify desktop launch, first login, new-install fit or cooperative registration. Items 132–136 stay open at 68/141; no category archived or default changed.
+
 ## Copyable source-bootstrap app preview component — 2026-12-26
 
 Current item 132 (historical 123) gains --bundle and a stdlib app payload. Builder reads whitelisted regular Git blobs from clean committed main; metadata must pin that exact revision. Output stays fresh/ignored/private, carries no active INI/models/private keys/passwords, binds the payload inventory by hashes and publishes the shell executable last. Unknown/malformed inventories, changed/missing/symlinked payloads and version mismatches are rejected. This unsigned preview's hashes check integrity; they are not a signing/trust guarantee.
