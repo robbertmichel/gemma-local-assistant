@@ -209,7 +209,7 @@ The full physical-client suite is `python -m benchmarks.helper_ssh --peer <regis
 
 ### Bootstrap preparation preview
 
-The copyable installer app and key-enrolment stages are still planned. The preparation tool can record a committed source version, inspect an installation plan and, with explicit approval, copy that version into a fresh folder. None of these commands installs packages or enrols SSH keys.
+The preparation tool can record a committed source version, inspect an installation plan and package a private source-setup app preview. With explicit approval, it copies that version into a fresh folder. Full installer execution and first-login key enrolment are later stages; these commands only prepare or copy source.
 
 On a fully installed source Mac with clean committed `main`, run:
 
@@ -218,6 +218,16 @@ On a fully installed source Mac with clean committed `main`, run:
 ```
 
 It reuses this Mac's saved return SSH address and reads its **public** ED25519 host key. The metadata pins the source commit and host fingerprint. Keep it private: `gemma-bootstrap.json` is ignored even if copied elsewhere in the checkout. The preparer rejects known private/runtime paths in the committed source tree and never packages your active INI, models or private keys. Uncommitted changes are not transferred.
+
+To make the copyable preview from that same clean committed version:
+
+```bash
+.venv-app/bin/python -m bootstrap_install --bundle .native-runtime/bootstrap/first/gemma-bootstrap.json --output .native-runtime/bootstrap/first/GemmaSourceSetup.app
+```
+
+Copy the whole app to your other Mac through a private channel. It carries the host details, public fingerprint and a small Python payload. The preview is unsigned; use the copy from your trusted first Mac. Its payload receipt checks for missing or changed files. Building the app does not open it or start a transfer.
+
+The destination needs Apple's Command Line Tools and working SSH key access to the first Mac for this preview. On opening, the app asks Terminal to show the source, version and public fingerprint. macOS may ask you to allow that automation; this remains your choice. Choose a destination and type `COPY` to approve the source copy. Other answers exit without copying. No installer is run. Existing source/configuration/models stay protected by the same destination-ownership and local-work checks as the command below. Private resume state lives under `~/Library/Application Support/Gemma Bootstrap/`, so the copied app stays unchanged. First-login enrolment, the full installation and peer registration still need their own rollout checks.
 
 From an existing checkout on the intended destination, inspect a dry plan with:
 
@@ -235,7 +245,7 @@ python3 -B -m bootstrap_install --fetch .native-runtime/bootstrap/first/gemma-bo
 
 This is a source copy only. It checks the host against the metadata's public key, fetches Git history and inspects the exact pinned revision before checkout. It does not copy the host's uncommitted files, active configuration or models. The known-path audit covers that revision; it is not a content audit of every historical commit. Use a source repository whose history you trust.
 
-Keep the private resume folder. If the host is asleep or the transfer stops, run the same command again. Existing folders are accepted only when the matching receipt proves this tool created them; changed revisions, local edits, ignored files or a replaced directory stop the retry without resetting your work. Private logs retain failed attempts. A ready source folder is not an installed Gemma: the app wrapper, first-login enrolment, installer execution and registration still need their own rollout checks.
+Keep the private resume folder. If the host is asleep or the transfer stops, run the same command again. Existing folders are accepted only when the matching receipt proves this tool created them; changed revisions, local edits, ignored files or a replaced directory stop the retry without resetting your work. Private logs retain failed attempts. A ready source folder still needs installation; desktop launch, first-login enrolment and registration remain separate rollout checks.
 
 ### Full profile
 

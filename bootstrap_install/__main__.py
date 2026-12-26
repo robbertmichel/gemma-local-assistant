@@ -29,9 +29,10 @@ def main(argv=None):
     mode.add_argument('--prepare',action='store_true',help='Use this fully installed host and its public host key')
     mode.add_argument('--plan',type=Path,help='Read a private gemma-bootstrap.json; no installation')
     mode.add_argument('--fetch',type=Path,help='Copy pinned source using existing SSH access; no installation')
+    mode.add_argument('--bundle',type=Path,help='Package matching private metadata into a source-only .app preview')
     parser.add_argument('--approve-source-copy',action='store_true',help='Explicitly approve source transfer only')
     parser.add_argument('--state',type=Path,help='Private resume state outside the destination; --fetch only')
-    parser.add_argument('--output',type=Path,help='Fresh private file inside this checkout .native-runtime')
+    parser.add_argument('--output',type=Path,help='Fresh private artifact inside this checkout .native-runtime')
     parser.add_argument('--destination',type=Path,help='Proposed fresh destination checkout')
     parser.add_argument('--known-hosts',type=Path,help='Proposed temporary pinned-trust file outside the new checkout')
     parser.add_argument('--mode',choices=('full','core'))
@@ -41,6 +42,14 @@ def main(argv=None):
     try:
         if not args.fetch and (args.approve_source_copy or args.state is not None):
             parser.error('--approve-source-copy and --state belong to --fetch')
+        if args.bundle:
+            if any(value is not None for value in (args.destination,args.known_hosts,args.host,args.mode,args.public_key)):
+                parser.error('--bundle accepts only metadata and --output')
+            if args.output is None:parser.error('--bundle requires a fresh private --output ending in .app')
+            from .bundle import build
+            build(ROOT,args.bundle.expanduser(),args.output.expanduser())
+            print('Prepared a private source-only app preview. No app launched, installer run or keys enrolled.')
+            return 0
         if args.prepare:
             if args.destination is not None or args.known_hosts is not None:
                 parser.error('--destination and --known-hosts belong to --plan')
