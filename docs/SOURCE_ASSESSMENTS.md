@@ -19,6 +19,20 @@ The [pinned state/audit specification](https://github.com/awslabs/aidlc-workflow
 
 Adoption is in [SKILLS.md](../SKILLS.md), applied through the checkpoint and forthcoming trial's source/configuration inventory. These instructions guide development; they do not add a runtime workflow validator. Existing app journals, source guards and tests retain their separate enforcement role. No new framework, approval hook, dependency or production configuration is installed.
 
+## oMLX comparison preflight — 2026-12-26
+
+P1 comparison is queued against Native and LiteRT, with machine subtasks. Requirements are pinned to [oMLX v0.8.5 source](https://github.com/jundot/omlx/tree/318f6c65e1ba74772233e67b0c0e1b094f5ba96c): Apple Silicon, macOS 15+ and Python 3.11–3.13. Use a separate trial environment; do not change the app interpreter. Its pinned [mlx-lm revision](https://github.com/ml-explore/mlx-lm/tree/0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d) includes Gemma 4 model/text/parser code. This is capability evidence, not qualification of our exact assets, context or quality.
+
+| Actual machine | Preflight | Remaining comparison |
+| --- | --- | --- |
+| M5 / 24 GiB | ARM supported; no oMLX command/app found; about 189 GiB disk free | Fitting checkpoint/quantisation and isolated environment, then matched runtime/task trials with full memory guards |
+| Small / 8 GiB | ARM supported; no oMLX command/app found; about 16 GiB disk free | Verify small-model peak fit and bound downloads/SSD cache before installation; no 35B extrapolation |
+| Intel / 32 GiB | x86_64 is outside the pinned engine requirements | Unsupported disposition complete; retain Native CPU, no ARM engine trial |
+
+The [pinned GGUF integration](https://github.com/jundot/omlx/blob/318f6c65e1ba74772233e67b0c0e1b094f5ba96c/docs/Splash.md) uses Splash, whose documented family list does not include Gemma 4. Merely pointing oMLX at our current GGUF is not an established compatible path. An MLX checkpoint may change quantisation; label that separately from an engine-only comparison. Keep OS swap, model/expert offload and SSD KV caching as distinct counters. Bound Small's cache explicitly rather than accept a default fraction of its remaining disk.
+
+Read-only checks on all three preserve private settings and model state. Installed Codex is 0.179.0-alpha.5.1 on M5/Small and 0.180.0-alpha.5.1 on Intel; Intel's own model remains inactive. Those are availability checks, not peer inference passes. No runtime/model installed or downloaded, no production routing change. Source/hash/inventory receipts remain ignored in omlx-preflight-v1 and node-0/1/2-machine-preflight-v1. An initial flattened source capture collided on two gemma4.py basenames; retained originals and corrected distinct pinned paths/hashes before accepting capability evidence.
+
 ## Six supplied links: synopsis and assessment — 2026-12-26
 
 **Recommendation:** first investigate schema-constrained output using existing runtimes; consider oMLX as a separate M5 runtime experiment. Borrow workflow/checkpoint ideas from AI-DLC and Codex without installing a second orchestration stack. Keep graph retrieval as a later, local experiment. These are assessments, not approved installations or measured improvements on our Macs. No production model/backend/configuration changed and no new TODO items added by this assessment.
