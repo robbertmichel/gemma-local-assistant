@@ -2,6 +2,23 @@
 
 Last assessed: 2026-12-26. Living register; decisions apply to this project and can change.
 
+## AI-DLC gap review and selective adoption — 2026-12-26
+
+Owner authorises comparison and adoption of useful gaps before a local Codex harness trial. Reviewed five primary Markdown documents at AWS Labs revision `fd5b2c166b15d87db48c03028fb543a465da1cb8`; individual hashes and originals remain in ignored aidlc-review-v1. This is a source review and policy adoption, not an installed AI-DLC engine or a model-quality benchmark.
+
+| Practice | Existing Gemma/project coverage | Decision |
+| --- | --- | --- |
+| Scope-sized work and acceptance checks | Bounded-development skill; small edits, explicit criteria and executed checks | Keep; avoid extra stages for a small fix. |
+| Durable state, resumption and audit | AGENT_CHECKPOINT.md, numbered TODO, execution/tool journals and retained trial artifacts | Add a compact package handoff with stable ID/revision, state, authority reference, versions, file inventory, spent budget and next action in the existing checkpoint. |
+| Source-bound review and changed-file coverage | Coding bundles bind frozen source; document/action receipts check versions, but general development handoffs were less explicit | Require reconciliation of tracked/untracked source changes, explicit exclusions and byte/revision-bound evidence. Edits invalidate affected evidence; missing proof must be rebuilt. |
+| Decision/change provenance | Owner decisions present throughout checkpoints, without a consistent change-impact entry | Record decision origin, reason, affected criteria/artifacts and required rechecks. Preserve superseded evidence; reopen affected work only. |
+| Approval and revision limits | Persistent user authorization, concrete required approvals and a three-proposal repair limit | Keep. Do not equate autonomous prompts/checks with human approval or copy a new per-stage ceremony. |
+| Progress vocabulary and privacy | Required [ ]/[x] queue/counts, ignored private configuration and staged privacy audit | Keep. Richer active/waiting/blocked state belongs in the checkpoint; no second task list or assumption that pattern-based masking makes audit logs public-safe. |
+
+The [pinned state/audit specification](https://github.com/awslabs/aidlc-workflows/blob/fd5b2c166b15d87db48c03028fb543a465da1cb8/docs/guide/10-state-and-audit.md) supplies the source-coverage idea; its documented migration/missing-baseline exceptions are not adopted. [Session recovery](https://github.com/awslabs/aidlc-workflows/blob/fd5b2c166b15d87db48c03028fb543a465da1cb8/docs/guide/11-session-management.md), [workflow profiles](https://github.com/awslabs/aidlc-workflows/blob/fd5b2c166b15d87db48c03028fb543a465da1cb8/docs/guide/workflow-profiles.md) and [interaction modes](https://github.com/awslabs/aidlc-workflows/blob/fd5b2c166b15d87db48c03028fb543a465da1cb8/docs/guide/07-interaction-modes.md) inform the comparison.
+
+Adoption is in [SKILLS.md](../SKILLS.md), applied through the checkpoint and forthcoming trial's source/configuration inventory. These instructions guide development; they do not add a runtime workflow validator. Existing app journals, source guards and tests retain their separate enforcement role. No new framework, approval hook, dependency or production configuration is installed.
+
 ## Six supplied links: synopsis and assessment — 2026-12-26
 
 **Recommendation:** first investigate schema-constrained output using existing runtimes; consider oMLX as a separate M5 runtime experiment. Borrow workflow/checkpoint ideas from AI-DLC and Codex without installing a second orchestration stack. Keep graph retrieval as a later, local experiment. These are assessments, not approved installations or measured improvements on our Macs. No production model/backend/configuration changed and no new TODO items added by this assessment.
