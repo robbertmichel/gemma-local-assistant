@@ -1,6 +1,44 @@
 # Source assessments for Gemma
 
-Last assessed: 2026-12-23. Living register; decisions apply to this project and can change.
+Last assessed: 2026-12-26. Living register; decisions apply to this project and can change.
+
+## Six supplied links: synopsis and assessment — 2026-12-26
+
+**Recommendation:** first investigate schema-constrained output using existing runtimes; consider oMLX as a separate M5 runtime experiment. Borrow workflow/checkpoint ideas from AI-DLC and Codex without installing a second orchestration stack. Keep graph retrieval as a later, local experiment. These are assessments, not approved installations or measured improvements on our Macs. No production model/backend/configuration changed and no new TODO items added by this assessment.
+
+The three X pages failed in the browser reader but their public text was retrieved through the FxTwitter API. Primary project documentation was checked separately. Two posts describe the same oMLX/Qwen lead; they are not independent benchmark replications.
+
+| Supplied source | Synopsis | Assessment for this project |
+| --- | --- | --- |
+| [GitHubProjects: AI-DLC](https://x.com/GithubProjects/status/2136522387114127604) | A development workflow with approval gates across several coding assistants. The linked project is AWS Labs AI-DLC. | **Useful design reference; medium priority.** Our skills, checkpoints, mandatory validation/repair and evidence receipts already cover much of the goal. Compare its resumable workflow state and approval boundaries against ours. Preserve your preference for autonomous work within approved scope; adding approval at every small step would impede it. |
+| [lemonDefi1: oMLX/Qwen](https://x.com/lemonDefi1/status/2136627863403000036) | Reports roughly 77 tokens/s average and peaks above 100 for Qwen4-35B-A3B on a 64 GB M5 Pro, with lower-bit/offload suggestions for smaller machines. | **Promising runtime lead; measured M5 pilot only.** This is different hardware and a different model from our 24 GiB M5/Gemma. Decode speed alone omits load, prompt processing, cache, correctness and whole-system memory. It does not show our existing Metal-backed Native runtime is misconfigured. |
+| [bencongli: oMLX/Qwen](https://x.com/bencongli/status/2136254383109378098) | Chinese-language account of the same approach, adding quantisation, SSD offload and MTP advice. | **Same candidate, not another confirmation.** Do not infer fit from active parameter count or treat offloaded storage as free RAM. Intel is outside the Apple Silicon MLX path. Establish Small's supported model and headroom before any download; do not put this 35B trial on its 8 GB installation. |
+
+[AI-DLC's own documentation](https://awslabs.github.io/aidlc-workflows/) confirms Codex/Copilot/Cursor support and a shared gated methodology. Gemma's custom app is not a listed harness; direct adoption would need integration work. Prefer a small gap review over a framework migration.
+
+[oMLX 0.8.5 release notes](https://github.com/jundot/omlx/releases/tag/v0.8.5) confirm Qwen4/MTP support and its model-code dependency. A [published community recipe](https://omlx.ai/benchmarks/performance/7k0vm7t8) reports 112.6 tokens/s at 16K context but also 36.0 GB reported peak memory and 39.21 GB process footprint on a 64 GB M5 Pro. These overlapping counters must not be added; this configuration exceeds our M5's total RAM. It is not necessarily the exact run quoted by the posts. The [server README](https://github.com/jundot/omlx) documents Apple Silicon, caching, tool parsing and structured output; family-level support does not qualify our exact Gemma checkpoint. A trial should first verify compatibility and then compare equivalent tasks/quality, total wait, CPU, peak footprint, available memory, swap, Stop and voice overlap. Keep thinking off and current routing unchanged until evidence supports a change.
+
+### AlphaSignal: open Codex harness
+
+[Supplied article](https://alphasignal.ai/repo/openai-opens-codex-source-code-boosting-ai-coding-agent-scores-3x). **Synopsis:** describes the CLI, SDK and app-server as reusable agent infrastructure. Its visible summary attributes a 13.3% to 38.3% ARC-AGI-3 result and fewer tokens to harness changes. The remainder asks for sign-in; it was not treated as read.
+
+**Assessment: medium priority, harness ideas rather than a promised model upgrade.** The [official repository](https://github.com/openai/codex) verifies an Apache-2.0 codebase; [app-server documentation](https://github.com/openai/codex/blob/main/codex-rs/app-server/README.md) provides integration detail. Inspect tool execution, streamed progress, durable state and recovery for bounded Gemma coding jobs. Open-source harness code does not include OpenAI model weights. The cited ARC score is a reasoning benchmark, not evidence that local Gemma coding accuracy triples. The underlying result was not independently verified here. Our existing MCP helper remains the working integration; running Gemma inside another harness would require a separate API/tool-compatibility and resource trial.
+
+### Neo4j AuraDB: graph context and Text2SQL
+
+[Supplied landing page](https://neo4j.com/campaign/try-auradb-free/). **Synopsis:** promotes a managed graph database for connected context, GraphRAG and schema discovery. Relationships can connect entities across source documents or identify valid table joins.
+
+**Assessment: later/local experiment; no AuraDB adoption now.** For Gemma, explicit links among people, invoices, payments and source pages could help multi-document bookkeeping questions. First test small relationship tables alongside existing SQLite/FTS, with provenance and deterministic arithmetic. Cloud AuraDB would introduce a hosted data service and ongoing operational dependency; a local graph design is a separate choice.
+
+The linked [GraphRAG study write-up](https://neo4j.com/blog/agentic-ai/study-graphrag-ai-agents-80-percent-more-truthful/) describes Neo4j-sponsored research and a particular metric/dataset, not a universal accuracy guarantee. The [Text2SQL benchmark](https://neo4j.com/blog/genai/cut-text2sql-token-costs-up-to-81-and-stop-paying-for-wrong-answers-a-neo4j-semantic-layer/) uses 278/264-table catalogs with four/eleven evaluation questions. Its token reductions depend on retrieving relevant metadata instead of repeated broad exploration. That principle is useful; the advertised percentages do not predict savings for our local document corpus. No database/model was installed or owner data uploaded.
+
+### KDnuggets: structured-output libraries
+
+[Supplied article](https://www.kdnuggets.com/top-6-python-libraries-for-structured-llm-outputs). **Synopsis:** compares Instructor, Pydantic AI, Outlines, Guidance, Guardrails AI and LangChain, covering validation/retries, token constraints and agent frameworks.
+
+**Assessment: highest near-term relevance, focused on constrained generation.** Our typed orchestration and evidence checks already validate results; the additional opportunity is preventing malformed structured replies during generation. [llama.cpp documents schema-constrained response_format](https://github.com/ggml-org/llama.cpp/tree/master/tools/server#api-endpoints), so first test its existing capability without adding another inference stack. This source capability is not yet a qualified installed-runtime path. Verify LiteRT support separately; do not assume one server's options work on the other.
+
+[Outlines' backend matrix](https://dottxt-ai.github.io/outlines/latest/features/advanced/backends/) confirms backend-dependent constraints. Outlines or Guidance are candidates if direct runtime constraints are insufficient. Instructor could simplify bounded extraction/repair; Pydantic AI/LangChain would be larger orchestration changes, and Guardrails overlaps our current validators. None is needed as a blanket dependency. Compare valid-output rate, source/amount correctness, retries, total tokens/time and memory on fixed cases. Valid JSON still permits invented payments, wrong amounts or unauthorised actions: keep semantic/source checks and action receipts mandatory.
 
 ## Python JSON documentation as a provider-readiness fixture — 2026-12-23
 

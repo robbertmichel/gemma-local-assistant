@@ -1,5 +1,11 @@
 # Gemma agent checkpoint
 
+## Six-link assessment completed before resuming — 2026-12-26
+
+- Owner asks to assess six supplied links before resuming and requests a clickable synopsis/assessment. Updated existing docs/SOURCE_ASSESSMENTS.md at line 5, with every original link, source synopsis, project recommendation and limitations. X browser reads fail, but public FxTwitter fetch succeeds for all three; raw ignored links-2026-12-26-fetch-v1.json retained. Primary AWS Labs/oMLX/Codex/llama.cpp/Outlines docs checked. AlphaSignal visible article summary accessible through its index link; sign-in remainder not treated as read.
+- Recommendations only: direct schema-constrained output on current runtimes first; separately preflight oMLX on M5 with full memory/quality checks. Two oMLX posts are one lead; different 64 GB M5 Pro/Qwen benchmark does not establish 24 GiB Gemma fit or benefit. AI-DLC/Codex workflow patterns may inform existing bounded helper without a second stack; ARC reasoning score is not a measured Gemma coding gain. Graph context later, local SQLite relationship prototype first; no AuraDB install/upload. No new TODO items, dependencies, inference or production changes. All six supplied URLs/sections and limit labels reconciled; Markdown diff check passes. Count remains 66/132.
+- Previous source-copy evidence committed as fecea2b; link assessment/checkpoint committed separately next, then push/sync if peers reachable. Earlier deployed source remains 05530b6 until sync; no web restart needed. Independent next scope remains copyable source-bootstrap app preview, with explicit source-copy consent and no installer/enrolment execution; physical owner gates stay open. Calibration 132 remains last. Preserve unrelated summaries/archived scores.
+
 ## 123 real source-copy stage verified — 2026-12-24
 
 - 05530b6 pushed/source-synced all three. Small and Intel actual strict pinned SSH fetches of private source-v1 manifest (257fe50) succeed into fresh ignored source-fetch-v1/checkouts; deliberately wrong public host keys fail closed. No installer/key enrolment/model or web restart. Both app/system focused suites pass 27 methods on each. Small 15.43 MiB checkout: 2.017 s first transfer, 0.260 s ready retry, settings/SSH files/resident model unchanged.
