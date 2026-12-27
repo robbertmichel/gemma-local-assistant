@@ -9,7 +9,7 @@ import unittest
 from unittest.mock import Mock
 
 from benchmarks.performance_history import validate, evidence, change, number
-from benchmarks.render_performance_history import draw, percent, render, normalize_svg
+from benchmarks.render_performance_history import draw, percent, render, normalize_svg, steps, STYLES
 
 
 def fixture(root):
@@ -91,7 +91,7 @@ class PerformanceHistoryTests(unittest.TestCase):
         self.assertEqual(percent(result), 'Unmeasured')
         axis = Mock(); draw(axis, result)
         axis.plot.assert_not_called()
-        axis.set_axis_off.assert_called_once()
+        axis.set_axis_off.assert_not_called()
         series['status'] = 'applied'
         with self.assertRaises(ValueError):
             validate(data, self.root)
@@ -157,3 +157,24 @@ class PerformanceHistoryTests(unittest.TestCase):
         normalize_svg(path)
         self.assertEqual(ET.parse(path).find('path').attrib['d'].split(), tokens)
         self.assertTrue(all(line == line.rstrip() for line in path.read_text().splitlines()))
+
+    def test_unified_steps_share_real_points_and_keep_undated_last(self):
+        data = validate(self.data, self.root)
+        original = copy.deepcopy(data)
+        extra = copy.deepcopy(data['series'][0])
+        extra['points'][0].update(label='Undated build', date=None)
+        data['series'].append(extra)
+        self.assertEqual(steps(data), [('Reference', '2026-12-27'),
+            ('Improvement', '2026-12-27'), ('Undated build', None)])
+        self.assertEqual(data['series'][0], original['series'][0])
+
+    def test_unified_segments_do_not_join_unrelated_workloads(self):
+        series = validate(self.data, self.root)['series'][0]
+        axis = Mock()
+        positions = {('Reference', '2026-12-27'): 2, ('Improvement', '2026-12-27'): 5}
+        draw(axis, series, positions)
+        self.assertEqual(axis.plot.call_args.args, ([2, 5], [2, 1]))
+        self.assertEqual(STYLES['m5-short'][1], STYLES['m5-gemma-code'][1])
+        self.assertEqual(STYLES['m5-short'][1], STYLES['m5-first-token'][1])
+        self.assertEqual(len({STYLES[key][1] for key in
+            ('m5-short', 'm5-dory-repair', 'intel-build')}), 3)

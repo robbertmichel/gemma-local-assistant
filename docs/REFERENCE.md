@@ -199,7 +199,7 @@ The [development checkpoint](../AGENT_CHECKPOINT.md) records recent changes and 
 
 ## Updating the performance history
 
-The README graph reads [versioned history data](../benchmarks/performance-history-v1.json). Each line keeps one fixed workload, machine, timing definition and comparable correctness/budget conditions. Dates identify the comparison, including remeasured reference configurations; the panels do not form one cumulative application history. Missing qualified pairs stay gaps. Intel's 32-token component and MTP first-token wait remain separately labelled.
+The unified README graph reads [versioned history data](../benchmarks/performance-history-v1.json). Colour identifies the model family and line style distinguishes workloads/components. Each segment keeps one fixed workload, machine, timing definition and comparable correctness/budget conditions. Dates identify the comparison, including remeasured references; undated Intel steps are explicitly placed last. Missing qualified pairs stay gaps. Intel's 32-token component and MTP first-token wait remain separately labelled. Connect a combined setup only with a matched measurement; do not add independent savings or interpolate missing results.
 
 An isolated plotting environment keeps Matplotlib out of the app dependencies. The tested toolchain is Python 3.12 with Matplotlib 3.11.2. To prepare it on the development Mac:
 

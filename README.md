@@ -38,9 +38,9 @@ On the M5, conversation uses the Native runtime. File work can use LiteRT, which
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another.
 
-![Seconds across measured implementation steps, with separate fixed workloads for each Mac and an upward first-token tradeoff](docs/images/performance-history.svg)
+![One performance graph: Gemma 12B in blue, Dory in orange and Intel E2B in green, over measured implementation steps](docs/images/performance-history.svg)
 
-Read each panel on its own: they use different tasks. Each line follows the same workload through a change; the dates show when it was compared. Small has a gap where we lack a qualified pair. Intel's component estimate uses 32 generated tokens. The red line shows a tradeoff: MTP finished replies sooner but took longer to start. [Values, conditions and sources](benchmarks/performance-history-table.md) are kept with the graph, and [the generator](docs/REFERENCE.md#updating-the-performance-history) makes it repeatable.
+The colours identify the model families; each connected line keeps the same task and computer. Where we measure a combined setup, its point can connect too. Separate tests aren't added together. The timings start with workers loaded and exclude switching, browser and voice delays. Small has no qualified pair yet. Intel's dashed line estimates 32 generated tokens; the dotted blue line shows MTP's longer first-token wait. [Values, conditions and sources](benchmarks/performance-history-table.md) and [the generator](docs/REFERENCE.md#updating-the-performance-history) stay with the graph.
 
 ## What you can use it for
 
