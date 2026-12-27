@@ -1,0 +1,161 @@
+{
+  "model": {
+    "repo": "KamilPyc/gemma-4-E4B-it-coreai",
+    "revision": "669dbaf13b98ecd08aa8a73ac384fe99bcb0d854",
+    "file": "gemma-4-E4B-it_coreai_8k_vision.litertlm",
+    "bytes": 4008323792,
+    "sha256": "3862afc9a59a1e826a26548f4af3bf245a054be44bf59b27b6e1c68ec3c5e3e9"
+  },
+  "packages": [
+    {
+      "name": "litert-lm-nightly",
+      "version": "0.22.0.dev20261225",
+      "url": "https://files.pythonhosted.org/packages/9a/5c/e82934a99a7c47428f46dde279b9f99c27d28a44d572321569443602c09e/litert_lm_nightly-0.22.0.dev20261225-py3-none-any.whl",
+      "hashes": {
+        "sha256": "ce8a0bbee4bc5b91369239568c380c8cb0583a6296ebde703a06fcbda9de47a4"
+      }
+    },
+    {
+      "name": "litert-lm-api-nightly",
+      "version": "0.22.0.dev20261225",
+      "url": "https://files.pythonhosted.org/packages/61/87/0c9fd7539b6d4a8bfe6524ff2ecc671ae2366eb38e458da23d727e96b893/litert_lm_api_nightly-0.22.0.dev20261225-py3-none-macosx_12_0_arm64.whl",
+      "hashes": {
+        "sha256": "72bcf01650cecc013e2417c2b999bcf53b1ade7b62ba8f65528fc37bb0c08b21"
+      }
+    },
+    {
+      "name": "ai-edge-litert-sdk-apple-coreai-nightly",
+      "version": "2.6.0.dev20261225",
+      "url": "https://files.pythonhosted.org/packages/fe/88/c2ade58dfdb8392b9d79e9a1e2e2e6a8edf475aec68f4640436a20fb48dc/ai_edge_litert_sdk_apple_coreai_nightly-2.6.0.dev20261225.tar.gz",
+      "hashes": {
+        "sha256": "c20157de13caa95b8acf3e00cb2915f010489cfee55657baeebb117de9f5b8c9"
+      }
+    },
+    {
+      "name": "coreai-core",
+      "version": "1.0.0",
+      "url": "https://files.pythonhosted.org/packages/f3/a2/3a8962811144e937d74310bcb6319384b88f62dfb465141a50e2729ba6c0/coreai_core-1.0.0-cp312-cp312-macosx_26_0_arm64.whl",
+      "hashes": {
+        "sha256": "e27e94316b8dcdf846e6fdf98707b6c455b274043e0e681dff896ae0662437eb"
+      }
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "url": "https://files.pythonhosted.org/packages/80/c4/f5af4c1ca8c1eeb2e92ccca14ce8effdeec651d5ab6053c589b074eda6e1/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl",
+      "hashes": {
+        "sha256": "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+      }
+    },
+    {
+      "name": "litert-lm-builder-nightly",
+      "version": "0.22.0.dev20261225",
+      "url": "https://files.pythonhosted.org/packages/83/1e/df8ef971fd8681b862c2f40cae8ec44da52b1fb862208e144713f086935e/litert_lm_builder_nightly-0.22.0.dev20261225-py3-none-any.whl",
+      "hashes": {
+        "sha256": "0820a450127bca1a24086cbfdb67b56c585175bb7f5d6dba332181ed75dbcd17"
+      }
+    },
+    {
+      "name": "ml_dtypes",
+      "version": "0.6.0",
+      "url": "https://files.pythonhosted.org/packages/84/6a/441eb053b078954f7fea284dfb288701884d0a1404d39babb858e1649023/ml_dtypes-0.6.0-cp312-cp312-macosx_10_13_universal2.whl",
+      "hashes": {
+        "sha256": "5359c588cc62de6f78d7430f06b65853d884955494d86d6ad90b6dd64a3f3a08"
+      }
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "url": "https://files.pythonhosted.org/packages/8a/92/6de34324a266b73c04ba977db5864b9016500076b26f09078a565f527d34/numpy-2.5.5-cp312-cp312-macosx_14_0_arm64.whl",
+      "hashes": {
+        "sha256": "a3856a97e48ed8371c680fb04120b99fbcc29f2076ebe6dc3deb34f77947c5ca"
+      }
+    },
+    {
+      "name": "absl-py",
+      "version": "2.5.1",
+      "url": "https://files.pythonhosted.org/packages/b3/7d/01e62f59e4166af1be6238d9f2b7f3453630c51b8044b412d05b5606532a/absl_py-2.5.1-py3-none-any.whl",
+      "hashes": {
+        "sha256": "721200f2f0e9960f2ca9dc3a2a706b201f5f75d812c158f059cbbe29eeafbdb8"
+      }
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "url": "https://files.pythonhosted.org/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl",
+      "hashes": {
+        "sha256": "8bb5376d2006950386f8c6427613334a2acadc5f559cb80e638d00b4df957e37"
+      }
+    },
+    {
+      "name": "flatbuffers",
+      "version": "26.12.11",
+      "url": "https://files.pythonhosted.org/packages/e6/7f/bcc7654037a71c703a330be75a85a76b0b548c8d0edbfe092a662d268724/flatbuffers-26.12.11-py3-none-any.whl",
+      "hashes": {
+        "sha256": "d66fbef33012bcb895eed8254f91ced8c3d5ef4ed6019ae3fe96195edd53e6b3"
+      }
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "url": "https://files.pythonhosted.org/packages/39/4b/f2ed53d83aa44ac19599ac0a54897f867fafb95f406980d1e24083f8cbe3/pillow-13.0.0-cp312-cp312-macosx_11_0_arm64.whl",
+      "hashes": {
+        "sha256": "fc481f742ccda20e9ed760b8f978dff50f2a4e9bc253ac167fb0a05b0783ef52"
+      }
+    },
+    {
+      "name": "prompt_toolkit",
+      "version": "3.0.53",
+      "url": "https://files.pythonhosted.org/packages/54/6f/84908cad2d6aa5144abcf7b42709fe4fdb459bc640ec7ac5786e7693dabc/prompt_toolkit-3.0.53-py3-none-any.whl",
+      "hashes": {
+        "sha256": "01c0891d7f9237d5e339f7d3e42cdae80b7534abb1c7c0e3352efba6231492f2"
+      }
+    },
+    {
+      "name": "wcwidth",
+      "version": "0.9.6",
+      "url": "https://files.pythonhosted.org/packages/68/30/899d780b74db3c81ab3ccf0d9b33e9c0ece66d44ef339d57522a27e73d97/wcwidth-0.9.6-cp310-abi3-macosx_11_0_arm64.whl",
+      "hashes": {
+        "sha256": "588d1eca0332b5032ac36d659a429f6a0ed37e30a9160101d08352568d9f7349"
+      }
+    },
+    {
+      "name": "protobuf",
+      "version": "7.37.1",
+      "url": "https://files.pythonhosted.org/packages/ec/5e/92e4f253cdc5a3c5ff1ddddef8342294480e75d7fd36cf3b0329ee21fa67/protobuf-7.37.1-cp310-abi3-macosx_10_9_universal2.whl",
+      "hashes": {
+        "sha256": "e68478a816f168492354ee05fea56fd114ecf3d19014a9e8bd2afb15ecb82713"
+      }
+    },
+    {
+      "name": "questionary",
+      "version": "2.1.1",
+      "url": "https://files.pythonhosted.org/packages/3c/26/1062c7ec1b053db9e499b4d2d5bc231743201b74051c973dadeac80a8f43/questionary-2.1.1-py3-none-any.whl",
+      "hashes": {
+        "sha256": "a51af13f345f1cdea62347589fbb6df3b290306ab8930713bfae4d475a7d4a59"
+      }
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "url": "https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl",
+      "hashes": {
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      }
+    },
+    {
+      "name": "yuvio",
+      "version": "1.6",
+      "url": "https://files.pythonhosted.org/packages/65/20/4738e1bae06f61833499b6119a0d779acd50131b847ab6dd98a5e324d282/yuvio-1.6-py3-none-any.whl",
+      "hashes": {
+        "sha256": "ed31718a24ef3f4510fd0721262ccd7154d9e075302a001bc671ab64edb7bf55"
+      }
+    }
+  ],
+  "dispatcher_sha256": "acb6088541ea3bcb7e94784d045a0bf9a78cc6ce95fc8af31ace12db61a9a28b",
+  "thinking": false,
+  "context": 8192,
+  "mtp": true,
+  "backend": "NPU; vision GPU; no audio encoder",
+  "scope": "Isolated M1/M5 trial only; no selected-model changes"
+}
