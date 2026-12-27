@@ -6,6 +6,7 @@ import re
 from benchmarks.coding_eval_v2 import equal
 from inference_backends.litert_requests import decode
 
+FIXTURE_VERSION = 2  # Version 1 evaluation/output remains archived unchanged.
 
 def fixtures(seed: int) -> list[dict]:
     if type(seed) is not int or not 0 <= seed < 2**32:
@@ -33,7 +34,8 @@ def fixtures(seed: int) -> list[dict]:
          dict(subtotal_cents=sum(amounts), discounted_cents=sum(amounts)*4//5)),
         ('revision', f'S1 DRAFT: amount {draft}, due Friday. '
          f'S2 APPROVED: amount {approved}, due Monday. No VAT rate is supplied.',
-         'Use APPROVED only. Return amount_eur, due, source and vat_percent; unknown VAT is null.',
+         'Use APPROVED only. Return amount_eur, due, source and vat_percent; '
+         'source must be exactly "S2", without the status suffix; unknown VAT is null.',
          dict(amount_eur=approved, due='Monday', source='S2', vat_percent=None)),
         ('excel-countif', 'S1: A2:A6 are ["open", "closed", "Open", "pending", "open"]. '
          'Excel COUNTIF(A2:A6,"open") is case-insensitive.',

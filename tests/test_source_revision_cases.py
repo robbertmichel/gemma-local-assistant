@@ -53,5 +53,9 @@ class SourceRevisionCasesTests(unittest.TestCase):
         for value in (True, None, '1', 1.0, -1, 2**32):
             with self.assertRaises(ValueError): fixtures(value)
 
+    def test_future_source_label_contract_is_explicit(self):
+        case=next(c for c in fixtures(7) if c['id']=='revision')
+        self.assertIn('source must be exactly "S2"',case['instruction'])
+
 
 if __name__ == '__main__': unittest.main()

@@ -1,0 +1,354 @@
+{
+  "fixture_version": 1,
+  "future_fixture_contract_repaired_version": 2,
+  "date": "2026-12-27",
+  "status": "partial_three_machine_diagnostic",
+  "policy_version": 1,
+  "policy_sha256": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+  "thinking": false,
+  "quality_release_qualified": false,
+  "production_policy_changed": false,
+  "machines": [
+    {
+      "machine": "m5",
+      "status": "complete",
+      "model": "gemma-4-12B-it-gpu.litertlm",
+      "backend": "litert",
+      "context": 16384,
+      "source_commit": "3f8cd49",
+      "fixture_sha256": "4eac9980c2850a1189261b4e69d33543e65e848862a4e4ded988dfd52aea7914",
+      "source_hashes": {
+        "benchmarks/source_revision_cases.py": "91f7090d82d571eb927ddbfaa8641c3bac806f368b35afbc5be21906c930fd2c",
+        "benchmarks/source_revision_trial.py": "6892007393803af56364c497428dcd6afb3793097b2254a5c984249d79d36758",
+        "benchmarks/clock_probe.py": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+        "inference_backends/litert_requests.py": "1b16552da595f870b7ff97864aadd723e13e3b3cebd97fa64e6318681f7bdb37",
+        "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c"
+      },
+      "requested_cases": 6,
+      "completed_cases": 6,
+      "first_strict": 0,
+      "revision_strict": 4,
+      "first_fenced_content": 4,
+      "revision_fenced_content": 4,
+      "raw_guard_cleanup_confirmed": true,
+      "guard_stop": null,
+      "guard_elapsed_seconds": 15.66352895903401,
+      "peak_tree_rss_bytes": 858914816,
+      "peak_tree_charged_bytes": 2307002496,
+      "minimum_host_available_bytes": 6300958720,
+      "swap_endpoint_growth_bytes": 0,
+      "private_settings_preserved": true,
+      "original_state_verified": true,
+      "original_inactive_state_later_verified": false,
+      "native_clock_samples": 0,
+      "clock_gaps": 0,
+      "receipt_hashes": {
+        "plan.json": "424b6047072d213fddefdf6ca8c2bf907bef0349a8b38915084c7dfacc9f30ad",
+        "controller.json": "a03405651342508984dede1cc580822ddb0c055bd0484d7c1f6c8a7a7c2394ca",
+        "observer.json": "cf893f3937dbd303bd85345f12b79723c8b1cf50298896cf01d2573e9f70de94",
+        "result.json": "044219acc5a50856d2aae54e2dafe8a6844ae28a65b7afa421d4f07802154ca7"
+      },
+      "mean_first_reply_ms": 833.0378333333333,
+      "mean_two_pass_elapsed_ms": 1744.5035,
+      "first_process_cpu_seconds": 0.3559782916666663,
+      "two_pass_process_cpu_seconds": 0.47975745833333283,
+      "stop_client_return_ms": 0.551,
+      "recovery_passed": true,
+      "cases": [
+        {
+          "id": "literal",
+          "first": false,
+          "revision": true,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 888.527,
+          "two_pass_ms": 1855.734,
+          "first_usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 72,
+            "total_tokens": 110
+          },
+          "revision_usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 166,
+            "total_tokens": 199
+          }
+        },
+        {
+          "id": "negation",
+          "first": false,
+          "revision": true,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 860.258,
+          "two_pass_ms": 1864.381,
+          "first_usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 91,
+            "total_tokens": 138
+          },
+          "revision_usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 194,
+            "total_tokens": 236
+          }
+        },
+        {
+          "id": "excel-discount",
+          "first": false,
+          "revision": false,
+          "first_content": false,
+          "revision_content": false,
+          "first_ms": 930.146,
+          "two_pass_ms": 1868.917,
+          "first_usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 116,
+            "total_tokens": 152
+          },
+          "revision_usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 208,
+            "total_tokens": 239
+          }
+        },
+        {
+          "id": "revision",
+          "first": false,
+          "revision": false,
+          "first_content": false,
+          "revision_content": false,
+          "first_ms": 867.256,
+          "two_pass_ms": 1880.785,
+          "first_usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 96,
+            "total_tokens": 143
+          },
+          "revision_usage": {
+            "completion_tokens": 42,
+            "prompt_tokens": 199,
+            "total_tokens": 241
+          }
+        },
+        {
+          "id": "excel-countif",
+          "first": false,
+          "revision": true,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 815.072,
+          "two_pass_ms": 1629.823,
+          "first_usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 103,
+            "total_tokens": 138
+          },
+          "revision_usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 194,
+            "total_tokens": 224
+          }
+        },
+        {
+          "id": "source-boundary",
+          "first": false,
+          "revision": true,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 636.968,
+          "two_pass_ms": 1367.381,
+          "first_usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 94,
+            "total_tokens": 121
+          },
+          "revision_usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 177,
+            "total_tokens": 199
+          }
+        }
+      ]
+    },
+    {
+      "machine": "m1",
+      "status": "complete",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "backend": "llama",
+      "context": 8192,
+      "source_commit": "3f8cd49",
+      "fixture_sha256": "4eac9980c2850a1189261b4e69d33543e65e848862a4e4ded988dfd52aea7914",
+      "source_hashes": {
+        "benchmarks/source_revision_cases.py": "91f7090d82d571eb927ddbfaa8641c3bac806f368b35afbc5be21906c930fd2c",
+        "benchmarks/source_revision_trial.py": "6892007393803af56364c497428dcd6afb3793097b2254a5c984249d79d36758",
+        "benchmarks/clock_probe.py": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+        "inference_backends/litert_requests.py": "1b16552da595f870b7ff97864aadd723e13e3b3cebd97fa64e6318681f7bdb37",
+        "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c"
+      },
+      "requested_cases": 6,
+      "completed_cases": 6,
+      "first_strict": 0,
+      "revision_strict": 0,
+      "first_fenced_content": 4,
+      "revision_fenced_content": 4,
+      "raw_guard_cleanup_confirmed": true,
+      "guard_stop": null,
+      "guard_elapsed_seconds": 23.006256708991714,
+      "peak_tree_rss_bytes": 3256221696,
+      "peak_tree_charged_bytes": 296603584,
+      "minimum_host_available_bytes": 1837858816,
+      "swap_endpoint_growth_bytes": -8388608,
+      "private_settings_preserved": true,
+      "original_state_verified": true,
+      "original_inactive_state_later_verified": false,
+      "native_clock_samples": 12,
+      "clock_gaps": 0,
+      "receipt_hashes": {
+        "plan.json": "c2a916d5e5aacb41f984c64ffddf39497fa32b2f04c8ec611f22a70231d69148",
+        "controller.json": "c55d15ef19e194514894d1af3ed7080d5d2cf4e827142ccd87ed1c8a882f10e7",
+        "observer.json": "9bc011eee2c135fc3b6016510247867ad8ce4083350025167abe73ec90eef856",
+        "result.json": "1e48ffed1222e040d30e0ab472248db52eff71aa07221eda535a07d7cf3dedcb"
+      },
+      "mean_first_reply_ms": 1642.8415,
+      "mean_two_pass_elapsed_ms": 3433.7988333333333,
+      "first_process_cpu_seconds": 5.360813749999999,
+      "two_pass_process_cpu_seconds": 12.699857833333331,
+      "stop_client_return_ms": 0.734,
+      "recovery_passed": true,
+      "cases": [
+        {
+          "id": "literal",
+          "first": false,
+          "revision": false,
+          "first_content": false,
+          "revision_content": false,
+          "first_ms": 1808.546,
+          "two_pass_ms": 3774.351,
+          "first_usage": null,
+          "revision_usage": null
+        },
+        {
+          "id": "negation",
+          "first": false,
+          "revision": false,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 1924.822,
+          "two_pass_ms": 4018.019,
+          "first_usage": null,
+          "revision_usage": null
+        },
+        {
+          "id": "excel-discount",
+          "first": false,
+          "revision": false,
+          "first_content": false,
+          "revision_content": false,
+          "first_ms": 1605.855,
+          "two_pass_ms": 3358.04,
+          "first_usage": null,
+          "revision_usage": null
+        },
+        {
+          "id": "revision",
+          "first": false,
+          "revision": false,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 1881.61,
+          "two_pass_ms": 3933.847,
+          "first_usage": null,
+          "revision_usage": null
+        },
+        {
+          "id": "excel-countif",
+          "first": false,
+          "revision": false,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 1480.868,
+          "two_pass_ms": 3083.698,
+          "first_usage": null,
+          "revision_usage": null
+        },
+        {
+          "id": "source-boundary",
+          "first": false,
+          "revision": false,
+          "first_content": true,
+          "revision_content": true,
+          "first_ms": 1155.348,
+          "two_pass_ms": 2434.838,
+          "first_usage": null,
+          "revision_usage": null
+        }
+      ]
+    },
+    {
+      "machine": "intel",
+      "status": "swap_guard_rejected_before_answers",
+      "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+      "backend": "llama",
+      "context": 8192,
+      "source_commit": "3f8cd49",
+      "fixture_sha256": "4eac9980c2850a1189261b4e69d33543e65e848862a4e4ded988dfd52aea7914",
+      "source_hashes": {
+        "benchmarks/source_revision_cases.py": "91f7090d82d571eb927ddbfaa8641c3bac806f368b35afbc5be21906c930fd2c",
+        "benchmarks/source_revision_trial.py": "6892007393803af56364c497428dcd6afb3793097b2254a5c984249d79d36758",
+        "benchmarks/clock_probe.py": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+        "inference_backends/litert_requests.py": "1b16552da595f870b7ff97864aadd723e13e3b3cebd97fa64e6318681f7bdb37",
+        "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c"
+      },
+      "requested_cases": 6,
+      "completed_cases": 0,
+      "first_strict": 0,
+      "revision_strict": 0,
+      "first_fenced_content": 0,
+      "revision_fenced_content": 0,
+      "raw_guard_cleanup_confirmed": false,
+      "guard_stop": "host swap grew by more than 256 MiB",
+      "guard_elapsed_seconds": 6.052368372002093,
+      "peak_tree_rss_bytes": 3314364416,
+      "peak_tree_charged_bytes": 995098624,
+      "minimum_host_available_bytes": 14963687424,
+      "swap_endpoint_growth_bytes": 287834112,
+      "private_settings_preserved": true,
+      "original_state_verified": true,
+      "original_inactive_state_later_verified": true,
+      "native_clock_samples": 0,
+      "clock_gaps": 0,
+      "receipt_hashes": {
+        "plan.json": "ed338efc89d17da04c2ab965209c2a1df0e7632d3a9d366ab3fea947aa753b2f",
+        "controller.json": "08130acfe8ef632f879fff8c42860e9cf8ffbc91f2417d2f513f2f2e06257849",
+        "observer.json": "2d7acf323e5ec15452373e1f5b6a43c233daaac6cbc59b5892c4fd95e9438ffc",
+        "result.json": "f7be7f6a0823d30bd1cab35116d9c187d8bd91500e5d0d32ec19384c566f5c6b"
+      },
+      "post_stop_verification_sha256": "af01c374fee9a62f2d172b6c661cebe86129e67384224f61cf3e0b6ca69de08d"
+    }
+  ],
+  "known_label_limitation": "Source S2 APPROVED versus expected S2 is underspecified in fixture v1; M5 selects the right approved source. Preserve strict/fenced scores but do not label it a source-selection error. Future fixture v2 must explicitly require the label only; no replay after exposure.",
+  "conclusion": "No content improvement from one structural-check/revision on completed machines; M5 fixes JSON fences, Small keeps its format errors, both retain wrong arithmetic. Intel unperformed due guard. Keep ordinary single-pass routing and independent arithmetic/source validation.",
+  "limits": [
+    "Six seeded synthetic probes are not complex-workbook or broad held-out quality qualification; full release corpus/speaker gates unmet.",
+    "One initial and one revision reply, structure-only public feedback. Original references/outputs preserved, no hidden semantic feedback or tuning.",
+    "Fenced diagnostics keep exact types; unchanged strict scores and source-label ambiguity retained.",
+    "CPU covers inference server process threads, not total system energy; process-tree resource views overlap.",
+    "Intel original guard cleanup uncertainty is unchanged; separate read-only owned-PID/source-process absence and inactive endpoint verification, no model restart or replay."
+  ]
+}

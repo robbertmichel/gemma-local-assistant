@@ -1,5 +1,25 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Bounded source/Excel check-and-revise diagnostic — 2026-12-27
+
+Keep ordinary **single-pass answers**, with independent source/arithmetic validation. One structural check and revision does not improve the completed machines' content results here. Six new seeded synthetic probes are frozen once, references stay out of revision feedback, thinking is off, and each reply is capped at 256 tokens/90 seconds. M5 uses its installed LiteRT work profile; Small/Intel use their own Native E2B. See [source-bound results](source-revision-summary.json), [case/oracle source](source_revision_cases.py) and [trial driver](source_revision_trial.py).
+
+| Observation | M5 / 12B SDK | Small / E2B Native | Intel / E2B Native |
+| --- | ---: | ---: | --- |
+| First → revised exact JSON outcomes | 0/6 → 4/6 | 0/6 → 0/6 | No completed answers |
+| First → revised fence-tolerant content | 4/6 → 4/6 | 4/6 → 4/6 | Unmeasured |
+| Mean first reply | 0.83 s | 1.64 s | Unmeasured |
+| Mean first + check + revision | 1.74 s | 3.43 s | Unmeasured |
+| First / both replies' server CPU total | 0.36 / 0.48 CPU s | 5.36 / 12.70 CPU s | Unmeasured |
+| Minimum whole-host available | 5.87 GiB | 1.71 GiB | 13.94 GiB |
+| Ending host swap change | 0 MiB | −8 MiB | +274.5 MiB; guarded stop |
+
+M5 fixes enclosing JSON fences in four replies. Small continues to fence all replies and returns an array where an object was required in one case. Both retain an incorrect four-row sum and discount; merely asking for a second check does not supply a dependable calculator. CPU totals cover inference-server process threads, not system-wide CPU/energy. New elapsed counters are recorded; missing native elapsed metrics remain missing. Client stream closure and subsequent backend idle/READY recovery pass on M5/Small; sub-millisecond client-close counters are not full native cancellation latency or speech-stop measurements.
+
+One version-1 case expects source `S2`, but its instruction does not explicitly exclude the equally identifiable `S2 APPROVED` label. M5 selects the correct approved source with that longer label. The original exact/fence scores are retained; this mismatch is not evidence that it chose the wrong source. An executed contract check exposes the ambiguity; fixture version 2 explicitly requires the label only. The original source, seeded cases, outputs and scores remain bound to commit 3f8cd49; no exposed case is rerun or retrospectively made a pass. The unchanged-content conclusion holds with either label interpretation.
+
+Intel's swap guard stops the group after 6.05 s before any answer. Its original cleanup receipt reports PermissionError/uncertain cleanup, so the controller correctly starts no replacement model. Separate read-only checks prove the trial server PID absent, no model/trial worker present twice, and the original inactive endpoint unchanged; original receipts remain untouched. No retry or relaxed guard follows. M5/Small original active backends/settings are restored. This small component diagnostic does not satisfy complex-workbook, full held-out corpus or speech-speaker release gates, and changes no routing or model defaults.
+
 ## Cross-machine elapsed-clock diagnostics — 2026-12-27
 
 Model-free checks on M5, Small and Intel record Python's mach_absolute_time counter, clock_gettime(CLOCK_MONOTONIC) used by the pinned ggml source, and realtime together. All three agree during the sampled idle and brief CPU intervals; see [the source-bound receipt](clock-probe-summary.json) and [probe/validation](clock_probe.py). These current checks do not recover the old Intel Dory response intervals or establish their cause. The historical nine Native/client timing gaps remain unqualified; no old graph point is restored.
