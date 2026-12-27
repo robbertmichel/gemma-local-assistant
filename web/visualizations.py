@@ -17,7 +17,10 @@ MODEL_ARCHITECTURE = (
     "and Venn diagrams, and the local chat interface renders their labels and values. "
     "The intern is the MTP draft model. It proposes tokens that Gemma checks in medium "
     "and full text chat. Small and vision requests run without it. Whisper small "
-    "remains the older-macOS and explicit transcription fallback."
+    "remains the older-macOS and explicit transcription fallback. Dory 2.0 is the "
+    "explicit guarded M5 coding/long-task worker, thinking off with four loops and "
+    "4K context. Its proposals require host tests and repairs before acceptance; "
+    "it is not automatically dispatched by browser Native/LiteRT task routing."
 )
 MODEL_DIAGRAM = {
     "kind": "flow",
@@ -27,8 +30,10 @@ MODEL_DIAGRAM = {
         ["Gemma 4 · Chat and vision", "Apple speech + Whisper base check", "Kokoro · Text to speech",
          "FLUX.2 Klein · Images"],
         ["Small: E2B · Medium: 12B · Full: 26B A4B", "Intern · MTP draft model · Medium and full text chat"],
+        ["Dory 2.0 · M5 coding / long jobs · Explicit worker",
+         "Host checks / repairs · Up to 3 proposals · Accept only after tests pass"],
     ],
-    "edges": [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [6, 1]],
+    "edges": [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [6, 1], [0, 7], [7, 8], [8, 7]],
 }
 VISUAL = re.compile(r"\b(venn(?: diagram)?|flowchart|(?:bar|line|scatter) (?:chart|plot)|chart|diagram)\b", re.I)
 CREATE = re.compile(

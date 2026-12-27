@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "selected": "dory2",
+  "scope": "Dory coding and longer-task proposals; daily Gemma routing is separate",
+  "decision": "Owner explicitly adopts Dory 2.0 after reviewing the M5 comparison, including the arithmetic regression",
+  "thinking": false,
+  "loops": 4,
+  "cache": "last_loop",
+  "context": 4096,
+  "max_response_seconds": 600,
+  "max_output_tokens": 2048,
+  "quality_release_qualified": false,
+  "validation_required": true,
+  "known_limits": [
+    "Arithmetic can be wrong; independently check calculations",
+    "Some exact-format and held-out parser checks fail",
+    "Model output is an unverified proposal until host checks pass",
+    "Only the M5 has completed this Dory 2.0 trial",
+    "Dory 1.0 assets and archived trial drivers remain available for rollback"
+  ],
+  "evidence": "benchmarks/dory-version-m5-summary.json"
+}

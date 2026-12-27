@@ -1,0 +1,27 @@
+{
+  "scope": "Explicit Dory experiment; does not select production Gemma models",
+  "official": {
+    "repo": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+    "revision": "a08b6fd522cfca5b2a5d63cb075073da944125c9",
+    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+    "size": 8243634912,
+    "sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17"
+  },
+  "runtime": {
+    "repository": "https://github.com/shan18/llama.cpp.git",
+    "revision": "c7a2009584dce855eb7dece379010e89f1ceb521",
+    "source": "Pinned macOS recipe in the official GGUF model card",
+    "locally_compiled": true
+  },
+  "local_q5": {
+    "file": "Dory2.0-4B-Q5_K_M.gguf",
+    "size": 3031298784,
+    "sha256": "18ec7f2e71ec30d9d1bb609d16ab75c12ebafd6b83188a6ec506d21669d44d0c",
+    "type": "Q5_K_M",
+    "source": "Official BF16 GGUF above; no requantization or importance matrix",
+    "quantizer_runtime_revision": "c7a2009584dce855eb7dece379010e89f1ceb521",
+    "threads": 2,
+    "tensor_buffer_MiB": 128
+  },
+  "qualification": "Assets and native build verified; no task-quality, numerical-equivalence, device-fit or adoption claim from provenance alone. Last-loop shares attention KV; GDP/convolution state remains per-loop."
+}

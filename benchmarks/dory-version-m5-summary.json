@@ -1,0 +1,199 @@
+{
+  "status": "complete",
+  "order": [
+    "dory1",
+    "dory2",
+    "dory2",
+    "dory1"
+  ],
+  "variants": {
+    "dory1": {
+      "text_total": 60,
+      "text_exact_pass": 28,
+      "text_content_diagnostic_pass": 58,
+      "coding": {
+        "implementation": {
+          "total": 6,
+          "first_pass": 0,
+          "final_pass": 0,
+          "elapsed_seconds": {
+            "n": 6,
+            "median": 37.16018299944699,
+            "minimum": 24.038508708006702,
+            "maximum": 51.822411666973494
+          },
+          "attempts": 6
+        },
+        "seeded_repair": {
+          "total": 6,
+          "first_pass": 6,
+          "final_pass": 6,
+          "elapsed_seconds": {
+            "n": 6,
+            "median": 39.17709789593937,
+            "minimum": 33.69131333299447,
+            "maximum": 40.37846841698047
+          },
+          "attempts": 6
+        }
+      },
+      "text_wall_ms": {
+        "n": 60,
+        "median": 2455.2366249263287,
+        "minimum": 1294.0687079681084,
+        "maximum": 4683.105375035666
+      },
+      "coding_generation_cpu_seconds": {
+        "n": 12,
+        "median": 122.28720931250001,
+        "minimum": 76.77453783333328,
+        "maximum": 164.71335812499998
+      },
+      "coding_first_content_ms": {
+        "n": 12,
+        "median": 1856.602604035288,
+        "minimum": 1310.777791077271,
+        "maximum": 3103.343707975
+      },
+      "startup_ms": {
+        "n": 2,
+        "median": 1783.466771012172,
+        "minimum": 1530.5423750542104,
+        "maximum": 2036.3911669701338
+      },
+      "peak_server_rss_bytes": {
+        "n": 2,
+        "median": 4408492032.0,
+        "minimum": 4395728896,
+        "maximum": 4421255168
+      },
+      "peak_server_charged_bytes": {
+        "n": 2,
+        "median": 714387464.0,
+        "minimum": 714297328,
+        "maximum": 714477600
+      },
+      "minimum_host_available_bytes": 5486084096,
+      "peak_process_tree_rss_bytes": 7943520256,
+      "stop_idle_ms": {
+        "n": 2,
+        "median": 663.363624480553,
+        "minimum": 619.6530829183757,
+        "maximum": 707.0741660427302
+      },
+      "new_swap_bytes": [
+        0,
+        0
+      ],
+      "file_bytes": 3673288864
+    },
+    "dory2": {
+      "text_total": 60,
+      "text_exact_pass": 48,
+      "text_content_diagnostic_pass": 58,
+      "coding": {
+        "implementation": {
+          "total": 6,
+          "first_pass": 2,
+          "final_pass": 4,
+          "elapsed_seconds": {
+            "n": 6,
+            "median": 14.375747520418372,
+            "minimum": 9.75494937505573,
+            "maximum": 36.85076012497302
+          },
+          "attempts": 8
+        },
+        "seeded_repair": {
+          "total": 6,
+          "first_pass": 6,
+          "final_pass": 6,
+          "elapsed_seconds": {
+            "n": 6,
+            "median": 12.704414020525292,
+            "minimum": 8.640988625003956,
+            "maximum": 13.76926020893734
+          },
+          "attempts": 6
+        }
+      },
+      "text_wall_ms": {
+        "n": 60,
+        "median": 786.2330004572868,
+        "minimum": 498.07395797688514,
+        "maximum": 4391.4758750470355
+      },
+      "coding_generation_cpu_seconds": {
+        "n": 14,
+        "median": 1.1501440416666668,
+        "minimum": 0.622845541666667,
+        "maximum": 1.873531916666666
+      },
+      "coding_first_content_ms": {
+        "n": 14,
+        "median": 1674.942292040214,
+        "minimum": 877.3826248943806,
+        "maximum": 2878.387458040379
+      },
+      "startup_ms": {
+        "n": 2,
+        "median": 7263.932041532826,
+        "minimum": 1030.0882080337033,
+        "maximum": 13497.775875031948
+      },
+      "peak_server_rss_bytes": {
+        "n": 2,
+        "median": 3556638720.0,
+        "minimum": 3539156992,
+        "maximum": 3574120448
+      },
+      "peak_server_charged_bytes": {
+        "n": 2,
+        "median": 518368748.0,
+        "minimum": 504958408,
+        "maximum": 531779088
+      },
+      "minimum_host_available_bytes": 6042746880,
+      "peak_process_tree_rss_bytes": 6603177984,
+      "stop_idle_ms": {
+        "n": 2,
+        "median": 120.58393750339746,
+        "minimum": 120.10649999137968,
+        "maximum": 121.06137501541525
+      },
+      "new_swap_bytes": [
+        0,
+        0
+      ],
+      "file_bytes": 3031298784
+    }
+  },
+  "paired_regressions": [
+    {
+      "repetition": 0,
+      "kind": "text",
+      "id": "arithmetic-1"
+    },
+    {
+      "repetition": 3,
+      "kind": "text",
+      "id": "arithmetic-1"
+    }
+  ],
+  "adoption_qualified": false,
+  "failed_gates": [
+    "block-1: exact text below 29/30",
+    "block-1: critical/exact-format controls failed",
+    "block-2: exact text below 29/30",
+    "block-2: critical/exact-format controls failed",
+    "Paired final correctness regression"
+  ],
+  "plan_sha256": "0b248d104cb00e8c0cf45b0b8d9747e3a0bec2b3d4df9f9f2cfef57770dc51d0",
+  "limits": [
+    "Whole version/runtime stacks: distinct official forks and weight architectures. Q5 matches quantization class, not tensors or exact effective precision. ABBA fresh processes; warm filesystem; one model; no hidden-test feedback.",
+    "Content diagnostics are post-hoc and do not replace frozen exact scores.",
+    "Server RSS and charged footprint overlap; neither alone is total Metal/whole-app memory.",
+    "No energy or physical speech qualification; only the M5 has been tested.",
+    "Interrupted ABBA. First block coding/text retained; Stop/recovery alone rerun in a separate process."
+  ]
+}

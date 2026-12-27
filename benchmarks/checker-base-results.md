@@ -1,5 +1,42 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory 2.0 versus 1.0 on M5 — 2026-12-27
+
+**Owner decision after the results: adopt Dory 2.0 for Dory coding and longer-task proposals.** This supersedes the earlier automatic gate-based retention decision; it does not change the failed gate scores or establish a quality-release pass. [Current selection and limits](dory-current.json) are consumed by the guarded `dory_work.py` command. Daily Gemma routing and private settings remain unchanged; archived Dory 1 drivers/assets remain for rollback. Version 2 improves coding and formatting while introducing a different arithmetic error. Independently validate calculations and code rather than treating selection as correctness.
+
+| M5, two repetitions per version | Dory 1.0 Q5 | Dory 2.0 Q5 |
+| --- | ---: | ---: |
+| From-scratch coding, first proposal correct | 0/6 | **2/6** |
+| From-scratch coding, final after public-only repairs | 0/6 | **4/6** |
+| Seeded defects repaired, first/final | 6/6 | **6/6** |
+| Combined final coding outcomes | 6/12 | **10/12** |
+| Exact text controls | 28/60 | **48/60** |
+| Post-hoc content diagnostic, not release score | 58/60 | 58/60 |
+| Median seeded-repair task, including verification | 39.18 s | **12.70 s** |
+| Median short text request | 2.455 s | **0.786 s** |
+| Median first content, coding generation attempts | 1.857 s | **1.675 s** |
+| Median server CPU seconds per coding generation attempt | 122.29 s | **1.15 s** |
+| Median peak server RSS | 4.11 GiB | **3.31 GiB** |
+| Median peak charged footprint, overlaps RSS | 0.665 GiB | **0.483 GiB** |
+| Lowest sampled host available RAM | 5.11 GiB | **5.63 GiB** |
+| Median Stop to idle slot | 663 ms | **121 ms** |
+| Model-ready startup, observed range | 1.53–2.04 s | 1.03–13.50 s |
+| Additional sampled swap within either work block | 0 | 0 |
+
+The paired, correct seeded repairs take about 67.6% less time with version 2; median peak server RSS is about 19.3% lower. CPU counters include native user/system process work across threads, so seconds can exceed elapsed time. They exclude GPU execution and are neither energy nor whole-system CPU-use measurements. The two versions use distinct architectures and runtime forks: this compares their complete stacks, not isolated training quality or one compiler optimisation. Q5 denotes a quantisation class, not identical tensors. Startup varies sharply; no cold-start speed improvement is established. RSS, charged footprint, process-tree sums and available RAM are different overlapping views, not additive totals or a whole-app memory saving.
+
+Both versions repair every seeded defect. Version 2 additionally repairs its initial run-summary implementation using public failures and produces correct connection-list code; version 1's from-scratch functions fail held-out unknown-field, whitespace or extra-field checks. Both still miss the configuration parser's whitespace boundary from scratch. No hidden failure is fed back to the same trial, and host edits are not credited to either model.
+
+Text controls use six templates with five variants each, not a representative general-intelligence benchmark. Both make one arithmetic mistake per repetition, on different cases: version 1 gives 51 for 17*3-2; version 2 gives 92 for 24*4-2. The latter is a paired regression. Both add quotation marks when copying quoted text; version 1 also capitalises `Closed` and spaces compact JSON. Exact scores retain those differences; the separately labelled content diagnostic tolerates those formatting differences only. Neither has a general arithmetic qualification. Version 2 fails the preregistered 29/30 exact threshold, zero critical/exact-format failures and no-lost-paired-case gate; faster coding does not waive them.
+
+Protocol: thinking off, four loops, last-loop attention KV, 4K context, F16 KV, Flash Attention off, GPU layers all, one slot; identical temperature 0/seed 42 sampler, uncached-request setting and fresh processes in interrupted ABBA order. Three fresh code tasks each have implementation and seeded-repair arms, at most three proposals/300 seconds per task, 2048 output tokens. Thirty text controls use 30 seconds/96 tokens. Actual sandbox reference/public/held-out checks pass and all defective seeds fail before inference; source/reference/scorer/model/runtime/policy hashes and acceptance criteria are frozen. Retain incomplete answers and every proposal. No production edits or archived overnight runs occur.
+
+The initial version-1 block completes all work but its Stop control fails because daily task routing replaces the experimental target. Preserve that failure. A scoped cancellation-only harness repair bypasses daily routing; continuation retains the original work without replay, tests Stop/recovery separately, then completes version 2 twice and version 1 once. A continuation list/tuple preflight defect is repaired before model changes. The interrupted order and changing desktop memory/swap baseline limit causal timing claims. Both versions ultimately pass Stop/recovery, owned cleanup and unchanged 256 MiB swap-growth guards; original Native service and private settings are restored. No physical voice, energy, Small or Intel qualification follows from this M5 run.
+
+[Sanitised scores/resources and gate failures](dory-version-m5-summary.json), [fresh fixture/reference source](dory_version_cases.py), [worker](dory_version_trial.py), [controller](dory_version_control.py), [reconciler](dory_version_summary.py), [Dory 2 provenance](dory2-provenance.json). Original raw prompts, proposals, frozen held-out artifacts, failure and restoration receipts stay private under `.native-runtime/dory2/`. Build explicitly with `python native_build.py --dory2-experiment`; this compiles the pinned server and quantizer on the destination Mac and never selects a model. Historical Dory 1 drivers remain available for replay.
+
+Actual adoption-path exercise: `dory_work.py` generates a fixed-work speed-percentage helper in 8.63 seconds. Eleven independent sandbox checks pass, covering gain, slowdown, tie, fractional result, bool/float/string/None rejection and nonpositive rates. This is one checked proposal, not a general coding pass or a production code edit. The private proposal receipt remains unverified until the separate host-validation receipt; owned cleanup, unchanged settings and original Native restoration pass, with no new swap. Request/policy/source hashes bind the guarded job. Unknown policy fields/duplicate JSON keys, exact types/budgets, UTF-8 byte boundaries and uncertain cleanup restoration are checked. Full 718-method Python suite passes with eleven optional skips in 21.04 seconds; 31 Node checks and MCP schemas pass. The first sandbox-only suite failure on two real loopback sockets is retained; the authorised local-network rerun passes. Readme/reference restructuring after those checks changes documentation only; the 54 local links were checked separately.
+
 ## Source-bootstrap preview copied and verified on all three — 2026-12-26
 
 ba2210a is pushed/source-synced everywhere. From clean M5 main, prepare fresh private metadata and build the real source-only app. The 39,050-byte/17-file payload is copied only to ignored private peer staging folders. All three verify exact pin, receipt, file modes and unchanged payload; actual system Python with real hardware facts selects Medium on M5/24 GiB and Small on ARM/8 GiB and Intel/32 GiB. Each decline-only UI exits without checkout/resume-state changes. Each app and system Python passes all 36 bootstrap methods.

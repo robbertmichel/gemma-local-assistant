@@ -71,6 +71,13 @@ class ChatReliabilityTest(unittest.TestCase):
         spec = next(event["spec"] for event in events if event["type"] == "visualization")
         self.assertIn("Apple speech + Whisper base check", spec["rows"][1])
         self.assertIn([1, 5], spec["edges"])
+        from web.visualizations import validate_spec
+        validate_spec('flow', spec)
+        labels = [label for row in spec['rows'] for label in row]
+        dory = next(i for i, label in enumerate(labels) if label.startswith('Dory 2.0'))
+        checks = next(i for i, label in enumerate(labels) if label.startswith('Host checks'))
+        self.assertIn('Explicit worker', labels[dory])
+        self.assertIn([dory, checks], spec['edges'])
 
     def test_show_it_replays_saved_diagram(self):
         spec = {"kind": "flow", "title": "Voice", "rows": [["Whisper"], ["Gemma"], ["Kokoro"]],
