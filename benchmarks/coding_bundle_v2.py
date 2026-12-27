@@ -26,7 +26,11 @@ SOURCES = ('benchmarks/coding_eval_v2.py', 'benchmarks/coding_cases_v2.py',
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    checksum = hashlib.sha256()
+    with path.open('rb') as stream:
+        while chunk := stream.read(1024*1024):
+            checksum.update(chunk)
+    return checksum.hexdigest()
 
 
 def private_json(path, value):

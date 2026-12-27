@@ -1,0 +1,15 @@
+{
+  "bytes": 3031298784,
+  "sha256": "18ec7f2e71ec30d9d1bb609d16ab75c12ebafd6b83188a6ec506d21669d44d0c",
+  "elapsed_s": 1.1958936670562252,
+  "peak_python_allocation_bytes": 2229347,
+  "process_peak_rss_bytes": 25772032,
+  "version": 1,
+  "scope": "Checksum only, no model load or inference; M5/24 GiB",
+  "implementation_sha256": "c8270a3b3b5df25d459e6f86e3ee318cf108e564f83677c481d5fb08c6c0d2ee",
+  "cleanup_confirmed": true,
+  "guard_stop_reason": null,
+  "host_swap_growth_bytes": 0,
+  "full_tests": 745,
+  "skipped": 11
+}

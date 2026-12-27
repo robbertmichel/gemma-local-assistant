@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Bounded model checksums — 2026-12-27
+
+Small's new Dory worker hits the swap guard before creating its result directory. Source inspection finds `digest()` reads entire multi-gigabyte model files before that directory exists. This is a benchmark memory defect, not evidence that Dory finished loading or answering. The exact interrupted instruction was not sampled; keep the original failure and do not attribute all host paging to the model.
+
+Replace the whole-file allocation with 1 MiB streaming reads, preserving SHA-256 values and file errors. New regression checks fail against the original implementation, including a 16 MiB allocation where the limit is 3 MiB. All three pass after repair, covering empty/binary data, chunk boundaries, missing files and directories. Full 745-method Python regression passes with eleven skips in 23.19 s.
+
+[Actual 3.03 GB model checksum](model-checksum-summary.json) matches the pinned digest in 1.20 s, with 2.13 MiB peak traced Python allocation and 24.58 MiB process high-water RSS. The guarded worker exits cleanly with zero endpoint swap growth on M5. This measures hashing only, not inference, Small fit, whole-app savings or an answer-speed improvement. Intel's in-flight comparison retains its original source; destination rollout and corrected Small qualification follow separately.
+
 ## README performance histories — 2026-12-27
 
 Owner changes the planned stacked bars to seconds over implementation steps. The simplified README now shows [six separate panels](../docs/images/performance-history.svg), with [accessible values/conditions/sources](performance-history-table.md) and [versioned data](performance-history-v1.json). Each line keeps one fixed workload/machine/aggregation/budget and comparable correctness; panels do not create a cumulative whole-app history or permit cross-task latency comparisons. Dates label comparisons, including remeasured reference configurations, rather than inventing rollout dates.
