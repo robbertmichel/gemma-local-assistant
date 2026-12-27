@@ -1,5 +1,12 @@
 # Gemma agent checkpoint
 
+## Active peer trial and JjamTong assessment — 2026-12-27
+
+- Latest source commit 97d6bad is pushed and source-synchronised to both peers. Root exec 25761 runs ignored dory2/peer-trial-v1.py; Intel is still in Dory 1 baseline block 0. Do not replay or change the bound worker. Previous section's ready/no-inference statements are historical.
+- Small candidate attempt stopped after 1.46 s on the unchanged 256 MiB new-swap guard: observed swap increase 637,337,600 bytes. No final worker result or completed answer exists; loading stage remains unclassified. Private peer-trial-2-v1.json confirms owned cleanup, original E2B active/healthy, settings preserved. Do not retry/reset the guard or claim a completed inference benchmark. TODO 8/9 stay open, 74/151 closed, pending final analysis.
+- Owner's new linked-model assessment identifies JjamTong-10B. Pinned upstream revision 738fe7026f648381f394aa77c778652636e46d3b, card and runtime text saved under ignored source-assessments/jjamtong-v1. Read-only inspection finds CUDA/ROCm-specific runtime and CPU-pinned banks, no supplied MPS path. Decision: research watchlist, no install/download of weights or production switch. Public assessment added to docs/SOURCE_ASSESSMENTS.md; no new TODO task or benchmark claim.
+- Assessment package inventory: source register and this checkpoint only; TODO status notes refreshed without closures. Preserve unrelated untracked programming summaries. Next: collect exec 25761, inspect Small's exact startup stage without retry, reconcile peer results and original model states before closing or extending any qualification.
+
 ## PEER-DORY2-01 native builds verified; trial runner ready — 2026-12-27
 
 - Chart/README package committed and pushed as 644b1ec; source-only fast-forward passes on both peers, preserving settings/models. Final chart checks: 12 focused methods, full 730 Python methods/11 skips in 20.51 s; normalised renders byte-identical with path geometry preserved, staged whitespace/privacy checks pass. TODO remains 74/151; 8/9 active, parent 6 open, standing 14 open, final calibration 151. Earlier staged SVG trailing spaces and one-off indentation-checker blank-line bug are retained privately; horizontal-only TODO validation passes without altering valid task 4.

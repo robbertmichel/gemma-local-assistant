@@ -1,6 +1,14 @@
 # Source assessments for Gemma
 
-Last assessed: 2026-12-26. Living register; decisions apply to this project and can change.
+Last assessed: 2026-12-27. Living register; decisions apply to this project and can change.
+
+## JjamTong-10B — research watchlist, assessed 2026-12-27
+
+The [owner's post](https://x.com/rS_alonewolf/status/2136824355082395755) refers to [JjamTong-10B](https://huggingface.co/nextsideai/JjamTong-10B-v1-1225/blob/738fe7026f648381f394aa77c778652636e46d3b/README.md): Gemma with Qwen/Inkling expert banks, 10.1B total/4.4B active parameters. Author-reported arithmetic improves, but both single-function coding benchmarks decline slightly. The baseline is compressed/vocabulary-pruned Gemma, not our installed models; short output limits affect the arithmetic gain.
+
+The 5.07 GB figure is AMD reserved VRAM, excluding host-resident weights. [Pinned runtime source](https://huggingface.co/nextsideai/JjamTong-10B-v1-1225/blob/738fe7026f648381f394aa77c778652636e46d3b/train_tri_strata.py) uses CUDA/ROCm and pinned CPU banks, without a supplied MPS path. Published AMD single-stream speed is only 1.47–2.15 tokens/s.
+
+Project decision: watch, without installation or model switching. Reconsider after a supported Mac backend and matched correctness, repair, complete-answer latency and whole-system memory evidence. No current Mac fit or advantage over Gemma/Dory is established. Review downloaded only pinned text sources; no weights or upstream code were executed.
 
 ## AI-DLC gap review and selective adoption — 2026-12-26
 
