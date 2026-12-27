@@ -18,6 +18,7 @@ class HelperBackendRestoreTests(unittest.TestCase):
         before = {name: getattr(helper_host.gemma, name) for name in names}
         with patch.multiple(helper_host.gemma, **before), \
              patch('model_profiles.active_profile', return_value=PROFILES['medium']), \
+             patch.object(selection, 'target', return_value=Path('/synthetic/gemma-4-12B-it-gpu.litertlm')), \
              patch.object(selection, 'cpu_only', return_value=False):
             helper_host.select_backend(None)
             self.assertEqual({name: getattr(helper_host.gemma, name) for name in names}, before)

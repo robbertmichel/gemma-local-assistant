@@ -16,7 +16,8 @@
     "Some exact-format and held-out parser checks fail",
     "Model output is an unverified proposal until host checks pass",
     "M5, Small and Intel complete resource trials; exact-format/arithmetic failures remain; no automatic browser dispatch",
-    "Dory 1.0 assets and archived trial drivers remain available for rollback"
+    "Dory 1.0 assets and archived trial drivers remain available for rollback",
+    "Intel native/client clocks disagree; retained active times do not establish calendar-wait improvements"
   ],
-  "evidence": "benchmarks/dory-version-m5-summary.json; benchmarks/dory2-small-summary.json; benchmarks/dory2-intel-summary.json"
+  "evidence": "benchmarks/dory-version-m5-summary.json; benchmarks/dory2-small-summary.json; benchmarks/dory2-intel-summary.json; benchmarks/dory-backend-restore-summary.json"
 }

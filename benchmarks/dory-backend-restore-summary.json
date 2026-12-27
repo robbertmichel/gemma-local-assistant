@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "status": "verified",
+  "source_revision": "072bb0b19993166c38d37be630153a51ed83f8fb",
+  "machine": "M5 / 24 GiB",
+  "original_backend": "litert",
+  "temporary_worker": "Dory 2.0 Q5 / four loops / 4K / thinking off",
+  "restored_backend": "litert",
+  "exact_managed_target_verified": true,
+  "private_settings_preserved": true,
+  "owned_cleanup_confirmed": true,
+  "synthetic_readiness_passed": true,
+  "raw_receipt_sha256": "211037ddea50bbfb2c6d4af519cb150018aa5f6af2800214bb5f5feb5a1bd25d",
+  "limits": [
+    "A lifecycle/readiness test, not a coding score, speed comparison, voice or energy qualification."
+  ]
+}

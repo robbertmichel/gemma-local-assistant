@@ -197,5 +197,24 @@
   ],
   "architecture": "x86_64",
   "cpu_only": true,
-  "memory_bytes": 34359738368
+  "memory_bytes": 34359738368,
+  "proposal_command_check": {
+    "attempts": 2,
+    "first_pass": false,
+    "final_pass": true,
+    "independent_checks": 10,
+    "reference_preflight_passed": true,
+    "original_state_restored": true,
+    "private_settings_preserved": true,
+    "awake_lease": true,
+    "calendar_latency_qualified": false,
+    "first_failure": "Exact list/string subclasses accepted; public failure feedback repaired.",
+    "limits": "Native and client elapsed clocks do not reconcile on either explicit job; no reliable calendar-wait claim, including with awake lease."
+  },
+  "calendar_latency_qualified": false,
+  "clock_reconciliation": {
+    "baseline_native_client_gaps": 9,
+    "candidate_native_client_gaps": 0,
+    "limits": "Raw active elapsed values retained, but baseline includes incompatible native/client timing counters; the active repair change is not a qualified calendar-time gain."
+  }
 }

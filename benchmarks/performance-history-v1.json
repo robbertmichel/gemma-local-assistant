@@ -230,50 +230,11 @@
       "machine": "Intel",
       "title": "Dory coding repairs",
       "metric": "answer_seconds",
-      "definition": "Median correct seeded repairs; three per version, checks included",
-      "status": "owner_selected_unqualified",
-      "caveat": "One process/version, baseline then candidate; reused fixtures, no variance or causal guarantee. Both repair 3/3; combined coding 3/6 versus 5/6. Exact text failures remain; no quality release.",
-      "points": [
-        {
-          "label": "Dory 1 reference",
-          "date": "2026-12-27",
-          "seconds": 154.00690358000065,
-          "source": {
-            "kind": "json",
-            "path": "benchmarks/dory2-intel-summary.json",
-            "pointer": [
-              "variants",
-              "dory1",
-              "coding",
-              "seeded_repair",
-              "elapsed_seconds",
-              "median"
-            ],
-            "divisor": 1,
-            "sha256": "af39c52d7f334c9de6ab15f1014053381597fae8bca98efc1ed7cdef858a8aa3"
-          }
-        },
-        {
-          "label": "Dory 2 adopted",
-          "date": "2026-12-27",
-          "seconds": 97.69866307499979,
-          "source": {
-            "kind": "json",
-            "path": "benchmarks/dory2-intel-summary.json",
-            "pointer": [
-              "variants",
-              "dory2",
-              "coding",
-              "seeded_repair",
-              "elapsed_seconds",
-              "median"
-            ],
-            "divisor": 1,
-            "sha256": "af39c52d7f334c9de6ab15f1014053381597fae8bca98efc1ed7cdef858a8aa3"
-          }
-        }
-      ],
-      "missing_reason": null
+      "definition": "No qualified calendar-time pair after native/client clock disagreement",
+      "status": "unavailable",
+      "caveat": "Functional/resource trial and proposal repair pass, but calendar latency remains unqualified. Raw 154.01 and 97.70 s active-time medians are preserved in benchmarks/dory2-intel-summary.json; no calendar-time percentage is inferred.",
+      "points": [],
+      "missing_reason": "Clock counters do not reconcile on the Intel baseline; raw active timings remain in the source summary."
     }
   ]
 }

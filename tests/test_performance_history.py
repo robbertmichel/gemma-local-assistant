@@ -88,7 +88,7 @@ class PerformanceHistoryTests(unittest.TestCase):
         series = data['series'][0]
         series.update(machine='Small', points=[], status='unavailable', missing_reason='Guarded baseline.')
         result = validate(data, self.root)['series'][0]
-        self.assertEqual(percent(result), 'Unmeasured')
+        self.assertEqual(percent(result), 'No qualified pair')
         axis = Mock(); draw(axis, result)
         axis.plot.assert_not_called()
         axis.set_axis_off.assert_not_called()

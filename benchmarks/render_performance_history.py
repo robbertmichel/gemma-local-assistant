@@ -32,7 +32,7 @@ def seconds(point):
 def percent(series):
     points = series['points']
     if not points:
-        return 'Unmeasured'
+        return 'No qualified pair'
     first, last = points[0], points[-1]
     if first['seconds'] == 0:
         return 'No percentage: zero baseline'
@@ -59,7 +59,8 @@ def table(data):
         lines += ['**'+series['machine']+' / '+series['title']+'** — '+series['definition']+'. '+series['caveat']]
         sources = list(dict.fromkeys(point['source']['path'] for point in series['points']))
         if not sources:
-            sources = ['benchmarks/litert-small-summary.json']
+            sources = ['benchmarks/dory2-intel-summary.json' if series['id']=='intel-dory-repair'
+                       else 'benchmarks/litert-small-summary.json']
         links = []
         for path in sources:
             target = path.removeprefix('benchmarks/') if path.startswith('benchmarks/') else '../'+path
@@ -126,10 +127,10 @@ def render(data, output, preview=None):
     fig.suptitle(data['title'], fontsize=22, y=.96)
     axis.set_title('Colour identifies the model family; each segment keeps its own fixed workload',
                    fontsize=11, color='#4b5563', pad=20)
-    missing = [series['machine']+': no qualified paired timing'
+    missing = [series['machine']+' · '+series['title']+': no qualified pair'
                for series in data['series'] if not series['points']]
     note = 'Same-task comparisons only; no cumulative speedup inferred. '
-    note += 'Dashed green = 32-token estimate; dashed orange = Intel Dory repairs; dotted blue = first-token wait.\n'
+    note += 'Dashed green = 32-token estimate; dotted blue = first-token wait.\n'
     note += '; '.join(missing)
     fig.text(.5, .025, note, ha='center', va='bottom', fontsize=10, color='#4b5563')
     fig.subplots_adjust(left=.07, right=.97, top=.86, bottom=.35)
