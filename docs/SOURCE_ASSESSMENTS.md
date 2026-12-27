@@ -39,6 +39,8 @@ Adoption is in [SKILLS.md](../SKILLS.md), applied through the checkpoint and for
 
 ## oMLX comparison preflight — 2026-12-26
 
+Update 2026-12-27: the isolated M5 comparison is [published](../benchmarks/checker-base-results.md#omlx-versus-native-and-litert-on-m5--2026-12-27). Four correct synthetic code generations average Native 13.18 s, LiteRT 6.73 s and oMLX 22.85 s. All stacks pass 12 short diagnostics; original oMLX tool return violates thinking-off and needs a separately qualified template-only repair. Different model packages, interrupted continuation and public-check fixtures prevent a broad quality or engine-only claim. Keep current routing. The table below records the original preflight, not current installation state; Small fit and whole-app/voice/energy remain open.
+
 P1 comparison is queued against Native and LiteRT, with machine subtasks. Requirements are pinned to [oMLX v0.8.5 source](https://github.com/jundot/omlx/tree/318f6c65e1ba74772233e67b0c0e1b094f5ba96c): Apple Silicon, macOS 15+ and Python 3.11–3.13. Use a separate trial environment; do not change the app interpreter. Its pinned [mlx-lm revision](https://github.com/ml-explore/mlx-lm/tree/0d4d3d04f8ab7ce4a51e7209e8615755a48ba94d) includes Gemma 4 model/text/parser code. This is capability evidence, not qualification of our exact assets, context or quality.
 
 | Actual machine | Preflight | Remaining comparison |

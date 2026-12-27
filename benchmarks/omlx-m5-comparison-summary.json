@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "status": "interrupted_component_comparison_complete",
+  "order": [
+    "native",
+    "litert",
+    "omlx",
+    "omlx",
+    "litert",
+    "native"
+  ],
+  "source_plan_sha256": "cf7a701d221c8ec5a767f9579f17d5220af18fa09225d7093c47decb13b69461",
+  "thinking": false,
+  "context": 16384,
+  "quality_release_qualified": false,
+  "production_default_changed": false,
+  "original_backend": "litert",
+  "original_state_restored": true,
+  "private_settings_preserved": true,
+  "owned_cleanup_confirmed": true,
+  "variants": {
+    "native": {
+      "text_total": 12,
+      "text_exact_pass": 12,
+      "coding": {
+        "implementation": {
+          "total": 2,
+          "first_pass": 2,
+          "final_pass": 2,
+          "attempts": 2,
+          "generation_seconds": {
+            "n": 2,
+            "median": 13.327086333476473,
+            "minimum": 13.101105874986388,
+            "maximum": 13.553066791966558
+          }
+        },
+        "seeded_repair": {
+          "total": 2,
+          "first_pass": 2,
+          "final_pass": 2,
+          "attempts": 2,
+          "generation_seconds": {
+            "n": 2,
+            "median": 13.04227610398084,
+            "minimum": 12.874931207974441,
+            "maximum": 13.209620999987237
+          }
+        }
+      },
+      "correct_code_generation_seconds": {
+        "n": 4,
+        "median": 13.155363437486812,
+        "minimum": 12.874931207974441,
+        "maximum": 13.553066791966558
+      },
+      "text_wall_ms": {
+        "n": 12,
+        "median": 1247.501062520314,
+        "minimum": 1005.6090840371326,
+        "maximum": 3444.864375051111
+      },
+      "fresh_process_first_answer_ms": {
+        "n": 2,
+        "median": 3833.2115834928118,
+        "minimum": 3112.7071670489386,
+        "maximum": 4553.715999936685
+      },
+      "cached_followup_ms": {
+        "n": 4,
+        "median": 770.4022084944881,
+        "minimum": 541.4538329932839,
+        "maximum": 1007.9481670400128
+      },
+      "cached_followup_exact_pass": 4,
+      "cached_followup_total": 4,
+      "code_server_cpu_seconds": {
+        "n": 4,
+        "median": 1.1286756666666666,
+        "minimum": 1.084306958333333,
+        "maximum": 1.162058875
+      },
+      "process_tree_peak_rss_bytes": {
+        "n": 2,
+        "median": 7649828864.0,
+        "minimum": 6782779392,
+        "maximum": 8516878336
+      },
+      "process_tree_peak_physical_bytes": {
+        "n": 2,
+        "median": 1161485920.0,
+        "minimum": 1123671648,
+        "maximum": 1199300192
+      },
+      "minimum_host_available_bytes": 4934270976,
+      "swap_endpoint_growth_bytes": [
+        0,
+        0
+      ],
+      "tool_arguments_valid": 2,
+      "original_tool_replies_exact": 0,
+      "original_complete_processes": 2,
+      "mean_correct_code_generation_seconds": 13.184681218728656
+    },
+    "litert": {
+      "text_total": 12,
+      "text_exact_pass": 12,
+      "coding": {
+        "implementation": {
+          "total": 2,
+          "first_pass": 2,
+          "final_pass": 2,
+          "attempts": 2,
+          "generation_seconds": {
+            "n": 2,
+            "median": 6.687644354067743,
+            "minimum": 6.668166125076823,
+            "maximum": 6.707122583058663
+          }
+        },
+        "seeded_repair": {
+          "total": 2,
+          "first_pass": 2,
+          "final_pass": 2,
+          "attempts": 2,
+          "generation_seconds": {
+            "n": 2,
+            "median": 6.775559562491253,
+            "minimum": 6.444917417014949,
+            "maximum": 7.106201707967557
+          }
+        }
+      },
+      "correct_code_generation_seconds": {
+        "n": 4,
+        "median": 6.687644354067743,
+        "minimum": 6.444917417014949,
+        "maximum": 7.106201707967557
+      },
+      "text_wall_ms": {
+        "n": 12,
+        "median": 750.488270947244,
+        "minimum": 478.7913749460131,
+        "maximum": 2281.242542085238
+      },
+      "fresh_process_first_answer_ms": {
+        "n": 2,
+        "median": 5226.776916533709,
+        "minimum": 4721.833375049755,
+        "maximum": 5731.720458017662
+      },
+      "cached_followup_ms": {
+        "n": 4,
+        "median": 606.579145474825,
+        "minimum": 581.3944160472602,
+        "maximum": 696.9961660215631
+      },
+      "cached_followup_exact_pass": 4,
+      "cached_followup_total": 4,
+      "code_server_cpu_seconds": {
+        "n": 4,
+        "median": 0.1771607083333333,
+        "minimum": 0.1452425416666666,
+        "maximum": 0.19190337499999988
+      },
+      "process_tree_peak_rss_bytes": {
+        "n": 2,
+        "median": 842260480.0,
+        "minimum": 833470464,
+        "maximum": 851050496
+      },
+      "process_tree_peak_physical_bytes": {
+        "n": 2,
+        "median": 2297950804.0,
+        "minimum": 2297467536,
+        "maximum": 2298434072
+      },
+      "minimum_host_available_bytes": 5021515776,
+      "swap_endpoint_growth_bytes": [
+        0,
+        0
+      ],
+      "tool_arguments_valid": 2,
+      "original_tool_replies_exact": 2,
+      "original_complete_processes": 2,
+      "mean_correct_code_generation_seconds": 6.731601958279498
+    },
+    "omlx": {
+      "text_total": 12,
+      "text_exact_pass": 12,
+      "coding": {
+        "implementation": {
+          "total": 2,
+          "first_pass": 2,
+          "final_pass": 2,
+          "attempts": 2,
+          "generation_seconds": {
+            "n": 2,
+            "median": 22.83163939602673,
+            "minimum": 22.500830792007037,
+            "maximum": 23.162448000046425
+          }
+        },
+        "seeded_repair": {
+          "total": 2,
+          "first_pass": 2,
+          "final_pass": 2,
+          "attempts": 2,
+          "generation_seconds": {
+            "n": 2,
+            "median": 22.870931229030248,
+            "minimum": 22.636171792051755,
+            "maximum": 23.10569066600874
+          }
+        }
+      },
+      "correct_code_generation_seconds": {
+        "n": 4,
+        "median": 22.870931229030248,
+        "minimum": 22.500830792007037,
+        "maximum": 23.162448000046425
+      },
+      "text_wall_ms": {
+        "n": 12,
+        "median": 1485.6223539682105,
+        "minimum": 807.9839589772746,
+        "maximum": 8340.063957963139
+      },
+      "fresh_process_first_answer_ms": {
+        "n": 2,
+        "median": 15661.034583463334,
+        "minimum": 12141.085791983642,
+        "maximum": 19180.983374943025
+      },
+      "cached_followup_ms": {
+        "n": 4,
+        "median": 1021.9284170307219,
+        "minimum": 716.2534589879215,
+        "maximum": 1235.1654580561444
+      },
+      "cached_followup_exact_pass": 4,
+      "cached_followup_total": 4,
+      "code_server_cpu_seconds": {
+        "n": 4,
+        "median": 3.5398133958333333,
+        "minimum": 3.433215541666665,
+        "maximum": 3.6325029166666667
+      },
+      "process_tree_peak_rss_bytes": {
+        "n": 2,
+        "median": 3905609728.0,
+        "minimum": 3062759424,
+        "maximum": 4748460032
+      },
+      "process_tree_peak_physical_bytes": {
+        "n": 2,
+        "median": 9423896820.0,
+        "minimum": 9307988200,
+        "maximum": 9539805440
+      },
+      "minimum_host_available_bytes": 5218041856,
+      "swap_endpoint_growth_bytes": [
+        0,
+        0
+      ],
+      "tool_arguments_valid": 2,
+      "original_tool_replies_exact": 1,
+      "original_complete_processes": 1,
+      "mean_correct_code_generation_seconds": 22.85128531252849
+    }
+  },
+  "template_repair": {
+    "original_config_tool_return_failed": true,
+    "original_template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "candidate_template_sha256": "828e2558a52d4a729e8e1be41a5a5f54abb7e6c6cd90d448addbe67dc77578fd",
+    "source_weights_unchanged": true,
+    "zero_inference_checks": 44,
+    "targeted_tool_return_passed": true,
+    "targeted_stop_recovery_passed": true,
+    "complete_repaired_omlx_processes": 1,
+    "original_unmodified_plain_coding_measurements_retained": true
+  },
+  "cache_directory_logical_bytes": {
+    "2": 265441144,
+    "3": 261656400
+  },
+  "limits": [
+    "Two processes/stack for ordinary/coding components; interrupted continuation, not a clean uninterrupted six-block trial.",
+    "Original Native block retained after common-wire correction; original oMLX tool phase fails thinking-off and is separately repaired.",
+    "oMLX second process uses an isolated template-only candidate with unchanged weights; one full repaired process, not two.",
+    "Six reused text diagnostics and one synthetic function with public checks; not a fresh held-out quality release or agentic coding benchmark.",
+    "Generation times exclude host validation, backend switching, browser and speech; first-answer metric separately includes process/model startup.",
+    "Native includes its current MTP draft; model packages/quantization differ. No isolated engine causality.",
+    "RSS and charged/physical views overlap, are not additive or whole-system memory; no energy/physical-audio claim.",
+    "Cache-directory sizes are observed logical bytes, not measured physical IO or a benefit inferred from a configured cap.",
+    "Current Native conversation/LiteRT work policy and all private settings remain unchanged."
+  ]
+}

@@ -1,5 +1,27 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## oMLX versus Native and LiteRT on M5 — 2026-12-27
+
+Keep **Native for conversation and LiteRT for work**. The isolated oMLX 0.8.5 trial runs, but it does not improve the measured coding or cached replies here. These are installed 12B stacks with different quantised packages; Native includes its MTP draft. Thinking is off and context is 16K. See the [pinned provenance](omlx-provenance.json), [initial smoke](omlx-m5-smoke-summary.json) and [comparison](omlx-m5-comparison-summary.json).
+
+| Component | Native | LiteRT | oMLX |
+| --- | ---: | ---: | ---: |
+| Exact short diagnostics | 12/12 | 12/12 | 12/12 |
+| Correct code outcomes | 4/4 | 4/4 | 4/4 |
+| Mean correct code generation | 13.18 s | **6.73 s** | 22.85 s |
+| Median cached follow-up | 770 ms | **607 ms** | 1,022 ms |
+| Median first answer, including process/model startup | **3.83 s** | 5.23 s | 15.66 s |
+| Median code server CPU work | 1.13 CPU s | **0.18 CPU s** | 3.54 CPU s |
+| Median peak process-tree RSS | 7.12 GiB | 0.78 GiB | 3.64 GiB |
+| Median peak charged footprint | 1.08 GiB | 2.14 GiB | 8.78 GiB |
+| Minimum host available | 4.60 GiB | 4.68 GiB | 4.86 GiB |
+
+All six observed blocks stay within the unchanged swap guard, with no ending swap growth. RSS and charged views overlap; neither is total application/system memory or evidence of energy savings. Disk cache directories contain about 253/250 MiB logical data in the two oMLX blocks; physical disk IO and cache benefit were not measured.
+
+The sequence Native/LiteRT/oMLX/oMLX/LiteRT/Native was interrupted and continued with completed components retained. Original oMLX tool return emits a thinking channel despite thinking-off; the first process stops at that boundary. An isolated template suffix closes that boundary, passes 44 tokenizer checks and a separate Stop/recovery check, then completes one repaired process. Weights remain unchanged. The [candidate builder](omlx_template.py) is hash-bound and never edits the selected model. Original Native tool replies also fail exact formatting; SDK replies pass both processes. Do not combine the repaired oMLX process with the original one as two clean tool passes.
+
+The four coding outcomes per stack reuse one small synthetic function, with two from-scratch and two seeded repairs. Public host checks run; generation timings exclude those checks, switching, browser and speech. This is component evidence, not a held-out coding release or an autonomous-agent score. Whole-app/Kokoro/energy and Small fit remain unqualified. The original resident LiteRT service and private settings are restored. No default or README improvement point is added from this experiment.
+
 ## E4B CoreAI on M1 and M5 — 2026-12-27
 
 The [new isolated trial](e4b-ane-results.md) completes on M5 but gives no reason to switch: 41.33 s first initialization / 3.79 s cached, 12/14 expected-content checks versus the installed 12B component baseline's 13/14, and no overall speed advantage in shared successful short cases. Candidate Stop/recovery and silent Kokoro pass without new swap. The 12B baseline preserves 16K and SDK-default ring buffers, so this is not an exact production-app or engine-only comparison. Small completes no answer before the unchanged swap guard at 156.73 s; ANE compiler and GPU working-set warnings are preserved. Both original model services/settings restored; Small trial weights/cache removed. No default, chart improvement or release claim. See [source-bound measurements](e4b-ane-summary.json) and [pinned provenance](e4b-ane-provenance.json).

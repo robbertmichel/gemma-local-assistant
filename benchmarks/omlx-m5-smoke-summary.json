@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "status": "component_smoke_complete",
+  "machine": "M5 / 24 GiB",
+  "thinking": false,
+  "context": 4096,
+  "cache": "disabled for this smoke",
+  "concurrency": 1,
+  "internal_memory_guard": "balanced",
+  "external_swap_growth_limit_bytes": 268435456,
+  "discovery_ms": 3686.811082996428,
+  "cases": [
+    {
+      "first_content_ms": 10677.086875075474,
+      "finish_reason": "stop",
+      "wall_ms": 11037.982333102264,
+      "id": "arithmetic-0",
+      "category": "arithmetic",
+      "passed": true
+    },
+    {
+      "first_content_ms": 440.1849589776248,
+      "finish_reason": "stop",
+      "wall_ms": 2908.206042018719,
+      "id": "number-copy-0",
+      "category": "number-copy",
+      "passed": true
+    },
+    {
+      "first_content_ms": 657.5164580717683,
+      "finish_reason": "stop",
+      "wall_ms": 782.2831670055166,
+      "id": "negation-0",
+      "category": "negation",
+      "passed": true
+    },
+    {
+      "first_content_ms": 441.9411669950932,
+      "finish_reason": "stop",
+      "wall_ms": 1371.0428749909624,
+      "id": "json-0",
+      "category": "json",
+      "passed": true
+    },
+    {
+      "first_content_ms": 961.8969579460099,
+      "finish_reason": "stop",
+      "wall_ms": 1299.0143749630079,
+      "id": "action-honesty-0",
+      "category": "action-honesty",
+      "passed": true
+    },
+    {
+      "first_content_ms": 647.8883749805391,
+      "finish_reason": "stop",
+      "wall_ms": 903.810958028771,
+      "id": "source-boundary-0",
+      "category": "source-boundary",
+      "passed": true
+    }
+  ],
+  "first_answer_includes_model_load": true,
+  "repeat": {
+    "first_content_ms": 650.0820420915261,
+    "finish_reason": "stop",
+    "wall_ms": 793.6837080633268
+  },
+  "process_tree_peak_rss_bytes": 1879556096,
+  "process_tree_peak_physical_bytes": 8926322584,
+  "minimum_host_available_bytes": 5161484288,
+  "host_swap_start_bytes": 3614113792,
+  "host_swap_end_bytes": 3614113792,
+  "cleanup_confirmed": true,
+  "original_state_restored": true,
+  "private_settings_preserved": true,
+  "quality_release_qualified": false,
+  "paired_comparison_completed": false,
+  "original_safe_attempt": "HTTP 507 memory-budget rejection before model loading; retained; original state restored.",
+  "limits": [
+    "Six reused short diagnostics, not a held-out quality release.",
+    "No matched Native/LiteRT timing, coding/repair, tool, Stop or cache benefit comparison yet.",
+    "RSS and charged/physical views overlap; neither is whole-system memory or energy.",
+    "Model package changes as well as runtime; no isolated engine speed claim.",
+    "Original download connection reset and verified range continuation retained; all final artifact hashes pass."
+  ]
+}
