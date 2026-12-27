@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Cross-machine elapsed-clock diagnostics — 2026-12-27
+
+Model-free checks on M5, Small and Intel record Python's mach_absolute_time counter, clock_gettime(CLOCK_MONOTONIC) used by the pinned ggml source, and realtime together. All three agree during the sampled idle and brief CPU intervals; see [the source-bound receipt](clock-probe-summary.json) and [probe/validation](clock_probe.py). These current checks do not recover the old Intel Dory response intervals or establish their cause. The historical nine Native/client timing gaps remain unqualified; no old graph point is restored.
+
+Five focused methods cover exact types, missing/extra fields, overflow bounds, backwards/contradictory clocks and native durations outside the client window. Local Gemma's first proposal exceeds its output limit; the second has an actual dict-attribute error; proposal three fixes it and passes host execution. All attempts remain private. A present-day passing clock-rate check is not an inference latency, sleep/wake or energy benchmark. Future trials can record all counters and reject calendar-wait claims when they disagree. No production timer or archived measurement is changed. Python's [documented macOS clock implementation](https://docs.python.org/3/library/time.html#time.monotonic) explains why clock identities are recorded separately.
+
 ## oMLX versus Native and LiteRT on M5 — 2026-12-27
 
 Keep **Native for conversation and LiteRT for work**. The isolated oMLX 0.8.5 trial runs, but it does not improve the measured coding or cached replies here. These are installed 12B stacks with different quantised packages; Native includes its MTP draft. Thinking is off and context is 16K. See the [pinned provenance](omlx-provenance.json), [initial smoke](omlx-m5-smoke-summary.json) and [comparison](omlx-m5-comparison-summary.json).

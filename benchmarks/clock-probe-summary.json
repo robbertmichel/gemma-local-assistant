@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-27",
+  "results": [
+    {
+      "machine": "M5",
+      "version": 1,
+      "scope": "Model-free current clock-rate check, not historical reconciliation",
+      "python_monotonic": "mach_absolute_time()",
+      "native_clock": "clock_gettime(CLOCK_MONOTONIC)",
+      "idle": {
+        "active_ms": 260.058292,
+        "realtime_ms": 260.06,
+        "native_clock_ms": 260.063,
+        "native_minus_active_ms": 0.004707999999993717,
+        "realtime_minus_active_ms": 0.0017080000000078144
+      },
+      "busy": {
+        "active_ms": 50.244708,
+        "realtime_ms": 50.245,
+        "native_clock_ms": 50.246,
+        "native_minus_active_ms": 0.0012919999999994047,
+        "realtime_minus_active_ms": 0.0002919999999946299
+      },
+      "idle_gate": {
+        "native_fits_client_window": true,
+        "client_clocks_agree": true,
+        "calendar_wait_qualified": true,
+        "tolerance_ms": 25
+      },
+      "busy_gate": {
+        "native_fits_client_window": true,
+        "client_clocks_agree": true,
+        "calendar_wait_qualified": true,
+        "tolerance_ms": 25
+      },
+      "historical_waits_recovered": false,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "source_sha256": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc"
+    },
+    {
+      "machine": "Intel",
+      "version": 1,
+      "scope": "Model-free current clock-rate check, not historical reconciliation",
+      "python_monotonic": "mach_absolute_time()",
+      "native_clock": "clock_gettime(CLOCK_MONOTONIC)",
+      "idle": {
+        "active_ms": 250.09869,
+        "realtime_ms": 250.103,
+        "native_clock_ms": 250.106,
+        "native_minus_active_ms": 0.007309999999989714,
+        "realtime_minus_active_ms": 0.004310000000003811
+      },
+      "busy": {
+        "active_ms": 50.00743,
+        "realtime_ms": 50.007,
+        "native_clock_ms": 50.007,
+        "native_minus_active_ms": -0.00043000000000148475,
+        "realtime_minus_active_ms": -0.00043000000000148475
+      },
+      "idle_gate": {
+        "native_fits_client_window": true,
+        "client_clocks_agree": true,
+        "calendar_wait_qualified": true,
+        "tolerance_ms": 25
+      },
+      "busy_gate": {
+        "native_fits_client_window": true,
+        "client_clocks_agree": true,
+        "calendar_wait_qualified": true,
+        "tolerance_ms": 25
+      },
+      "historical_waits_recovered": false,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "source_sha256": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc"
+    },
+    {
+      "machine": "M1",
+      "version": 1,
+      "scope": "Model-free current clock-rate check, not historical reconciliation",
+      "python_monotonic": "mach_absolute_time()",
+      "native_clock": "clock_gettime(CLOCK_MONOTONIC)",
+      "idle": {
+        "active_ms": 260.037333,
+        "realtime_ms": 260.045,
+        "native_clock_ms": 260.047,
+        "native_minus_active_ms": 0.009667000000035841,
+        "realtime_minus_active_ms": 0.007667000000026292
+      },
+      "busy": {
+        "active_ms": 50.032333,
+        "realtime_ms": 50.034,
+        "native_clock_ms": 50.034,
+        "native_minus_active_ms": 0.0016669999999976426,
+        "realtime_minus_active_ms": 0.0016669999999976426
+      },
+      "idle_gate": {
+        "native_fits_client_window": true,
+        "client_clocks_agree": true,
+        "calendar_wait_qualified": true,
+        "tolerance_ms": 25
+      },
+      "busy_gate": {
+        "native_fits_client_window": true,
+        "client_clocks_agree": true,
+        "calendar_wait_qualified": true,
+        "tolerance_ms": 25
+      },
+      "historical_waits_recovered": false,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "source_sha256": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc"
+    }
+  ],
+  "scope": "No inference, audio capture, sleep/wake experiment or historical clock reconstruction"
+}
