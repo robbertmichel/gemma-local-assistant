@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-27",
+  "machine": "M1 / 8 GiB",
+  "owner_authorised": true,
+  "failed_litert_trial": {
+    "status": "complete",
+    "reason": "Owner-requested project cleanup; failed unused E2B ANE trial only",
+    "removed_model": "gemma-4-E2B-it_coreai_4k_32k.litertlm",
+    "removed_model_sha256": "219d577d9d0b4c41a73af8adeb9a1762ddab1326183daaf543f8c39bc71a3772",
+    "removed_logical_bytes": 4653823953,
+    "free_before": 12357173248,
+    "free_after": 17011134464,
+    "observer_preserved": true,
+    "raw_evidence_preserved": true,
+    "original_model_and_settings_preserved": true
+  },
+  "dory1": {
+    "status": "complete",
+    "owner_authorised_dory1_removal": true,
+    "removed_model_bytes": 3673288864,
+    "free_before": 16968364032,
+    "free_after": 20641751040,
+    "dory2_preserved": true,
+    "shared_template_and_archived_evidence_preserved": true,
+    "original_model_and_settings_preserved": true
+  },
+  "removed_logical_bytes": 8327112817,
+  "working_features_preserved": [
+    "Native E2B and vision projector",
+    "Dory 2 and its shared template",
+    "Kokoro and configured speech models",
+    "FLUX and its environment",
+    "resource observer and raw trial evidence"
+  ],
+  "scope": "Project cleanup only; no claim to account for the full historical 30 GB free-space change"
+}
