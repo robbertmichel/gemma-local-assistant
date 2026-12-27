@@ -11,6 +11,42 @@ import dory_work
 
 
 class DoryWorkTests(unittest.TestCase):
+    def test_owned_sdk_is_released_and_restored_as_sdk(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            cafe, child = Mock(), Mock()
+            def launch(command, **kwargs):
+                if command[0] == '/usr/bin/caffeinate':
+                    return cafe
+                prefix = Path(command[command.index('--prefix')+1])
+                def wait(**kwargs):
+                    prefix.with_suffix('.json').write_text(json.dumps(dict(
+                        cleanup_confirmed=True, exitcode=0, stop_reason=None)))
+                    (prefix.parent/'proposal.json').write_text(json.dumps(dict(status='unverified_proposal')))
+                    return 0
+                child.wait.side_effect = wait
+                return child
+            with patch.object(dory_work, 'ROOT', Path(temporary)), \
+                 patch.object(dory_work.platform, 'machine', return_value='arm64'), \
+                 patch.object(dory_work.gemma, 'CPU_ONLY', False), \
+                 patch.object(dory_work.subprocess, 'check_output', return_value=str(24*1024**3)), \
+                 patch.object(dory_work.subprocess, 'Popen', side_effect=launch), \
+                 patch.object(dory_work, 'stop_child') as stop, \
+                 patch.object(dory_work, 'protected', return_value={}), \
+                 patch.object(dory_work.gemma, 'exclusive_model_runtime', return_value=nullcontext()), \
+                 patch.object(dory_work.gemma, '_managed_pid', return_value=None), \
+                 patch.object(dory_work.gemma, '_healthy', return_value=True), \
+                 patch('inference_backends.routing.resident', return_value=dict(backend='litert')), \
+                 patch.object(dory_work.gemma, 'stop_server') as release, \
+                 patch.object(dory_work, 'restore', return_value=True) as restore:
+                directory = dory_work.run('code', 1)
+                record = json.loads((directory/'controller.json').read_text())
+            self.assertEqual(record['status'], 'unverified_proposal')
+            self.assertEqual(record['original_backend'], 'litert')
+            release.assert_called_once_with(dory_work.gemma.backend_selection.target())
+            restore.assert_called_once_with(dory_work.gemma, True, directory, backend='litert')
+            stop.assert_any_call(cafe)
+            stop.assert_any_call(child)
+
     def test_exact_peer_hardware_and_resource_receipts_gate_execution(self):
         self.assertEqual(dory_work.execution_device('arm64', False, 24*1024**3)[0], 'M5')
         for facts in [('arm64', 0, 8*1024**3), ('x86_64', True, True),

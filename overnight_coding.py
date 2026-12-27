@@ -66,14 +66,26 @@ def stop_child(child) -> None:
         child.wait(timeout=10)
 
 
-def restore(gemma,was_running: bool,directory: Path) -> bool:
+def restore(gemma,was_running: bool,directory: Path,*,backend=None) -> bool:
+    if backend is not None and (type(backend) is not str or backend not in ('llama','litert')):
+        raise ValueError('Unknown original backend; no replacement model started')
     if not was_running:return True
+    command=[sys.executable,'helper_host.py']
+    target=None
+    if backend is not None:
+        from inference_backends.selection import profile
+        from model_profiles import active_profile
+        target=profile(active_profile(),backend=backend).target
+        command+=['--backend',backend]
     with (directory/'restored-host.log').open('a') as log:
-        subprocess.Popen([sys.executable,'helper_host.py'],cwd=ROOT,stdin=subprocess.DEVNULL,
+        subprocess.Popen(command,cwd=ROOT,stdin=subprocess.DEVNULL,
                          stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
     deadline=time.monotonic()+180
     while time.monotonic()<deadline:
-        if gemma._healthy() and gemma._managed_pid(vision=False):return True
+        if gemma._healthy():
+            owned=(gemma._managed_pid(target,vision=False) if target is not None
+                   else gemma._managed_pid(vision=False))
+            if owned:return True
         time.sleep(.25)
     return False
 

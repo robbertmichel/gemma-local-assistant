@@ -6,7 +6,22 @@ import threading
 import local_gemma as gemma
 
 
-def main() -> None:
+def select_backend(backend):
+    if backend is None:
+        return
+    if type(backend) is not str or backend not in ('llama', 'litert'):
+        raise ValueError('Select llama or litert without changing installation settings')
+    from inference_backends.selection import profile
+    from model_profiles import active_profile
+    selected = profile(active_profile(), backend=backend)
+    gemma.PROFILE = selected
+    gemma.TARGET = selected.target
+    gemma.DRAFT = selected.directory/selected.draft if selected.draft else None
+    gemma.MMPROJ = selected.directory/selected.projector if selected.projector else None
+
+
+def main(backend=None) -> None:
+    select_backend(backend)
     stopped = threading.Event()
     original = gemma._server_command
     def monitored(*, vision=False):
@@ -33,4 +48,7 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--backend', choices=('llama', 'litert'))
+    main(parser.parse_args().backend)

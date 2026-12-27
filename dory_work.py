@@ -127,6 +127,7 @@ def run(prompt, seconds=600):
     record = dict(status='failed', device=role, cleanup_uncertain=False, validation_required=True)
     before = protected()
     stopped = was_running = False
+    original_backend = None
     cafe = None
     timer = threading.Timer(10, (waiting := threading.Event()).set)
     try:
@@ -135,11 +136,16 @@ def run(prompt, seconds=600):
             timer.cancel()
             if gemma._managed_pid(vision=True):
                 raise ValueError('Return the normal model to text mode first')
-            was_running = gemma._managed_pid(vision=False) is not None
+            from inference_backends.routing import resident
+            original = resident(gemma)
+            was_running = original is not None
+            original_backend = original['backend'] if original else None
+            record['original_backend'] = original_backend
             if gemma._healthy() and not was_running:
                 raise ValueError('Unmanaged model state; no switch attempted')
             stopped = True
-            gemma.stop_server()
+            target = gemma.backend_selection.target() if original_backend == 'litert' else gemma.TARGET
+            gemma.stop_server(target)
             cafe = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(os.getpid())],
                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                 start_new_session=True)
@@ -175,7 +181,8 @@ def run(prompt, seconds=600):
                 record['caffeinate_cleanup_error'] = type(error).__name__
         if stopped and not record['cleanup_uncertain']:
             try:
-                record['restored_original_state'] = restore(gemma, was_running, directory)
+                record['restored_original_state'] = restore(gemma, was_running, directory,
+                                                          backend=original_backend)
             except Exception as error:
                 record['restored_original_state'] = False
                 record['restoration_error'] = type(error).__name__
