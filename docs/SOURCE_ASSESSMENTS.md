@@ -2,6 +2,16 @@
 
 Last assessed: 2026-12-27. Living register; decisions apply to this project and can change.
 
+## Gemma 4 E4B on Apple Neural Engine — promising M5 trial candidate, 2026-12-27
+
+The [linked post](https://x.com/KamilPyc/status/2136976049187467475) points to a [community LiteRT-LM conversion](https://huggingface.co/KamilPyc/gemma-4-E4B-it-coreai/blob/669dbaf13b98ecd08aa8a73ac384fe99bcb0d854/README.md), without further training. Text runs on ANE and vision on GPU, with 8K context and a 4.0 GB artifact. The author's M4 Pro/48 GB measurements report 35 tokens/s and 0.39 s first text. The 3 GB ANE figure excludes other memory components. Tiny one-run tests improve reasoning over E2B but slightly worsen word recognition in images; no comparison against our 12B or programming qualification is provided.
+
+The [recipe](https://huggingface.co/KamilPyc/gemma-4-E4B-it-coreai/blob/669dbaf13b98ecd08aa8a73ac384fe99bcb0d854/recipe/README.md) combines export, Core AI compilation and E2B-style packaging. Its single-pass equivalent was not reproduced end-to-end by the author. Runtime pins are LiteRT-LM 0.22.0.dev20261225 and Apple dispatch 2.6.0.dev20261225, newer than our qualified environment; any trial needs isolation. Build-time Torch/TensorFlow dependencies need not be added to the app merely to consume the compiled artifact.
+
+[Google's platform requirements](https://developers.google.com/edge/litert/next/apple_coreai) specify Apple silicon/macOS 27+, with first-load device specialisation and caching. The official E4B LiteRT repository currently lists no Core AI-labelled bundle; the useful addition is this ready-made package in our existing runtime format.
+
+Project decision: a controlled M5 trial is worthwhile. Establish cold/warm startup, whole-system memory/swap, exact tool/number/image behaviour, Stop/recovery and Kokoro overlap before any switch. Small comes later: its [earlier E2B ANE attempt](../benchmarks/litert-small-summary.json) exceeded our swap guard, so E4B fit is unproven. Intel is outside this backend's platform scope. Apple/Whisper transcription and Kokoro remain separate components. This assessment downloaded only metadata/text; no weights, installation, upstream script execution or new trial.
+
 ## JjamTong-10B — research watchlist, assessed 2026-12-27
 
 The [owner's post](https://x.com/rS_alonewolf/status/2136824355082395755) refers to [JjamTong-10B](https://huggingface.co/nextsideai/JjamTong-10B-v1-1225/blob/738fe7026f648381f394aa77c778652636e46d3b/README.md): Gemma with Qwen/Inkling expert banks, 10.1B total/4.4B active parameters. Author-reported arithmetic improves, but both single-function coding benchmarks decline slightly. The baseline is compressed/vocabulary-pruned Gemma, not our installed models; short output limits affect the arithmetic gain.
