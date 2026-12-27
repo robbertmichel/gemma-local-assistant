@@ -178,7 +178,9 @@ The focused comparison now enables LiteRT's optional local-attention ring-buffer
 
 We now use **Dory 2.0** for Dory coding and longer-task proposals. On the M5, it completed 10/12 coding outcomes against version 1's 6/12. The repairs both versions got right took a median 12.7 seconds with version 2, compared with 39.2 seconds. It also used less measured server memory. It still made an arithmetic mistake, so adopting it doesn't remove the need to check its work. See the [comparison and remaining failures](../benchmarks/checker-base-results.md#dory-20-versus-10-on-m5--2026-12-27).
 
-For a prepared M5 installation, put the task in a local text file and run:
+Small and Intel also complete a Dory 2 resource trial. Small finishes 5/6 coding cases; Intel improves from 3/6 with Dory 1 to 5/6 with Dory 2. Intel's three matched correct repairs take a median 97.7 seconds versus 154.0 seconds. These are single-process portability pilots, with exact-text and arithmetic errors retained. They qualify the guarded proposal path, not automatic browser dispatch or a general quality release. See the [Small](../benchmarks/dory2-small-summary.json) and [Intel](../benchmarks/dory2-intel-summary.json) records.
+
+For a prepared M5, Small or Intel installation, put the task in a local text file and run:
 
 ```bash
 .venv-app/bin/python dory_work.py --prompt-file "Gemma Files/coding-task.txt" --response-seconds 600
@@ -186,7 +188,7 @@ For a prepared M5 installation, put the task in a local text file and run:
 
 The command uses the [current Dory selection](../benchmarks/dory-current.json), thinking off and four loops. It temporarily releases the normal model, runs one guarded worker, saves the proposal privately under `.native-runtime/dory2/jobs/`, then restores the previous model state. There is no automatic replay or code application. Host tests and reconciliation must pass before accepting a proposal; use at most three proposals for a bounded task and keep the failures.
 
-This path currently uses a 4K context and at most 2,048 output tokens; a longer time allowance doesn't give it more context. Small and Intel need their own Dory 2 fit tests. The browser's Native/LiteRT routing remains separate, and the original overnight/Dory 1 runners remain unchanged for reproducibility. [Native build preparation](INSTALL.md#how-do-i-prepare-the-optional-dory-2-worker) is optional.
+This path currently uses a 4K context and at most 2,048 output tokens; a longer time allowance doesn't give it more context. Small and Intel use their matching verified resource receipts and destination observers; failed or missing evidence blocks the task before switching. The browser's Native/LiteRT routing remains separate, and the original overnight/Dory 1 runners remain unchanged for reproducibility. [Native build preparation](INSTALL.md#how-do-i-prepare-the-optional-dory-2-worker) is optional.
 
 You can try the six local view commands by opening [the visual controls trial](../benchmarks/visual_controls.html) in Chrome. Type “show original”, “show revised”, “show diff”, “show bar chart”, “show line chart” or “show chart data”. You can also paste a confirmed microphone transcript. The page uses the existing review and chart renderers, with buttons and a data table as fallbacks. It makes no model calls. Microphone capture is not connected on this trial page; independent screen-reader use still needs testing.
 

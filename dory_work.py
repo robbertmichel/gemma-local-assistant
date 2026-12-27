@@ -25,6 +25,38 @@ POLICY = ROOT/'benchmarks/dory-current.json'
 OBSERVER = ROOT/'.native-runtime/litert-qualification/venv/bin/python'
 
 
+def execution_device(architecture, cpu_only, memory):
+    if type(architecture) is not str or type(cpu_only) is not bool or type(memory) is not int:
+        raise ValueError('Exact destination hardware facts required')
+    if architecture == 'arm64' and cpu_only is False and memory >= 24*1024**3:
+        return 'M5', OBSERVER
+    from benchmarks.dory_peer_control import device
+    role, _ = device(architecture, cpu_only, memory)
+    from tool_arguments import copy_object
+    summary = copy_object((ROOT/f'benchmarks/dory2-{role.lower()}-summary.json').read_text())
+    if (summary.get('status') != 'complete' or summary.get('quality_release_qualified') is not False
+            or summary.get('architecture') != architecture
+            or summary.get('cpu_only') is not cpu_only
+            or type(summary.get('memory_bytes')) is not int or summary['memory_bytes'] != memory
+            or any(summary.get(key) is not True for key in ('resource_fit_passed',
+                'original_state_restored', 'private_settings_preserved', 'cleanup_confirmed'))
+            or summary.get('thinking') is not False
+            or type(summary.get('loops')) is not int or summary['loops'] != 4
+            or type(summary.get('context')) is not int or summary['context'] != 4096
+            or summary.get('cache') != 'last_loop'):
+        raise ValueError('Peer resource qualification missing or changed; no model switched')
+    selected = summary if role == 'Small' else summary.get('variants', {}).get('dory2', {})
+    provenance = copy_object((ROOT/'benchmarks/dory2-provenance.json').read_text())
+    if (selected.get('model_sha256') != provenance['local_q5']['sha256']
+            or selected.get('resources', {}).get('guard_stop_reason', 'missing') is not None):
+        raise ValueError('Peer evidence model/guard mismatch')
+    observer = (OBSERVER if role == 'Small' else
+                ROOT/'.native-runtime/dory2/observer/bin/python')
+    if not observer.is_file():
+        raise ValueError('Prepared destination observer missing; app environment is unchanged')
+    return role, observer
+
+
 def request(prompt, seconds):
     if type(prompt) is not str or not prompt.strip() or len(prompt.encode('utf-8')) > 10000:
         raise ValueError('Prompt must contain 1–10000 UTF-8 bytes; no truncation')
@@ -86,16 +118,13 @@ def worker(directory):
 
 def run(prompt, seconds=600):
     specification = request(prompt, seconds)
-    if platform.machine() != 'arm64' or gemma.CPU_ONLY:
-        raise ValueError('Current Dory 2 coding setup is qualified on the M5 only')
     memory = int(subprocess.check_output(['sysctl', '-n', 'hw.memsize'], text=True).strip())
-    if memory < 24*1024**3:
-        raise ValueError('Smaller-machine fit must be tested separately before this task path')
+    role, observer = execution_device(platform.machine(), gemma.CPU_ONLY, memory)
     os.umask(0o077)
     directory = ROOT/'.native-runtime/dory2/jobs'/uuid4().hex
     directory.mkdir(mode=0o700, parents=True)
     private_json(directory/'request.json', specification)
-    record = dict(status='failed', cleanup_uncertain=False, validation_required=True)
+    record = dict(status='failed', device=role, cleanup_uncertain=False, validation_required=True)
     before = protected()
     stopped = was_running = False
     timer = threading.Timer(10, (waiting := threading.Event()).set)
@@ -110,7 +139,7 @@ def run(prompt, seconds=600):
                 raise ValueError('Unmanaged model state; no switch attempted')
             stopped = True
             gemma.stop_server()
-            command = [str(OBSERVER), '-m', 'benchmarks.litert_guard', '--prefix',
+            command = [str(observer), '-m', 'benchmarks.litert_guard', '--prefix',
                 str(directory/'observer'), '--deadline-seconds', '900', '--',
                 sys.executable, str(Path(__file__).resolve()), '--worker', str(directory)]
             child = None

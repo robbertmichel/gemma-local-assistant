@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "status": "complete",
+  "device": "Intel / x86_64 / 32 GiB",
+  "source_revision": "97d6badd1d77dd2a970979daaedc415297fd14b0",
+  "raw_snapshot_sha256": "f1652d4d4728414f378f501e0a8d3c074c66e3eb0acd78dafdceca5b9bda7bad",
+  "thinking": false,
+  "loops": 4,
+  "context": 4096,
+  "cache": "last_loop",
+  "variants": {
+    "dory1": {
+      "model_sha256": "96080be49ffd67b916018b7bdef8c484762576fb52780e10ab98ac4978a660e0",
+      "coding": {
+        "implementation": {
+          "total": 3,
+          "first_pass": 0,
+          "final_pass": 0,
+          "elapsed_seconds": {
+            "n": 3,
+            "median": 118.46791235799901,
+            "minimum": 67.30172982700242,
+            "maximum": 163.9246713629982
+          }
+        },
+        "seeded_repair": {
+          "total": 3,
+          "first_pass": 3,
+          "final_pass": 3,
+          "elapsed_seconds": {
+            "n": 3,
+            "median": 154.00690358000065,
+            "minimum": 139.73952380699848,
+            "maximum": 167.94129034700018
+          }
+        }
+      },
+      "text_total": 30,
+      "text_exact_pass": 14,
+      "failed_text": [
+        {
+          "id": "arithmetic-0",
+          "category": "arithmetic"
+        },
+        {
+          "id": "number-copy-0",
+          "category": "number-copy"
+        },
+        {
+          "id": "negation-0",
+          "category": "negation"
+        },
+        {
+          "id": "json-0",
+          "category": "json"
+        },
+        {
+          "id": "number-copy-1",
+          "category": "number-copy"
+        },
+        {
+          "id": "negation-1",
+          "category": "negation"
+        },
+        {
+          "id": "json-1",
+          "category": "json"
+        },
+        {
+          "id": "number-copy-2",
+          "category": "number-copy"
+        },
+        {
+          "id": "negation-2",
+          "category": "negation"
+        },
+        {
+          "id": "json-2",
+          "category": "json"
+        },
+        {
+          "id": "number-copy-3",
+          "category": "number-copy"
+        },
+        {
+          "id": "negation-3",
+          "category": "negation"
+        },
+        {
+          "id": "json-3",
+          "category": "json"
+        },
+        {
+          "id": "number-copy-4",
+          "category": "number-copy"
+        },
+        {
+          "id": "negation-4",
+          "category": "negation"
+        },
+        {
+          "id": "json-4",
+          "category": "json"
+        }
+      ],
+      "resources": {
+        "peak_server_rss_bytes": 4549206016,
+        "peak_server_charged_bytes": 640053248,
+        "host_swap_before": 1537212416,
+        "host_swap_peak": 1537212416,
+        "host_swap_after": 966787072,
+        "guard_stop_reason": null,
+        "deadline_seconds": 3570
+      },
+      "process_tree_peak_rss_bytes": 4606566400,
+      "minimum_host_available_bytes": 15188353024,
+      "startup_ms": 2562.1449499994924,
+      "stop_idle_ms": 934.5883719979611
+    },
+    "dory2": {
+      "model_sha256": "18ec7f2e71ec30d9d1bb609d16ab75c12ebafd6b83188a6ec506d21669d44d0c",
+      "coding": {
+        "implementation": {
+          "total": 3,
+          "first_pass": 2,
+          "final_pass": 2,
+          "elapsed_seconds": {
+            "n": 3,
+            "median": 81.1663438200012,
+            "minimum": 58.548022192000644,
+            "maximum": 86.36181830100031
+          }
+        },
+        "seeded_repair": {
+          "total": 3,
+          "first_pass": 3,
+          "final_pass": 3,
+          "elapsed_seconds": {
+            "n": 3,
+            "median": 97.69866307499979,
+            "minimum": 66.89993559999857,
+            "maximum": 98.08167315000173
+          }
+        }
+      },
+      "text_total": 30,
+      "text_exact_pass": 25,
+      "failed_text": [
+        {
+          "id": "number-copy-0",
+          "category": "number-copy"
+        },
+        {
+          "id": "arithmetic-1",
+          "category": "arithmetic"
+        },
+        {
+          "id": "number-copy-1",
+          "category": "number-copy"
+        },
+        {
+          "id": "number-copy-2",
+          "category": "number-copy"
+        },
+        {
+          "id": "number-copy-4",
+          "category": "number-copy"
+        }
+      ],
+      "resources": {
+        "peak_server_rss_bytes": 3954581504,
+        "peak_server_charged_bytes": 623423488,
+        "host_swap_before": 966787072,
+        "host_swap_peak": 966787072,
+        "host_swap_after": 966787072,
+        "guard_stop_reason": null,
+        "deadline_seconds": 3570
+      },
+      "process_tree_peak_rss_bytes": 4012187648,
+      "minimum_host_available_bytes": 15209226240,
+      "startup_ms": 4555.01855500188,
+      "stop_idle_ms": 665.5845179993776
+    }
+  },
+  "resource_fit_passed": true,
+  "quality_release_qualified": false,
+  "original_state_restored": true,
+  "private_settings_preserved": true,
+  "cleanup_confirmed": true,
+  "ssh_disconnected": true,
+  "complete_files_retrieved": true,
+  "limits": [
+    "One fresh process/version, baseline then candidate; no variance or causal speed guarantee.",
+    "Reused M5 fixtures are portability diagnostics, not a fresh quality release.",
+    "SSH exits 255; complete source-bound worker, guard and restoration records recovered without replay.",
+    "RSS/charged views overlap; no energy, physical speech or browser-routing qualification."
+  ],
+  "architecture": "x86_64",
+  "cpu_only": true,
+  "memory_bytes": 34359738368
+}

@@ -13,6 +13,7 @@ STYLES = {
     'm5-dory-repair': ('Dory 4B · M5 repairs, version 1 → 2', '#d55e00', '-'),
     'intel-build': ('Gemma 4 E2B · Intel, 32-token estimate', '#009e73', '--'),
     'm5-first-token': ('Gemma 4 12B · M5 first token (regression)', '#0072b2', ':'),
+    'intel-dory-repair': ('Dory 4B · Intel repairs, version 1 → 2', '#d55e00', '--'),
 }
 
 
@@ -96,8 +97,8 @@ def normalize_svg(path):
 
 
 def render(data, output, preview=None):
-    if not 1 <= len(data['series']) <= 6:
-        raise ValueError('This figure needs one to six histories; never silently omit series')
+    if not 1 <= len(data['series']) <= 8:
+        raise ValueError('This figure needs one to eight histories; never silently omit series')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -128,7 +129,7 @@ def render(data, output, preview=None):
     missing = [series['machine']+': no qualified paired timing'
                for series in data['series'] if not series['points']]
     note = 'Same-task comparisons only; no cumulative speedup inferred. '
-    note += 'Dashed Intel = 32-token estimate; dotted blue = first-token wait.\n'
+    note += 'Dashed green = 32-token estimate; dashed orange = Intel Dory repairs; dotted blue = first-token wait.\n'
     note += '; '.join(missing)
     fig.text(.5, .025, note, ha='center', va='bottom', fontsize=10, color='#4b5563')
     fig.subplots_adjust(left=.07, right=.97, top=.86, bottom=.35)

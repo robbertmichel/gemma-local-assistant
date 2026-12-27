@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "status": "complete",
+  "device": "Small / M1 / 8 GiB",
+  "source_revision": "c9264d84049a770085f00c01950ed4ca6952f237",
+  "raw_snapshot_sha256": "4334660901378a2d581de41f0ccd3bad6728e2507293bbfe2acb9869d6cd83a6",
+  "model_sha256": "18ec7f2e71ec30d9d1bb609d16ab75c12ebafd6b83188a6ec506d21669d44d0c",
+  "thinking": false,
+  "loops": 4,
+  "cache": "last_loop",
+  "context": 4096,
+  "coding": {
+    "implementation": {
+      "total": 3,
+      "first_pass": 1,
+      "final_pass": 2,
+      "elapsed_seconds": {
+        "n": 3,
+        "median": 36.73261370800901,
+        "minimum": 25.04481695801951,
+        "maximum": 92.78234379203059
+      }
+    },
+    "seeded_repair": {
+      "total": 3,
+      "first_pass": 3,
+      "final_pass": 3,
+      "elapsed_seconds": {
+        "n": 3,
+        "median": 36.25089770904742,
+        "minimum": 24.9393380000256,
+        "maximum": 37.0774647500366
+      }
+    }
+  },
+  "text_total": 30,
+  "text_exact_pass": 24,
+  "text_failed_cases": [
+    {
+      "id": "number-copy-0",
+      "category": "number-copy"
+    },
+    {
+      "id": "arithmetic-1",
+      "category": "arithmetic"
+    },
+    {
+      "id": "number-copy-1",
+      "category": "number-copy"
+    },
+    {
+      "id": "number-copy-2",
+      "category": "number-copy"
+    },
+    {
+      "id": "number-copy-3",
+      "category": "number-copy"
+    },
+    {
+      "id": "number-copy-4",
+      "category": "number-copy"
+    }
+  ],
+  "resources": {
+    "peak_server_rss_bytes": 2949840896,
+    "peak_server_charged_bytes": 491867496,
+    "host_swap_before": 2270298112,
+    "host_swap_peak": 2270298112,
+    "host_swap_after": 2253520896,
+    "guard_stop_reason": null,
+    "deadline_seconds": 3570
+  },
+  "process_tree_peak_rss_bytes": 2973532160,
+  "process_tree_peak_physical_bytes": 545755456,
+  "minimum_host_available_bytes": 1199341568,
+  "startup_ms": 13489.322207984515,
+  "stop_idle_ms": 305.57312502060086,
+  "cleanup_confirmed": true,
+  "original_state_restored": true,
+  "private_settings_preserved": true,
+  "resource_fit_passed": true,
+  "quality_release_qualified": false,
+  "limits": [
+    "One candidate process; reused M5 fixtures are portability diagnostics, not a fresh quality release.",
+    "No valid matched Dory 1 speed baseline on Small.",
+    "Original pre-inference checksum-allocation guard retained; corrected-source trial is separate.",
+    "RSS/charged/physical views overlap; no energy, physical voice or automatic app-routing qualification."
+  ],
+  "architecture": "arm64",
+  "cpu_only": false,
+  "memory_bytes": 8589934592
+}

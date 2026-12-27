@@ -137,7 +137,7 @@ class PerformanceHistoryTests(unittest.TestCase):
         series['points'][1]['seconds'] = 3
         self.assertEqual(percent(series), '50.0% longer')
         with self.assertRaises(ValueError):
-            render({'series': [series]*7}, None)
+            render({'series': [series]*9}, None)
 
     def test_production_data_loads_and_has_all_three_machines(self):
         from benchmarks.performance_history import load
@@ -178,3 +178,4 @@ class PerformanceHistoryTests(unittest.TestCase):
         self.assertEqual(STYLES['m5-short'][1], STYLES['m5-first-token'][1])
         self.assertEqual(len({STYLES[key][1] for key in
             ('m5-short', 'm5-dory-repair', 'intel-build')}), 3)
+        self.assertEqual(STYLES['m5-dory-repair'][1], STYLES['intel-dory-repair'][1])

@@ -15,8 +15,8 @@
     "Arithmetic can be wrong; independently check calculations",
     "Some exact-format and held-out parser checks fail",
     "Model output is an unverified proposal until host checks pass",
-    "Only the M5 has completed this Dory 2.0 trial",
+    "M5, Small and Intel complete resource trials; exact-format/arithmetic failures remain; no automatic browser dispatch",
     "Dory 1.0 assets and archived trial drivers remain available for rollback"
   ],
-  "evidence": "benchmarks/dory-version-m5-summary.json"
+  "evidence": "benchmarks/dory-version-m5-summary.json; benchmarks/dory2-small-summary.json; benchmarks/dory2-intel-summary.json"
 }

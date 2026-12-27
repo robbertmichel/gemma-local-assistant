@@ -1,5 +1,24 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory 2 on Small and Intel — 2026-12-27
+
+Both peers finish the fixed-case resource trial at Q5, four loops, last-loop cache, 4K context and thinking off. Small uses its locally compiled ARM backend and Intel its locally compiled CPU backend. These reuse the M5 fixtures for portability; they are not fresh held-out quality releases. Daily E2B models and browser routing stay unchanged. The explicit `dory_work.py` proposal command now checks destination hardware and the matching resource receipt, uses the destination observer, keeps the ten-minute response/256 MiB new-swap limits and requires host validation.
+
+| Actual peer trial | Small Dory 2 | Intel Dory 1 | Intel Dory 2 |
+| --- | ---: | ---: | ---: |
+| Coding final outcomes | 5/6 | 3/6 | 5/6 |
+| From-scratch first/final | 1/3; 2/3 | 0/3; 0/3 | 2/3; 2/3 |
+| Seeded repairs first/final | 3/3; 3/3 | 3/3; 3/3 | 3/3; 3/3 |
+| Exact text controls | 24/30 | 14/30 | 25/30 |
+| Median correct seeded repair, including checks | 36.25 s | 154.01 s | 97.70 s |
+| Peak server RSS | 2.75 GiB | 4.24 GiB | 3.68 GiB |
+| Stop to native idle | 306 ms | 935 ms | 666 ms |
+| Observed new swap within inference | 0 | 0 | 0 |
+
+Intel's matched repair median is 36.6% shorter and peak server RSS 13.1% lower. This is one baseline/candidate process, without a variance or causal guarantee. Small has no valid paired Dory 1 speed baseline. Number-copying and arithmetic failures remain: resource fit does not qualify unrestricted answers or automatic routing. RSS/charged/physical measurements overlap; energy and physical voice are unmeasured. Both versions' original settings/state and owned cleanup pass. Intel's original normal model was inactive and remains inactive; Small's E2B returns active/healthy.
+
+Small's first candidate worker stops before creating a result directory, during the stage that used model-sized checksum allocation. Keep that failure separately from the corrected-source trial; bounded hash control and all six coding cases complete after repair. Intel's SSH session exits 255, but complete source-bound worker/guard/controller records are independently retrieved and reconciled; no work is replayed. [Small source-bound summary](dory2-small-summary.json), [Intel source-bound summary](dory2-intel-summary.json), and [checksum repair](model-checksum-summary.json) retain the distinctions. The unified README graph gains Intel's matched repair pair; it still has no qualified Small before/after pair.
+
 ## Bounded model checksums — 2026-12-27
 
 Small's new Dory worker hits the swap guard before creating its result directory. Source inspection finds `digest()` reads entire multi-gigabyte model files before that directory exists. This is a benchmark memory defect, not evidence that Dory finished loading or answering. The exact interrupted instruction was not sampled; keep the original failure and do not attribute all host paging to the model.

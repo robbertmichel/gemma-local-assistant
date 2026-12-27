@@ -11,6 +11,44 @@ import dory_work
 
 
 class DoryWorkTests(unittest.TestCase):
+    def test_exact_peer_hardware_and_resource_receipts_gate_execution(self):
+        self.assertEqual(dory_work.execution_device('arm64', False, 24*1024**3)[0], 'M5')
+        for facts in [('arm64', 0, 8*1024**3), ('x86_64', True, True),
+                      ('arm64', False, 16*1024**3), ('x86_64', True, 8*1024**3)]:
+            with self.subTest(facts=facts), self.assertRaises(ValueError):
+                dory_work.execution_device(*facts)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root/'benchmarks').mkdir()
+            for role, architecture, cpu, memory in [('small', 'arm64', False, 8*1024**3),
+                                                   ('intel', 'x86_64', True, 32*1024**3)]:
+                source = json.loads((dory_work.ROOT/f'benchmarks/dory2-{role}-summary.json').read_text())
+                provenance = (dory_work.ROOT/'benchmarks/dory2-provenance.json').read_text()
+                (root/'benchmarks/dory2-provenance.json').write_text(provenance)
+                observer = root/'observer'
+                observer.write_text('synthetic gate fixture; never executed')
+                intel_observer = root/'.native-runtime/dory2/observer/bin/python'
+                intel_observer.parent.mkdir(parents=True, exist_ok=True)
+                intel_observer.write_text('synthetic gate fixture; never executed')
+                path = root/f'benchmarks/dory2-{role}-summary.json'
+                with patch.object(dory_work, 'ROOT', root), patch.object(dory_work, 'OBSERVER', observer):
+                    with self.assertRaises(FileNotFoundError):
+                        dory_work.execution_device(architecture, cpu, memory)
+                    for key, value in [('resource_fit_passed', 1), ('thinking', 0),
+                                       ('loops', True), ('context', 4096.0),
+                                       ('original_state_restored', False), ('memory_bytes', True),
+                                       ('architecture', 'other'), ('cpu_only', 1)]:
+                        path.write_text(json.dumps(dict(source, **{key: value})))
+                        with self.subTest(key=key), self.assertRaises(ValueError):
+                            dory_work.execution_device(architecture, cpu, memory)
+                    path.write_text(json.dumps(source))
+                    self.assertEqual(dory_work.execution_device(architecture, cpu, memory)[0], role.title())
+                    selected = source if role == 'small' else source['variants']['dory2']
+                    selected['model_sha256'] = 'wrong'
+                    path.write_text(json.dumps(source))
+                    with self.assertRaises(ValueError):
+                        dory_work.execution_device(architecture, cpu, memory)
+
     def test_selected_model_and_independent_requests(self):
         a = dory_work.request('Review code', 600)
         b = dory_work.request('Review code', 600)

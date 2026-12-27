@@ -40,7 +40,7 @@ The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, me
 
 ![One performance graph: Gemma 12B in blue, Dory in orange and Intel E2B in green, over measured implementation steps](docs/images/performance-history.svg)
 
-The colours identify the model families; each connected line keeps the same task and computer. Where we measure a combined setup, its point can connect too. Separate tests aren't added together. The timings start with workers loaded and exclude switching, browser and voice delays. Small has no qualified pair yet. Intel's dashed line estimates 32 generated tokens; the dotted blue line shows MTP's longer first-token wait. [Values, conditions and sources](benchmarks/performance-history-table.md) and [the generator](docs/REFERENCE.md#updating-the-performance-history) stay with the graph.
+The colours identify the model families; each connected line keeps the same task and computer. Where we measure a combined setup, its point can connect too. Separate tests aren't added together. The timings start with workers loaded and exclude switching, browser and voice delays. Small has no qualified pair yet. Intel's dashed green line estimates 32 generated tokens; dashed orange shows its Dory repairs. The dotted blue line shows MTP's longer first-token wait. [Values, conditions and sources](benchmarks/performance-history-table.md) and [the generator](docs/REFERENCE.md#updating-the-performance-history) stay with the graph.
 
 ## What you can use it for
 
@@ -63,7 +63,7 @@ flowchart TD
     A --> V["Apple speech / Whisper · Listening"]
     A --> K["Kokoro · Speaking"]
     A --> F["FLUX · Making images"]
-    A -. "Explicit coding / longer job" .-> D["Dory 2.0 · M5"]
+    A -. "Explicit coding / longer job" .-> D["Dory 2.0 · guarded task worker"]
     D --> T["Host tests and reconciliation"]
     T -. "Repair · Up to 3 proposals" .-> D
     T --> P["Accept only after validation passes"]

@@ -8,6 +8,7 @@
 | Small / 8 GB answer history | — | — | Unmeasured |
 | Intel / Native CPU build | 4.025–4.061 | 2.067–2.149 | 46.6–49.1% less time |
 | M5 / Tradeoff: first token | 0.717 | 0.855 | 19.2% longer |
+| Intel / Dory coding repairs | 154.007 | 97.699 | 36.6% less time |
 
 Each row is its own workload, not a cumulative speedup. Intel is a derived 32-token component time; first-token wait is a separate component. Small has no qualified pair. Lower and upper range bounds are not confidence intervals.
 
@@ -28,3 +29,6 @@ Evidence: [INSTALL.md](../docs/INSTALL.md).
 
 **M5 / Tradeoff: first token** — Median time until the first token; component, not full answer. Same 48-control MTP comparison. Total replies finish sooner while first-token wait increases; charged model footprint also increases.
 Evidence: [mtp-current-summary.json](mtp-current-summary.json).
+
+**Intel / Dory coding repairs** — Median correct seeded repairs; three per version, checks included. One process/version, baseline then candidate; reused fixtures, no variance or causal guarantee. Both repair 3/3; combined coding 3/6 versus 5/6. Exact text failures remain; no quality release.
+Evidence: [dory2-intel-summary.json](dory2-intel-summary.json).

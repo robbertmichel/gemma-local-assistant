@@ -30,7 +30,7 @@ MODEL_DIAGRAM = {
         ["Gemma 4 · Chat and vision", "Apple speech + Whisper base check", "Kokoro · Text to speech",
          "FLUX.2 Klein · Images"],
         ["Small: E2B · Medium: 12B · Full: 26B A4B", "Intern · MTP draft model · Medium and full text chat"],
-        ["Dory 2.0 · M5 coding / long jobs · Explicit worker",
+        ["Dory 2.0 · Coding / long jobs · Explicit worker",
          "Host checks / repairs · Up to 3 proposals · Accept only after tests pass"],
     ],
     "edges": [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [6, 1], [0, 7], [7, 8], [8, 7]],

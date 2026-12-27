@@ -2,7 +2,7 @@
 
 Native (llama.cpp) remains the portable installation default and rollback backend. The optional M5/24 GiB experiment can select the pinned 12B LiteRT GPU bundle through private `gemma.ini`; it uses speculative decoding and local-attention ring buffers, with one bundle for text and images. Small and Intel retain their own Native models. App-owned tools, speech recognition and Kokoro are shared across the backend choice. See the [backend selection and rollback instructions](docs/INSTALL.md#can-i-use-litert-instead) and [measured limits](benchmarks/checker-base-results.md); a local trial is not general release qualification.
 
-Gemma runs on my Mac. I use Gemma 4 for chat and image understanding, Apple speech with a Whisper base second pass for browser recordings on macOS 26+, Kokoro to speak the reply, and FLUX to make new images. Dory 2.0 now handles explicit coding and longer-task proposals on the M5, with tests and repairs before acceptance. Each model has its own job.
+Gemma runs on my Mac. I use Gemma 4 for chat and image understanding, Apple speech with a Whisper base second pass for browser recordings on macOS 26+, Kokoro to speak the reply, and FLUX to make new images. Dory 2.0 now handles explicit coding and longer-task proposals on the prepared Macs, with tests and repairs before acceptance. Each model has its own job.
 
 ```mermaid
 ---
@@ -18,7 +18,7 @@ flowchart TD
     B --> H["Native / llama.cpp · all profiles"]
     B --> I["LiteRT · M5 file / bookkeeping work"]
     G["Native MTP draft · Medium and full text chat"] --> H
-    A -. "Explicit guarded job" .-> J["Dory 2.0 · M5 coding and longer tasks"]
+    A -. "Explicit guarded job" .-> J["Dory 2.0 · guarded coding and longer tasks"]
     J --> K["Host tests and reconciliation"]
     K -. "Repair · up to 3 proposals" .-> J
     K --> L["Accept only after validation passes"]
@@ -47,7 +47,7 @@ The small profile runs without a draft model. Image requests use the vision proj
 
 ## What happens when I ask Gemma something
 
-**Dory jobs are explicit, not browser auto-routing.** The current command is `dory_work.py --prompt-file <task-file>`. It uses Dory 2.0, four loops, thinking off and a 4K context, runs one guarded worker, then restores the previous model state. Code and bookkeeping remain unverified until host checks pass; arithmetic needs independent checking. This path is separate from the M5 browser's Native conversation/LiteRT work split. Small and Intel keep their own models pending Dory 2 fit tests. [Results and limits](benchmarks/checker-base-results.md#dory-20-versus-10-on-m5--2026-12-27), [usage](docs/REFERENCE.md#coding-and-longer-task-proposals).
+**Dory jobs are explicit, not browser auto-routing.** The current command is `dory_work.py --prompt-file <task-file>`. It uses Dory 2.0, four loops, thinking off and a 4K context, runs one guarded worker, then restores the previous model state. Code and bookkeeping remain unverified until host checks pass; arithmetic needs independent checking. This path is separate from the M5 browser's Native conversation/LiteRT work split. Small and Intel retain their everyday E2B models; completed Dory 2 resource trials permit explicit guarded proposals, with exact-text and arithmetic failures retained. [Results and limits](benchmarks/checker-base-results.md#dory-20-versus-10-on-m5--2026-12-27), [usage](docs/REFERENCE.md#coding-and-longer-task-proposals).
 
 - **Chat.** The app sends the conversation to Gemma 4 through local llama.cpp. If I attach an image, Gemma uses the vision projector to read it.
 - **Voice.** Apple speech transcribes a browser recording on macOS 26+. A temporary multilingual Whisper base worker checks it. Gemma can start responding to the Apple text while the check runs. Different wording is marked in chat with 🤬 and both versions steer the conversation; Gemma can ask for clarification when meaning could differ. Automatic follow-ups do not rerun tools. The checker exits to release its memory. Older macOS, the CLI and an explicit fallback retain Whisper small. Gemma answers with the available speech evidence, then Kokoro 82M reads the reply aloud when enabled.
