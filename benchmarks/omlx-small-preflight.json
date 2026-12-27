@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-27",
+  "machine": "M1 / 8 GiB",
+  "status": "blocked_disk_preflight",
+  "disk_free": 12610367488,
+  "model_repo": "mlx-community/gemma-4-E2B-it-4bit",
+  "revision": "238767527555cb75a05732a84dff5d6ba0dd6809",
+  "model_bytes": 3583090180,
+  "isolated_environment_kib": 1414956,
+  "source_kib": 263136,
+  "reserve_bytes": 8589934592,
+  "ssd_cache_cap_bytes": 268435456,
+  "estimated_required_bytes": 14159826436,
+  "disk_preflight_passed": false,
+  "scope": "Conservative estimate using measured M5 environment/source and pinned Small model sizes; no installation or memory-fit trial"
+}
