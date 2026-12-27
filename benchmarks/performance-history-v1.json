@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "title": "Measured progress on the three Macs",
+  "series": [
+    {
+      "id": "m5-short",
+      "machine": "M5",
+      "title": "Short fixed replies",
+      "metric": "answer_seconds",
+      "definition": "Median six-request batch divided by six; four processes per mode",
+      "status": "applied",
+      "caveat": "All 48 reference checks pass; cached short controls, not general coding or voice.",
+      "points": [
+        {
+          "label": "MTP disabled",
+          "date": "2026-12-23",
+          "seconds": 3.377854961688475,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/mtp-current-summary.json",
+            "pointer": [
+              "mode_summaries",
+              1,
+              "median_six_request_ms"
+            ],
+            "divisor": 6000,
+            "sha256": "8799d4488963946bbafad5bf095e7bbb317bc6958c10ec49c25ceb77f9a76e4b"
+          }
+        },
+        {
+          "label": "MTP draft enabled",
+          "date": "2026-12-23",
+          "seconds": 2.3254082845912003,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/mtp-current-summary.json",
+            "pointer": [
+              "mode_summaries",
+              0,
+              "median_six_request_ms"
+            ],
+            "divisor": 6000,
+            "sha256": "8799d4488963946bbafad5bf095e7bbb317bc6958c10ec49c25ceb77f9a76e4b"
+          }
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "m5-gemma-code",
+      "machine": "M5",
+      "title": "Gemma coding work",
+      "metric": "answer_seconds",
+      "definition": "Mean matched correct tasks, including tests and repairs",
+      "status": "applied",
+      "caveat": "Both stacks 10/12 correct overall; ten matched successes timed. Interrupted comparison, different quantized packages. Short cached follow-ups still favour Native.",
+      "points": [
+        {
+          "label": "Native reference",
+          "date": "2026-12-24",
+          "seconds": 54.62,
+          "source": {
+            "kind": "table",
+            "path": "benchmarks/checker-base-results.md",
+            "row": "Mean time, ten matched correct tasks, including checks/repairs",
+            "column": 1,
+            "sha256": "7c115be8d1f684159f4ff89a8fb149d5e57a9d3a75a4c6a609ada8030b880342"
+          }
+        },
+        {
+          "label": "LiteRT file work",
+          "date": "2026-12-24",
+          "seconds": 36.56,
+          "source": {
+            "kind": "table",
+            "path": "benchmarks/checker-base-results.md",
+            "row": "Mean time, ten matched correct tasks, including checks/repairs",
+            "column": 2,
+            "sha256": "7c115be8d1f684159f4ff89a8fb149d5e57a9d3a75a4c6a609ada8030b880342"
+          }
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "m5-dory-repair",
+      "machine": "M5",
+      "title": "Coding repairs",
+      "metric": "answer_seconds",
+      "definition": "Median correct seeded repairs; six per version, checks included",
+      "status": "owner_selected_unqualified",
+      "caveat": "Both pass these six repairs; overall final coding 6/12 versus 10/12. Different arithmetic errors remain; quality release gate failed. Interrupted order.",
+      "points": [
+        {
+          "label": "Dory 1 reference",
+          "date": "2026-12-27",
+          "seconds": 39.17709789593937,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/dory-version-m5-summary.json",
+            "pointer": [
+              "variants",
+              "dory1",
+              "coding",
+              "seeded_repair",
+              "elapsed_seconds",
+              "median"
+            ],
+            "divisor": 1,
+            "sha256": "dea715f21a8af3e0bedd34c4585ff0155966101ebc186a956ba94b41e91763bc"
+          }
+        },
+        {
+          "label": "Dory 2 adopted",
+          "date": "2026-12-27",
+          "seconds": 12.704414020525292,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/dory-version-m5-summary.json",
+            "pointer": [
+              "variants",
+              "dory2",
+              "coding",
+              "seeded_repair",
+              "elapsed_seconds",
+              "median"
+            ],
+            "divisor": 1,
+            "sha256": "dea715f21a8af3e0bedd34c4585ff0155966101ebc186a956ba94b41e91763bc"
+          }
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "small-missing",
+      "machine": "Small",
+      "title": "8 GB answer history",
+      "metric": "answer_seconds",
+      "definition": "No qualified paired answer-time baseline",
+      "status": "unavailable",
+      "caveat": "LiteRT resource rejection is retained in benchmarks/litert-small-summary.json; no valid speed comparison. Native E2B remains selected.",
+      "points": [],
+      "missing_reason": "No qualified before/after answer-time comparison. The candidate exceeded the swap guard; no improvement percentage is inferred."
+    },
+    {
+      "id": "intel-build",
+      "machine": "Intel",
+      "title": "Native CPU build",
+      "metric": "fixed_token_seconds",
+      "definition": "Derived time for 32 generated tokens; observed throughput ranges",
+      "status": "component_only",
+      "caveat": "Same E2B/revision, six CPU threads, 128 prompt/32 generated tokens. These are range bounds, not medians or confidence intervals, and exclude prompt time and the rest of the app.",
+      "points": [
+        {
+          "label": "MacPorts build",
+          "date": null,
+          "seconds": 4.060913705583756,
+          "source": {
+            "kind": "rate",
+            "path": "docs/INSTALL.md",
+            "row": "MacPorts llama.cpp",
+            "column": 2,
+            "sha256": "e36b394283699fae8acc278435370f20becf3a0ec8b0836e9fbd9427e04d8749",
+            "tokens": 32
+          }
+        },
+        {
+          "label": "Destination CPU build",
+          "date": null,
+          "seconds": 2.1490933512424446,
+          "source": {
+            "kind": "rate",
+            "path": "docs/INSTALL.md",
+            "row": "Native CPU build + Accelerate",
+            "column": 2,
+            "sha256": "6554c0f9c0114571bf3b5d208e40b0d09fea6e220da4e7b9369977033c2d2e2b",
+            "tokens": 32
+          }
+        }
+      ],
+      "missing_reason": null
+    },
+    {
+      "id": "m5-first-token",
+      "machine": "M5",
+      "title": "Tradeoff: first token",
+      "metric": "first_token_seconds",
+      "definition": "Median time until the first token; component, not full answer",
+      "status": "component_only",
+      "caveat": "Same 48-control MTP comparison. Total replies finish sooner while first-token wait increases; charged model footprint also increases.",
+      "points": [
+        {
+          "label": "MTP disabled",
+          "date": "2026-12-23",
+          "seconds": 0.7171245000208728,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/mtp-current-summary.json",
+            "pointer": [
+              "mode_summaries",
+              1,
+              "median_first_token_ms"
+            ],
+            "divisor": 1000,
+            "sha256": "8799d4488963946bbafad5bf095e7bbb317bc6958c10ec49c25ceb77f9a76e4b"
+          }
+        },
+        {
+          "label": "MTP draft enabled",
+          "date": "2026-12-23",
+          "seconds": 0.8545798539998941,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/mtp-current-summary.json",
+            "pointer": [
+              "mode_summaries",
+              0,
+              "median_first_token_ms"
+            ],
+            "divisor": 1000,
+            "sha256": "8799d4488963946bbafad5bf095e7bbb317bc6958c10ec49c25ceb77f9a76e4b"
+          }
+        }
+      ],
+      "missing_reason": null
+    }
+  ]
+}

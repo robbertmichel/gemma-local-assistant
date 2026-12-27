@@ -197,6 +197,26 @@ Before a future speech or answer-quality tuning trial, freeze the [quality relea
 The [development checkpoint](../AGENT_CHECKPOINT.md) records recent changes and verification. The [FLUX notes](../flux/README.md) and [browser agent guide](../browser_agent/README.md) cover those optional workers in more detail.
 
 
+## Updating the performance history
+
+The README graph reads [versioned history data](../benchmarks/performance-history-v1.json). Each line keeps one fixed workload, machine, timing definition and comparable correctness/budget conditions. Dates identify the comparison, including remeasured reference configurations; the panels do not form one cumulative application history. Missing qualified pairs stay gaps. Intel's 32-token component and MTP first-token wait remain separately labelled.
+
+An isolated plotting environment keeps Matplotlib out of the app dependencies. The tested toolchain is Python 3.12 with Matplotlib 3.11.2. To prepare it on the development Mac:
+
+```bash
+python3.12 -m venv .native-runtime/readme-charts-venv
+.native-runtime/readme-charts-venv/bin/python -m pip install matplotlib==3.11.2
+```
+
+After reconciling new benchmark evidence, update the data with its original reference, implementation step, observed seconds, status and caveats. Source hashes bind JSON files or the exact table row; unrelated additions to the living report do not invalidate a table row. Changed/missing evidence blocks rendering. Reconcile it rather than replacing a checksum to force a pass.
+
+```bash
+MPLCONFIGDIR=.native-runtime/readme-charts-venv/mpl-cache .native-runtime/readme-charts-venv/bin/python -m benchmarks.render_performance_history
+.venv-app/bin/python -m unittest tests.test_performance_history
+```
+
+This regenerates the [SVG](images/performance-history.svg) and [accessible table with evidence links](../benchmarks/performance-history-table.md). The SVG preserves text and has deterministic metadata/IDs. Add new measured steps to the matching series; use a different series for a changed workload. Keep regressions, owner-selected but unqualified choices and missing-machine evidence visible. Before committing, inspect the graph, reconcile the table/README and keep the standing maintenance task open. Rendering starts no model, browser or audio worker.
+
 ## Upstream projects and model sources
 
 See the [source assessment register](SOURCE_ASSESSMENTS.md) for what we learned from external projects and papers, sources we decided against adopting, and the Python/Rust comparison.

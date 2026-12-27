@@ -38,6 +38,10 @@ On the M5, conversation uses the Native runtime. File work can use LiteRT, which
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another.
 
+![Seconds across measured implementation steps, with separate fixed workloads for each Mac and an upward first-token tradeoff](docs/images/performance-history.svg)
+
+Read each panel on its own: they use different tasks. Each line follows the same workload through a change; the dates show when it was compared. Small has a gap where we lack a qualified pair. Intel's component estimate uses 32 generated tokens. The red line shows a tradeoff: MTP finished replies sooner but took longer to start. [Values, conditions and sources](benchmarks/performance-history-table.md) are kept with the graph, and [the generator](docs/REFERENCE.md#updating-the-performance-history) makes it repeatable.
+
 ## What you can use it for
 
 Talk to Gemma or type a question. Attach a PDF, image, document or spreadsheet, search files in **Gemma Files**, or ask for a chart. Kokoro speaks the reply. Optional browsing reads pages in Chrome and shows the sources; FLUX makes images locally.
