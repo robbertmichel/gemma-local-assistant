@@ -2,7 +2,7 @@
 
 Last assessed: 2026-12-27. Living register; decisions apply to this project and can change.
 
-## Gemma 4 E4B on Apple Neural Engine — promising M5 trial candidate, 2026-12-27
+## Gemma 4 E4B on Apple Neural Engine — M5 works, M1 resource rejection, 2026-12-27
 
 The [linked post](https://x.com/KamilPyc/status/2136976049187467475) points to a [community LiteRT-LM conversion](https://huggingface.co/KamilPyc/gemma-4-E4B-it-coreai/blob/669dbaf13b98ecd08aa8a73ac384fe99bcb0d854/README.md), without further training. Text runs on ANE and vision on GPU, with 8K context and a 4.0 GB artifact. The author's M4 Pro/48 GB measurements report 35 tokens/s and 0.39 s first text. The 3 GB ANE figure excludes other memory components. Tiny one-run tests improve reasoning over E2B but slightly worsen word recognition in images; no comparison against our 12B or programming qualification is provided.
 
@@ -10,7 +10,7 @@ The [recipe](https://huggingface.co/KamilPyc/gemma-4-E4B-it-coreai/blob/669dbaf1
 
 [Google's platform requirements](https://developers.google.com/edge/litert/next/apple_coreai) specify Apple silicon/macOS 27+, with first-load device specialisation and caching. The official E4B LiteRT repository currently lists no Core AI-labelled bundle; the useful addition is this ready-made package in our existing runtime format.
 
-Project decision: a controlled M5 trial is worthwhile. Establish cold/warm startup, whole-system memory/swap, exact tool/number/image behaviour, Stop/recovery and Kokoro overlap before any switch. Small comes later: its [earlier E2B ANE attempt](../benchmarks/litert-small-summary.json) exceeded our swap guard, so E4B fit is unproven. Intel is outside this backend's platform scope. Apple/Whisper transcription and Kokoro remain separate components. This assessment downloaded only metadata/text; no weights, installation, upstream script execution or new trial.
+Owner-authorised M1/M5 trials are now complete; see the [measured report](../benchmarks/e4b-ane-results.md). M5 initializes in 41.33 s, then 3.79 s with its device cache, completes Stop/recovery and silent Kokoro overlap without new swap, but gets content right in 12/14 probes versus 13/14 for the installed 12B SDK component baseline. No overall speed advantage appears in the shared successful short cases. M1 initializes in 149.05 s but completes no answer before the unchanged swap guard stops it at 156.73 s; ANE compilation and GPU working-set warnings are retained. Its temporary weights/cache are removed. Original services/settings are restored, current routing stays in place, and the [earlier E2B ANE rejection](../benchmarks/litert-small-summary.json) remains separate. Runtime/model/context differences prevent engine-only or controlled total-memory claims; the reused 12B baseline also leaves ring buffers at the SDK default rather than reproducing the production HTTP setting. Intel is outside this backend's platform scope. Apple/Whisper transcription and Kokoro remain separate components. The initial assessment used metadata only; the subsequent authorised trial downloaded the compiled bundle and installed isolated inference packages, without export/build-time Torch dependencies.
 
 ## JjamTong-10B — research watchlist, assessed 2026-12-27
 

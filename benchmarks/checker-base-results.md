@@ -1,5 +1,9 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## E4B CoreAI on M1 and M5 — 2026-12-27
+
+The [new isolated trial](e4b-ane-results.md) completes on M5 but gives no reason to switch: 41.33 s first initialization / 3.79 s cached, 12/14 expected-content checks versus the installed 12B component baseline's 13/14, and no overall speed advantage in shared successful short cases. Candidate Stop/recovery and silent Kokoro pass without new swap. The 12B baseline preserves 16K and SDK-default ring buffers, so this is not an exact production-app or engine-only comparison. Small completes no answer before the unchanged swap guard at 156.73 s; ANE compiler and GPU working-set warnings are preserved. Both original model services/settings restored; Small trial weights/cache removed. No default, chart improvement or release claim. See [source-bound measurements](e4b-ane-summary.json) and [pinned provenance](e4b-ane-provenance.json).
+
 ## Dory 2 on Small and Intel — 2026-12-27
 
 Small's deployed proposal command also passes an actual task/repair check: the first function accepts list/string subclasses despite an exact-type requirement; public feedback produces a second proposal passing all ten independent sandbox checks. Both requests preserve guards, settings and the original E2B state. An initial private test fixture had the wrong exception-field name and JSON-coerced a tuple; retain its failed receipt, qualify the corrected oracle against a reference, then rescore the saved first proposal without regenerating it. These task checks do not replace the original trial scores below.
