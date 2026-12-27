@@ -86,13 +86,14 @@ class DoryWorkTests(unittest.TestCase):
     def test_unknown_cleanup_prevents_overlapping_restore(self):
         with tempfile.TemporaryDirectory() as temporary:
             child = Mock()
+            cafe = Mock()
             child.wait.return_value = 1
             with patch.object(dory_work, 'ROOT', Path(temporary)), \
                  patch.object(dory_work.platform, 'machine', return_value='arm64'), \
                  patch.object(dory_work.gemma, 'CPU_ONLY', False), \
                  patch.object(dory_work.subprocess, 'check_output', return_value=str(24*1024**3)), \
-                 patch.object(dory_work.subprocess, 'Popen', return_value=child), \
-                 patch.object(dory_work, 'stop_child'), \
+                 patch.object(dory_work.subprocess, 'Popen', side_effect=[cafe, child]) as popen, \
+                 patch.object(dory_work, 'stop_child') as stop, \
                  patch.object(dory_work, 'protected', return_value={}), \
                  patch.object(dory_work.gemma, 'exclusive_model_runtime', return_value=nullcontext()), \
                  patch.object(dory_work.gemma, '_managed_pid', side_effect=lambda **k: None if k.get('vision') else 42), \
@@ -105,3 +106,7 @@ class DoryWorkTests(unittest.TestCase):
             self.assertEqual(result['status'], 'failed')
             self.assertFalse(result['restored_original_state'])
             restore.assert_not_called()
+            self.assertEqual(popen.call_args_list[0].args[0][:3], ['/usr/bin/caffeinate', '-i', '-w'])
+            self.assertTrue(popen.call_args_list[0].kwargs['start_new_session'])
+            stop.assert_any_call(cafe)
+            stop.assert_any_call(child)

@@ -186,7 +186,7 @@ For a prepared M5, Small or Intel installation, put the task in a local text fil
 .venv-app/bin/python dory_work.py --prompt-file "Gemma Files/coding-task.txt" --response-seconds 600
 ```
 
-The command uses the [current Dory selection](../benchmarks/dory-current.json), thinking off and four loops. It temporarily releases the normal model, runs one guarded worker, saves the proposal privately under `.native-runtime/dory2/jobs/`, then restores the previous model state. There is no automatic replay or code application. Host tests and reconciliation must pass before accepting a proposal; use at most three proposals for a bounded task and keep the failures.
+The command uses the [current Dory selection](../benchmarks/dory-current.json), thinking off and four loops. It temporarily releases the normal model, keeps the Mac awake while one guarded worker runs, saves the proposal privately under `.native-runtime/dory2/jobs/`, then restores the previous model state. Keep a laptop's lid open. There is no automatic replay or code application. Host tests and reconciliation must pass before accepting a proposal; use at most three proposals for a bounded task and keep the failures.
 
 This path currently uses a 4K context and at most 2,048 output tokens; a longer time allowance doesn't give it more context. Small and Intel use their matching verified resource receipts and destination observers; failed or missing evidence blocks the task before switching. The browser's Native/LiteRT routing remains separate, and the original overnight/Dory 1 runners remain unchanged for reproducibility. [Native build preparation](INSTALL.md#how-do-i-prepare-the-optional-dory-2-worker) is optional.
 

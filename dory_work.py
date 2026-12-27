@@ -127,6 +127,7 @@ def run(prompt, seconds=600):
     record = dict(status='failed', device=role, cleanup_uncertain=False, validation_required=True)
     before = protected()
     stopped = was_running = False
+    cafe = None
     timer = threading.Timer(10, (waiting := threading.Event()).set)
     try:
         timer.start()
@@ -139,6 +140,9 @@ def run(prompt, seconds=600):
                 raise ValueError('Unmanaged model state; no switch attempted')
             stopped = True
             gemma.stop_server()
+            cafe = subprocess.Popen(['/usr/bin/caffeinate', '-i', '-w', str(os.getpid())],
+                stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                start_new_session=True)
             command = [str(observer), '-m', 'benchmarks.litert_guard', '--prefix',
                 str(directory/'observer'), '--deadline-seconds', '900', '--',
                 sys.executable, str(Path(__file__).resolve()), '--worker', str(directory)]
@@ -164,6 +168,11 @@ def run(prompt, seconds=600):
         record.update(status='failed', error_type=type(error).__name__, error=str(error)[:200])
     finally:
         timer.cancel()
+        if cafe is not None:
+            try:
+                stop_child(cafe)
+            except Exception as error:
+                record['caffeinate_cleanup_error'] = type(error).__name__
         if stopped and not record['cleanup_uncertain']:
             try:
                 record['restored_original_state'] = restore(gemma, was_running, directory)
@@ -173,7 +182,8 @@ def run(prompt, seconds=600):
         else:
             record['restored_original_state'] = not stopped
         record['private_settings_preserved'] = protected() == before
-        if not record['restored_original_state'] or not record['private_settings_preserved']:
+        if (not record['restored_original_state'] or not record['private_settings_preserved']
+                or 'caffeinate_cleanup_error' in record):
             record['status'] = 'failed'
         private_json(directory/'controller.json', record)
     print('Dory 2 job:', directory, record['status'], 'restored:', record['restored_original_state'], flush=True)
