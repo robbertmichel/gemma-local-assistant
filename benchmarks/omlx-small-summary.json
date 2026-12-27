@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-27",
+  "machine": "M1 / 8 GiB",
+  "status": "rejected_before_model_load",
+  "model_repo": "mlx-community/gemma-4-e2b-it-4bit",
+  "model_revision": "238767527555cb75a05732a84dff5d6ba0dd6809",
+  "model_files": [
+    {
+      "name": "README.md",
+      "bytes": 593,
+      "sha256": "9bd9184deee34e15f680922484005dec022a444239b81cc3fc3b226fc9de7a05"
+    },
+    {
+      "name": "chat_template.jinja",
+      "bytes": 17336,
+      "sha256": "2f1b4d75d067bae3fe44e676721c7f077d243bc007156cb9c2f8b5836613d082"
+    },
+    {
+      "name": "config.json",
+      "bytes": 6395,
+      "sha256": "6397cb6eca41b911d1dcab74e17941351057bd759284052a2331918ff6f9246c"
+    },
+    {
+      "name": "generation_config.json",
+      "bytes": 208,
+      "sha256": "d4226bbe3117d2d253ba4609720ba82c6c4ce4627a9a6ae05387c78983ac03de"
+    },
+    {
+      "name": "model.safetensors",
+      "bytes": 3550670554,
+      "sha256": "038e39a37a7667373d2c3991375446b10c96ae1d717a68674870343db376b76e"
+    },
+    {
+      "name": "model.safetensors.index.json",
+      "bytes": 218323,
+      "sha256": "edb157dbf495e23f37377af4a628a9ad13c4ee7937f93ccb36ec9e9a19940f16"
+    },
+    {
+      "name": "processor_config.json",
+      "bytes": 1316,
+      "sha256": "de3e580aebdc98272d4c4547daffe6525fcbae18a83a0e0bcf0d7444d4ee6f37"
+    },
+    {
+      "name": "tokenizer.json",
+      "bytes": 32169626,
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    {
+      "name": "tokenizer_config.json",
+      "bytes": 2740,
+      "sha256": "080d9e1aff284e2f6043889cd05367966f7c7b80e025fbc0b06745e218158656"
+    }
+  ],
+  "runtime": "oMLX 0.8.5 / isolated pinned 107-package environment; no Torch or custom kernels",
+  "thinking": false,
+  "context": 8192,
+  "cache": "disabled; explicit 256 MB disk ceiling",
+  "http_status": 507,
+  "memory_guard": "balanced, unchanged",
+  "estimated_model_gb": 3.47,
+  "dynamic_memory_ceiling_gb": 1.21,
+  "static_memory_cap_gb": 5.0,
+  "answers_completed": 0,
+  "stop_voice_and_baseline": "Not performed after memory-policy rejection; no retry or next load",
+  "guard_elapsed_seconds": 10.853072999976575,
+  "external_swap_guard_triggered": false,
+  "peak_process_tree_rss_bytes": 304971776,
+  "peak_process_tree_charged_bytes": 253134216,
+  "minimum_host_available_bytes": 2770960384,
+  "cleanup_confirmed": true,
+  "original_active_native_restored": true,
+  "private_settings_preserved": true,
+  "trial_assets_and_unused_environments_removed": {
+    "status": "complete",
+    "failed_trial_models_and_runtime_removed": true,
+    "e4b_trial_runtime_removed": true,
+    "observer_and_raw_receipts_preserved": true,
+    "working_model_and_settings_preserved": true,
+    "free_before": 15106035712,
+    "free_after": 20690100224
+  },
+  "source_hashes": {
+    "benchmarks/dory_version_cases.py": "895dfb0ce18366c02de7a5741e02df83228a8433c9e099b5ea9e9166ed5b7e8b",
+    "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "voice/retention.py": "0b46498376180fbde5aafe71eb97fd6938afa4daebecd1af5dcf30b052fcf393",
+    "voice_engine.py": "60d9dfc6a2ddf070d7cc5c140a1297c822cc6a3b6798eaa30eea436b746aedc7"
+  },
+  "worker_sha256": "a2789a27bbeb897eadde35695d5d47e02b2a5a2e22c8ad3151839e8adb3270a9",
+  "controller_sha256": "d2183b87fc9ddfaa16fd3922007fd70b8fe0dfcce8928141a46970f8c5227b9a",
+  "receipt_hashes": {
+    "plan.json": "a1caff5376854200f75317fc0b58fd7237962807a1bd832bd1d0f4547fc22c8f",
+    "controller.json": "583427680bcd28e1b990898e032a38e72426c5b49bca3037206b0e55ef5e2ff4",
+    "candidate-guard.json": "0d3513ba1e6c84d068b8a6502072cbd5f14cb7581b5e41e10de6bde7441f49be",
+    "result.json": "c1fb10b2b9a3afca2620fb431fe9492db42a4f0320aedd5fa2b90707c0c8fce4"
+  },
+  "limits": [
+    "Disk prerequisite resolved by owner-authorised cleanup; HTTP 507 here is a memory-policy refusal, not disk exhaustion.",
+    "No actual model-fit, quality, latency, voice, whole-app or energy pass; no universal 8 GB incompatibility claim.",
+    "Different quantised MLX E2B artifact from the installed GGUF; no engine-only comparison.",
+    "Original raw evidence retained, current Native/Dory 2/vision/voice/image features preserved."
+  ]
+}
