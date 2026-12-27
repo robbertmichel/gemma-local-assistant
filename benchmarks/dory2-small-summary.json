@@ -88,5 +88,16 @@
   ],
   "architecture": "arm64",
   "cpu_only": false,
-  "memory_bytes": 8589934592
+  "memory_bytes": 8589934592,
+  "proposal_command_check": {
+    "attempts": 2,
+    "first_pass": false,
+    "final_pass": true,
+    "independent_checks": 10,
+    "reference_preflight_passed": true,
+    "original_state_restored": true,
+    "private_settings_preserved": true,
+    "first_failure": "Exact list/string subclasses accepted; public failure feedback repaired.",
+    "oracle_correction": "Original private fixture had tuple JSON coercion and wrong exception-field name; failed oracle retained; reference-qualified v2 checks saved original proposal without regeneration."
+  }
 }

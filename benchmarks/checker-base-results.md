@@ -2,6 +2,8 @@
 
 ## Dory 2 on Small and Intel — 2026-12-27
 
+Small's deployed proposal command also passes an actual task/repair check: the first function accepts list/string subclasses despite an exact-type requirement; public feedback produces a second proposal passing all ten independent sandbox checks. Both requests preserve guards, settings and the original E2B state. An initial private test fixture had the wrong exception-field name and JSON-coerced a tuple; retain its failed receipt, qualify the corrected oracle against a reference, then rescore the saved first proposal without regenerating it. These task checks do not replace the original trial scores below.
+
 Both peers finish the fixed-case resource trial at Q5, four loops, last-loop cache, 4K context and thinking off. Small uses its locally compiled ARM backend and Intel its locally compiled CPU backend. These reuse the M5 fixtures for portability; they are not fresh held-out quality releases. Daily E2B models and browser routing stay unchanged. The explicit `dory_work.py` proposal command now checks destination hardware and the matching resource receipt, uses the destination observer, keeps the ten-minute response/256 MiB new-swap limits and requires host validation.
 
 | Actual peer trial | Small Dory 2 | Intel Dory 1 | Intel Dory 2 |
