@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-27",
+  "scope": "Actual installed Codex request capture against a local rejecting fixture; zero inference, not an agentic coding pass",
+  "request_sha256": "9f39c33af73628c521904f85b39eacccf2179b1780df27c46abdefb098d32fb9",
+  "top_level_fields": [
+    "client_metadata",
+    "include",
+    "input",
+    "model",
+    "parallel_tool_calls",
+    "prompt_cache_key",
+    "reasoning",
+    "store",
+    "stream",
+    "tool_choice",
+    "tools"
+  ],
+  "item_types": [
+    [
+      "message",
+      "developer"
+    ],
+    [
+      "message",
+      "user"
+    ]
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "name": "exec_command"
+    },
+    {
+      "type": "function",
+      "name": "write_stdin"
+    },
+    {
+      "type": "namespace",
+      "name": "message_user"
+    },
+    {
+      "type": "function",
+      "name": "view_image"
+    },
+    {
+      "type": "namespace",
+      "name": "goals"
+    }
+  ],
+  "thinking_effort": "none",
+  "litert_responses_supported": false,
+  "namespace_tools_supported": false,
+  "original_native_swap_failure_retained": true,
+  "no_same_load_retry": true,
+  "production_configuration_changed": false,
+  "conclusion": "Keep Helper; current LiteRT lacks Responses and namespace-tool translation. Native harness trial remains blocked by retained resource failure. A future adapter requires explicit namespace/history/stream/error/cancellation semantics, not silent tool omission."
+}

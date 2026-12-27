@@ -120,6 +120,9 @@ Nine new fixture methods pass: exact pinned payload/plist/modes and shell syntax
 
 ## Codex open-source harness compatibility/resource trial — 2026-12-26
 
+
+Follow-up 2026-12-27: an isolated, model-free capture of the installed Codex client's actual request confirms Responses, developer/user message items, thinking effort none and both function and namespace tools. The [sanitised contract receipt](harness-contract-summary.json) binds the private original without publishing its instructions or local paths. A Chat-only adapter is insufficient; dropping namespaces, tool history or cancellation would not establish compatibility. The original Native resource failure remains a blocker, and no unchanged inference is retried. Keep the existing Helper. A future bridge needs separately tested namespace/history/stream/error semantics before a new resource trial.
+
 Owner-authorised trial uses installed Codex 0.179.0-alpha.5.1, binary SHA256 `0fe4ede02297ff07539be00c74e08812ad817c19e04ad355156d533fe6db5393`. Provider/app-server source references are pinned at `f8cc658d4616a071489aa0d2d67a04b57cb20412`; exact extension-build-to-source correspondence is not established, so this is not a locally rebuilt-source benchmark. Separate child configuration homes contain no owner authentication. Synthetic temporary workspace only, existing Native 12B QAT/16K model, thinking off, no cloud fallback/new weights/configuration changes. Original scripts, configurations, events, fixture hashes and observer receipts remain ignored in codex-harness/trial-v1.
 
 | Check | Observed result |
