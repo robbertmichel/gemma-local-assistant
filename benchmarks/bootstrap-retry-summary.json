@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-28",
+  "status": "complete",
+  "scope": "Source-only preview recovery and model-free portability checks; no full installer or first enrolment qualification.",
+  "source_revision": "c207f15bf7e37ec1b64f8de50cb399e5a4e1b332",
+  "source_hashes": {
+    "bootstrap_install/commands.py": "f1fd6c1285200226dbacbde6470bca996fb219dac9bb8397420536dd2b63ff33",
+    "bootstrap_install/launch.py": "42b4638ce723cd38ec5d5b30d35c162528f522e793a90a28fd5391501b474cbd",
+    "tests/test_bootstrap_retry.py": "af8fda9be201113d754a6c3212f4ee6d06b1f0ba5d2984bdbe62aa499bcb2bbb",
+    "bootstrap_install/fetch.py": "3efb27b80800ccdd48343072129307b2fb44f426a7548c50360e7d4cdf4fa5bb",
+    "bootstrap_install/ownership.py": "c0cf13014f1a5c77f0872a0430ef31f4f412372738d9cbf1e1f6f22f3387e50f"
+  },
+  "payload_receipt_sha256": "d37512f8cd6c5e6e1cb664425b40611cae93b9bececc8a1aa2d9c82b7e1f99d0",
+  "machines": [
+    {
+      "machine": "M5",
+      "status": "complete",
+      "architecture": "arm64",
+      "memory_GiB": 24.0,
+      "planned_profile": "medium",
+      "bundle_bytes": 40341,
+      "payload_files": 17,
+      "bundle_pin_verified": true,
+      "private_modes_verified": true,
+      "actual_system_python_decline_pass": true,
+      "bundle_unchanged": true,
+      "app_system_tests_pass": true,
+      "bootstrap_methods_per_interpreter": 43,
+      "private_settings_preserved": true,
+      "ssh_files_preserved": true,
+      "model_process_preserved": true,
+      "model_was_running": true,
+      "desktop_launched": false,
+      "source_copied": false,
+      "installer_started": false,
+      "keys_enrolled": false,
+      "raw_receipt_sha256": "4825a20b8249348d363cbca220a651b6865dc5d58a7dc66c825396005972b254"
+    },
+    {
+      "machine": "M1 / Small",
+      "status": "complete",
+      "architecture": "arm64",
+      "memory_GiB": 8.0,
+      "planned_profile": "small",
+      "bundle_bytes": 40341,
+      "payload_files": 17,
+      "bundle_pin_verified": true,
+      "private_modes_verified": true,
+      "actual_system_python_decline_pass": true,
+      "bundle_unchanged": true,
+      "app_system_tests_pass": true,
+      "bootstrap_methods_per_interpreter": 43,
+      "private_settings_preserved": true,
+      "ssh_files_preserved": true,
+      "model_process_preserved": true,
+      "model_was_running": true,
+      "desktop_launched": false,
+      "source_copied": false,
+      "installer_started": false,
+      "keys_enrolled": false,
+      "raw_receipt_sha256": "5b2a6d0db8628b1e0e3297fabe80c30fb7d625d5a399cdba6b31b19ab142f3ff"
+    },
+    {
+      "machine": "Intel",
+      "status": "complete",
+      "architecture": "x86_64",
+      "memory_GiB": 32.0,
+      "planned_profile": "small",
+      "bundle_bytes": 40341,
+      "payload_files": 17,
+      "bundle_pin_verified": true,
+      "private_modes_verified": true,
+      "actual_system_python_decline_pass": true,
+      "bundle_unchanged": true,
+      "app_system_tests_pass": true,
+      "bootstrap_methods_per_interpreter": 43,
+      "private_settings_preserved": true,
+      "ssh_files_preserved": true,
+      "model_process_preserved": true,
+      "model_was_running": false,
+      "desktop_launched": false,
+      "source_copied": false,
+      "installer_started": false,
+      "keys_enrolled": false,
+      "raw_receipt_sha256": "1b71ec6bb12d9dcff7e6ff0d3b8f4ac8715655b1a8dbeca4fa450301d2e7c8bf"
+    }
+  ],
+  "local_gemma_reviews": [
+    {
+      "attempt": 1,
+      "status": "withheld",
+      "raw_sha256": "f86fcb0b7cb35fe986acfad4ef2dace6e417a2c3534e54377486341f0f9adc4e",
+      "host_assessment": "Withheld output limit"
+    },
+    {
+      "attempt": 2,
+      "status": "advice",
+      "raw_sha256": "b3673199348507b519a95381d25843bfe65c54d9c514aa72c69a5f1e50f3b2e5",
+      "host_assessment": "Incorrect success fall-through claim refuted by control flow and first/second/final-attempt success regressions; no code change from advice"
+    },
+    {
+      "attempt": 3,
+      "status": "advice",
+      "raw_sha256": "6c3b674ab392996fb6a954311db6436ad37393e08f635794d6120e388f53db8e",
+      "host_assessment": "Incorrect success fall-through claim refuted by control flow and first/second/final-attempt success regressions; no code change from advice"
+    }
+  ],
+  "review_budget_spent": 3,
+  "original_counterexamples": {
+    "methods": 6,
+    "failures": 2,
+    "errors": 7,
+    "old_source_sha256": "0573cbd92f552bc8718535bacdbd771ba9e2555238e51d864dcfddf09bd16cc1",
+    "old_test_sha256": "e383a9395e2ed1516acd69fd3092b960662eed5d1853f9e32fb5254ba5649f4c",
+    "receipt_sha256": "d9b8781714018fb5fd85b060159ba4bc2e75d0d191f0f65745cc2325ac8fa4b8"
+  },
+  "root_regression": {
+    "python_methods": 806,
+    "skips": 11,
+    "wall_seconds": 22.89,
+    "receipt_sha256": "ffa11dee31e63a95e2f3ddb2c3ec3bd240375b4609515c032309a9909036452a"
+  },
+  "limits": [
+    "Desktop automation/permissions, first SSH enrolment, full install/model-fit and peer registration remain open.",
+    "Decline runs do not copy source; retry tests use injected transport failures. Existing separate real SSH copy/wrong-key receipts are not replaced.",
+    "Every retry requires exact RETRY and retains source/destination/state; no trust bypass, automatic enrolment, installer or unbounded retry.",
+    "Local model advice is self-review; host execution decides acceptance. No independent review or measured token saving claimed."
+  ]
+}

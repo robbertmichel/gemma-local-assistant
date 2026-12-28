@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Source-bootstrap recovery and private app replay — 2026-12-28
+
+The source-only preview now offers exact `RETRY` after a failed Git transfer/check or timeout, up to three attempts with the same pinned source, destination and ownership receipt. Enter/EOF pauses; paused setup exits with status 1. Ownership, configuration, local-work and unexpected errors are not retried. No installer or SSH enrolment starts, and host-key verification stays in place. Seven regressions include success on the final attempt; the full root suite passes 806 methods with 11 skips.
+
+A fresh private 40,341-byte/17-file app is pinned to c207f15 and copied to M5, Small and Intel in separate ignored folders. Each Mac verifies its payload/modes, runs 43 bootstrap methods under both app Python and system Python, and performs an actual system-Python decline without changing the app, private settings, SSH files or original active/inactive models. No desktop automation, full installation, first enrolment or new source transfer is claimed from those decline runs. [Source-bound evidence](bootstrap-retry-summary.json) retains the prior failures and exact limits.
+
+Local Gemma supplies three bounded reviews: the first exceeds its output limit; the next two incorrectly claim that a successful fetch can reach the paused branch. Host inspection and executed first/second/final-attempt success checks refute that claim; no implementation change follows the false advice. Raw attempts are retained, the budget is spent, and host checks decide acceptance. Parent installer/cooperation gates remain open under 142–146.
+
 ## Dory 2 BF16 capacity preflight — 2026-12-28
 
 The official 8,243,634,912-byte Dory 2 BF16 GGUF passes its pinned checksum and metadata inspection against the locally compiled Dory 2 runtime. It has 774 tensors, including F32 and BF16; the old Dory 1 all-BF16 export audit does not apply. No download is needed.
