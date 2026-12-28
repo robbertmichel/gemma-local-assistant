@@ -131,6 +131,8 @@ Opened the [Python 3 JSON documentation](https://docs.python.org/3/library/json.
 
 ## macOS Local Network permission — assessed 2026-12-23
 
+Follow-up 2026-12-28: owner reports the permission allowed. The installed unsigned Intel bundle lacks the source-defined explanation; one-key metadata correction and rollback are saved, with clean-relaunch GUI connectivity still unqualified. Do not equate the setting or this metadata discrepancy with proven diagnosis. A new screenshot also exposes a separate Chrome Apple Events denial (-1743). [Apple Automation guidance](https://support.apple.com/en-au/guide/mac-help/mchl07817563/mac), checked today, places this permission under Privacy & Security → Automation. Normal URL opening now handles that precise denial; owner permission is unchanged. This may open another tab because inspection was denied; unrelated script/open errors still surface.
+
 [Apple TN3179](https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy) and [settings instructions](https://support.apple.com/en-gb/guide/mac-help/mchla4f49138/mac) explain app-child permission attribution and the Terminal/SSH exemption. Intel's app-only No route to host matches this distinction; its permission setting remains unverified. Add the usage explanation to common app packaging and owner instructions. Keep permission approval manual; no key, routing or privilege workaround. Recheck Intel from the app after the owner reviews Local Network.
 
 ## LiteRT adoption qualification resumed29–33 — 2026-12-21

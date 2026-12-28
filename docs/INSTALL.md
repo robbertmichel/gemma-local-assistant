@@ -287,6 +287,10 @@ To check setup or verify a remembered password without changing it:
 
 Verification prompts privately and reports whether the password matches. Forgotten it? Run the setup command again and restart the server. Keep passwords, session secrets and the active INI out of GitHub.
 
+### Does Gemma need permission to control Chrome?
+
+Opening Gemma uses the normal macOS URL opener. When Chrome is your default browser, the launcher first tries to reuse an existing Gemma tab. If macOS denies that Apple Events check with error -1743, Gemma opens its URL normally; it does not change your permissions. This can open another tab because reuse could not be checked. Other browser-check or URL-opening failures remain visible. Allowing Voice Assistant to control Google Chrome under [Privacy & Security → Automation](https://support.apple.com/en-au/guide/mac-help/mchl07817563/mac) enables tab reuse; this is separate from Local Network access to other Macs.
+
 ### How do I open another Mac's Gemma page?
 
 Start Gemma on the Mac that will do the work. On the other Mac, complete the [SSH setup above](#optional-rag-helper-and-ssh-across-computers), then open a Terminal and run this command, replacing `user@host` with that Mac's saved SSH destination:

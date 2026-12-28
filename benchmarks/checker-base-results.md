@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Chrome Automation denial no longer blocks launch — 2026-12-28
+
+An Intel screenshot shows macOS denying the existing-tab Apple Events check with -1743. The launcher now handles that precise denial by opening Gemma through the ordinary macOS URL opener. Successful tab reuse is unchanged; unrelated script errors, malformed replies and URL-opening failures remain visible. No permissions are changed and no browser or server process is stopped. A new tab may appear because inspection was denied.
+
+Three new regressions fail against the old implementation and pass after the repair. All ten launcher methods and the full 829-method Python suite pass, with eleven existing skips. This verifies the command/error and ownership paths; actual owner GUI relaunch remains a separate check. It does not repair or qualify Intel peer reachability. [Setup explanation](../docs/INSTALL.md#does-gemma-need-permission-to-control-chrome).
+
 ## Intel installed wrapper and energy preflight — 2026-12-28
 
 Both Intel Terminal peer controls can reach the other Macs and see their models. The retained GUI-process receipt is over five hours old, so it cannot establish the current result. The owner reports Voice Assistant is allowed in Local Network settings; their subsequent reachability answer was retracted while checking and remains pending.

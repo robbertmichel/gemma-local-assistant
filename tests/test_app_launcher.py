@@ -58,6 +58,37 @@ class AppWindowTest(unittest.TestCase):
         self.assertEqual(run.call_count, 2)
         run.assert_called_with(["/usr/bin/open", "-b", "com.google.Chrome", GEMMA_URL], check=True)
 
+    def test_denied_apple_events_opens_url_without_changing_permissions(self):
+        denied = unittest.mock.Mock(returncode=1, stderr="Not authorised to send Apple events (-1743)")
+        opened = unittest.mock.Mock(returncode=0)
+        with (patch("app.default_browser_id", return_value="com.google.Chrome"),
+              patch("app.subprocess.run", side_effect=[denied, opened]) as run,
+              patch("app.subprocess.Popen") as spawn,
+              patch("app.os.killpg") as kill):
+            app.show_gemma_window()
+        self.assertEqual(run.call_count, 2)
+        run.assert_called_with(["/usr/bin/open", "-b", "com.google.Chrome", GEMMA_URL], check=True)
+        spawn.assert_not_called()
+        kill.assert_not_called()
+
+    def test_denied_apple_events_preserves_open_failure(self):
+        denied = unittest.mock.Mock(returncode=1, stderr="Not authorised (-1743)")
+        failure = app.subprocess.CalledProcessError(1, ["/usr/bin/open"])
+        with (patch("app.default_browser_id", return_value="com.google.Chrome"),
+              patch("app.subprocess.run", side_effect=[denied, failure]) as run):
+            with self.assertRaises(app.subprocess.CalledProcessError):
+                app.show_gemma_window()
+        self.assertEqual(run.call_count, 2)
+
+    def test_unexpected_tab_check_result_is_not_success(self):
+        with (patch("app.default_browser_id", return_value="com.google.Chrome"),
+              patch("app.subprocess.run") as run):
+            run.return_value.returncode = 0
+            run.return_value.stdout = "maybe"
+            with self.assertRaisesRegex(RuntimeError, "Unexpected Chrome tab"):
+                app.show_gemma_window()
+        run.assert_called_once()
+
     def test_automation_failure_does_not_open_duplicate_tab(self):
         with (patch("app.default_browser_id", return_value="com.google.Chrome"),
               patch("app.subprocess.run") as run):

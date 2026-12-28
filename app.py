@@ -61,8 +61,16 @@ def show_gemma_window() -> None:
         capture_output=True, text=True, timeout=30,
     )
     if result.returncode:
-        raise RuntimeError(f"Could not check Chrome for an existing Gemma tab: {result.stderr.strip()}")
-    if result.stdout.strip() == "false":
+        if "(-1743)" not in result.stderr:
+            raise RuntimeError(f"Could not check Chrome for an existing Gemma tab: {result.stderr.strip()}")
+        # Launch Services can open the URL without Chrome Automation permission.
+        # Tab reuse remains unavailable until the owner allows Apple Events.
+        subprocess.run(["/usr/bin/open", "-b", "com.google.Chrome", GEMMA_URL], check=True)
+        return
+    found = result.stdout.strip()
+    if found not in ("true", "false"):
+        raise RuntimeError("Unexpected Chrome tab check result")
+    if found == "false":
         subprocess.run(["/usr/bin/open", "-b", "com.google.Chrome", GEMMA_URL], check=True)
 
 
