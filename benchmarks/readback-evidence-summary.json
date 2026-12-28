@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "source_commit": "4d7a2ac6f2fd0fa9c0de46be51f25ecbb1fd6591",
-  "status": "deployed_pending_physical_retest",
+  "status": "deployed_narrow_readback_owner_verified",
   "scope": "Fileless literal speech with completed checker evidence; selected words separate from metadata. No ASR/VAD/voice/runtime/auth policy change.",
   "full_python": {
     "methods": 818,
@@ -54,7 +54,7 @@
     }
   ],
   "limitations": [
-    "SpeechQueue is instrumented in separate Flask fixtures; no new physical audio/microphone qualification claimed.",
+    "SpeechQueue is instrumented in separate Flask fixtures. Owner microphone/voice retest verifies instruction omission only; broader recognition, late-result and whole-pipeline qualification remain open.",
     "Fixture authentication bypass applies only to the independent test process; production login/API protection remains enforced.",
     "Missing selected text retains legacy review. Added guidance and nonliteral review retain existing review path; non-string/non-null selected-text values rejected.",
     "Owner automatic recording-stop success recorded separately; this repair changes no recording/VAD settings.",
@@ -77,5 +77,14 @@
     "web-refresh.log": "cda7b7442d738088f2587a4f9f635917f40947264d2ef01c72172f9ad63c9671",
     "peer-probe.py": "406e81d86b54935aec4194b89a4bc72c2adf13288072e07d1c5e40982dfce6ac",
     "source-sync.log": "6f1854a2f9f01545b02639464b0610bb725938e3aed0f48c25ebcd2ce6342437"
+  },
+  "owner_retest": {
+    "date": "2026-12-28",
+    "machine": "Small / 8 GiB",
+    "evidence": "Owner reports displayed and spoken reply omit the readback instruction, preserving the selected Apple body.",
+    "narrow_readback_pass": true,
+    "recognition_name_word_and_amount_errors_remain": true,
+    "broad_transcription_review_qualified": false,
+    "private_receipt_sha256": "40a8dd964370cfbe834c84d62cf5314da60574c5f47a2e11c1f302a0a88c1139"
   }
 }

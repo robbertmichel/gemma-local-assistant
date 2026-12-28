@@ -1,3 +1,9 @@
+## AUTO-QUEUE-25 owner accepts narrow readback repair — 2026-12-28
+
+- Owner responds to requested Small microphone retest: displayed/spoken reply now excludes Repeat only and follows the selected Apple body. Narrow instruction-omission repair accepted. Apple misrecognises a name, word and amount; compact Whisper difference is closer in this trial. Do not equate exact readback with accurate ASR, auto-select Whisper, infer full checker text from compact differences or close broader task 85. Normal automatic-stop success recorded in the previous trial remains separate.
+- Private owner observation retained under readback-evidence-v1/owner-retest-154848.json; public summary binds its hash and stores generic outcome only. No raw personal transcript/audio/connection details published. Inventory: benchmarks/readback-evidence-summary.json, living report, checkpoint; private TODO 85 updated. Count remains 81/154 because broader chosen/edited wording, critical words and late/stale review acceptance remain open. No source/runtime/config changes or new inference; prior 818 Python methods/11 skips and all 12 JavaScript files still cover unchanged code.
+- Validate private/public observation reconciliation, source/receipt/protected hashes, TODO count/numbering and staged privacy before commit/push. Source-only peer sync afterward; no service restart. Next concrete human check can correct the draft and select Use my edited text, verifying selected corrected wording controls both display and speech. Do not mark that unperformed check passed.
+
 ## AUTO-QUEUE-24 speech-evidence fix active on all Macs — 2026-12-28
 
 - 4d7a2ac verified source committed/pushed/source-synced to Small and Intel; private settings and model PIDs preserved. Final root 818 Python methods/11 skips and all 12 JavaScript files pass, including actual sendChat payload and additional-guidance exclusion. No source changes after those checks.
