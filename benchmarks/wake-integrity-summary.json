@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-28",
+  "scope": "Code-integrity fix, unchanged valid thresholds; no live wake/ASR accuracy qualification",
+  "original_filter_failure": "Drops an uncertain do not segment but emits Hey Gemma, delete the invoice",
+  "machines": [
+    {
+      "machine": "M5",
+      "status": "passed",
+      "tests": 37,
+      "source_sha256": "06f8e726c0ebff60c09243803420cbc34291836073ac47283a23d0609929f787",
+      "test_hashes": {
+        "tests/test_transcription_quality.py": "a22ba93b1c1691af403aefd988cb50afe8b98ed7d59833dd10ccf2f3dd6aee33",
+        "tests/test_native_small.py": "c75f2c9b75846f568cda841ea0c1fe1bf14b17b06302dcf7405b82f82a5e45bb",
+        "tests/test_apple_transcription.py": "dbe595f1a776c05236405fe826c4bde56b1b17c76d8d150a9f68ca7a6d8cb7d1",
+        "tests/test_transcribe_ffmpeg.py": "53686741418bd7f7cad206275fc4c2f5eb2c36055864ad309b4357e6f81bca1a"
+      },
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "scope": "Exact-source filter/handler tests in separate process, no live server patch, no real microphone or acoustic qualification"
+    },
+    {
+      "machine": "Intel",
+      "status": "passed",
+      "tests": 37,
+      "source_sha256": "06f8e726c0ebff60c09243803420cbc34291836073ac47283a23d0609929f787",
+      "test_hashes": {
+        "tests/test_transcription_quality.py": "a22ba93b1c1691af403aefd988cb50afe8b98ed7d59833dd10ccf2f3dd6aee33",
+        "tests/test_native_small.py": "c75f2c9b75846f568cda841ea0c1fe1bf14b17b06302dcf7405b82f82a5e45bb",
+        "tests/test_apple_transcription.py": "dbe595f1a776c05236405fe826c4bde56b1b17c76d8d150a9f68ca7a6d8cb7d1",
+        "tests/test_transcribe_ffmpeg.py": "53686741418bd7f7cad206275fc4c2f5eb2c36055864ad309b4357e6f81bca1a"
+      },
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "scope": "Exact-source filter/handler tests in separate process, no live server patch, no real microphone or acoustic qualification"
+    },
+    {
+      "machine": "M1",
+      "status": "passed",
+      "tests": 37,
+      "source_sha256": "06f8e726c0ebff60c09243803420cbc34291836073ac47283a23d0609929f787",
+      "test_hashes": {
+        "tests/test_transcription_quality.py": "a22ba93b1c1691af403aefd988cb50afe8b98ed7d59833dd10ccf2f3dd6aee33",
+        "tests/test_native_small.py": "c75f2c9b75846f568cda841ea0c1fe1bf14b17b06302dcf7405b82f82a5e45bb",
+        "tests/test_apple_transcription.py": "dbe595f1a776c05236405fe826c4bde56b1b17c76d8d150a9f68ca7a6d8cb7d1",
+        "tests/test_transcribe_ffmpeg.py": "53686741418bd7f7cad206275fc4c2f5eb2c36055864ad309b4357e6f81bca1a"
+      },
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "scope": "Exact-source filter/handler tests in separate process, no live server patch, no real microphone or acoustic qualification"
+    }
+  ],
+  "original_new_regression_run": "Original new-regression subset: seven methods, nine assertion failures and five malformed-input errors",
+  "original_source_sha256": "63dc9c96845c2c703694394625481858574dab2b66b35d340f60c31c175165cb",
+  "original_failure_log_sha256": "46ae931d9b777633499ec925e8568f753c8f1c0254f0fbaee7ed1a538a54f462",
+  "full_python_tests": {
+    "methods": 792,
+    "skips": 11,
+    "status": "passed"
+  },
+  "live_service_scope": "Source update only. No live web/CLI restart or patch; normal restart loads the new wake filter. Apple wake remains blocked and normal reviewed dictation unchanged."
+}

@@ -27,3 +27,36 @@ class WakeQualityTest(unittest.TestCase):
         self.assertEqual(wake_text({"segments": [first, second]}),
                          "Hey Gemma, tell me the time")
         self.assertEqual(first["text"], "Hey Gemma,")
+
+    def test_uncertain_negation_or_amount_cannot_be_removed_from_a_command(self):
+        for uncertain in ('do not','seventeen euros','only invoice B'):
+            data={'segments':[self.segment(text='Hey Gemma,'),
+                self.segment(text=uncertain,avg_logprob=-1.1),
+                self.segment(text='delete the invoice')]}
+            self.assertEqual(wake_text(data),'')
+            self.assertEqual(data['segments'][1]['text'],uncertain)
+
+    def test_boolean_and_out_of_range_metadata_reject_the_utterance(self):
+        for field,value in [('no_speech_prob',False),('avg_logprob',True),
+                            ('compression_ratio',True),('no_speech_prob',-.1),
+                            ('no_speech_prob',1.1),('avg_logprob',.1),
+                            ('compression_ratio',0),('compression_ratio',-1)]:
+            with self.subTest(field=field,value=value):
+                self.assertEqual(wake_text({'segments':[self.segment(**{field:value})]}),'')
+
+    def test_malformed_result_or_segment_fails_closed(self):
+        for result in (None,[],{'segments':None},{'segments':'text'},
+                       {'segments':[None]},{'segments':[{'text':17}]},
+                       {'segments':[self.segment(),{}]}):
+            with self.subTest(result=result): self.assertEqual(wake_text(result),'')
+
+    def test_valid_threshold_boundaries_and_empty_segments_are_preserved(self):
+        data={'segments':[{'text':' '},self.segment(no_speech_prob=.5999,
+              avg_logprob=-1.0,compression_ratio=2.4)]}
+        self.assertEqual(wake_text(data),'Hey Gemma')
+        self.assertEqual(wake_text({'segments':[]}), '')
+        class NumericFloat(float): pass
+        self.assertEqual(wake_text({'segments':[self.segment(no_speech_prob=NumericFloat(.1))]}),'Hey Gemma')
+        for field in ('no_speech_prob','avg_logprob','compression_ratio'):
+            for value in (float('inf'),float('-inf'),10**1000,-10**1000):
+                self.assertEqual(wake_text({'segments':[self.segment(**{field:value})]}),'')

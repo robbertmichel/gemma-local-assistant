@@ -59,6 +59,21 @@ class FfmpegLookupTest(unittest.TestCase):
                 self.assertEqual(reply.json["text"], expected)
                 self.assertFalse(routes_speech.Path(model.transcribe.call_args.args[0]).exists())
 
+    def test_uncertain_negation_rejects_wake_but_preserves_reviewed_dictation(self):
+        text='Hey Gemma, do not delete the invoice.'
+        model=Mock()
+        model.transcribe.return_value={'text':text,'segments':[
+            {'text':part,'no_speech_prob':.1,'avg_logprob':confidence,'compression_ratio':1.0}
+            for part,confidence in [('Hey Gemma,',-.2),('do not',-1.1),('delete the invoice.',-.2)]]}
+        with patch('web.routes_speech.ensure_ffmpeg',return_value=True), \
+             patch.object(routes_speech,'_model',model):
+            for wake,expected in [('1',''),('0',text)]:
+                reply=app.test_client().post('/api/transcribe',data={
+                    'audio':(io.BytesIO(b'audio'),'wake.wav'),'wake':wake})
+                self.assertEqual(reply.status_code,200)
+                self.assertEqual(reply.json['text'],expected)
+                self.assertFalse(routes_speech.Path(model.transcribe.call_args.args[0]).exists())
+
 
 if __name__ == "__main__":
     unittest.main()

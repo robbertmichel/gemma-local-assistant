@@ -8,16 +8,25 @@ import math
 
 
 def wake_text(result: dict) -> str:
-    """Reject uncertain/repetitive segments before automatic command handling."""
+    """Reject an unreliable utterance without dropping negation or amounts."""
+    if not isinstance(result, dict) or not isinstance(result.get('segments'), list):
+        return ''
     accepted = []
-    for segment in result.get("segments", []):
+    for segment in result['segments']:
+        if not isinstance(segment, dict) or not isinstance(segment.get('text'), str):
+            return ''
+        text = segment['text'].strip()
+        if not text:
+            continue
         values = [segment.get(key) for key in
                   ("no_speech_prob", "avg_logprob", "compression_ratio")]
-        if any(not isinstance(value, (int, float)) or not math.isfinite(value)
+        if any(isinstance(value, bool) or not isinstance(value, (int, float))
                for value in values):
-            continue
+            return ''
         silence, logprob, compression = values
-        if silence >= 0.6 or logprob < -1.0 or compression > 2.4:
-            continue
-        accepted.append(segment.get("text", "").strip())
+        # Check bounded ranges before conversion, including enormous integers.
+        if (not (0 <= silence < .6 and -1 <= logprob <= 0 and 0 < compression <= 2.4)
+                or any(not math.isfinite(value) for value in values)):
+            return ''
+        accepted.append(text)
     return " ".join(text for text in accepted if text)

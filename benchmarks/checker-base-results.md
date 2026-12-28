@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Automatic wake utterance integrity — 2026-12-28
+
+The existing filter could discard an uncertain “do not” segment and return “Hey Gemma, delete the invoice” from the remaining confident segments. New regression cases expose that transformation plus boolean/range errors and malformed-result crashes: seven methods on the old source produce nine assertion failures and five errors. The repaired filter rejects the entire unreliable utterance, preserving word order and valid thresholds; empty segments remain harmless. Reviewed dictation still returns the complete transcription, verified through the actual Flask handler with a synthetic transcription result.
+
+Thirty-seven focused metadata/native-wrapper/Apple/handler methods pass on each actual M5, M1 and Intel with exact source hashes, private settings and resident model states preserved; full root Python suite passes 792 methods with 11 skips. [The receipt](wake-integrity-summary.json) binds the original failure and new source. These are isolated code/handler checks, not real microphone, wake accuracy, VAD, false-activation or performance measurements. No speech models, recording/backend settings or audio queues change. Source is deployed separately; existing live services were not restarted, and the new filter loads on their next normal start. Apple wake and the inactive room prototype remain gated.
+
 ## Room-session controller replay — 2026-12-28
 
 An inactive [controller prototype](../voice/room_session.py) now has ten model-free replay methods covering explicit consent, mode transitions, 60-second expiry, entry/character limits, quoted/ordinary/own-voice/overlap silence, a reply-end follow-up window, stale/cross-session identities, half-duplex playback, interrupt/mute/exit and bad-clock handling. The focused checks and full 787-method Python suite pass (11 skips, 23.21 s). A bounded local Gemma review proposes late follow-up, capacity, identity and clock cases; host checks decide the result.
