@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## LiteRT constrained JSON development smoke — 2026-12-28
+
+The installed SDK can enforce a JSON schema while streaming. Three synthetic cases preserve a decimal amount, an unknown amount as null, and the actual amount beside a rejected alternative. All six constrained/unconstrained outputs are valid JSON; both arms get the amounts right. Only the constrained arm receives the EUR enum. The prose does not demand ISO currency, so the baseline saying euros is not a reasoning error or a fair 0/3 accuracy score. [Source-bound results](litert-constraints-summary.json).
+
+Constrained requests take 1.36–1.46 s versus 0.31–0.91 s for the sequential controls, adding about 0.55–1.12 s in this smoke. Two earlier setup failures occur before generation: an app-only import in the SDK environment and a missing cache directory. Both remain recorded. The corrected run finishes with no guard stop, verified cleanup and the original Native worker/private settings restored. No production adapter change follows: held-out exact-format/near-capacity quality, tool interaction and whole-app memory/energy remain unqualified. Kernel process counters are not whole-host power.
+
 ## Local Codex harness with Gemma — 2026-12-28
 
 The installed Codex client can use the pinned local oMLX Responses implementation, including namespace tools, a genuine read-only MCP call, shell execution and a disposable Python repair. The final function passes two public and three held-out checks. Protected tests and instructions remain unchanged. Active-request cancellation is observed, a fresh client returns READY, and the repaired file survives both. [Source-bound results](harness-agentic-summary.json).

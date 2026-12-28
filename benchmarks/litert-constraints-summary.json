@@ -1,0 +1,149 @@
+{
+  "date": "2026-12-28",
+  "scope": "Installed LiteRT streaming JSON-schema development smoke, pinned 12B GPU/16K/ring buffer/thinking off. No HTTP adapter, production or release accuracy change.",
+  "sdk_sha256": "c5906aebced63602be5e2681b7df34a44eee222c9143fd7d296a6aa75967cf7d",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "amount": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "currency": {
+        "type": "string",
+        "enum": [
+          "EUR"
+        ]
+      }
+    },
+    "required": [
+      "amount",
+      "currency"
+    ],
+    "additionalProperties": false
+  },
+  "cases": [
+    {
+      "id": "decimal",
+      "constrained": false,
+      "text": "{\"amount\": 1.01, \"currency\": \"euros\"}",
+      "valid_object": true,
+      "exact_semantics": false,
+      "decoded_tokens": 16,
+      "seconds": 0.9128834999864921
+    },
+    {
+      "id": "decimal",
+      "constrained": true,
+      "text": "{\"amount\": 1.01, \"currency\": \"EUR\"}",
+      "valid_object": true,
+      "exact_semantics": true,
+      "decoded_tokens": 16,
+      "seconds": 1.4634571670321748
+    },
+    {
+      "id": "unknown",
+      "constrained": false,
+      "text": "{\"amount\": null, \"currency\": \"euros\"}",
+      "valid_object": true,
+      "exact_semantics": false,
+      "decoded_tokens": 12,
+      "seconds": 0.32833216607104987
+    },
+    {
+      "id": "unknown",
+      "constrained": true,
+      "text": "{\"amount\": null, \"currency\": \"EUR\"}",
+      "valid_object": true,
+      "exact_semantics": true,
+      "decoded_tokens": 12,
+      "seconds": 1.3643986659590155
+    },
+    {
+      "id": "negation",
+      "constrained": false,
+      "text": "{\"amount\": 17, \"currency\": \"euros\"}",
+      "valid_object": true,
+      "exact_semantics": false,
+      "decoded_tokens": 14,
+      "seconds": 0.3136716659646481
+    },
+    {
+      "id": "negation",
+      "constrained": true,
+      "text": "{\"amount\": 17, \"currency\": \"EUR\"}",
+      "valid_object": true,
+      "exact_semantics": true,
+      "decoded_tokens": 14,
+      "seconds": 1.4325232920236886
+    }
+  ],
+  "load_seconds": 1.5012739589437842,
+  "process_before": {
+    "rss_bytes": 28131328,
+    "user_cpu_seconds": 1.957940864,
+    "system_cpu_seconds": 0.392494496,
+    "rusage_v6_available": true,
+    "ri_diskio_bytesread": 6412075008,
+    "ri_diskio_byteswritten": 4096,
+    "ri_logical_writes": 32768,
+    "ri_energy_nj": 8584072966,
+    "ri_penergy_nj": 8582711822,
+    "ri_instructions": 15678315053,
+    "ri_cycles": 10213194280
+  },
+  "process_after": {
+    "rss_bytes": 448872448,
+    "user_cpu_seconds": 5.971992576,
+    "system_cpu_seconds": 0.963422848,
+    "rusage_v6_available": true,
+    "ri_diskio_bytesread": 7470845952,
+    "ri_diskio_byteswritten": 60547072,
+    "ri_logical_writes": 60875928,
+    "ri_energy_nj": 27458234012,
+    "ri_penergy_nj": 27410669977,
+    "ri_instructions": 61129781519,
+    "ri_cycles": 29445633994
+  },
+  "guard": {
+    "cleanup_confirmed": true,
+    "stop_reason": null,
+    "elapsed_s": 10.059710375033319,
+    "sampled_process_tree_peak_rss_bytes": 847134720,
+    "sampled_process_tree_peak_physical_bytes": 2564952456,
+    "whole_host_min_available": 5072191488,
+    "host_swap_start_bytes": 3290824704,
+    "host_swap_end_bytes": 3290824704
+  },
+  "restored_original_state": true,
+  "private_settings_preserved": true,
+  "artifact_sha256": {
+    "plan.json": "bfde422f42bbc6ccc7f722b889ceb3174a73822842c4f722038b1e74331b7a9a",
+    "result.json": "37c3bde73e564bcef16d7c9efab0630de639310863582c45dff2148749cdfd34",
+    "observer.json": "6ad70b778669b5942cdfff7180368876f7b715cdc2fa8e0e01de525d740c028e",
+    "controller.json": "76880fbd9b2eba945f16ef13c70303a05538696266909e919b951a8dc5347294"
+  },
+  "retained_setup_failures": [
+    {
+      "version": 1,
+      "stage": "before engine creation",
+      "error": "SDK environment imported app-only ollama dependency",
+      "observer_sha256": "da5f411647d684058a6181a86740c093317ecd835476d975b975ba98a841de2f"
+    },
+    {
+      "version": 2,
+      "stage": "engine creation before generation",
+      "error": "SDK cache directory absent",
+      "observer_sha256": "1d738a1cb7386b1f9b46c8a8ddfb7e3f93b41330bbbc3dfa59813230e2f56964"
+    }
+  ],
+  "decision": "Binary JSON-schema streaming support confirmed in three synthetic development cases; production adapter still rejects response_format. Item 48 remains open for held-out exact-format/near-capacity quality and whole-app memory/energy.",
+  "limitations": [
+    "All six outputs are valid JSON. Amount, missing/null and rejected alternative are correct in both arms.",
+    "Only the constrained arm receives the EUR enum. The prose does not demand ISO currency, so baseline euros is not a reasoning error and 0/3 is not a fair accuracy score.",
+    "Sequential baseline/constrained cases are not a paired release-quality or energy benchmark. Constraints increase response time in this smoke.",
+    "Kernel per-process energy counters are not whole-host/device energy; RSS/charged views overlap."
+  ]
+}
