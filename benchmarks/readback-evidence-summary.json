@@ -1,7 +1,7 @@
 {
   "date": "2026-12-28",
   "source_commit": "4d7a2ac6f2fd0fa9c0de46be51f25ecbb1fd6591",
-  "status": "deployed_narrow_readback_owner_verified",
+  "status": "deployed_small_review_workflow_owner_verified",
   "scope": "Fileless literal speech with completed checker evidence; selected words separate from metadata. No ASR/VAD/voice/runtime/auth policy change.",
   "full_python": {
     "methods": 818,
@@ -112,5 +112,22 @@
     "scope": "Owner-reported modified-text submission and displayed corrections; exact draft/route and acoustic match not independently captured. Deliberately altered speech is development evidence, not general ASR quality.",
     "broad_transcription_review_qualified": false,
     "private_receipt_sha256": "2c853d00fa944068cd06634b4845e2180f02e1d8355ab21b51bfe7c6ed1e8424"
+  },
+  "owner_late_check": {
+    "date": "2026-12-28",
+    "machine": "Small / 8 GiB",
+    "context": "Requested normal recording followed by Send before the independent checker finishes.",
+    "no_interruption_reported": true,
+    "no_noticeable_delay_reported": true,
+    "no_text_or_reply_change_reported": true,
+    "timed_latency_measurement": null,
+    "evidence": "Owner reports no interruption or delay, then explicitly confirms nothing changed."
+  },
+  "small_review_workflow_acceptance": {
+    "todo_item": 85,
+    "owner_observed_workflow_complete": true,
+    "scope": "Primary/edited wording selection, literal instruction omission, normal recording auto-stop, good/fast speech and late-check non-interruption/non-mutation.",
+    "recognition_accuracy_and_whole_pipeline_resource_qualification": false,
+    "other_machines_review_acceptance": false
   }
 }
