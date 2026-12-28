@@ -175,6 +175,8 @@ Copy the whole app to your other Mac through a private channel. It carries the h
 
 The destination needs Apple's Command Line Tools and working SSH key access to the first Mac for this preview. On opening, the app asks Terminal to show the source, version and public fingerprint. macOS may ask you to allow that automation; this remains your choice. Choose a destination and type `COPY` to approve the source copy. Other answers exit without copying. No installer is run. Existing source/configuration/models stay protected by the same destination-ownership and local-work checks as the command below. Private resume state lives under `~/Library/Application Support/Gemma Bootstrap/`, so the copied app stays unchanged. First-login enrolment, the full installation and peer registration still need their own rollout checks.
 
+If the source copy times out or fails, check that the first Mac is awake and SSH key access works. Type `RETRY` to retry the same pinned copy, up to three attempts in one run, or press Enter to pause. Keep the destination and resume folder shown in Terminal; reopening the app with that destination can resume the owned copy. Configuration, changed ownership and local-work errors stop without retrying. A changed host fingerprint still needs verification on the first Mac; the app never bypasses it or removes saved trust. Paused setup returns a failure status and starts no installer or key enrolment.
+
 From an existing checkout on the intended destination, inspect a dry plan with:
 
 ```bash

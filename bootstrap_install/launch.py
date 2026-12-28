@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 
 from .bundle import verify
+from .commands import TransferError
 from .fetch import fetch
 from .plan import installation
 
@@ -34,19 +35,38 @@ def run(bundle,*,ask=input,tell=print,facts=None,home=None):
             tell('Source copy not approved.');return {'stage':'declined'}
     except EOFError:
         tell('Source copy not approved.');return {'stage':'declined'}
-    result=fetch(source,destination,state,facts,approved=True)
+    result=_copy_with_retry(source,destination,state,facts,ask,tell)
+    if result['stage']=='retry-pending':return result
     tell('Pinned source ready. No installer started and no SSH keys enrolled.')
     tell('Keep the resume state at: '+str(state))
     return result
 
 
+def _copy_with_retry(source,destination,state,facts,ask,tell):
+    for attempt in range(1,4):
+        try:return fetch(source,destination,state,facts,approved=True)
+        except (TransferError,subprocess.TimeoutExpired) as error:
+            tell('Source copy did not finish: '+str(error))
+            tell('Keep the destination and resume folder: '+str(state))
+            tell('Check that your first Mac is awake and SSH key access works. '
+                 'If its fingerprint changed, verify it on that Mac; do not bypass the check.')
+            if attempt==3:break
+            try:answer=ask('Type RETRY to try this same pinned copy again, or press Enter to stop: ')
+            except EOFError:break
+            if answer.strip()!='RETRY':break
+    tell('Setup paused. Reopen this app with the same destination to resume; '
+         'no installer started and no SSH keys enrolled.')
+    return {'stage':'retry-pending','attempts':attempt,'installer_started':False,'keys_enrolled':False}
+
+
 def main():
-    try:run(Path(__file__).resolve().parents[3])
+    try:
+        result=run(Path(__file__).resolve().parents[3])
+        return 0 if result.get('stage') in {'source-ready','declined'} else 1
     except KeyboardInterrupt:
         print('Setup stopped. Retained partial transfers can be resumed.');return 130
     except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as error:
         print('Setup could not finish: '+str(error));return 1
-    return 0
 
 
 if __name__=='__main__':raise SystemExit(main())

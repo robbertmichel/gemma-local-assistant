@@ -7,6 +7,10 @@ import subprocess
 import tempfile
 
 
+class TransferError(RuntimeError):
+    """Git transport/check failed with a retained private per-attempt log."""
+
+
 def validate_timeout(timeout):
     if type(timeout) not in (int,float) or not 0<timeout<=600:
         raise ValueError('Choose a finite Git timeout of at most 600 seconds')
@@ -39,7 +43,7 @@ def git(arguments,store,ssh_command,timeout=120):
                 try:os.killpg(process.pid,signal.SIGKILL)
                 except ProcessLookupError:pass
                 raise
-            if code:raise RuntimeError('Git transfer/check failed; retained private log: '+error.name)
+            if code:raise TransferError('Git transfer/check failed; retained private log: '+error.name)
         output.seek(0);body=output.read(16*1024**2+1)
         if len(body)>16*1024**2:raise ValueError('Git metadata exceeds the bootstrap inspection limit')
         return body
