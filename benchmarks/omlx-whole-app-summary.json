@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-28",
+  "status": "comparison_completed_keep_current_routing",
+  "machine": "M5 / 24 GiB",
+  "order": [
+    "omlx",
+    "native",
+    "litert"
+  ],
+  "thinking": false,
+  "context": 16384,
+  "new_swap_limit_bytes": 268435456,
+  "omlx_cache_caps_bytes": {
+    "hot": 268435456,
+    "ssd": 268435456
+  },
+  "variants": {
+    "omlx": {
+      "workflow_status": "complete",
+      "browser_status": "complete",
+      "turns": [
+        {
+          "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+          "answer": "READY",
+          "first_playback_observed_seconds": 13.620033166953363,
+          "finished_seconds": 14.85570595797617
+        },
+        {
+          "label": "repeat; installed retention policy",
+          "answer": "READY",
+          "first_playback_observed_seconds": 0.86085545795504,
+          "finished_seconds": 2.1121389579493552
+        },
+        {
+          "label": "fresh reply after Stop",
+          "answer": "READY",
+          "first_playback_observed_seconds": 2.41492091701366,
+          "finished_seconds": 3.651850917027332
+        }
+      ],
+      "generation_busy_at_stop": true,
+      "engine_busy_at_stop": true,
+      "ui_stop_seconds": 0.019857540959492326,
+      "observed_engine_idle_seconds_after_stop": 0.1348403749288991,
+      "browser_checks": {
+        "no_late_playback": true,
+        "wav_audio": true,
+        "stop_and_recovery": true
+      },
+      "resources": {
+        "peak_server_rss_bytes": 4941905920,
+        "peak_server_charged_bytes": 10173538344,
+        "host_swap_before": 2941386752,
+        "host_swap_peak": 2941386752,
+        "host_swap_after": 2941386752,
+        "guard_stop_reason": null,
+        "deadline_seconds": 600
+      },
+      "whole_host_min_available_bytes": 3901571072,
+      "process_tree_peak_rss_bytes": 6298501120,
+      "process_tree_peak_charged_bytes": 11841643936,
+      "host_swap_start_bytes": 2941386752,
+      "host_swap_end_bytes": 2941386752,
+      "outer_guard_stop_reason": null,
+      "owned_cleanup_confirmed": true,
+      "original_native_restored": true,
+      "private_settings_preserved": true,
+      "model_process_counters": {
+        "initial_process": {
+          "rss_bytes": 255557632,
+          "charged_bytes": 209847256,
+          "user_cpu_seconds": 1.9842112499999998,
+          "system_cpu_seconds": 0.7827195833333332,
+          "rusage_v6_available": true,
+          "ri_diskio_bytesread": 58044416,
+          "ri_diskio_byteswritten": 122880,
+          "ri_logical_writes": 438372,
+          "ri_energy_nj": 6370224210,
+          "ri_penergy_nj": 6234383390,
+          "ri_instructions": 24954850242,
+          "ri_cycles": 8554904168
+        },
+        "final_process": {
+          "rss_bytes": 1577058304,
+          "charged_bytes": 8837635896,
+          "user_cpu_seconds": 5.750222333333332,
+          "system_cpu_seconds": 5.251199708333333,
+          "rusage_v6_available": true,
+          "ri_diskio_bytesread": 5188833280,
+          "ri_diskio_byteswritten": 2678427648,
+          "ri_logical_writes": 2679431344,
+          "ri_energy_nj": 36626393803,
+          "ri_penergy_nj": 36410552949,
+          "ri_instructions": 105235734252,
+          "ri_cycles": 41930355171
+        }
+      },
+      "counter_delta_after_ready": {
+        "user_cpu_seconds": 3.766011083333333,
+        "system_cpu_seconds": 4.468480125,
+        "ri_diskio_bytesread": 5130788864,
+        "ri_diskio_byteswritten": 2678304768,
+        "ri_energy_nj": 30256169593
+      },
+      "stream_requests": 4,
+      "receipt_sha256": {
+        "plan.json": "10fac8e903ba6e45d669348368d65e523a44d00363dde9d75ab0e64cc24d2c40",
+        "controller.json": "0d2cd9709b2da43cdc51b42534ad5dd18f1e9bf205e8bbc69c0ff84deada8f4a",
+        "observer.json": "07bed7115b1861174986154d3b49d7d833db7cc9a6b00ed6e7111e25c5081017",
+        "result.json": "816a1e003b07037c03c2d88bf135c63dca55bc2d960bd4abdc8ebaee8c4c500d",
+        "result-browser.json": "a128758595a9ce154f3dd27d03f3738da4e77d480608bbd48daddfa5aa8ff0e1",
+        "adapter-metrics.json": "c07fb63f5d153f2a3f6057bf66fea967b1953245b8abf83e0b0e69a57a6594b4",
+        "adapter.py": "3e323c2b1a6c3c3f6b1e6ac1987877711768c40ecef2f69e9d18e1b1d915d52e",
+        "worker.py": "3236e4826c047a25e2884682484bb58e0459291cb0deba6d46b54575b711ae60",
+        "resources.py": "37c8bb05b855379453093870606ceed600b352cdf50454bca52c1beda8858c20"
+      },
+      "readiness_ms": 13635.16766706016,
+      "trial_ssd_cache_directory_logical_bytes_at_shutdown": 348552192
+    },
+    "native": {
+      "workflow_status": "failed",
+      "browser_status": "running",
+      "turns": [
+        {
+          "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+          "answer": "READY",
+          "first_playback_observed_seconds": 4.96565466595348,
+          "finished_seconds": 6.20060162502341
+        },
+        {
+          "label": "repeat; installed retention policy",
+          "answer": "READY",
+          "first_playback_observed_seconds": 0.7291753749595955,
+          "finished_seconds": 1.980118624982424
+        }
+      ],
+      "generation_busy_at_stop": null,
+      "engine_busy_at_stop": null,
+      "ui_stop_seconds": null,
+      "observed_engine_idle_seconds_after_stop": null,
+      "browser_checks": {},
+      "resources": {
+        "peak_server_rss_bytes": 9340780544,
+        "peak_server_charged_bytes": 3879101296,
+        "host_swap_before": 2932998144,
+        "host_swap_peak": 3305177088,
+        "host_swap_after": 3458662400,
+        "guard_stop_reason": "Host swap grew >256MiB",
+        "deadline_seconds": 600
+      },
+      "whole_host_min_available_bytes": 3347234816,
+      "process_tree_peak_rss_bytes": 10593763328,
+      "process_tree_peak_charged_bytes": 6366339864,
+      "host_swap_start_bytes": 2932998144,
+      "host_swap_end_bytes": 3458662400,
+      "outer_guard_stop_reason": "host swap grew by more than 256 MiB",
+      "owned_cleanup_confirmed": true,
+      "original_native_restored": true,
+      "private_settings_preserved": true,
+      "model_process_counters": {
+        "initial_process": {
+          "rss_bytes": 8325414912,
+          "charged_bytes": 949525368,
+          "user_cpu_seconds": 0.6949119166666666,
+          "system_cpu_seconds": 0.33398104166666664,
+          "rusage_v6_available": true,
+          "ri_diskio_bytesread": 393216,
+          "ri_diskio_byteswritten": 4096,
+          "ri_logical_writes": 213000,
+          "ri_energy_nj": 5045221609,
+          "ri_penergy_nj": 5031587951,
+          "ri_instructions": 15563739721,
+          "ri_cycles": 4451746214
+        }
+      },
+      "counter_delta_after_ready": null,
+      "stream_requests": 3,
+      "receipt_sha256": {
+        "plan.json": "fab7a0fbd12e76fe7a864829147c4555e794a645e29d8ed4b012115852a50be2",
+        "controller.json": "b049cea52066b22ef38fd230b8002246628d90592f26676a54368e13868225ab",
+        "observer.json": "6e8be726bf5c52be1f281514e549973c20f1e259b5729465fccc62dd69f920e7",
+        "result.json": "88f4f22ec5a87274620106240efe5bd512f655b061b3eff41c437cd83d7cd51b",
+        "result-browser.json": "65d70a077c833a19a9d50e7dfc40d666a1d2441b53e24f1cf76ebfc1b934e437",
+        "adapter-metrics.json": "292e66c840289b82ab68c353a2967cf297daa90cb97d1a7e289ea4257868ee5f",
+        "adapter.py": "78971089a9173bc77632caa35453fbcbaceeb839e5686e551e1f06b699e6f4d0",
+        "worker.py": "6b469deb6b80549ef553e99d0803e99fe3ee9482f9ef54d32af953a34e4fe017",
+        "resources.py": "37c8bb05b855379453093870606ceed600b352cdf50454bca52c1beda8858c20"
+      },
+      "readiness_ms": 1520.4398749629036,
+      "trial_ssd_cache_directory_logical_bytes_at_shutdown": 0
+    },
+    "litert": {
+      "workflow_status": "complete",
+      "browser_status": "complete",
+      "turns": [
+        {
+          "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+          "answer": "READY",
+          "first_playback_observed_seconds": 4.7266816248884425,
+          "finished_seconds": 5.977207999909297
+        },
+        {
+          "label": "repeat; installed retention policy",
+          "answer": "READY",
+          "first_playback_observed_seconds": 2.4460234170546755,
+          "finished_seconds": 3.7134257920552045
+        },
+        {
+          "label": "fresh reply after Stop",
+          "answer": "READY",
+          "first_playback_observed_seconds": 3.885910041979514,
+          "finished_seconds": 5.137675124919042
+        }
+      ],
+      "generation_busy_at_stop": true,
+      "engine_busy_at_stop": true,
+      "ui_stop_seconds": 0.010274666012264788,
+      "observed_engine_idle_seconds_after_stop": 27.551285999943502,
+      "browser_checks": {
+        "no_late_playback": true,
+        "wav_audio": true,
+        "stop_and_recovery": true
+      },
+      "resources": {
+        "peak_server_rss_bytes": 787513344,
+        "peak_server_charged_bytes": 2632044432,
+        "host_swap_before": 3458662400,
+        "host_swap_peak": 3458662400,
+        "host_swap_after": 3458662400,
+        "guard_stop_reason": null,
+        "deadline_seconds": 600
+      },
+      "whole_host_min_available_bytes": 4527472640,
+      "process_tree_peak_rss_bytes": 2040774656,
+      "process_tree_peak_charged_bytes": 5521051640,
+      "host_swap_start_bytes": 3458662400,
+      "host_swap_end_bytes": 3458662400,
+      "outer_guard_stop_reason": null,
+      "owned_cleanup_confirmed": true,
+      "original_native_restored": true,
+      "private_settings_preserved": true,
+      "model_process_counters": {
+        "initial_process": {
+          "rss_bytes": 372621312,
+          "charged_bytes": 345968048,
+          "user_cpu_seconds": 3.0344207916666663,
+          "system_cpu_seconds": 0.547000375,
+          "rusage_v6_available": true,
+          "ri_diskio_bytesread": 6431371264,
+          "ri_diskio_byteswritten": 0,
+          "ri_logical_writes": 204808,
+          "ri_energy_nj": 14634844606,
+          "ri_penergy_nj": 14626424571,
+          "ri_instructions": 33931752312,
+          "ri_cycles": 15521077091
+        },
+        "final_process": {
+          "rss_bytes": 293437440,
+          "charged_bytes": 2265812880,
+          "user_cpu_seconds": 4.008866708333333,
+          "system_cpu_seconds": 1.4660393749999998,
+          "rusage_v6_available": true,
+          "ri_diskio_bytesread": 7336923136,
+          "ri_diskio_byteswritten": 0,
+          "ri_logical_writes": 270344,
+          "ri_energy_nj": 17665067239,
+          "ri_penergy_nj": 17465883465,
+          "ri_instructions": 47022365883,
+          "ri_cycles": 20785370228
+        }
+      },
+      "counter_delta_after_ready": {
+        "user_cpu_seconds": 0.9744459166666664,
+        "system_cpu_seconds": 0.9190389999999998,
+        "ri_diskio_bytesread": 905551872,
+        "ri_diskio_byteswritten": 0,
+        "ri_energy_nj": 3030222633
+      },
+      "stream_requests": 4,
+      "receipt_sha256": {
+        "plan.json": "b17230d28826cf238da1a619ca82e63f002c9b5a2fc84e8e727be253beaf8a6b",
+        "controller.json": "07f28e7b9dd8965171673c2484c1f613c4f365426b2f3a7c34a4f58a8dc6d732",
+        "observer.json": "7141abc18dd5ac95a6884e23cdc8ddd1730f014d8a6aa5e720e0477cce501ab8",
+        "result.json": "a0748266ad0b5a4e42687744426d76686ee3fe5ed20502b3f423a31c3100979a",
+        "result-browser.json": "3ab3946bfd9de48f5d2f9401b4e9f18c76b87d8ede1c9eb9d769202afd13cab5",
+        "adapter-metrics.json": "b33e9d14103a62e9ba1426d99bc25b217aa6514535de9a4de73815ba46b65778",
+        "adapter.py": "6d874e0535cd892952b714d56f90cd55fdfc9816d9549e32728c581549a235ca",
+        "worker.py": "156ea157cede4678455e6908e454486a8cd79002a9eec22612a373627f448fea",
+        "resources.py": "37c8bb05b855379453093870606ceed600b352cdf50454bca52c1beda8858c20"
+      },
+      "readiness_ms": 4048.571415944025,
+      "trial_ssd_cache_directory_logical_bytes_at_shutdown": 0
+    }
+  },
+  "decision": "Keep Native conversation and LiteRT work; oMLX is not adopted as the everyday app engine. Evaluate its separate Responses/namespace API in the requested Codex harness trial.",
+  "limitations": [
+    "One whole-app block per stack, with exact original Native restoration between blocks; uncontrolled desktop/OS/file caches and different quantized packages prevent pure-engine or paired total-memory/speed causality.",
+    "Native resource guard stops its long reply; partial first/repeat times are retained without a recovery/energy or full-workflow pass. No unchanged retry.",
+    "Energy values are kernel per-model-process accounting counters, not whole-host/device joules or audio-output energy. RSS and charged views overlap and cannot be summed.",
+    "Actual Chrome/HTML/handlers/Kokoro use an explicit silent processing sink. Physical audio hardware, microphone and whole-host power remain separate gates.",
+    "Initial oMLX launcher rejects native-only flags before inference; isolated correction removes them. Initial Native preflight mistakenly indexes a derived draft in regular files; correction uses its separate pinned checksum. Both original failures remain.",
+    "App source hashes are bound after these runs, matching unchanged committed source; Native/LiteRT plans pin the workflow before inference. No held-out quality release, model-weight change or new README gain point.",
+    "First-playback clocks start at Send after API readiness. oMLX loads weights lazily on the first request; Native/LiteRT load before readiness. Report readiness separately; neither a pure decode timing nor complete app-launch time. Counter deltas begin at readiness, so they also differ in load coverage and must not become an energy-efficiency ratio."
+  ],
+  "source_commit": "5c98370c688499a8876c8bfc135ad37a6873d0ea",
+  "source_sha256": {
+    "benchmarks/browser_voice_workflow.py": "6fd36e29e049c894c46384f670bd5092669e4206f6dd41ebf85972a1c611deb3",
+    "benchmarks/browser_voice_probe.py": "c6e6b5ee5cf39d8773c61ac9df9d2a7c9d0fa218d86466ee3e792f9b8accd4ba",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "web/chat.py": "20db436c1a4aac8c14f8f1c90e0e30ebdf691075498a163cd1f9d450a7ecad69",
+    "web/routes_chat.py": "5c51993cad90c55693e86f8425d473c40e36e6f5b3d244ecc230fd855c4422d0",
+    "web/static/app.js": "61bc0303eee16dc0ee5f71e6c3ba0df8f83430e43b31e0478f2ecb5303d679c0",
+    "voice/retention.py": "0b46498376180fbde5aafe71eb97fd6938afa4daebecd1af5dcf30b052fcf393"
+  },
+  "prior_component_evidence": "omlx-m5-comparison-summary.json",
+  "small_disposition": "omlx-small-summary.json",
+  "intel_disposition": "Unsupported Apple-Silicon engine; own Native CPU retained."
+}

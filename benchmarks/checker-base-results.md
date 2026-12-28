@@ -116,6 +116,27 @@ Model-free checks on M5, Small and Intel record Python's mach_absolute_time coun
 
 Five focused methods cover exact types, missing/extra fields, overflow bounds, backwards/contradictory clocks and native durations outside the client window. Local Gemma's first proposal exceeds its output limit; the second has an actual dict-attribute error; proposal three fixes it and passes host execution. All attempts remain private. A present-day passing clock-rate check is not an inference latency, sleep/wake or energy benchmark. Future trials can record all counters and reject calendar-wait claims when they disagree. No production timer or archived measurement is changed. Python's [documented macOS clock implementation](https://docs.python.org/3/library/time.html#time.monotonic) explains why clock identities are recorded separately.
 
+## oMLX whole-app follow-up — comparison closed, 2026-12-28
+
+Keep Native conversation and LiteRT work. The separate [whole-app trial](omlx-whole-app-summary.json) uses the real handlers, HTML/JavaScript, owned Chrome and Kokoro with a silent processing sink. oMLX 0.8.5 uses the already repaired same-weight template, 16K/thinking off, one request and fixed 256 MiB hot/SSD cache caps. Ordinary routing is scoped to the tested engine only in the isolated process. No production model or settings change.
+
+| Observed frontend/component measure | Native | LiteRT | oMLX |
+| --- | ---: | ---: | ---: |
+| First speech after Send | 4.966 s | 4.727 s | 13.620 s |
+| Repeated reply speech | 0.729 s | 2.446 s | 0.861 s |
+| Recovery reply speech | Incomplete | 3.886 s | 2.415 s |
+| UI Stop | Incomplete | 0.010 s | 0.020 s |
+| Observed engine idle after Stop | Incomplete | 27.551 s | 0.135 s |
+| Owned tree peak charged view | 5.93 GiB, partial | 5.14 GiB | 11.03 GiB |
+| Minimum whole-host available | 3.12 GiB | 4.22 GiB | 3.63 GiB |
+| Whole-app outcome | Swap guard stopped | Passed | Passed |
+
+Both completed arms stop during active generation, suppress late playback and recover. LiteRT's UI response is distinct from its long non-preemptive engine-idle wait. Native's first two controls return READY, then the unchanged global swap guard ends its long reply; ending swap rises 501.31 MiB after polling/cleanup, and its incomplete Stop/recovery/energy checks remain unqualified. No unchanged retry. Each original Native service/settings is restored, and all owned cleanup is verified. The initial oMLX launch rejects native-only flags; the initial Native asset preflight indexes a derived draft incorrectly. Both are retained harness failures with bounded corrections, not extra model/resource outcomes.
+
+One sequential block per engine is not a paired memory/energy ranking. First-speech clocks start at Send after API readiness; oMLX loads lazily then, whereas Native/LiteRT preload before readiness. Readiness is recorded separately. Model-process CPU/IO and kernel energy counters are retained, but their after-readiness windows cover different loading work and are not whole-host power. oMLX writes about 2.68 GB of accounted process disk IO while rotating a bounded cache; final logical cache size is a different counter. Physical audio hardware, microphones and full power qualification remain in the voice/resource tasks.
+
+Together with the earlier text/coding comparison, Small's resource-policy rejection and Intel's unsupported architecture, this completes runtime comparison/disposition 16/17 without adopting oMLX. Broad answer-quality release is not claimed. Current source still passes the prior 818 Python methods (11 skips) and all 12 JavaScript files; no production code changed. No README improvement point is added. Item 21 separately tests whether oMLX's Responses/namespace API makes the existing model useful inside the local coding harness.
+
 ## oMLX versus Native and LiteRT on M5 — 2026-12-27
 
 Keep **Native for conversation and LiteRT for work**. The isolated oMLX 0.8.5 trial runs, but it does not improve the measured coding or cached replies here. These are installed 12B stacks with different quantised packages; Native includes its MTP draft. Thinking is off and context is 16K. See the [pinned provenance](omlx-provenance.json), [initial smoke](omlx-m5-smoke-summary.json) and [comparison](omlx-m5-comparison-summary.json).
