@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Local Codex harness with Gemma — 2026-12-28
+
+The installed Codex client can use the pinned local oMLX Responses implementation, including namespace tools, a genuine read-only MCP call, shell execution and a disposable Python repair. The final function passes two public and three held-out checks. Protected tests and instructions remain unchanged. Active-request cancellation is observed, a fresh client returns READY, and the repaired file survives both. [Source-bound results](harness-agentic-summary.json).
+
+This took repairs. The first run failed MCP policy because the fixture omitted read-only annotations. Correcting that fixture allows the real call, but Gemma then produces two malformed patch commands and misses its 180-second target. One remaining writing attempt succeeds in a separately labelled 109.342-second continuation: 289.400 seconds of repair attempts altogether, excluding the earlier setup failure and model loading. It is not a first-pass or two-minute coding success. Hidden checks never become feedback.
+
+All three guarded runs finish without a resource stop, preserve private settings and restore the original Native worker. Their minimum whole-host available memory is 3.40–3.52 GiB; ending swap decreases in each run. Owned-tree RSS and charged footprints overlap and do not establish total host energy. Cancellation becomes idle 0.133 seconds after the interrupted client exits; that clock excludes time already spent interrupting the client. Keep the existing Helper and routing: one simple repair does not qualify general coding quality, and the existing LiteRT Responses/namespace limitation and original Native swap failure remain. Installed binary versus pinned source-build equivalence is still unproven.
+
 ## Literal speech with checker evidence — 2026-12-28
 
 The owner’s Small retest stops recording automatically and Apple captures the intended amount/negation, but Gemma speaks the leading “Repeat only.” instruction too. The earlier punctuation fix handles this text when sent alone. A completed Whisper disagreement instead enables the speech-review path, which previously bypassed literal recitation.
