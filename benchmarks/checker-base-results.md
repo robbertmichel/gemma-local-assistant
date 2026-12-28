@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Native transcription endpoint controls — 2026-12-28
+
+The installed Native server has a dedicated `/v1/audio/transcriptions` interface, but its source supplies no Gemma-specific ASR preset. We compare its default prompt, a verbatim prompt and the previous general chat prompt on two fresh synthetic Bella sentences and generated silence. Thinking is disabled in the isolated server; no commands in the audio are executed.
+
+Both dedicated prompts preserve every word in the two speech controls under the frozen case/punctuation/number comparison. The general chat prompt drops “Repeat only” in one and the opening instructions in the other. Dedicated speech requests take 4.43–4.93 s; general chat takes 3.30–5.04 s. The prompt, media order and cache history differ, so this is not a pure endpoint timing comparison or an end-to-end voice gain.
+
+Silence blocks adoption. Default transcription invents an image description in 12.73 s. The verbatim prompt returns empty text after 24.63 s and 160 output tokens, equal to the allowance; its ASR response exposes no finish reason, so successful completion cannot be certified. Empty text is not invented speech, but it fails the explicitly requested SILENCE sentinel. General chat returns SILENCE correctly in 2.12 s. Preserve these original results rather than changing the comparison after seeing them.
+
+Missing audio, malformed audio and unsupported response format each return HTTP 400. All nine normal requests return responses within the guarded process; no new swap is observed, minimum host available memory is 5.45 GiB, and the original Native model/private settings are restored. [Source-bound evidence](native-audio-protocol-summary.json) includes raw synthetic outputs and limits. These are development controls, not disjoint real-speaker qualification. Apple/Whisper and production routing remain unchanged; item 76 stays open.
+
 ## Retained owner-clip development diagnostic — 2026-12-28
 
 The explicitly retained Small test is copied privately with size/checksum verification, leaving its original untouched. Full decode is 47.28 s. Two Native windows, 0–25 s and 22 s–end, cover every sample with three seconds overlap; individual transcripts remain separate. Existing Apple and Whisper adapters process the full file. No spoken reference is independently verified, so this is unscored development evidence, not an accuracy benchmark.
