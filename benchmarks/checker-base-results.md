@@ -48,6 +48,8 @@ The official 8,243,634,912-byte Dory 2 BF16 GGUF passes its pinned checksum and 
 
 After releasing M5's actual LiteRT work worker, three available-memory samples stay at about 9.0 GiB. That falls below the candidate file size plus the probe's conservative 4 GiB planning reserve (about 11.68 GiB). The controller defers all planned Q5/BF16 cache-mode blocks and restores the original LiteRT backend/settings. This is a current-headroom deferral, not a measured runtime failure or coding-quality verdict. No BF16 inference, Stop, recovery, voice, CPU or latency score exists from this attempt; selected Dory 2 Q5 and daily routing stay unchanged.
 
+A second preflight releases the actual Native worker after the owner’s voice checks, rather than assuming the earlier SDK state. Available memory measures 8.70–8.75 GiB, still below the unchanged 11.68 GiB requirement. Again no candidate loads, and the original Native backend and private settings are restored. Both attempts remain in the receipt; this does not establish that BF16 can never fit.
+
 The explicit [capacity driver](dory_precision_probe.py) is prepared for last-loop/per-loop, four loops, thinking off and 4K context, with unchanged swap guards. Three model-free boundary methods and the full 799-method suite pass (11 skips). The [preflight receipt](dory2-bf16-capacity-summary.json) binds source and raw controller evidence. Broader precision/quality comparison stays open under 139–140; no performance point is added.
 
 ## Signed-in SSH browser APIs with real inference — 2026-12-28

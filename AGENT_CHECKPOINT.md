@@ -1,3 +1,9 @@
+## AUTO-QUEUE-21 second Dory capacity preflight deferred — 2026-12-28
+
+- Fresh v2 captures actual resident Native after owner voice checks, preserving prior SDK-based v1. Same official BF16 file, model-plus-4-GiB planning reserve and global swap guard. Released headroom samples 9,383,411,712 / 9,396,699,136 / 9,337,225,216 bytes remain below 12,538,602,208 bytes. Zero candidate/control blocks load; no inference or quality verdict. Native is restored ready, private settings preserved, cleanup uncertainty false. Private controller/plan receipts retained under dory2-capacity-v2; public summary binds their hashes.
+- Inventory: benchmarks/dory2-bf16-capacity-summary.json, living report, checkpoint. Private TODO 139 updated, remains open; 81/154 closed. No code change since 813 Python methods/11 skips and 31 Node tests. Protected source/data hashes and unrelated untracked summaries preserved. No production service restart required for evidence-only source sync.
+- Next eligible item 76: inspect installed Native transcription endpoint before further audio inference. Its conversion uses model-template ASR presets; check whether Gemma has a dedicated preset, then test fresh synthetic spoken-instruction controls if justified. Previous retained owner clip remains unscored development and must not become a fresh holdout. Keep existing microphone route, same resource guards and actual-backend restoration. No unchanged Intel inference retry or BF16 retry without changed capacity.
+
 ## AUTO-QUEUE-20 retained owner clip diagnostic complete — 2026-12-28
 
 - 475cf39 readback evidence pushed/source-synced to both peers; new Python fix and saved-test manual-Stop label already activated on all three by idle web-only refresh. Model PIDs/private settings/auth protection preserved. No new code changes since full 813 Python methods/11 skips and 31 Node tests. Human readback/microphone acceptance remains open; owner is away and authorises continued independent work.

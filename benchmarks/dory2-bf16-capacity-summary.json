@@ -72,5 +72,33 @@
     "The official Dory 2 GGUF contains F32 and BF16 tensors; the version-1 all-BF16 export audit was not misapplied.",
     "Original work backend was deliberately released and restored; its PID may change. Daily routing and selected Dory 2 Q5 remain unchanged.",
     "No downloads, version-1 reload or automatically launched overnight trial."
-  ]
+  ],
+  "follow_up_2026_12_28": {
+    "status": "capacity_deferred",
+    "changed_prerequisite": "Actual resident Native following owner voice tests/web refresh; prior preflight released SDK.",
+    "original_backend": "llama",
+    "released_headroom_samples": [
+      {
+        "available": 9383411712,
+        "swap": 3050438656
+      },
+      {
+        "available": 9396699136,
+        "swap": 3050438656
+      },
+      {
+        "available": 9337225216,
+        "swap": 3050438656
+      }
+    ],
+    "planning_requirement_bytes": 12538602208,
+    "planning_reserve_unchanged": true,
+    "attempted_blocks": 0,
+    "original_backend_restored": true,
+    "private_settings_preserved": true,
+    "raw_receipt_sha256": {
+      "controller.json": "1e91779c58f10dea66407f14bc350d20cc790f5fa2329727538dd411f3b6cdd4",
+      "plan.json": "1342386f5d8432f3db504ff5500d339573185f0e4d4b44c2315418ef62243945"
+    }
+  }
 }
