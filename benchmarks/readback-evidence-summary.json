@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-28",
+  "source_commit": "4d7a2ac6f2fd0fa9c0de46be51f25ecbb1fd6591",
+  "status": "deployed_pending_physical_retest",
+  "scope": "Fileless literal speech with completed checker evidence; selected words separate from metadata. No ASR/VAD/voice/runtime/auth policy change.",
+  "full_python": {
+    "methods": 818,
+    "skipped": 11,
+    "seconds": 20.995
+  },
+  "javascript": {
+    "files": 12,
+    "result": "passed; actual sendChat payload and additional-guidance exclusion included"
+  },
+  "machines": [
+    {
+      "machine": "M5 / 24 GiB",
+      "targeted_methods": 25,
+      "exact_streamed_body": true,
+      "speech_queue_excludes_prefix_and_checker": true,
+      "no_model_calls": true,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "fresh_web_process": true,
+      "login_form_ready": true,
+      "unauthenticated_api_denied": true,
+      "asset_version": 54
+    },
+    {
+      "machine": "Intel",
+      "targeted_methods": 25,
+      "exact_streamed_body": true,
+      "speech_queue_excludes_prefix_and_checker": true,
+      "no_model_calls": true,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "fresh_web_process": true,
+      "login_form_ready": true,
+      "unauthenticated_api_denied": true,
+      "asset_version": 54
+    },
+    {
+      "machine": "Small / 8 GiB",
+      "targeted_methods": 25,
+      "exact_streamed_body": true,
+      "speech_queue_excludes_prefix_and_checker": true,
+      "no_model_calls": true,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "fresh_web_process": true,
+      "login_form_ready": true,
+      "unauthenticated_api_denied": true,
+      "asset_version": 54
+    }
+  ],
+  "limitations": [
+    "SpeechQueue is instrumented in separate Flask fixtures; no new physical audio/microphone qualification claimed.",
+    "Fixture authentication bypass applies only to the independent test process; production login/API protection remains enforced.",
+    "Missing selected text retains legacy review. Added guidance and nonliteral review retain existing review path; non-string/non-null selected-text values rejected.",
+    "Owner automatic recording-stop success recorded separately; this repair changes no recording/VAD settings.",
+    "Original missing-contract, currency-normalisation expectation, JS fixture dependency/DOM and sandbox socket failures retained locally. No assertions relaxed to permit prefix/evidence recitation."
+  ],
+  "source_sha256": {
+    "web/chat.py": "20db436c1a4aac8c14f8f1c90e0e30ebdf691075498a163cd1f9d450a7ecad69",
+    "web/routes_chat.py": "5c51993cad90c55693e86f8425d473c40e36e6f5b3d244ecc230fd855c4422d0",
+    "web/static/app.js": "61bc0303eee16dc0ee5f71e6c3ba0df8f83430e43b31e0478f2ecb5303d679c0",
+    "web/static/index.html": "035778173a95ba53448f6ccc8c4652c8a2f7a8876c7fc5540e49df92982ede67",
+    "tests/test_readback.py": "b0d2a05c11280e0aafdd49066f6a66cc6f9f935a21ffa0f5130a66658d6e4706",
+    "tests/test_transcription_check.py": "d493a7cc7e87f3c2c88b559d33eaf7c9e1be4a8db1d33dd8dc6793dcbc6fe016",
+    "tests/test_transcription_review.js": "d50a6796912506392fe24ae5c0ccb1eb8d369f962349be60022ce0228b310c8b",
+    "tests/test_runtime_label.js": "df51b74749cacbbb1fa1a0d8a073c232215d63c749fca95b719e83f43644a2cf"
+  },
+  "receipt_sha256": {
+    "full-python-final.log": "013d4f40771829867a94c5de7efc81d1b9d483f93996964adc16ed834d902ab7",
+    "all-node-final-v2.log": "f4dfde313edf679b28e879043eafc3f621b4dabf9f20548bb97fa85fb8979a3f",
+    "check-all.log": "a576e0eb189719d7ef19ee81ce9572cd42a4751eff8ea52488a3ee4ba337367f",
+    "web-refresh.log": "cda7b7442d738088f2587a4f9f635917f40947264d2ef01c72172f9ad63c9671",
+    "peer-probe.py": "406e81d86b54935aec4194b89a4bc72c2adf13288072e07d1c5e40982dfce6ac",
+    "source-sync.log": "6f1854a2f9f01545b02639464b0610bb725938e3aed0f48c25ebcd2ce6342437"
+  }
+}
