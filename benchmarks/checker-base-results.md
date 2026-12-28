@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory 2 BF16 capacity preflight — 2026-12-28
+
+The official 8,243,634,912-byte Dory 2 BF16 GGUF passes its pinned checksum and metadata inspection against the locally compiled Dory 2 runtime. It has 774 tensors, including F32 and BF16; the old Dory 1 all-BF16 export audit does not apply. No download is needed.
+
+After releasing M5's actual LiteRT work worker, three available-memory samples stay at about 9.0 GiB. That falls below the candidate file size plus the probe's conservative 4 GiB planning reserve (about 11.68 GiB). The controller defers all planned Q5/BF16 cache-mode blocks and restores the original LiteRT backend/settings. This is a current-headroom deferral, not a measured runtime failure or coding-quality verdict. No BF16 inference, Stop, recovery, voice, CPU or latency score exists from this attempt; selected Dory 2 Q5 and daily routing stay unchanged.
+
+The explicit [capacity driver](dory_precision_probe.py) is prepared for last-loop/per-loop, four loops, thinking off and 4K context, with unchanged swap guards. Three model-free boundary methods and the full 799-method suite pass (11 skips). The [preflight receipt](dory2-bf16-capacity-summary.json) binds source and raw controller evidence. Broader precision/quality comparison stays open under 139–140; no performance point is added.
+
 ## Signed-in SSH browser APIs with real inference — 2026-12-28
 
 The [source-bound trial](tunnel-live-summary.json) uses the already loaded M5 LiteRT 12B work model, disposable login/session state and a synthetic text upload. Local Chrome and two fresh SSH/Chrome cycles from each of Small and Intel pass 18 checks per connection: 90 checks and 15 actual model transport calls in total. The model returns the exact uploaded identifier. Both active Stop and browser disconnect return the actual model slot to idle; Stop must emit its terminal frame without substituting a browser abort. Authentication, wrong-CSRF rejection, upload lookup, streaming and sign-out are exercised through actual app routes.

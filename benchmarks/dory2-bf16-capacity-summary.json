@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-28",
+  "machine": "M5 / 24 GiB",
+  "status": "capacity_deferred",
+  "scope": "Dory 2 BF16 checksum/metadata and released-headroom preflight only; no candidate load or inference.",
+  "official_bf16": {
+    "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+    "bytes": 8243634912,
+    "sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+    "tensors": 774,
+    "native_revision": "c7a2009584dce855eb7dece379010e89f1ceb521",
+    "native_executable_sha256": "0ecef89155a0e4a012054f0f3bf123be6e64f14d2fe58202ab5296c14419da73"
+  },
+  "headroom_samples": [
+    {
+      "available": 9757474816,
+      "swap": 3268608000
+    },
+    {
+      "available": 9686286336,
+      "swap": 3268608000
+    },
+    {
+      "available": 9686286336,
+      "swap": 3268608000
+    }
+  ],
+  "planning_requirement_bytes": 12538602208,
+  "planning_rule": "Conservative planning reserve, not a model memory estimate or proof of fit.",
+  "planned_order": [
+    [
+      "q5",
+      "last_loop"
+    ],
+    [
+      "bf16",
+      "last_loop"
+    ],
+    [
+      "bf16",
+      "per_loop"
+    ],
+    [
+      "q5",
+      "per_loop"
+    ]
+  ],
+  "attempted_blocks": 0,
+  "thinking": false,
+  "loops": 4,
+  "context": 4096,
+  "original_backend_restored": "litert",
+  "private_settings_preserved": true,
+  "source_hashes": {
+    "benchmarks/dory_precision_probe.py": "e91b5e3b4fd9a3b73f1d855724ffb8f5b7b8723c66c311b0679659117be3a23b",
+    "benchmarks/dory_version_trial.py": "3b7c6ca7cf8b9de59ae7e9335eac34aca00c8c75f47812323a11a9e0250cd3b2",
+    "benchmarks/dory_trial.py": "9671742946abe127086c8ad4c413c3625d65a43f5fa2456ee1808a8420d67750",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/inference_cases.py": "4ad66c112505e5610b709dbc24b21a552809a63c11dede34bcbdffc0636118fc",
+    "benchmarks/coding_generation_v2.py": "16232ce39941ed7a05df94f26f10508a612aec672aad26da873dac6ecb794df4",
+    "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c"
+  },
+  "test_source_sha256": "6838d1c61ed1c158f25af9222732fc7987da454fac8123215b282cfb1609631f",
+  "raw_receipt_sha256": {
+    "controller.json": "24e26d27b4147285684f33862dbb29ce2aba460c061f17bf82be86d2ce37c7b2",
+    "plan.json": "1342386f5d8432f3db504ff5500d339573185f0e4d4b44c2315418ef62243945"
+  },
+  "limits": [
+    "The 4 GiB planning reserve is a conservative pretrial requirement, not measured cache/working memory or a claim that BF16 cannot run on this machine.",
+    "No BF16-versus-Q5/Gemma quality, latency, CPU, peak memory, Stop, recovery, voice or energy result; both cache variants remain untested.",
+    "The official Dory 2 GGUF contains F32 and BF16 tensors; the version-1 all-BF16 export audit was not misapplied.",
+    "Original work backend was deliberately released and restored; its PID may change. Daily routing and selected Dory 2 Q5 remain unchanged.",
+    "No downloads, version-1 reload or automatically launched overnight trial."
+  ]
+}
