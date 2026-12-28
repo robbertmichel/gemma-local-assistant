@@ -47,6 +47,7 @@ test('actual stream handler renders selected backend and saves it with the answe
   localStorage:{setItem(){}},fetch:async()=>({ok:true,body:{getReader:()=>({read:async()=>{
    if(read)return {done:true};read=true;return {done:false,value:bytes};
   }})}})});
+ vm.runInContext(source.slice(source.indexOf('function speechReadbackText('),source.indexOf('function speechShown(')),scope);
  vm.runInContext(source.slice(source.indexOf('async function sendChat('),source.indexOf('async function uploadFile(')),scope);
  await scope.sendChat();
  assert.equal(state.busy,false);assert.equal(state.history.length,2);

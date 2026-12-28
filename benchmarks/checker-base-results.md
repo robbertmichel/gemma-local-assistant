@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Literal speech with checker evidence — 2026-12-28
+
+The owner’s Small retest stops recording automatically and Apple captures the intended amount/negation, but Gemma speaks the leading “Repeat only.” instruction too. The earlier punctuation fix handles this text when sent alone. A completed Whisper disagreement instead enables the speech-review path, which previously bypassed literal recitation.
+
+The browser now sends the selected text separately when it exactly matches the request preceding checker evidence. Additional steering stays on the review path. The API validates the optional text and passes it only for speech review; explicit fileless recitation returns its literal body without model/tools. Checker evidence is neither spoken nor used as replacement wording. Ordinary review, legacy clients, attachments, cancellation and compact differences keep their existing paths. Static app version 54 requests the new browser source.
+
+Focused parser/review/API tests pass 25 methods, including period/comma prefixes, exact streamed body, currency speech rendering, invalid field types and nonliteral review. Browser checks execute actual sendChat payload construction, preserve separate evidence and exclude additional guidance. Full Python regression passes 818 methods with 11 skips. Initial socket tests require localhost permission; their sandbox failures remain separate. Existing test fixtures needed the new helper and standard DOM query methods; those failures and the currency-normalisation expectation correction are retained. Physical microphone/voice acceptance remains open pending deployment and an owner retest.
+
 ## Native transcription endpoint controls — 2026-12-28
 
 The installed Native server has a dedicated `/v1/audio/transcriptions` interface, but its source supplies no Gemma-specific ASR preset. We compare its default prompt, a verbatim prompt and the previous general chat prompt on two fresh synthetic Bella sentences and generated silence. Thinking is disabled in the isolated server; no commands in the audio are executed.

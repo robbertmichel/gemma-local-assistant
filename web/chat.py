@@ -305,21 +305,23 @@ def run_chat(prompt: str, history: list[dict], path: str | None,
              voice: str, speak: bool, emit: Emit,
              allow_web: bool = False, speed: float = DEFAULT_SPEED,
              cancelled: threading.Event | None = None,
-             speech_revision: bool = False) -> str:
+             speech_revision: bool = False,
+             speech_text: str | None = None) -> str:
     from inference_backends.routing import scope
     with scope(prompt, path, history, cancelled=cancelled) as backend:
         if backend:
             emit({'type':'backend','backend':backend})
         return _run_chat(prompt, history, path, voice, speak, emit,
                          allow_web=allow_web, speed=speed, cancelled=cancelled,
-                         speech_revision=speech_revision)
+                         speech_revision=speech_revision,speech_text=speech_text)
 
 
 def _run_chat(prompt: str, history: list[dict], path: str | None,
              voice: str, speak: bool, emit: Emit,
              allow_web: bool = False, speed: float = DEFAULT_SPEED,
              cancelled: threading.Event | None = None,
-             speech_revision: bool = False) -> str:
+             speech_revision: bool = False,
+             speech_text: str | None = None) -> str:
     if voice not in VOICES:
         raise ValueError("Unknown voice")
     prompt = prompt.strip()
@@ -331,10 +333,10 @@ def _run_chat(prompt: str, history: list[dict], path: str | None,
         threading.Thread(target=_watch_stop, args=(cancelled, finished, speech),
                          daemon=True).start()
     try:
-        if not path and not speech_revision:
+        if not path:
             from web.readback import requested_readback
 
-            readback = requested_readback(prompt)
+            readback = requested_readback(speech_text if speech_revision else prompt)
             if readback is not None:
                 from mp3_export import speech_chunks
 

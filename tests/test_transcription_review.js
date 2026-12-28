@@ -49,7 +49,7 @@ async function main() {
   assert.equal(disabled.current,null);
 
   const primary={value:'Apple transcript',checked:false,focus(){}};
-  const element=()=>({replaceChildren(){},append(){},setAttribute(){},classList:{add(){},remove(){}}});
+  const element=()=>({replaceChildren(){},append(){},setAttribute(){},querySelector(){return null;},querySelectorAll(){return [];},classList:{add(){},remove(){}}});
   const state={busy:false,history:[],attachment:null,attachmentFresh:false};
   let posted,stops=0;
   const pendingReview=new Review({fetchJob:()=>new Promise(()=>{}),onUpdate:()=>{}});
@@ -174,6 +174,23 @@ async function main() {
   ui.renderTranscriptionReview({...item,primary:input.value,alternative:'',outcome:'unavailable',message:'Check failed.'});
   assert.equal(panel.hidden,false);
   assert.equal(panel.children[0].textContent,'Check failed.');
+  const selected='Repeat only. Nora paid €17, not 70. The windows are closed, not open.';
+  const evidence=sandbox.speechEvidenceText({...item,primary:selected});
+  assert.equal(sandbox.speechReadbackText(selected+'\n\n'+evidence,selected,evidence),selected);
+  assert.equal(sandbox.speechReadbackText(selected+'\n\n'+evidence+'\nAdditional guidance',selected,evidence),null);
+  assert.equal(sandbox.speechReadbackText(selected,selected,''),null);
+  assert.equal(sandbox.speechReadbackText('Different request',selected,evidence),null);
+  assert.equal(sandbox.speechReadbackText(evidence,'',evidence),null);
+  assert.equal(sandbox.speechReadbackText(evidence,17,evidence),null);
+  state.busy=false;state.pendingSteer=null;
+  sandbox.sendChat(null,{prompt:selected+'\n\n'+evidence,shown:selected,speechEvidence:evidence,previous:[]});
+  assert.equal(posted.speech_text,selected);
+  assert.equal(posted.speech_revision,true);
+  assert.equal(posted.prompt,selected+'\n\n'+evidence);
+  state.busy=false;
+  sandbox.sendChat(null,{prompt:selected+'\n\n'+evidence+'\nAdditional guidance',shown:selected,speechEvidence:evidence,previous:[]});
+  assert.equal(posted.speech_text,null); // Added guidance stays on the review path.
+
   console.log('Apple-first sending, steering, source labels, draft choices, silent agreement, stop and stale-result checks passed.');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

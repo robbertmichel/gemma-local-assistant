@@ -110,6 +110,9 @@ def chat():
     history = payload.get("history", [])
     if not isinstance(prompt, str) or not isinstance(history, list):
         return {"error": "Invalid chat request"}, 400
+    speech_text = payload.get("speech_text")
+    if speech_text is not None and type(speech_text) is not str:
+        return {"error": "Invalid selected speech text"}, 400
     try:
         prompt = expand_action(prompt)
     except ValueError as exc:
@@ -164,7 +167,8 @@ def chat():
                                   bool(payload.get("speak", False)), emit,
                                   allow_web=payload.get("internet") is True,
                                   speed=payload.get("speed", DEFAULT_SPEED), cancelled=cancelled,
-                                  **({"speech_revision": True} if payload.get("speech_revision") is True else {}))
+                                  **({"speech_revision": True, "speech_text": speech_text}
+                                     if payload.get("speech_revision") is True else {}))
             if not cancelled.is_set():
                 if task_id:
                     state, progress = execution.task_status()

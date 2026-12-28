@@ -48,6 +48,10 @@ function speechEvidenceText(item) {
       item.needs_clarification ? 'Prefer a coherent Apple reading when the checker is implausible or garbled. Ask a concise clarification question only if plausible readings materially change the request. A disagreement alone does not mean Apple was wrong.' :
         'Use both versions as context; minor wording differences alone need no clarification.');
 }
+function speechReadbackText(prompt, shown, evidence) {
+  return typeof shown==='string' && shown.trim() && typeof evidence==='string' && evidence &&
+    prompt===shown+'\n\n'+evidence ? shown : null;
+}
 function speechShown(text, alternative) {
   const difference=alternative ? GemmaTranscriptionReview.changedWords(text,alternative) : '';
   return difference ? text+'\n\n🤬 Whisper heard: '+difference : text;
@@ -427,7 +431,7 @@ async function sendChat(event, continuation=null) {
   state.requestId=crypto.randomUUID().replaceAll('-',''); state.controller=new AbortController(); state.stopRequested=false; state.replyStatus=status;
   setBusy(true); let visible='', finalAnswer='', succeeded=false, runtimeBackend=null; const sources=[], images=[];
   try {
-    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,body:JSON.stringify({request_id:state.requestId,prompt:requestPrompt,speech_revision:!!evidence,history:previous,upload_id:useAttachment ? attachment.id : null,image_fresh:imageFile && attachmentFresh,voice:$('voiceSelect').value,speed:Number($('speedSlider').value),speak:$('speakToggle').checked,internet:$('internetToggle').checked})});
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},signal:state.controller.signal,body:JSON.stringify({request_id:state.requestId,prompt:requestPrompt,speech_revision:!!evidence,speech_text:speechReadbackText(requestPrompt,shown,evidence),history:previous,upload_id:useAttachment ? attachment.id : null,image_fresh:imageFile && attachmentFresh,voice:$('voiceSelect').value,speed:Number($('speedSlider').value),speak:$('speakToggle').checked,internet:$('internetToggle').checked})});
     if (!response.ok) { const data=await response.json(); throw new Error(data.error || 'Chat failed'); }
     const reader=response.body.getReader(), decoder=new TextDecoder(); let buffer='';
     while (true) {

@@ -112,6 +112,43 @@ class SpeechRevisionTest(unittest.TestCase):
         work.assert_not_called()
         self.assertIn("Do not repeat actions", reply.call_args.args[0][0]["content"])
 
+    def test_actual_reviewed_readback_stream_never_calls_model(self):
+        import json
+        from web.app import app
+        body='Nora paid €17, not 70. The windows are closed, not open.'
+        selected='Repeat only. '+body
+        with patch('web.chat.SpeechQueue'), \
+                patch('web.chat.ollama.chat',side_effect=AssertionError('No model expected')) as model:
+            response=app.test_client().post('/api/chat',json={
+                'prompt':selected+'\n\nChecker evidence',
+                'speech_revision':True,'speech_text':selected,'speak':False})
+            self.assertEqual(response.status_code,200)
+            events=[json.loads(line) for line in response.get_data(as_text=True).splitlines()]
+        self.assertEqual([x['text'] for x in events if x['type']=='token'],[body])
+        self.assertEqual(events[-1],{'type':'done','answer':body})
+        model.assert_not_called()
+
+    def test_route_forwards_separate_selected_speech_text_only_for_review(self):
+        from web.app import app
+        for revision in (False,True):
+            with self.subTest(revision=revision),patch('web.routes_chat.run_chat',return_value='Done') as run:
+                response=app.test_client().post('/api/chat',json={
+                    'prompt':'Request and checker evidence','speech_revision':revision,
+                    'speech_text':'Repeat only. Selected text'})
+                self.assertEqual(response.status_code,200)
+                response.get_data()
+                if revision:self.assertEqual(run.call_args.kwargs['speech_text'],'Repeat only. Selected text')
+                else:self.assertNotIn('speech_text',run.call_args.kwargs)
+
+    def test_invalid_selected_speech_text_is_rejected_before_chat(self):
+        from web.app import app
+        for value in (True,17,[],{}):
+            with self.subTest(value=value),patch('web.routes_chat.run_chat') as run:
+                response=app.test_client().post('/api/chat',json={
+                    'prompt':'Repeat only. Hello','speech_revision':True,'speech_text':value})
+                self.assertEqual(response.status_code,400)
+                run.assert_not_called()
+
     def test_route_forwards_conversation_only_revision_flag(self):
         from web.app import app
         with patch("web.routes_chat.run_chat", return_value="Please clarify") as run:
