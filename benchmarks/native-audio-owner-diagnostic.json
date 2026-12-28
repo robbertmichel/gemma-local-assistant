@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-28",
+  "machine": "M5 / 24 GiB",
+  "status": "unscored_development_diagnostic_complete",
+  "scope": "Owner explicitly retained the Small test; local private copy, full audio retained, overlapping Native windows. No verified spoken reference or accuracy score.",
+  "source_hashes": {
+    "benchmarks/native_audio_trial.py": "965f9f97bde97d7191273d0d20975a97eef8b66cd5fea7c767b228eae290d2da",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+    "voice/apple_transcription.py": "1ed3e238f2d2f1169bc73b05b5db8d77826825479bc04a256b6e89de6dbd6095",
+    "voice/native_checker.py": "e97a6751a5922c8a3a66d19b4466c264bbd02e4107a75625ee17832f6d99b4d0"
+  },
+  "duration_seconds": 47.28,
+  "native_windows": [
+    {
+      "start_seconds": 0.0,
+      "end_seconds": 25.0,
+      "wall_ms": 7725.475291023031,
+      "complete": true
+    },
+    {
+      "start_seconds": 22.0,
+      "end_seconds": 47.28,
+      "wall_ms": 8431.681166985072,
+      "complete": true
+    }
+  ],
+  "full_clip_baseline_ms": {
+    "apple": 740.09,
+    "whisper": 1414.25
+  },
+  "observations": [
+    "Native, Apple and Whisper outputs contain paid/made/said/stayed; this does not establish word correctness without a verified reference.",
+    "Whisper does not return P8 in this recording; the earlier compact line shows disagreement fragments rather than missing input.",
+    "Native omits Repeat only prefixes found in both existing adapters; not accepted as faithful complete dictation.",
+    "No automatic transcript merging/deduplication, corrections, command submission or input-backend adoption."
+  ],
+  "quality_release_qualified": false,
+  "original_backend_restored": "llama",
+  "private_settings_preserved": true,
+  "guard": {
+    "exitcode": 0,
+    "stop_reason": null,
+    "cleanup_confirmed": true,
+    "whole_host_min_available": 5730172928
+  },
+  "ending_swap_growth_bytes": 0,
+  "privacy": "Personal audio, recording identities and raw transcripts remain in ignored local test storage.",
+  "limits": [
+    "Two Native windows include three seconds overlap; baselines transcribe the whole file, so no paired speed ratio.",
+    "Single owner development clip with repetitions/restarts; no independent spoken reference, held-out speaker split or benchmark score.",
+    "Component timings exclude microphone capture, switching/restoration and playback; no whole-pipeline gain.",
+    "No Smaller-Mac or Intel native-audio fit claim."
+  ]
+}

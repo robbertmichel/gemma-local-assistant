@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Retained owner-clip development diagnostic — 2026-12-28
+
+The explicitly retained Small test is copied privately with size/checksum verification, leaving its original untouched. Full decode is 47.28 s. Two Native windows, 0–25 s and 22 s–end, cover every sample with three seconds overlap; individual transcripts remain separate. Existing Apple and Whisper adapters process the full file. No spoken reference is independently verified, so this is unscored development evidence, not an accuracy benchmark.
+
+All three outputs contain paid/made/said/stayed. Whisper does not reproduce P8 in this recording; its first-attempt differences include them/as. Native omits spoken Repeat only prefixes that both existing adapters retain, so it is not accepted as faithful complete dictation. Native windows take 7.725/8.432 s; full-file Apple/Whisper calls take 0.740/1.414 s. Different segmentation/workload and setup prevent a paired speed ratio. [Sanitised diagnostic](native-audio-owner-diagnostic.json); personal waveforms, recording identities and raw transcripts stay ignored locally.
+
+The unchanged swap guard reports no stop or ending growth, confirms owned cleanup, and the original Native backend/private settings are restored. No automatic merging, correction, command submission, pipeline adoption or smaller-Mac Native-audio qualification follows. Further word-specific work needs a checked reference and fresh consented cases; the compact Whisper display remains unchanged.
+
 ## Comma readback and saved-test recording instructions — 2026-12-28
 
 Small's owner test begins “Repeat only,”. The parser previously accepted a period/colon but missed that comma, allowing the rest to reach ordinary model/tool routing and produce an inappropriate receipt warning. The narrow repair accepts the comma after the explicit instruction and returns the complete body literally, including duplicated text and apparent tool commands. It performs no automatic correction or deduplication.
