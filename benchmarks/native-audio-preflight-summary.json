@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-28",
+  "status": "preflight_complete_integration_required",
+  "scope": "Installed asset metadata and adapter/API capability only; no audio inference, microphone, recording, download or model switch.",
+  "machines": [
+    {
+      "machine": "M5",
+      "status": "complete",
+      "inference_requests": 0,
+      "source_hashes": {
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_messages.py": "b4c23530ca59df7161ca4c3442f8cca2c47cad67ed8893268e649784f2bab659",
+        "inference_backends/litert_requests.py": "1b16552da595f870b7ff97864aadd723e13e3b3cebd97fa64e6318681f7bdb37",
+        "inference_backends/litert_protocol.py": "78b51d46bbd2e121a88fec647ba501d7bef01d2b8660be0244657ae2d085aa41"
+      },
+      "audio_detected_as_projector_input": false,
+      "sdk_adapter_rejects_audio_parts": true,
+      "sdk_validation_error": "Unsupported content part",
+      "native_text_command_disables_projector": true,
+      "native_projector": {
+        "file": "mmproj-gemma-4-12b-it-qat-q4_0.gguf",
+        "bytes": 175115616,
+        "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+        "metadata": {
+          "general.architecture": "clip",
+          "clip.has_vision_encoder": true,
+          "clip.has_audio_encoder": true
+        },
+        "parser_source_sha256": "3ccfc0104cd7ea88c6028743b7bf3f2c89b5f474425de03a217a6072320d7c2f"
+      },
+      "resident_props_http_status": 404,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "raw_receipt_sha256": "f7aaf361a55dd01ab6bfb6f1cbb3f5f5b9e72e8d0bbb06e5988420dffe97d3c3"
+    },
+    {
+      "machine": "M1 / Small",
+      "status": "complete",
+      "inference_requests": 0,
+      "source_hashes": {
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_messages.py": "b4c23530ca59df7161ca4c3442f8cca2c47cad67ed8893268e649784f2bab659",
+        "inference_backends/litert_requests.py": "1b16552da595f870b7ff97864aadd723e13e3b3cebd97fa64e6318681f7bdb37",
+        "inference_backends/litert_protocol.py": "78b51d46bbd2e121a88fec647ba501d7bef01d2b8660be0244657ae2d085aa41"
+      },
+      "audio_detected_as_projector_input": false,
+      "sdk_adapter_rejects_audio_parts": true,
+      "sdk_validation_error": "Unsupported content part",
+      "native_text_command_disables_projector": true,
+      "native_projector": {
+        "file": "mmproj-BF16.gguf",
+        "bytes": 986833856,
+        "sha256": "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
+        "metadata": {
+          "general.architecture": "clip",
+          "clip.has_vision_encoder": true,
+          "clip.has_audio_encoder": true
+        },
+        "parser_source_sha256": "3ccfc0104cd7ea88c6028743b7bf3f2c89b5f474425de03a217a6072320d7c2f"
+      },
+      "resident_advertised_modalities": {
+        "vision": false,
+        "video": false,
+        "audio": false
+      },
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "raw_receipt_sha256": "c74a2aab3f4e6b89f61e8bae6f512839b2380e02cb0a8bfd80e92f3c4711353b"
+    },
+    {
+      "machine": "Intel",
+      "status": "complete",
+      "inference_requests": 0,
+      "source_hashes": {
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_messages.py": "b4c23530ca59df7161ca4c3442f8cca2c47cad67ed8893268e649784f2bab659",
+        "inference_backends/litert_requests.py": "1b16552da595f870b7ff97864aadd723e13e3b3cebd97fa64e6318681f7bdb37",
+        "inference_backends/litert_protocol.py": "78b51d46bbd2e121a88fec647ba501d7bef01d2b8660be0244657ae2d085aa41"
+      },
+      "audio_detected_as_projector_input": false,
+      "sdk_adapter_rejects_audio_parts": true,
+      "sdk_validation_error": "Unsupported content part",
+      "native_text_command_disables_projector": true,
+      "native_projector": {
+        "file": "mmproj-BF16.gguf",
+        "bytes": 986833856,
+        "sha256": "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
+        "metadata": {
+          "general.architecture": "clip",
+          "clip.has_vision_encoder": true,
+          "clip.has_audio_encoder": true
+        },
+        "parser_source_sha256": "3ccfc0104cd7ea88c6028743b7bf3f2c89b5f474425de03a217a6072320d7c2f"
+      },
+      "resident_status": "inactive; no model started",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "raw_receipt_sha256": "2ab74f9735f01781a5bcbdeeee73299497ce48071350f04fa588d472f50c8f45"
+    }
+  ],
+  "inspected_native_source_revision": "1579b02545274244eb159d204218d8dfab37baf0",
+  "inspected_native_source_hashes": {
+    "tools/server/server-common.cpp": "a149d3bad3192d31c46be098bfd5a30c33ea3f9d3f43296031ec41e5b0ca8c75",
+    "tools/server/server-context.cpp": "c4e8de2ec348812edd6067d33aef95a412c348c92e719b8ff5a95e90d80c92ab",
+    "tools/mtmd/models/gemma4a.cpp": "97ff0418b15d91719c4342f9888681dbd264ec23d4620cfc4d222722caa831a6",
+    "tools/mtmd/mtmd-model.cpp": "3f78b4b09adfa623b96c44b27274eccf322544dd1c83e479d0131eea139aeb75"
+  },
+  "private_probe_sha256": "372774b629ff4a32699e54703c3c546e59511980146e1294f68706a940c60c7f",
+  "findings": [
+    "All three installed Native GGUF projectors advertise vision and audio encoders. This is metadata, not successful decoding, fit or quality evidence.",
+    "Current Native app scheduling only detects image_url parts for projector mode; ordinary chat starts with --no-mmproj. Audio-only content is not scheduled into projector mode.",
+    "Current LiteRT adapter rejects input_audio parts before vendor conversation creation; vendor typed-audio APIs are separate from our adapter.",
+    "Small current text server advertises vision/video/audio false. M5 LiteRT /props returns 404; Intel is inactive and was not started.",
+    "Inspected local llama.cpp source contains Gemma 4 audio encoder and input_audio transport support, but does not establish exact installed decoder/model numerical correctness."
+  ],
+  "next_gate": "Prepare an explicit isolated Native audio path and capacity preflight, then synthetic controls before consented held-out English versus Apple/Whisper; retain Kokoro and current production recording.",
+  "limits": [
+    "Not an English ASR accuracy, memory, CPU, timing, Stop, voice or release qualification.",
+    "No corpus/speaker labels created; real-speaker disjoint held-out gates remain unmet.",
+    "No SDK autoload on Small/Intel, no changes to current input/output audio paths."
+  ]
+}

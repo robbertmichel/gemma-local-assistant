@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Native Gemma audio capability preflight — 2026-12-28
+
+All three installed Native projectors advertise audio and vision encoders: M5's current 12B QAT projector is 175,115,616 bytes, and the E2B projector on Small/Intel is 986,833,856 bytes. These are file sizes and metadata, not loaded memory or successful decoding. Current app scheduling detects only image parts for projector mode; ordinary Native chat disables it. Our LiteRT adapter rejects audio parts before vendor conversation creation, even though the installed vendor SDK has a separate typed-audio API.
+
+Small's actual text server advertises all media modalities disabled; M5 LiteRT returns 404 for `/props`, and Intel remains inactive. Inspected local llama.cpp source contains Gemma 4 audio/input transport implementation. [The receipt](native-audio-preflight-summary.json) binds exact source, projector hashes and all three private probes. No inference, microphone, recordings, new assets or model switches occur, and every private configuration/model state is preserved.
+
+The next step needs explicit isolated audio routing and resource preflight before synthetic controls and consented held-out English versus Apple/Whisper. Metadata alone establishes no ASR quality, speed, memory, energy, Stop or production qualification. Kokoro and current recording stay unchanged; 76–79 remain open.
+
 ## Source-bootstrap recovery and private app replay — 2026-12-28
 
 The source-only preview now offers exact `RETRY` after a failed Git transfer/check or timeout, up to three attempts with the same pinned source, destination and ownership receipt. Enter/EOF pauses; paused setup exits with status 1. Ownership, configuration, local-work and unexpected errors are not retried. No installer or SSH enrolment starts, and host-key verification stays in place. Seven regressions include success on the final attempt; the full root suite passes 806 methods with 11 skips.
