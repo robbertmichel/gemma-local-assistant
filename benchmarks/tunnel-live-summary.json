@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-28",
+  "status": "complete",
+  "scope": "Actual M5 work-model inference from isolated authenticated Chrome/API fixtures, locally and from both real SSH clients; no production login change or physical audio.",
+  "source_revision": "521bf2c283aed1c473271842eb2fe11925700b18",
+  "source_hashes": {
+    "benchmarks/web_tunnel_live.py": "6f96f9574810e15a665be0ea8029f8287c6a14dcc05e02eddbbf0ba8e74f9968",
+    "benchmarks/web_tunnel_workflow.py": "ae8e6c6855a268998db1b215aaca96de1310c7d5c81a07a5ec81d93b474c2212",
+    "tests/test_web_tunnel_live.py": "d1485d3cb58940bee13895c7822a9b3249e7af9592b9dcd5f6d4162732c8b9a5",
+    "tests/web_tunnel_live_checks.js": "24de9489b9f04039c5b3472df30b05df773e5c2a3d5cf3404d988ad7d02b1638",
+    "web/routes_chat.py": "72593288ab5d3faff0ff974e7e3fee46c2629655ba80ede65f2ad99ac5b82486",
+    "web/access.py": "29c241eec30908cfae4bdaaffab15ee93c19db35d2e7c1c768980dc51b8c3ea4",
+    "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973"
+  },
+  "model": "gemma-4-12B-it-gpu.litertlm",
+  "backend": "litert",
+  "thinking": false,
+  "context": 16384,
+  "max_output_tokens": 768,
+  "http_timeout_seconds": 60,
+  "actual_model_transport_requests": 15,
+  "local_browser_checks": 18,
+  "ssh_clients": [
+    {
+      "machine": "M1 / Small",
+      "cycles": 2,
+      "checks_per_cycle": 18,
+      "own_model_originally_active": true,
+      "own_model_state_preserved": true,
+      "private_settings_preserved": true,
+      "model_free_browser_audit_guard": true,
+      "new_browser_processes": 0,
+      "new_browser_profiles": 0,
+      "guard": {
+        "elapsed_s": 53.513031500042416,
+        "deadline_seconds": 300,
+        "exitcode": 0,
+        "stop_reason": null,
+        "cleanup_confirmed": true,
+        "sampled_process_tree_peak_rss_bytes": 1169981440,
+        "sampled_process_tree_peak_physical_bytes": 496579256,
+        "whole_host_min_available": 2738323456,
+        "ending_swap_growth_bytes": -8388608
+      }
+    },
+    {
+      "machine": "Intel",
+      "cycles": 2,
+      "checks_per_cycle": 18,
+      "own_model_originally_active": false,
+      "own_model_state_preserved": true,
+      "private_settings_preserved": true,
+      "model_free_browser_audit_guard": true,
+      "new_browser_processes": 0,
+      "new_browser_profiles": 0,
+      "guard": {
+        "elapsed_s": 51.10533986099472,
+        "deadline_seconds": 300,
+        "exitcode": 0,
+        "stop_reason": null,
+        "cleanup_confirmed": true,
+        "sampled_process_tree_peak_rss_bytes": 750903296,
+        "sampled_process_tree_peak_physical_bytes": 335978496,
+        "whole_host_min_available": 15294226432,
+        "ending_swap_growth_bytes": 0
+      }
+    }
+  ],
+  "host_guards": {
+    "local": {
+      "elapsed_s": 27.372045749914832,
+      "deadline_seconds": 240,
+      "exitcode": 0,
+      "stop_reason": null,
+      "cleanup_confirmed": true,
+      "sampled_process_tree_peak_rss_bytes": 1299316736,
+      "sampled_process_tree_peak_physical_bytes": 615726056,
+      "whole_host_min_available": 5537923072,
+      "ending_swap_growth_bytes": 0
+    },
+    "peers": {
+      "elapsed_s": 118.15598191705067,
+      "deadline_seconds": 720,
+      "exitcode": 0,
+      "stop_reason": null,
+      "cleanup_confirmed": true,
+      "sampled_process_tree_peak_rss_bytes": 166297600,
+      "sampled_process_tree_peak_physical_bytes": 140510576,
+      "whole_host_min_available": 5617942528,
+      "ending_swap_growth_bytes": 0
+    }
+  },
+  "private_settings_preserved": true,
+  "original_host_model_preserved": true,
+  "final_host_model_idle": true,
+  "automated_regression": {
+    "python_methods": 796,
+    "python_skips": 11,
+    "node_tests": 31,
+    "focused_methods": 16
+  },
+  "raw_receipt_sha256": {
+    "local-result.json": "99754cabdc11fd82332372ae78124dfa07081a4f71dcbe59a766398b40dd5145",
+    "local-browser.json": "ba95bdd41b8550510aa61a5dc6cd3072b908f4fc355d55e0659e1cef22504786",
+    "local-guard.json": "05b86a59e9f381aaf3cc5b72ef9f5cac324bde4095dc9d0fe7c4e7a6b70fd034",
+    "peers-result.json": "82533d7916344eb7b1e1cb3ac6722310799ad5a840a72d1adfa67a8c3cb54ad2",
+    "peers-guard.json": "a46eb41057fddc7a2949364683f20a47ae7fe4adefd4a0266554c4a692bf44d2",
+    "node-1-result.json": "72aaf4b2772a2cb15e98323065e73db80040b41e03b3957dba702bec1d5b33b2",
+    "node-2-result.json": "feefe01893f5c319b105ea40b626fe5941437fb2e7a916c0e751dfd5e5c5f0f5"
+  },
+  "limits": [
+    "Fixture login uses separate generated session state and a synthetic password; owner credentials are not read or changed.",
+    "Real routes and browser fetch APIs are exercised, not user clicks through every production UI control.",
+    "Speech/internet disabled; physical audio, microphone, complete installer variants and broader app resources remain open.",
+    "Guard process-tree memory excludes the existing M5 model worker; whole-host swap guard covers concurrent system activity. RSS and charged footprint overlap.",
+    "Client audit hooks prevent listed model imports/files for this browser process; this is not an operating-system sandbox.",
+    "No model adoption, speed improvement, token saving or universal security claim."
+  ],
+  "local_gemma_review": {
+    "status": "advice",
+    "host_assessment": "Identifies GUI-rendering and physical-audio gaps already excluded from this API trial; no new demonstrated runtime defect. Self-review, not independent review.",
+    "actual_model": "gemma-4-12B-it-gpu.litertlm",
+    "raw_sha256": "aad6debf88908f0614d7d8b7e9dad0da4e01c103d28bf3f1db1ace8eaa24b862",
+    "guard_sha256": "00e11d0cd5af2b036b5ffb92ead27ef8804ea557958c29a2ab2314bd39744016",
+    "settings_and_model_preserved": true
+  }
+}

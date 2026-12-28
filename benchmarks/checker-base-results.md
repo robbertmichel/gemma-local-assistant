@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Signed-in SSH browser APIs with real inference — 2026-12-28
+
+The [source-bound trial](tunnel-live-summary.json) uses the already loaded M5 LiteRT 12B work model, disposable login/session state and a synthetic text upload. Local Chrome and two fresh SSH/Chrome cycles from each of Small and Intel pass 18 checks per connection: 90 checks and 15 actual model transport calls in total. The model returns the exact uploaded identifier. Both active Stop and browser disconnect return the actual model slot to idle; Stop must emit its terminal frame without substituting a browser abort. Authentication, wrong-CSRF rejection, upload lookup, streaming and sign-out are exercised through actual app routes.
+
+M5's existing worker, Small's active E2B, Intel's inactive model state and all private settings remain unchanged. Both clients leave no temporary browser/profile. All host/client guards exit cleanly without a swap stop; ending swap growth is zero on M5/Intel and minus 8 MiB on Small. Guard tree memory excludes M5's existing model, so this is not a total-memory or speed comparison. Full regression passes 796 Python methods (11 skips) and 31 Node tests. One bounded local Gemma self-review identifies the excluded GUI-rendering and physical-audio gaps; executed host checks decide acceptance.
+
+These are real browser/API transport checks, with speech and internet disabled. Physical audio, microphone, complete GUI interaction and installation variants remain open under 131–136. The normal three-Mac workflow still uses each Mac's own model; this fixture tests explicitly hosted web use only. No production credential, service restart, model default or performance-graph point changes.
+
 ## Automatic wake utterance integrity — 2026-12-28
 
 The existing filter could discard an uncertain “do not” segment and return “Hey Gemma, delete the invoice” from the remaining confident segments. New regression cases expose that transformation plus boolean/range errors and malformed-result crashes: seven methods on the old source produce nine assertion failures and five errors. The repaired filter rejects the entire unreliable utterance, preserving word order and valid thresholds; empty segments remain harmless. Reviewed dictation still returns the complete transcription, verified through the actual Flask handler with a synthetic transcription result.
