@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-28",
+  "status": "implemented_deployed_component_verified",
+  "source_revision": "0e2c85c",
+  "source_hashes": {
+    "web/readback.py": "3cf83dc1ee31120fc08fa89657b48089b8e410426761b1760f552c360f5a1949",
+    "tests/test_readback.py": "79fffa392c336698849aacd88bd491821b16fc13f35830a0b3f6d0522ffa3b9b",
+    "web/static/index.html": "c2450e3e22764ac83c4a24d633ccc92318eac3a87c59e00ce19d3d5fc1473c6f",
+    "web/static/recording_pause.js": "d70fafe00e80d77f2ba91c2a917b089345f365956bdc6b8e95d10d0756a03d1e",
+    "web/static/transcription_review.js": "292ac8da2214ead4e6028954555274389d20c8d34321704047d5fff1ef00582d",
+    "web/static/app.js": "46ac48135980597d07641bff70a728f9f028c78ac8f942da9bb0ba48d9fb46e4"
+  },
+  "scope": "Only comma after explicit Repeat only; literal body/duplicates preserved, model/tools bypassed. Saved-test label clarified; recording semantics and compact Whisper display unchanged.",
+  "machines": [
+    {
+      "machine": "M5",
+      "status": "complete",
+      "model_inference_calls": 0,
+      "actual_flask_stream_exact": true,
+      "literal_body_and_duplicates_preserved": true,
+      "manual_stop_label_present": true,
+      "fixture_worker_idle": true,
+      "readback_methods": 9,
+      "auth_fixture": "Separate in-process TESTING app; production auth unchanged",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "web_refresh": {
+        "head": "0e2c85c695c20a43bec7c09e5163d37d5daee6fa",
+        "fresh_web_process": true,
+        "original_model_preserved": true,
+        "private_settings_preserved": true,
+        "login_form_ready": true,
+        "unauthenticated_api_denied": true
+      },
+      "raw_receipt_sha256": "d99f16694b4326b4553c4a9ce3c5c808b78f3f09064c2cb0102404835bb40f33",
+      "web_receipt_sha256": "ae06ebc39c71b24b99d500a4db0efe71aa7e0699c650e9d765b2119031174a63"
+    },
+    {
+      "machine": "M1 / Small",
+      "status": "complete",
+      "model_inference_calls": 0,
+      "actual_flask_stream_exact": true,
+      "literal_body_and_duplicates_preserved": true,
+      "manual_stop_label_present": true,
+      "fixture_worker_idle": true,
+      "readback_methods": 9,
+      "auth_fixture": "Separate in-process TESTING app; production auth unchanged",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "web_refresh": {
+        "head": "0e2c85c695c20a43bec7c09e5163d37d5daee6fa",
+        "fresh_web_process": true,
+        "original_model_preserved": true,
+        "private_settings_preserved": true,
+        "login_form_ready": true,
+        "unauthenticated_api_denied": true
+      },
+      "raw_receipt_sha256": "facc7db5e659ef539af5e7d27beff858fd066f7342dcfc9c274fdcd451df451f",
+      "web_receipt_sha256": "ae06ebc39c71b24b99d500a4db0efe71aa7e0699c650e9d765b2119031174a63"
+    },
+    {
+      "machine": "Intel",
+      "status": "complete",
+      "model_inference_calls": 0,
+      "actual_flask_stream_exact": true,
+      "literal_body_and_duplicates_preserved": true,
+      "manual_stop_label_present": true,
+      "fixture_worker_idle": true,
+      "readback_methods": 9,
+      "auth_fixture": "Separate in-process TESTING app; production auth unchanged",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "web_refresh": {
+        "head": "0e2c85c695c20a43bec7c09e5163d37d5daee6fa",
+        "fresh_web_process": true,
+        "original_model_preserved": true,
+        "private_settings_preserved": true,
+        "login_form_ready": true,
+        "unauthenticated_api_denied": true
+      },
+      "raw_receipt_sha256": "facc7db5e659ef539af5e7d27beff858fd066f7342dcfc9c274fdcd451df451f",
+      "web_receipt_sha256": "120ce6dc2fd86cfa4b7c3705af6564505e088ea8a6c6af4735f5efc331657eab"
+    }
+  ],
+  "root_tests": {
+    "python_methods": 813,
+    "skips": 11,
+    "node_tests": 31,
+    "readback_methods": 9
+  },
+  "original_counterexamples": {
+    "failures": 6,
+    "methods": 9,
+    "source_sha256": "3a9eaebed70bdd9aab409aac92f5e63492a3b9fd0e6fce0e4b4d1dd6eb59b57e",
+    "receipt_sha256": "5d40073b72d900191493c35549164cfa2aab459f713b2d172bf85135fe07167d",
+    "clarification": "Earlier nine-failure run included three pre-existing backend-metadata assertion failures under real M5 policy. Correct isolated synthetic configuration reproduces six relevant comma-boundary/literal-route failures; original logs retained."
+  },
+  "retained_fixture_failures": {
+    "initial_mock_error": "Nonexistent web.chat.browse_page; corrected to inspected browser_agent.bridge.browse before final verification",
+    "real_policy_unit_invocation": "In-process unittest under real M5 routing saw legitimate backend metadata; corrected to documented fresh unittest subprocess without weakening assertions",
+    "receipt_hashes": {
+      "original-failures.log": "5856112b4654f7603156b99fca93569fdd4a9bc7ade2bec0736b4a3624f563ed",
+      "repaired-tests.log": "c3be20076e2bd697394857c2c3c9c3763f4ceda5637dd619ef9d559570b51a44",
+      "local-handler.log": "0a1a90deb39ed366729e8bfcc549ea5cfbaa05b5f22ce109930b466e704c6b49",
+      "peer-tests.log": "d7e91e1cf8a07e2d737873851adf413b3a6e86edf1c01f9dbe9eaf58416f07f1",
+      "original-failures-v2.log": "908dce74c02cb8876933ee6aca58f1edb33581c9d426e2d946ff127357633b60"
+    }
+  },
+  "limits": [
+    "Separate Flask processes use temporary task/action/execution storage and test-only in-process auth; no production credential read or auth bypass.",
+    "Zero inference in handler/unit checks; physical microphone and pronunciation retest remains owner acceptance.",
+    "No automatic ASR correction, deduplication, quiet-threshold change or wake enablement.",
+    "Saved-test capture was intentionally manual Stop already; failed waiting expectation came from missing assistant instructions, not a demonstrated pause detector defect.",
+    "Web restart activates Python fix; existing browser sessions may need sign-in afterward."
+  ]
+}

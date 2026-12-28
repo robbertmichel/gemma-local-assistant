@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Comma readback and saved-test recording instructions — 2026-12-28
+
+Small's owner test begins “Repeat only,”. The parser previously accepted a period/colon but missed that comma, allowing the rest to reach ordinary model/tool routing and produce an inappropriate receipt warning. The narrow repair accepts the comma after the explicit instruction and returns the complete body literally, including duplicated text and apparent tool commands. It performs no automatic correction or deduplication.
+
+Six relevant old-source assertions fail under isolated unit configuration; all nine final readback methods pass. An earlier nine-failure diagnostic also included three pre-existing backend-metadata expectations under real M5 policy; original logs and that classification correction are retained. The full suite passes 813 Python methods (11 skips) and 31 Node tests. Actual separate Flask-stream checks on M5, Small and Intel return exact token/done content with zero model calls and preserved settings/model states. Idle web-only refresh activates the repair everywhere while preserving model PIDs, sign-in forms and anonymous API denial. [Source-bound deployment receipt](readback-comma-summary.json).
+
+Saved-test recording intentionally requires manual Stop and permits pauses. The persistent label now says so, matching the reference guide; normal pause detection, retention and the compact Whisper difference display are unchanged. The owner's unexpected wait was an instruction/label clarification, not a demonstrated pause detector defect. Physical microphone/readback acceptance remains open; users may need to sign in again after the necessary web restart.
+
 ## Native audio feasibility on M5 — 2026-12-28
 
 The current Native 12B QAT GGUF and installed projector accept actual 16 kHz mono WAV input in an isolated 16K worker, thinking off and MTP off. A synthetic Bella sentence is transcribed exactly: “Nora paid seventeen euros, not seventy. The windows are closed, not open.” Native takes 2.150 s after a silence warm-up; generated silence returns SILENCE in 0.874 s. A fresh worker becomes ready in 1.516 s with previously used model files. Malformed audio returns HTTP 400, active stream cancellation settles the model, and a fresh audio request recovers correctly.
