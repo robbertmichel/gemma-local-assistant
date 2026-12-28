@@ -86,5 +86,18 @@
     "recognition_name_word_and_amount_errors_remain": true,
     "broad_transcription_review_qualified": false,
     "private_receipt_sha256": "40a8dd964370cfbe834c84d62cf5314da60574c5f47a2e11c1f302a0a88c1139"
+  },
+  "owner_selection_check": {
+    "date": "2026-12-28",
+    "machine": "Small / 8 GiB",
+    "draft_recognized_correctly_this_attempt": true,
+    "use_my_edited_text_selected": true,
+    "draft_words_changed": false,
+    "selected_body_readback_pass": true,
+    "instruction_omitted": true,
+    "voice_quality_and_speed": "Owner reports good, fast speech; no timed latency measurement.",
+    "modified_wording_verified": false,
+    "broad_transcription_review_qualified": false,
+    "private_receipt_sha256": "f5aa34d20a1cb4638739cce96cd208cd06bb8e6ad0dc6b013350320979214740"
   }
 }

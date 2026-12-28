@@ -1,3 +1,9 @@
+## AUTO-QUEUE-26 unchanged-draft selection accepted — 2026-12-28
+
+- Owner Small follow-up: correct recognition on this attempt, selects Use my edited text without changing words, displayed/spoken body correct and instruction omitted. Voice reported good and fast, with no measured latency. Accept unchanged-draft selection; modified-word propagation, broader critical words and late/stale flows remain unverified. Task 85 remains open, 81/154 closed. This isolated correct attempt does not erase the preceding recognition errors.
+- Private owner observation in readback-evidence-v1/owner-selection-155250.json; public readback-evidence-summary.json stores generic outcomes and its hash. Inventory: that summary and checkpoint; private TODO 85 updated. No source/runtime/config changes or inference; unchanged 818 Python methods/11 skips and all 12 JavaScript files remain source evidence. Reconcile owner fields, protected/source/receipt hashes, TODO numbering/count and staged privacy before scoped commit/push and source-only peer sync. No service restart required.
+- Next concrete human check: deliberately change the amount in the recorded draft before selecting Use my edited text. Verify both visible and spoken reply use that changed amount and still omit the instruction. Do not mark this pass from an unchanged draft.
+
 ## AUTO-QUEUE-25 owner accepts narrow readback repair — 2026-12-28
 
 - Owner responds to requested Small microphone retest: displayed/spoken reply now excludes Repeat only and follows the selected Apple body. Narrow instruction-omission repair accepted. Apple misrecognises a name, word and amount; compact Whisper difference is closer in this trial. Do not equate exact readback with accurate ASR, auto-select Whisper, infer full checker text from compact differences or close broader task 85. Normal automatic-stop success recorded in the previous trial remains separate.
