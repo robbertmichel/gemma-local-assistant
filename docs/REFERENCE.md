@@ -38,6 +38,12 @@ On macOS 26+, Apple speech transcribes first and multilingual Whisper `base` che
 See [Apple speech and transcription checking](APPLE_SPEECH.md) for language setup, recording-cache settings and the explicit Whisper fallback. Older macOS versions use Whisper `small` through a locally compiled C++ helper; the CLI uses that helper too. It supplies wake-confidence data and exits after each request. Set `GEMMA_WHISPER_SMALL_BACKEND=python` for the explicit cached-checkpoint Python override. See the [measured results](../benchmarks/apple_speech-results.md) for speed and memory limits.
 
 
+### Room-session development prototype
+
+`voice/room_session.py` provides an inactive controller for labelled replay tests. It starts only with explicit consent, exposes off/listening/responding/speaking/muted states, retains a rolling 60-second in-memory window capped at 64 entries/8,000 characters, and rejects stale or cross-session reply identities. Quoted mentions, overlaps and own playback favour silence; a labelled follow-up is accepted for 15 seconds after the reply ends. Stop/mute remain usable if clock sampling fails. Mute/exit clear the controller's references; future callers must tick expiry, discard copied snapshots and cancel work whose identity becomes invalid.
+
+Run the model-free checks with `.venv-app/bin/python -m unittest tests.test_room_session`. The current app does not load or enable this controller. Live wake classification, listening/mute UI, microphone, physical playback and transport cancellation still need integration and acceptance before room listening is available. Labelled replay does not establish real-world missed-invitation or false-activation rates. Discussion context never supplies tool-execution permission.
+
 ## Can Gemma use my preferences?
 
 Three optional Markdown files let you give Gemma a little background without repeating it in every chat. They are prompt context, not model training or permanent memory. Installation prepares private copies; for an existing installation, run:

@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Room-session controller replay — 2026-12-28
+
+An inactive [controller prototype](../voice/room_session.py) now has ten model-free replay methods covering explicit consent, mode transitions, 60-second expiry, entry/character limits, quoted/ordinary/own-voice/overlap silence, a reply-end follow-up window, stale/cross-session identities, half-duplex playback, interrupt/mute/exit and bad-clock handling. The focused checks and full 787-method Python suite pass (11 skips, 23.21 s). A bounded local Gemma review proposes late follow-up, capacity, identity and clock cases; host checks decide the result.
+
+This component starts no microphone, audio engine, model or tools and persists no transcript. It exposes state for a future coordinator; that caller must tick expiry, honour identity/cancellation and discard snapshots. Its cancellation flags do not themselves stop an external synthesizer. Exact source/test hashes also pass all ten replay methods on actual M5, M1 and Intel, with private configuration and resident model states preserved; see [portability receipt](room-session-summary.json). Production app switches, voice speed/model policy and existing recording remain unchanged. Actual microphone/wake classification, false replies/hour, UI/transport integration, physical playback and resource/energy acceptance remain open under 95–107. No room-mode or acoustic qualification is claimed from supplied labels.
+
 ## Bounded source/Excel check-and-revise diagnostic — 2026-12-27
 
 Keep ordinary **single-pass answers**, with independent source/arithmetic validation. One structural check and revision does not improve the completed machines' content results here. Six new seeded synthetic probes are frozen once, references stay out of revision feedback, thinking is off, and each reply is capped at 256 tokens/90 seconds. M5 uses its installed LiteRT work profile; Small/Intel use their own Native E2B. See [source-bound results](source-revision-summary.json), [case/oracle source](source_revision_cases.py) and [trial driver](source_revision_trial.py).

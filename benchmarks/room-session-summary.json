@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-28",
+  "scope": "Inactive controller prototype; no speech classification, app UI/transport, physical stop or acoustic qualification",
+  "machines": [
+    {
+      "machine": "M5",
+      "status": "passed",
+      "tests": 10,
+      "elapsed_seconds": 0.00541858293581754,
+      "source_sha256": "7a1de405321cac292235d79208da8015982e694b66a5f3483b14c8fe23030873",
+      "tests_sha256": "5ad5967c27646c57874e821dc3d0a5eb9047f4a83efe29df30e1ebd177f914b7",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "scope": "Injected exact source, model-free labelled replay; installed app unchanged, no microphone or audio"
+    },
+    {
+      "machine": "Intel",
+      "status": "passed",
+      "tests": 10,
+      "elapsed_seconds": 0.0014317879977170378,
+      "source_sha256": "7a1de405321cac292235d79208da8015982e694b66a5f3483b14c8fe23030873",
+      "tests_sha256": "5ad5967c27646c57874e821dc3d0a5eb9047f4a83efe29df30e1ebd177f914b7",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "scope": "Injected exact source, model-free labelled replay; installed app unchanged, no microphone or audio"
+    },
+    {
+      "machine": "M1",
+      "status": "passed",
+      "tests": 10,
+      "elapsed_seconds": 0.009067042032256722,
+      "source_sha256": "7a1de405321cac292235d79208da8015982e694b66a5f3483b14c8fe23030873",
+      "tests_sha256": "5ad5967c27646c57874e821dc3d0a5eb9047f4a83efe29df30e1ebd177f914b7",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "scope": "Injected exact source, model-free labelled replay; installed app unchanged, no microphone or audio"
+    }
+  ]
+}
