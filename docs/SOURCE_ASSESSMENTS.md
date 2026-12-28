@@ -1,6 +1,26 @@
 # Source assessments for Gemma
 
-Last assessed: 2026-12-27. Living register; decisions apply to this project and can change.
+Last assessed: 2026-12-28. Living register; decisions apply to this project and can change.
+
+## OrcaRouter Gemma 4 12B guide — reference, assessed 2026-12-28
+
+The [requested page](https://www.orcarouter.ai/nl/blog/gemma-4-12b), read at its [English URL](https://www.orcarouter.ai/blog/gemma-4-12b), is dated October 13 and summarises the June 3 release; it is not a new checkpoint or measured Mac optimisation. Cross-checks: [Google's developer guide](https://developers.googleblog.com/gemma-4-12b-the-developer-guide/) and [model card](https://gemma.ai/models/gemma-4/model-card/) confirm unified 11.95B/48-layer multimodality, QAT/MTP leads and text output.
+
+Useful cautions: download size excludes KV/runtime memory, hosted throughput does not predict laptop speed, and advertised 256K context is not our qualified 8K/16K budget. These support existing measurements rather than a new installation. One article claim needs correction: 12B is not the smallest audio-capable Gemma 4; Google's card also lists E2B/E4B audio. Encoder-free does not remove our projector/transport prerequisites or the observed Native-ASR silence failures. Keep hardware-qualified context, Native conversation/LiteRT work routing and Kokoro. No new implementation task or adoption follows; source/reference update only.
+
+## Duo 1.2 Distill versus Gemma 12B — unsuitable here, assessed 2026-12-28
+
+The [requested comparison](https://www.orcarouter.ai/nl/blog/duo-1-2-distill-vs-gemma-4-12b) was recovered through its public English URL/direct HTML after browser fetch failure. It correctly distinguishes generated audiovisual interaction from Gemma's text answers; there is no shared coding/assistant benchmark. [Primary model metadata](https://huggingface.co/inclusionAI/Duo-1.2-distill) identifies a four-step Realization overlay, dependent on the full causal-base bundle and shared Intent/codecs/speech stack. The [release manifest](https://huggingface.co/inclusionAI/Duo-1.2-distill/raw/main/realization/complete.json) lists a 2,784,751,539-byte shard plus metadata: that is an overlay download, not complete model RAM or a standalone 2.8 GB assistant.
+
+The [published streaming implementation](https://github.com/inclusionAI/Duo/tree/inference/vllm-omni-duo) requires Linux/CUDA/NVIDIA and supplies an eight-GPU profile; it establishes no Native/LiteRT/MLX Mac path. Its [weights terms](https://huggingface.co/inclusionAI/Duo-1.2-distill/raw/main/LICENSE) explicitly exclude the EU, UK, US and South Korea; repository code licensing does not replace those weights terms. No project deployment under those terms. Media chunk duration is not end-to-end conversational response time. Keep Gemma and Kokoro; retain full-duplex turn-taking as an interaction research reference, without downloading weights, running code, changing voices or adding a trial to the active priority queue.
+
+## GLiNER extraction appliance — useful specialist candidate, assessed 2026-12-28
+
+The [requested article](https://remcobroekmans.substack.com/p/gliner-turn-unstructured-information) is a Windows/Surface installation manual, not a local Gemma replacement. Public HTML was read directly after the browsing tool failed. It pins GLiNER 0.2.30 and [Large v2.1](https://huggingface.co/urchade/gliner_large-v2.1), a 459M-parameter English entity extractor. The [upstream project](https://github.com/urchade/GLiNER) uses label-conditioned encoders and supports CPU/ONNX routes. The article's retained bridge source is not supplied, so its OpenAI/Responses compatibility cannot be reproduced from the manual alone.
+
+Useful here: source-linked people/company/date/amount tags for document ingestion, RAG filters and proposed bookkeeping fields. It cannot recover words missing or wrong in ASR, establish which amount a negation applies to, verify arithmetic or authorise tool execution. Preserve offsets/source and independently validate critical values; do not make it an automatic transcription correction or payment authority.
+
+[GLiNER2](https://github.com/fastino-ai/GLiNER2) is a separate schema-driven extraction/classification/relation family; its [205M base](https://huggingface.co/fastino/gliner2-base-v1) may suit structured records better. Do not mix its size/claims with Large v2.1. Local profiles add Torch dependencies; pin an isolated compatible Python/runtime, measure cold/warm latency, full memory/overlap and negation/amount accuracy against existing parsers/Gemma before proposing adoption. Assessment only: no installation, resident service or reordered implementation priority.
 
 ## Gemma 4 E4B on Apple Neural Engine — M5 works, M1 resource rejection, 2026-12-27
 
@@ -38,6 +58,8 @@ The [pinned state/audit specification](https://github.com/awslabs/aidlc-workflow
 Adoption is in [SKILLS.md](../SKILLS.md), applied through the checkpoint and forthcoming trial's source/configuration inventory. These instructions guide development; they do not add a runtime workflow validator. Existing app journals, source guards and tests retain their separate enforcement role. No new framework, approval hook, dependency or production configuration is installed.
 
 ## oMLX comparison preflight — 2026-12-26
+
+Owner direct-repository follow-up, 2026-12-28: [jundot/omlx](https://github.com/jundot/omlx) is the same upstream already pinned locally, not a second candidate. Current README confirms hot-RAM/cold-SSD KV caching and explains that automatic SSD capacity can consume a large fraction of available disk. Our trial caps both hot and SSD caches at 256 MiB, uses one request and preserves the installed environment/version rather than silently upgrading from a moving branch. SSD KV reuse is distinct from model-weight offload or OS swap; no RAM saving follows from the feature name. Whole-app comparison continues under 16/17 without another install.
 
 Update 2026-12-27: the isolated M5 comparison is [published](../benchmarks/checker-base-results.md#omlx-versus-native-and-litert-on-m5--2026-12-27). Four correct synthetic code generations average Native 13.18 s, LiteRT 6.73 s and oMLX 22.85 s. All stacks pass 12 short diagnostics; original oMLX tool return violates thinking-off and needs a separately qualified template-only repair. Different model packages, interrupted continuation and public-check fixtures prevent a broad quality or engine-only claim. Keep current routing. The table below records the original preflight, not current installation state; Small fit and whole-app/voice/energy remain open.
 
