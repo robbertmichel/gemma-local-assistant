@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-28",
+  "status": "partial",
+  "scope": "Read-only Intel peer controls and installed-app metadata correction; no inference, service restart, OS permission/key change or physical-output qualification.",
+  "terminal_peers_reachable": 2,
+  "terminal_peers_model_ready": 2,
+  "previous_gui_status_age_seconds": 18655.49915289879,
+  "previous_gui_status_is_current_evidence": false,
+  "owner_permission_report": "Voice Assistant allowed",
+  "owner_latest_reachability_answer": "Retracted while checking; pending, do not consume as a failure or pass.",
+  "installed_wrapper_missing_network_description": true,
+  "metadata_repair": {
+    "only_network_description_added": true,
+    "original_unsigned_bundle": true,
+    "backup_sha256": "79a377d5405488c1cb0e1e6da101b019b7eecc755409ee49be8f7762d63e5800",
+    "updated_info_sha256": "65a529528d99c5e42c32022507ff57fd3050db0231b339157e7e03607758e93d",
+    "settings_and_model_preserved": true,
+    "relaunch_performed": false,
+    "actual_gui_connectivity_qualified": false
+  },
+  "whole_host_power_preflight": "sudo -n powermetrics exits 1: administrator authentication required. No prompt or permission change.",
+  "remaining": [
+    "Actual GUI post-relaunch peer connectivity; allowed setting alone does not establish cause.",
+    "Whole-host energy capture with administrator authentication.",
+    "Remaining whole-app physical-output/resource gates; prior Small/Intel swap failures stay failed without unchanged retry."
+  ],
+  "artifact_sha256": {
+    "intel-network-recheck-raw.json": "450838d85ac91a4788bbe381ca876cd5256b66789fdcddc1c315fca668cf95dc",
+    "intel-app-metadata-raw.json": "dc43d900fe2474e93b6c9ddc19fc55c0b7175bde9f783c4c489c205cbbad1e31",
+    "intel-network-metadata-repair-raw.json": "f8092e2d4bae82d7321b8a729e43faca19c85145a145c56904343ae96660661f",
+    "power-preflight-error.log": "9b3a3b7a78f239c4473bb193476b1a860c91f1c2b4fab9c7639eceea414a60fb"
+  }
+}

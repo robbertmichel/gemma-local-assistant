@@ -1,5 +1,11 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Intel installed wrapper and energy preflight — 2026-12-28
+
+Both Intel Terminal peer controls can reach the other Macs and see their models. The retained GUI-process receipt is over five hours old, so it cannot establish the current result. The owner reports Voice Assistant is allowed in Local Network settings; their subsequent reachability answer was retracted while checking and remains pending.
+
+The installed unsigned wrapper lacks the network explanation already present in current packaging source. Add only that Info.plist key, retaining an exact private rollback and checking that all other metadata, settings and model state stay unchanged. No running process is restarted and no OS permission is changed. The app still needs a relaunch and genuine GUI retest; this discrepancy does not prove the cause of the earlier failure. Noninteractive powermetrics still requires administrator authentication. Item 63 remains open for this retest and wider physical-output/whole-host resource and energy gates. [Evidence and remaining checks](frontend-resource-followup.json).
+
 ## LiteRT constrained JSON development smoke — 2026-12-28
 
 The installed SDK can enforce a JSON schema while streaming. Three synthetic cases preserve a decimal amount, an unknown amount as null, and the actual amount beside a rejected alternative. All six constrained/unconstrained outputs are valid JSON; both arms get the amounts right. Only the constrained arm receives the EUR enum. The prose does not demand ISO currency, so the baseline saying euros is not a reasoning error or a fair 0/3 accuracy score. [Source-bound results](litert-constraints-summary.json).
