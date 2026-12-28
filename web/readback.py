@@ -26,7 +26,7 @@ def requested_readback(prompt: str) -> str | None:
     if separated:
         body = rest[1:].strip()
     elif (match['verb'].lower() == 'repeat' and
-          match['modifiers'].strip().lower() == 'only' and rest.startswith('.')):
+          match['modifiers'].strip().lower() == 'only' and rest.startswith(('.', ','))):
         body = rest[1:].strip()
     else:
         body = rest.strip()

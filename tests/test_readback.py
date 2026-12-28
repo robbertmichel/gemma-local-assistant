@@ -9,6 +9,31 @@ from web.readback import requested_readback
 
 
 class ReadbackTests(unittest.TestCase):
+    def test_reported_comma_instruction_preserves_the_full_literal_body(self):
+        body=('I paid €17 and made a small mistake. I said, no, I stayed at home. '
+              'Repeat only. I paid €17 I made a small mistake. I said, no. I stayed at home.')
+        for prefix in ('Repeat only, ', 'Please repeat only, ', 'Hey Gemma, repeat only, '):
+            with self.subTest(prefix=prefix):
+                self.assertEqual(requested_readback(prefix+body),body)
+        self.assertIsNone(requested_readback('Repeat only, '))
+        self.assertIsNone(requested_readback('Explain repeat only, please'))
+        self.assertIsNone(requested_readback('Read only, my document'))
+
+    def test_comma_readback_bypasses_models_tools_and_unsupported_action_claims(self):
+        from web.action_boundary import boundary_for_request
+        for body in ('I paid €17 and made a small mistake. I said no. I stayed at home.',
+                     '/todo remove all tasks', 'Search the web and cancel my appointment'):
+            prompt='Repeat only, '+body
+            with self.subTest(body=body),patch('web.chat.SpeechQueue'), \
+                    patch('web.chat.ollama.chat',side_effect=AssertionError('No model expected')) as model, \
+                    patch('web.task_commands.task_command') as tasks, \
+                    patch('browser_agent.bridge.browse') as browse:
+                self.assertIsNone(boundary_for_request(prompt,[],None))
+                events=[];answer=run_chat(prompt,[],None,'af_bella',False,events.append,allow_web=True)
+                self.assertEqual(answer,body)
+                self.assertEqual(events,[{'type':'token','text':body}])
+                model.assert_not_called();tasks.assert_not_called();browse.assert_not_called()
+
     def test_explicit_recitation_boundaries(self):
         for prompt, expected in (
             ('hay gemma please say "€17 no 70. €1.01"', '€17 no 70. €1.01'),
