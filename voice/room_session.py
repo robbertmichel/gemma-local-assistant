@@ -12,11 +12,19 @@ import time
 
 
 @dataclass(frozen=True)
+class AudioCommit:
+    timestamp: float
+    sequence: int
+    text: str
+
+
+@dataclass(frozen=True)
 class Invitation:
     token: object
     command: str
     context: tuple[str, ...]
     context_truncated: bool
+    committed: tuple[AudioCommit, ...] = ()
 
 
 class RoomSession:
@@ -25,7 +33,7 @@ class RoomSession:
     MAX_ENTRIES = 64
     MAX_CHARACTERS = 8000
 
-    def __init__(self, clock=time.time):
+    def __init__(self, clock=time.monotonic):
         self.clock = clock
         self._last = None
         self._reset('off')
@@ -33,6 +41,8 @@ class RoomSession:
     def _reset(self, mode):
         self.mode = mode
         self._entries = deque()
+        self._committed = deque()
+        self._next_chunk = 0
         self._characters = 0
         self._token = None
         self._request_until = self._followup_until = 0
@@ -52,6 +62,8 @@ class RoomSession:
         self._last = now
         while self._entries and now-self._entries[0][0] >= self.TTL:
             self._characters -= len(self._entries.popleft()[1])
+        while self._committed and now-self._committed[0].timestamp >= self.TTL:
+            self._characters -= len(self._committed.popleft().text)
         if self._token is not None and now >= self._request_until:
             self._token = None
             self.mode = 'listening'
@@ -66,12 +78,44 @@ class RoomSession:
     def status(self):
         self._now()
         return dict(mode=self.mode, entries=len(self._entries),
+                    committed_chunks=len(self._committed),
                     characters=self._characters, context_truncated=self._truncated,
                     active_request=self._token is not None)
 
     def context(self):
         self._now()
         return tuple(text for _, text in self._entries)
+
+    def committed_audio(self):
+        """Only publication receipts; generated text is not spoken history."""
+        self._now()
+        return tuple(self._committed)
+
+    def _bound_history(self):
+        while (len(self._entries)+len(self._committed) > self.MAX_ENTRIES
+               or self._characters > self.MAX_CHARACTERS):
+            if self._entries and (not self._committed
+                    or self._entries[0][0] <= self._committed[0].timestamp):
+                text = self._entries.popleft()[1]
+            else:
+                text = self._committed.popleft().text
+            self._characters -= len(text)
+            self._truncated = True
+
+    def commit_audio(self, token, sequence, text):
+        """Future coordinator calls only after actual ordered publication."""
+        if (type(sequence) is not int or sequence < 0 or type(text) is not str
+                or not text.strip() or len(text) > 1000):
+            raise ValueError('Bounded publication text and exact chunk sequence required')
+        now = self._now()
+        if (self.mode != 'speaking' or token is not self._token
+                or sequence != self._next_chunk):
+            return False
+        self._committed.append(AudioCommit(now, sequence, text))
+        self._characters += len(text)
+        self._next_chunk += 1
+        self._bound_history()
+        return True
 
     def receive(self, text, *, directed=False, followup=False, quoted=False,
                 own_voice=False, overlap=False):
@@ -85,15 +129,15 @@ class RoomSession:
             return None
         self._entries.append((now, text))
         self._characters += len(text)
-        while len(self._entries) > self.MAX_ENTRIES or self._characters > self.MAX_CHARACTERS:
-            self._characters -= len(self._entries.popleft()[1])
-            self._truncated = True
+        self._bound_history()
         if not (directed or (followup and now < self._followup_until)):
             return None
         self.mode = 'responding'
         self._token = object()
+        self._next_chunk = 0
         self._request_until = now+self.TTL
-        return Invitation(self._token, text, self.context(), self._truncated)
+        return Invitation(self._token, text, self.context(), self._truncated,
+                          self.committed_audio())
 
     def accepts(self, token):
         self._now()

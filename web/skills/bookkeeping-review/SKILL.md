@@ -15,6 +15,13 @@ Use the Excel tools to inspect the named workbook and exact sheets or cells. Tre
 4. For reconciliation, compare bank and book balances at the same cutoff date. List matched lines, unmatched lines, timing items, and the remaining difference. Do not invent a balancing entry or mark a period reconciled while differences remain unexplained.
 5. Cite workbook sheet and cell or row addresses for findings. State which invoices, receipts, statements, or ledger records are missing. Keep unresolved classifications visible for review instead of guessing an account.
 
+## Structured facts before conclusions
+
+- Before classifying or reconciling, identify the supported party, amount, currency, date/period and source row/document. Keep unknown fields unknown; missing evidence is not a zero balance. Preserve the observed wording separately from proposed interpretation.
+- Keep rejected alternatives and negation attached to their source. “Paid 17, not 70” supplies one asserted amount and one rejected alternative; it does not establish two payments. Do not silently drop “not”, reverse a sign or treat two mentioned amounts as two transactions.
+- An entity extractor such as GLiNER can propose labelled spans; it is not an arithmetic checker, proof of a relationship or permission to write. Require source references and exact text/positions for extracted facts when supplied. A confidence score cannot establish that an invoice was paid, that a transaction belongs to a period or that a reminder exists.
+- Derive conclusions only from supported relationships and independently checked arithmetic. If a necessary relationship is ambiguous, keep the alternatives visible and ask a focused question. Do not use an extraction model to reconstruct words absent from a transcript.
+
 ## Mandatory validation and repair
 
 - Before accepting a result, check the relevant source rows and documents, period/cutoff, currency, amount types, missing values, signs, duplicates and formula inputs. Independently recompute supported totals and debit/credit equality with deterministic tools; tool success or a cached total alone is insufficient. Report the exact checks performed and what remains unverified. Keep source records intact.

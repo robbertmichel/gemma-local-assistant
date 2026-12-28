@@ -4,6 +4,14 @@
 
 Commands below run from the project checkout. This guide keeps the detailed controls, privacy limits, test workflows and archived experiments out of the introductory README.
 
+## Source facts and speech history
+
+For bookkeeping, Gemma's [review skill](../web/skills/bookkeeping-review/SKILL.md) asks for supported parties, amounts, currency, dates and source references before classifications. Unknown values stay unknown; an amount explicitly rejected in the source is not another transaction. An entity extractor can propose labels, but totals, relationships and permission to write still need independent checks. No GLiNER model is installed or loaded by this change; its optional extraction trial remains separate from adopting these review rules.
+
+The inactive [room-session prototype](../voice/room_session.py) separates generated text from speech reported as published. A future coordinator must call `commit_audio` only after publication, using the active request token and consecutive chunk number. Duplicate, skipped, expired and stale receipts are rejected. The next invitation gets an immutable snapshot of previously committed speech; queued or generated-only text is absent. User transcript and committed-output history share the existing 64-entry/8,000-character limits, expire after 60 seconds and clear on mute/exit. The prototype uses a monotonic session clock.
+
+This borrows the intent/publication distinction in [Duo's architecture](https://github.com/inclusionAI/Duo/blob/inference/vllm-omni-duo/docs/architecture.md), without its weights, codecs or fixed chunk duration. It does not enable room listening or certify physical audio delivery. The current press-to-record and Kokoro workflow stays as installed; live coordination, microphone/echo/interrupt tests and explicit opt-in controls remain required.
+
 ## Native components and staging
 
 Native project components compile on the destination Mac during installation. Full ARM and Intel installers build the selected C PCM audio converter with `python -m native_build --pcm-backend c`, plus the Swift speech helper with `--apple-speech` on macOS 26+. Intel also builds its pinned CPU llama.cpp locally. Native helper builds verify the local architecture and record source/compiler details in ignored `.native-runtime/builds.json`. App startup and requests do not compile these helpers. Apple Command Line Tools are required; missing builds should be repaired by rerunning installation. Package-manager dependencies and Apple's internal runtime/shader compilation retain their own behaviour. Rust joins the Homebrew installation requirements only when an adopted module needs it. Follow the [module benchmark table](../benchmarks/checker-base-results.md), where the chosen implementation is **bold** and both latency and memory are recorded.
