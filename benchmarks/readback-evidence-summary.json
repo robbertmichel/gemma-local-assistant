@@ -99,5 +99,18 @@
     "modified_wording_verified": false,
     "broad_transcription_review_qualified": false,
     "private_receipt_sha256": "f5aa34d20a1cb4638739cce96cd208cd06bb8e6ad0dc6b013350320979214740"
+  },
+  "owner_modified_selection_check": {
+    "date": "2026-12-28",
+    "machine": "Small / 8 GiB",
+    "owner_reports_deliberate_draft_edit": true,
+    "selected_use_my_edited_text": true,
+    "separate_manual_send_observed": true,
+    "displayed_reply_reflects_word_corrections": true,
+    "exact_edited_draft_available": false,
+    "spoken_edited_wording_explicitly_confirmed": false,
+    "scope": "Owner-reported modified-text submission and displayed corrections; exact draft/route and acoustic match not independently captured. Deliberately altered speech is development evidence, not general ASR quality.",
+    "broad_transcription_review_qualified": false,
+    "private_receipt_sha256": "2c853d00fa944068cd06634b4845e2180f02e1d8355ab21b51bfe7c6ed1e8424"
   }
 }
