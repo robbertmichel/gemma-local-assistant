@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Native audio feasibility on M5 — 2026-12-28
+
+The current Native 12B QAT GGUF and installed projector accept actual 16 kHz mono WAV input in an isolated 16K worker, thinking off and MTP off. A synthetic Bella sentence is transcribed exactly: “Nora paid seventeen euros, not seventy. The windows are closed, not open.” Native takes 2.150 s after a silence warm-up; generated silence returns SILENCE in 0.874 s. A fresh worker becomes ready in 1.516 s with previously used model files. Malformed audio returns HTTP 400, active stream cancellation settles the model, and a fresh audio request recovers correctly.
+
+On the identical synthetic sentence, the existing Apple file adapter takes 0.529 s and Whisper base 0.472 s. Both preserve its meaning. Apple's €17 formatting fails the frozen literal/token comparison because the reference spells out euros; that is a representation difference, not a wrong amount. Original scores remain unchanged. Different setup/warm states and prompts, one fixture and no real held-out speaker prevent an engine-quality or speed ranking. The Native path demonstrates compatibility, with no speed gain established.
+
+Native peak sampled RSS is 7.55 GiB and charged footprint about 0.98 GiB; these overlap and are not additive or total system memory. Minimum whole-host available memory is about 5.07 GiB, with zero observed new swap. Client cancellation returns in 0.175 ms and observed slot idle follows about 167 ms later; neither measures physical speech Stop. Guards confirm cleanup, and the actual original Native backend/model and private settings are restored. [Source-bound results and limits](native-audio-summary.json), [explicit experimental driver](native_audio_trial.py). Five model-free input/scoring methods and full 811-method regression pass (11 skips). Production Apple/Whisper/Kokoro and browser routing stay unchanged.
+
+Owner manual checks remain separate: M5 says Nova after Apple submits Nova, without speech interruption; Small records a repeated attempt and fails to recognise a comma-delimited Repeat only request. The compact Whisper difference display is intentional and supplies no evidence of clipped input. Those failures stay open for repair and real-microphone retesting.
+
 ## Native Gemma audio capability preflight — 2026-12-28
 
 All three installed Native projectors advertise audio and vision encoders: M5's current 12B QAT projector is 175,115,616 bytes, and the E2B projector on Small/Intel is 986,833,856 bytes. These are file sizes and metadata, not loaded memory or successful decoding. Current app scheduling detects only image parts for projector mode; ordinary Native chat disables it. Our LiteRT adapter rejects audio parts before vendor conversation creation, even though the installed vendor SDK has a separate typed-audio API.

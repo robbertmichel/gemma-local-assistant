@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-28",
+  "machine": "M5 / 24 GiB",
+  "status": "synthetic_component_passed",
+  "scope": "Explicit isolated Native audio input using current 12B GGUF and installed projector; no production ASR change.",
+  "source_hashes": {
+    "benchmarks/native_audio_trial.py": "965f9f97bde97d7191273d0d20975a97eef8b66cd5fea7c767b228eae290d2da",
+    "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+    "benchmarks/source_revision_trial.py": "6892007393803af56364c497428dcd6afb3793097b2254a5c984249d79d36758",
+    "benchmarks/clock_probe.py": "514e395d3472e620e7ea4b9b8a361dace0d074692245d6ba454b9b96c1c533dc",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+    "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+    "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "voice_engine.py": "60d9dfc6a2ddf070d7cc5c140a1297c822cc6a3b6798eaa30eea436b746aedc7",
+    "voice/retention.py": "0b46498376180fbde5aafe71eb97fd6938afa4daebecd1af5dcf30b052fcf393",
+    "voice/mlx_worker.py": "7b0de0b31a9c5cc59cc3a50ef499e1a2101ffcd9b4cb7f127dd5beb4368be07a",
+    "voice/audio_pcm.py": "7fe84e00ec0ea4706d4e4add49d6b2f711cd63c4cf8b516104e8b3b557a895f3",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20"
+  },
+  "test_source_sha256": "f60950a6822ce722c609641837c94251ae70abb54d0e8215afae3f73e1f03b8e",
+  "assets": {
+    "gemma-4-12b-it-qat-q4_0.gguf": {
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "bytes": 6975879296
+    },
+    "mmproj-gemma-4-12b-it-qat-q4_0.gguf": {
+      "sha256": "cb018338a7538a9814d994bfe54644c71eb7ed54e31eae2f721e45fd3c260da7",
+      "bytes": 175115616
+    }
+  },
+  "thinking": false,
+  "context": 16384,
+  "mtp": false,
+  "fresh_process_ready_ms": 1515.7263340661302,
+  "filesystem_state": "Existing models already used; no cold-filesystem claim",
+  "advertised_modalities": {
+    "vision": true,
+    "video": true,
+    "audio": true
+  },
+  "fixture": {
+    "version": 1,
+    "prompt": "Transcribe the speech in the audio. Return only the spoken words. If no words are spoken, return exactly SILENCE.",
+    "reference": "Nora paid seventeen euros, not seventy. The windows are closed, not open.",
+    "normalization": "lowercase alphanumeric tokens; 17/seventeen and 70/seventy only",
+    "fixtures": {
+      "silence.wav": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+      "speech.wav": "01a3a0d6de612584a87f681aceb8bf9b9e247cdadac6e2cb7b929b634c173170",
+      "kokoro-source.wav": "cf1c63792baad718a28747eeb987a2ad4f368fdc490c5ff2ef0cc0ceadc042fa"
+    },
+    "voice": "af_bella",
+    "speed": "1.1",
+    "speaker_split": "Synthetic Kokoro only; no real held-out speaker or recording.",
+    "quality_release_qualified": false
+  },
+  "cases": [
+    {
+      "id": "silence",
+      "answer": "SILENCE",
+      "wall_ms": 874.2170420009643,
+      "first_content_or_tool_ms": 736.215291894041,
+      "assessment": {
+        "complete": true,
+        "raw_exact": true,
+        "normalized_exact": true
+      },
+      "sampled_model_cpu_seconds": 0.06242945833333324
+    },
+    {
+      "id": "speech",
+      "answer": "Nora paid seventeen euros, not seventy. The windows are closed, not open.",
+      "wall_ms": 2149.5277089998126,
+      "first_content_or_tool_ms": 1019.8719169711694,
+      "assessment": {
+        "complete": true,
+        "raw_exact": true,
+        "normalized_exact": true
+      },
+      "sampled_model_cpu_seconds": 0.7220523333333332
+    }
+  ],
+  "malformed_http_status": 400,
+  "cancellation_to_client_return_ms": 0.175,
+  "post_client_return_to_observed_idle_ms": 166.52458300814033,
+  "recovery": {
+    "answer": "SILENCE",
+    "wall_ms": 866.5115829790011,
+    "assessment": {
+      "complete": true,
+      "raw_exact": true,
+      "normalized_exact": true
+    }
+  },
+  "resources": {
+    "peak_server_rss_bytes": 8111702016,
+    "peak_server_charged_bytes": 1055742648,
+    "host_swap_before": 3067215872,
+    "host_swap_peak": 3067215872,
+    "host_swap_after": 3067215872,
+    "guard_stop_reason": null,
+    "deadline_seconds": 600
+  },
+  "whole_host_min_available_bytes": 5438439424,
+  "outer_guard_cleanup_confirmed": true,
+  "ending_swap_growth_bytes": 0,
+  "restored_original_backend": "llama",
+  "restored_original_model": "gemma-4-12b-it-qat-q4_0.gguf",
+  "private_settings_preserved": true,
+  "same_wav_baselines": [
+    {
+      "backend": "apple",
+      "status": "complete",
+      "result": {
+        "text": "Nora paid \u20ac17, not 70.  The windows are closed, not open.",
+        "backend": "apple-transcriber",
+        "retention": "while-in-use",
+        "locale": "en-US",
+        "timings": {
+          "normalize_ms": 46.82,
+          "helper_ms": 482.33,
+          "total_ms": 529.15
+        },
+        "analysis_timings": {
+          "analysis_ms": 283.1825,
+          "setup_ms": 174.161291,
+          "total_ms": 457.343791
+        }
+      },
+      "raw_exact": false,
+      "normalized_exact": false
+    },
+    {
+      "backend": "whisper",
+      "status": "complete",
+      "result": {
+        "text": "Nora paid 17 euros not 70. The windows are closed, not open.",
+        "reliable": true,
+        "model": "base",
+        "backend": "whisper.cpp",
+        "confidence_policy": "native-text-logprob-v1",
+        "helper_peak_rss_bytes": 255836160,
+        "total_ms": 471.53,
+        "timings": {
+          "normalize_ms": 26.48,
+          "helper_ms": 445.05
+        }
+      },
+      "raw_exact": false,
+      "normalized_exact": true
+    }
+  ],
+  "baseline_note": "Apple currency formatting (\u20ac17 versus seventeen euros) fails the frozen literal/token comparison but preserves the amount and meaning; no post-hoc rescoring or ASR-quality ranking.",
+  "local_regression": {
+    "python_methods": 811,
+    "skips": 11,
+    "new_unit_methods": 5
+  },
+  "runtime_artifact_observation": {
+    "executable_sha256": "7753b80cb1d28880069e09c339eff2cc03e9329fb00c305c97e7d417dd56bedf",
+    "architecture": "arm64",
+    "observed": "Post-run artefact inspection; original private configuration preserved across trial."
+  },
+  "quality_release_qualified": false,
+  "raw_receipt_sha256": {
+    "plan.json": "73602e4b28e92e4590de883d9283147cebe07d37c4935b06bf64422fa53e7827",
+    "controller.json": "eb4c10064a435f9d18c5dbc6c0f13ce9a9002aa0fe395a443ea2e82bfbfcbece",
+    "result.json": "9593010b6a73c028a059d112011fc6ce10210eb2d5b01c6cad28f4602a6b9761",
+    "observer.json": "84bc501961fab9edeead17f27bb889276cf56ba0a812f0a6692a36e04289c8e6",
+    "baselines.json": "c1498b8dd0f04b35d3da04d95f0321098becfe3611343a4dedba01d7c7c3e824",
+    "baselines-guard.json": "acd06696b2b4337b6ede7439a2bf343432b89f8ef39e537307f58457f4812232",
+    "manual-m5.json": "2e64442f99eb059e3429870a2c8fb7a446b44fef396c8765447e75e5449db026",
+    "manual-small.json": "ef871f908e02d9ae2de1444201bc16dfea8f4f056b28a131e425fce62fb40bc6",
+    "full-tests.log": "4f912f0afe5e2515df4cdfde7fac5d29f9862508d6e794b8d485e23b8926d5b8",
+    "native-runtime-observation.json": "19cd3ca852136c70049a6efae11d9e44a754b90ecab5355aa99758e53808ede1",
+    "manual-small-original.json": "8395f6533bac00bc5b992ceb175925501db3d724b8e717a1873175d43f515f6c"
+  },
+  "limits": [
+    "One synthetic Kokoro sentence and generated silence; no disjoint real-speaker quality release.",
+    "Native speech follows a silence warm-up; Apple/Whisper use their installed file adapters and their own setup/formatting. No matched cold/warm speed or full-pipeline comparison.",
+    "Kokoro synthesis/resampling and model switching/restoration are excluded from the reported transcription-call latency.",
+    "RSS and charged footprint overlap; external audio/system services and mapped weights prevent a total-memory saving claim.",
+    "Sub-millisecond client cancellation is not audio-stop latency; actual slot idle is observed separately.",
+    "Runtime binary hash/version was observed after the run, not preregistered as a pre-run byte pin.",
+    "Manual M5 check reports Nora to Nova and uninterrupted speech; Small readback fails; saved-test mode intentionally requires manual Stop, which the assistant did not explain. Compact Whisper differences do not establish truncated input.",
+    "No automatic Native audio routing, microphone/wake change, new weights or replacement of Apple/Whisper/Kokoro."
+  ]
+}
