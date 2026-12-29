@@ -1,5 +1,12 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Whole voice follow-up — 29 December 2026
+
+The M5 completes two actual frontend/Kokoro replies through the silent processing sink, then reaches the unchanged 256 MiB new-swap guard during the longer response. First playback was 14.779 s for the fresh process and 0.696 s for the repeat; the test stopped before active Stop/recovery could be verified. Owned cleanup and exact original Native model/context restoration pass, with private settings preserved. This is a failed whole-workflow resource trial, not a speed improvement.
+
+Small's current 2.389 GiB available is effectively the same as the original 2.404 GiB before its failed trial. The original 0.844 GiB was the minimum during that trial. An initial comparison mixed those windows; the full receipt corrected it before any Small replay. Neither peer's failed full workflow is repeated. Item 71 and its hardware children remain open for the outstanding memory, physical-output and energy gates. [Detailed outcomes and receipt hashes](voice-workflow-followup.json).
+
+
 ## Search process ownership and provider observations — 2026-12-29
 
 Google fallback now uses the same owned process/profile lifecycle as page reading. Both Google and retained Qwant pass the explicit profile to Stagehand. Timeout and malformed provider results return cleanly; uncertain cleanup surfaces instead of launching another fallback. Strict result parsing rejects malformed/duplicate fields. Six new transport methods and four reference-labelled browser-identity methods pass; full 852 Python methods pass with eleven skips, alongside 53 targeted checks and existing JavaScript extraction checks.

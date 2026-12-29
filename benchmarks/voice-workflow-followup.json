@@ -1,0 +1,105 @@
+{
+  "date": "2026-12-29",
+  "item": 71,
+  "status": "M5_guard_rejected_peer_full_workflows_not_retried",
+  "scope": "One actual frontend/model/Kokoro silent-sink development workflow; fresh/repeat, active-generation Stop, no late playback, recovery. No microphone, physical speaker, held-out accuracy or whole-host energy qualification.",
+  "source_head": "9d110a83a71c7f087f2e49c3f9d23390c2d2c0ec",
+  "source_hashes": {
+    "benchmarks/browser_voice_workflow.py": "6fd36e29e049c894c46384f670bd5092669e4206f6dd41ebf85972a1c611deb3",
+    "benchmarks/browser_voice_probe.py": "c6e6b5ee5cf39d8773c61ac9df9d2a7c9d0fa218d86466ee3e792f9b8accd4ba",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+    "benchmarks/litert_app_qualification.py": "31e74ac6e041279e186baa408f9eebb255da9a813497110e7316c2171efdcc02",
+    "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+    "voice/retention.py": "29981c1dc68c7a49ff505d8461dbd6b9f7b4c1fe29c82ce0d6d73c83db818bc2",
+    "voice/mlx_worker.py": "7b0de0b31a9c5cc59cc3a50ef499e1a2101ffcd9b4cb7f127dd5beb4368be07a",
+    "web/routes_chat.py": "5c51993cad90c55693e86f8425d473c40e36e6f5b3d244ecc230fd855c4422d0",
+    "browser_agent/ownership.py": "e2e6115dcabf0b55add68305de68017c613b33466371bcd2715463bf2cf031af"
+  },
+  "new_swap_limit_bytes": 268435456,
+  "idle_preflight": [
+    {
+      "machine": "M5",
+      "total_memory_bytes": 25769803776,
+      "minimum_idle_available_bytes": 9844686848,
+      "idle_swap_growth_bytes": 0,
+      "draft_configured": true,
+      "resident_backend": "llama",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "raw_receipt_sha256": "71db65edd498cb173e1ed579ba001cc77e50adc2953db641fcd3e116e227503b"
+    },
+    {
+      "machine": "Small",
+      "total_memory_bytes": 8589934592,
+      "minimum_idle_available_bytes": 2565390336,
+      "idle_swap_growth_bytes": 0,
+      "draft_configured": false,
+      "resident_backend": "llama",
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "raw_receipt_sha256": "ac7a64fefa6fc70bdca4aafe141b0e31acee7b927edbb54a712125e1df37fd7e"
+    },
+    {
+      "machine": "Intel",
+      "total_memory_bytes": 34359738368,
+      "minimum_idle_available_bytes": 15854796800,
+      "idle_swap_growth_bytes": 0,
+      "draft_configured": false,
+      "resident_backend": null,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "raw_receipt_sha256": "5980a9ce1b767fd8158ecbffc31754a079b1a64aa8ea2e1f328fc2c1950961a4"
+    }
+  ],
+  "M5": {
+    "workflow_status": "failed",
+    "guard_stop_reason": "host swap grew by more than 256 MiB",
+    "elapsed_seconds": 29.85346633393783,
+    "completed_turns": [
+      {
+        "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+        "answer": "READY",
+        "first_playback_observed_seconds": 14.779013582970947,
+        "finished_seconds": 16.02492966700811
+      },
+      {
+        "label": "repeat; installed retention policy",
+        "answer": "READY",
+        "first_playback_observed_seconds": 0.696146750007756,
+        "finished_seconds": 1.9475076249800622
+      }
+    ],
+    "browser_final_status": "running",
+    "stop_recovery_verified": false,
+    "process_tree_peak_rss_bytes": 10875961344,
+    "process_tree_peak_charged_bytes": 6619767984,
+    "whole_host_min_available_bytes": 2676441088,
+    "host_swap_start_bytes": 3055943680,
+    "host_swap_end_bytes": 3400597504,
+    "cleanup_confirmed": true,
+    "original_backend_model_context_restored": true,
+    "private_settings_preserved": true,
+    "raw_hashes": {
+      "plan.json": "0e85ca188e8dbe0b84c57137079189d1de6095e03c3fb55b77555a3a42a232d9",
+      "controller.json": "9877b58c5616b97cffde5311a8a8f17fcde0a9c2c4b81b97f5ea2cd0f8058927",
+      "observer.json": "ddb1d0544a4999035cd75fb2dce5d2c3436a128658fe0f958e241766069dcd03",
+      "result.json": "03101d54da0cb9631a2148de71609cd0c3703a28b6bed09ab4fe3f7593b262ca",
+      "result-browser.json": "94d3a24816cbd4c94fa520c1edbd8fdfbd3feacef29c50535a52926abac1aafe"
+    }
+  },
+  "decisions": [
+    "Keep item 71 and all hardware children open; no current setting or asset change.",
+    "Small preflight 2.389 GiB available is comparable to original pre-inference 2.404 GiB; original 0.844 GiB was the failed-run minimum. Initial commentary confused these windows and was corrected before any Small trial.",
+    "The unexecuted Small branch of the private M5 controller contains that mistaken continuation rationale; it was not used to authorise inference.",
+    "No automatic repeat of failed Small/Intel complete workflows. Separate native-audio component feasibility does not qualify whole voice coexistence."
+  ],
+  "limits": [
+    "Two READY responses do not establish active-generation Stop/recovery or full-workflow success.",
+    "Idle available memory and process RSS/charged views are not whole-app physical-memory totals; shared pages can overlap.",
+    "Single active-time observations with uncontrolled filesystem caches are not a speed improvement or energy measurement.",
+    "No new microphone recording, physical speaker capture, held-out accuracy release or whole-host power sampling."
+  ]
+}
