@@ -109,6 +109,9 @@ def run(directory: Path,plan: dict,*,preflight_only: bool=False,memory_only: boo
     for asset in plan['assets']:
         if model_sha256(Path(asset['file']))!=asset['sha256']:
             raise ValueError('Installed model checksum changed')
+    if not (preflight_only or memory_only):
+        print('Authenticate the Apple sampler before model release; enter the password only in Terminal.',flush=True)
+        subprocess.run(['/usr/bin/sudo','-v'],check=True,timeout=180)
     before=protected();owned=None;stopped=False;meter=None;cafe=None
     record={'status':'failed','phases':[],'cleanup_uncertain':False,'begin':marker(),
             'energy_capture_requested':not (preflight_only or memory_only)}

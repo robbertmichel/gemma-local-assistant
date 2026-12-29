@@ -9,6 +9,30 @@ from benchmarks.power_capture import Capture,command,first_sample
 
 
 class PowerCaptureTest(TestCase):
+    def test_complete_first_xml_sample_does_not_require_a_later_separator(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'power.plist'
+            sample=plistlib.dumps({'elapsed_ns':1000000000,'processor':{'cpu_power':10}})
+            path.write_bytes(sample)
+            self.assertEqual(first_sample(path)['processor']['cpu_power'],10)
+            path.write_bytes(sample+sample[:50])
+            self.assertEqual(first_sample(path)['elapsed_ns'],1000000000)
+            path.write_bytes(sample[:-10])
+            self.assertIsNone(first_sample(path))
+
+    def test_failed_authentication_happens_before_any_model_or_sampler_change(self):
+        import subprocess
+        from benchmarks import whole_app_power as workflow
+        with tempfile.TemporaryDirectory() as folder, \
+             patch.object(workflow.sys.stdin,'isatty',return_value=True), \
+             patch.object(workflow.subprocess,'run',side_effect=subprocess.CalledProcessError(1,['sudo','-v'])) as auth, \
+             patch.object(workflow.gemma,'stop_server') as stop, \
+             patch.object(workflow,'Capture') as capture:
+            with self.assertRaises(subprocess.CalledProcessError):
+                workflow.run(Path(folder),{'source_hashes':{},'assets':[]})
+            auth.assert_called_once_with(['/usr/bin/sudo','-v'],check=True,timeout=180)
+            stop.assert_not_called();capture.assert_not_called()
+
     def test_exact_bounded_command_never_runs_project_code_as_root(self):
         self.assertEqual(command(1)[:2],['/usr/bin/sudo','/usr/bin/powermetrics'])
         self.assertEqual(command(600)[-3:],['600','--format','plist'])

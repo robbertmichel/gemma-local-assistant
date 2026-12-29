@@ -13,7 +13,8 @@ def command(samples: int = 300) -> list[str]:
     if type(samples) is not int or not 1 <= samples <= 600:
         raise ValueError('Power capture requires 1–600 one-second samples')
     return ['/usr/bin/sudo','/usr/bin/powermetrics','--samplers',SAMPLERS,
-            '--sample-rate','1000','--sample-count',str(samples),'--format','plist']
+            '--buffer-size','0','--sample-rate','1000',
+            '--sample-count',str(samples),'--format','plist']
 
 
 def first_sample(path: Path) -> dict | None:
@@ -21,10 +22,15 @@ def first_sample(path: Path) -> dict | None:
         return None
     with path.open('rb') as stream:
         data = stream.read(1024*1024)
-    if b'\x00' not in data:
+    if b'\x00' in data:
+        document=data.split(b'\x00',1)[0].strip()
+    elif b'</plist>' in data:
+        # Apple may finish the first XML document before its separator arrives.
+        document=data[:data.index(b'</plist>')+len(b'</plist>')].strip()
+    else:
         return None
     try:
-        value = plistlib.loads(data.split(b'\x00',1)[0].strip())
+        value = plistlib.loads(document)
     except (ValueError,plistlib.InvalidFileException) as error:
         raise ValueError('Power sampler did not emit a valid plist') from error
     if type(value) is not dict or not value:
