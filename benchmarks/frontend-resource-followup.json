@@ -412,10 +412,50 @@
       },
       "conclusion": "Clean native identity can reach both peers on retry; original Python alias Gemma remains blocked. Packaging/launch-chain repair is a candidate, exact responsible detail unproven. Lack of an Apple-issued identity alone does not explain the successful ad-hoc native control.",
       "build_budget": {
-        "staged_proposals_spent": 3,
-        "additional_staged_proposals_requested": 3,
-        "owner_extension_pending": true,
+        "staged_proposals_spent": 5,
+        "total_owner_authorized": 8,
+        "owner_extension_pending": false,
         "live_replacement_authorized": false
+      },
+      "proposal4": {
+        "status": "owner_Finder_launch_failed_before_web_server",
+        "candidate": "dist/Gemma Native Trial.app",
+        "scope": "Locally compiled existing py2app C launcher; distinct app ID/UUID; three external alias resources materialized in staged bundle. Existing app code/bootstrap unchanged. No live replacement or GUI launch by agent.",
+        "architecture": "x86_64",
+        "python": "3.12.16",
+        "strict_and_deep_signature_pass": true,
+        "copied_runtime_imports_pass": true,
+        "private_settings_live_app_external_runtime_and_model_state_preserved": true,
+        "actual_GUI_connectivity_qualified": false,
+        "builder_sha256": "0d29f7d284ce4c079ea4ec47e2bb589e0e0420bcd8f07db1ffed80e2b55c0589",
+        "raw_sha256": {
+          "intel-candidate4-build-raw.json": "118e377b09e033c2e9b2fa667e117e6cc91d4c5934854fd067ace2bdb2af916e",
+          "intel-candidate4-runtime-raw.json": "8b2b6e850ca42d81d1be1f5862116c1dad6f251dd6e49f9a9c7778333406c24e",
+          "after-owner-intel-chat-v1.json": "08aaf03dd0044097f4781839e5f992af230bf01830c21ebfaf6b653f63749daf"
+        },
+        "owner_report": "No visible response; webpage does not load.",
+        "startup_defect": "Materialized regular Python executable makes original launcher set PYTHONHOME to incomplete bundle Resources. A no-op reproducer fails initialization with missing encodings. Earlier direct executable import check did not exercise this branch.",
+        "raw_failure_sha256": {
+          "intel-candidate4-finder-failure-raw.json": "e902100813af9ded1215ca782a988fd07a8d7b4fc64a8129c36c317ad82a1641",
+          "intel-candidate4-pythonhome-reproducer.json": "00aa84efe3dfae261356a03e73f7fe4f56d73762ee6491924ce6091141c4fbd0"
+        }
+      },
+      "same_seven_network_and_launcher_sources_all_three": true,
+      "after_owner_intel_chat": "All three models ready; fresh M5 and Small receipts reach all peers. Intel fresh completed receipt still reports both remote peers network_unreachable. Loading its model changes readiness, not outbound connectivity.",
+      "proposal5": {
+        "status": "embedded_launcher_bootstrap_pass_GUI_pending",
+        "candidate": "dist/Gemma Native Trial 5.app",
+        "scope": "Internal python link points to materialized python-runtime in same bundle; retains original launcher alias detection without external symbolic links or vendor-source edits. Original bootstrap unchanged.",
+        "strict_deep_signature_and_embedded_bootstrap_pass": true,
+        "temporary_selftest_removed_plist_restored": true,
+        "private_settings_and_model_state_preserved": true,
+        "actual_GUI_connectivity_qualified": false,
+        "builder_sha256": "bcec538a394bd5c1e0675d496111ff1a33bf72e6cca16cae423c80e0a852ca26",
+        "selftest_sha256": "b158c2ea59f40be47a69aeaffae58133e57df4c78eb4a4c63355ba8c89e6e0cc",
+        "raw_sha256": {
+          "intel-candidate5-build-raw.json": "c3f36a2224377fd6f9bd0b37dbaa3ba398bd15bbf23c1dd566b00865bdaf08c6",
+          "intel-candidate5-embedded-runtime-raw.json": "7093af28e7bc0615db09cb95a34b8a4ecd62e952529bd9b05bff22da4858064a"
+        }
       }
     }
   }
