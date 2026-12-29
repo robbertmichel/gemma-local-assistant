@@ -200,14 +200,85 @@
           }
         ]
       ],
-      "real_gui_comparison_pending": true,
+      "real_gui_comparison_pending": false,
       "focused_tests": 20,
       "full_python_methods": 890,
       "default_skips": 11,
       "raw_sha256": {
         "intel-terminal-dns-candidate.json": "811b2fbeeeec665a64244c1f70a3a2d32bbdddb791c1b41e428d15824f6986b3",
         "intel-network-recheck-raw.json": "53fb622aaef4b7de76fe5dafc97d6e2c5f41cfcbb7e558869d7dacb2cdffe104"
-      }
+      },
+      "gui_source_commit": "e85faf3",
+      "actual_gui_vs_terminal": [
+        {
+          "same_resolved_targets": true,
+          "gui": [
+            {
+              "family": 6,
+              "connected": false,
+              "errno": 65
+            },
+            {
+              "family": 4,
+              "connected": false,
+              "errno": 65
+            }
+          ],
+          "terminal": [
+            {
+              "family": 6,
+              "connected": false,
+              "errno": 65
+            },
+            {
+              "family": 4,
+              "connected": true,
+              "errno": null
+            }
+          ]
+        },
+        {
+          "same_resolved_targets": true,
+          "gui": [
+            {
+              "family": 6,
+              "connected": false,
+              "errno": 65
+            },
+            {
+              "family": 4,
+              "connected": false,
+              "errno": 65
+            }
+          ],
+          "terminal": [
+            {
+              "family": 6,
+              "connected": false,
+              "errno": 65
+            },
+            {
+              "family": 4,
+              "connected": true,
+              "errno": null
+            }
+          ]
+        }
+      ],
+      "gui_raw_sha256": "578a3d414b5656bc6fd1ffbb95605500c51076724ae09b557e9ef8f728ad91bf",
+      "conclusion": "Same resolved targets: GUI direct TCP fails IPv4/IPv6 errno 65; Terminal IPv4 succeeds and IPv6 fails errno 65. Failure precedes SSH authentication/model access and is specific to app context. OS preference reports allowed; actual OS/identity cause unresolved. Fresh-boot control requested, no settings/keys/routing/privilege workaround."
+    },
+    "prepared_small_workflow": {
+      "status": "prepared_not_run",
+      "requires_owner_to_close_Chrome": true,
+      "current_available_gib": 2.4064,
+      "overlapping_Chrome_RSS_gib": 1.1259,
+      "minimum_changed_available_gib": 3,
+      "stable_idle_seconds": 10,
+      "new_swap_limit_bytes": 268435456,
+      "deadline_seconds": 600,
+      "source_sha256": "5a63d480e0d7c77d1049900c91f3c1ed48e0f42f6bba9a399e73e79352d6296f",
+      "limits": "Browser RSS overlaps and is not guaranteed freeable RAM. Original 2.404 GiB baseline and failed-run 0.84 GiB minimum are distinct; old swap failure retained. No physical output or energy claim."
     }
   }
 }
