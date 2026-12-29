@@ -70,7 +70,7 @@ flowchart TD
     A -. "Selected helper over SSH" .-> M["Another reachable Mac · Its own Gemma and documents"]
 ```
 
-Dory currently runs through a guarded command, with the normal model restored afterwards. Browser auto-routing remains Native/LiteRT. Small and Intel still need their own Dory 2 fit tests. [Model details](MODEL_ARCHITECTURE.md) and [coding workflow](docs/REFERENCE.md#coding-and-longer-task-proposals) explain the current boundaries.
+Dory runs through a guarded command, with the normal model restored afterwards. The Dory 2 Q5 version has passed its fit tests on all three Macs, including Small and Intel. Tests still need to check each proposed fix. Browser auto-routing remains Native/LiteRT; the separate BF16 comparison is still pending. [Model details](MODEL_ARCHITECTURE.md) and [coding workflow](docs/REFERENCE.md#coding-and-longer-task-proposals) explain the current boundaries.
 
 <a id="install"></a>
 <a id="verification-on-the-8-gb-m1"></a>
