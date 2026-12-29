@@ -1,5 +1,11 @@
 # Source assessments for Gemma
 
+## Apple power-sample interpretation — checked 2026-12-29
+
+Inspected the installed macOS `powermetrics --help` and manual, the actual 88-sample M5 capture, and [Green Coding's provider documentation](https://docs.green-coding.io/docs/measuring/metric-providers/powermetrics/). The tool describes component power as estimates. The provider documents `processor.cpu_power`, `gpu_power` and `ane_power` in mW, integration using actual elapsed intervals, unbuffered plist output and the distinction between physical units and Apple's unitless process energy-impact score. Use this narrowly to verify interpretation; no provider installation or new dependency is needed.
+
+Local checks independently reconcile each component's reported energy with power times elapsed duration, and their sum with combined power. Only fully contained phase samples contribute to the published averages/covered energies; timestamp precision and coverage are explicit. The captured battery group has charge percentage only. These readings cannot establish whole-system/DRAM/display/storage/adapter or wall-plug energy, attribute all consumption to Gemma, or transfer an M5 ranking to another Mac. Retain the existing exact-owned-PID cleanup; do not adopt the provider's broad kill-all fallback. See [the qualified scope and raw-evidence hashes](../benchmarks/whole-app-power-summary.json). Recheck fields, units and timing coherence after OS/tool changes.
+
 ## Unsloth Dynamic 3.5 — assessed 2026-12-29
 
 Requested [X post](https://x.com/lemonDefi1/status/2137624339176620052): direct page, public syndication and public mirror could not be retrieved. Exact post wording/claims remain unverified. Assessment instead uses [official release notes](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/unsloth-dynamic-3.5-ggufs), [quantization-method background](https://unsloth.ai/docs/basics/dynamic-3.0-ggufs), [Qwen4 deployment guide](https://unsloth.ai/docs/models/qwen4) and [published GGUF card/files](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF).

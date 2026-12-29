@@ -12,7 +12,7 @@ SAMPLERS = 'cpu_power,gpu_power,ane_power,battery,thermal'
 def command(samples: int = 300) -> list[str]:
     if type(samples) is not int or not 1 <= samples <= 600:
         raise ValueError('Power capture requires 1–600 one-second samples')
-    return ['/usr/bin/sudo','/usr/bin/powermetrics','--samplers',SAMPLERS,
+    return ['/usr/bin/sudo','-n','/usr/bin/powermetrics','--samplers',SAMPLERS,
             '--buffer-size','0','--sample-rate','1000',
             '--sample-count',str(samples),'--format','plist']
 
@@ -52,7 +52,7 @@ class Capture:
         descriptor = os.open(self.path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
         self.stream = os.fdopen(descriptor,'wb',buffering=0)
         try:
-            # Inherit the owner's Terminal for sudo; no password is read by Python.
+            # Authentication completed before model release; never prompt here.
             self.process = subprocess.Popen(self.arguments,stdout=self.stream)
             deadline = time.monotonic()+60
             while time.monotonic()<deadline:

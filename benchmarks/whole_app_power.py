@@ -14,6 +14,7 @@ import local_gemma as gemma
 from benchmarks.coding_bundle_v2 import digest
 from benchmarks.coding_compare_control import protected
 from benchmarks.power_capture import Capture
+from benchmarks.terminal_auth import authenticate
 from inference_backends.routing import resident
 from inference_backends import selection
 from model_profiles import active_profile
@@ -34,7 +35,7 @@ def prepare(directory: Path) -> dict:
     if gemma.CPU_ONLY or gemma.PROFILE.context!=16384:
         raise ValueError('This continuation is for the installed M5 16K GPU stacks')
     directory.mkdir(mode=0o700,parents=True,exist_ok=False)
-    files=['benchmarks/whole_app_power.py','benchmarks/power_capture.py',
+    files=['benchmarks/whole_app_power.py','benchmarks/power_capture.py','benchmarks/terminal_auth.py',
         'benchmarks/whole_app_power_worker.py','benchmarks/browser_voice_workflow.py',
         'benchmarks/browser_voice_probe.py','benchmarks/litert_guard.py',
         'benchmarks/inference_runtime.py','inference_backends/litert_protocol.py',
@@ -111,7 +112,7 @@ def run(directory: Path,plan: dict,*,preflight_only: bool=False,memory_only: boo
             raise ValueError('Installed model checksum changed')
     if not (preflight_only or memory_only):
         print('Authenticate the Apple sampler before model release; enter the password only in Terminal.',flush=True)
-        subprocess.run(['/usr/bin/sudo','-v'],check=True,timeout=180)
+        authenticate()
     before=protected();owned=None;stopped=False;meter=None;cafe=None
     record={'status':'failed','phases':[],'cleanup_uncertain':False,'begin':marker(),
             'energy_capture_requested':not (preflight_only or memory_only)}

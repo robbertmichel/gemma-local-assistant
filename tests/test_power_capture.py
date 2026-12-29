@@ -25,16 +25,16 @@ class PowerCaptureTest(TestCase):
         from benchmarks import whole_app_power as workflow
         with tempfile.TemporaryDirectory() as folder, \
              patch.object(workflow.sys.stdin,'isatty',return_value=True), \
-             patch.object(workflow.subprocess,'run',side_effect=subprocess.CalledProcessError(1,['sudo','-v'])) as auth, \
+             patch.object(workflow,'authenticate',side_effect=subprocess.CalledProcessError(1,['sudo','-v'])) as auth, \
              patch.object(workflow.gemma,'stop_server') as stop, \
              patch.object(workflow,'Capture') as capture:
             with self.assertRaises(subprocess.CalledProcessError):
                 workflow.run(Path(folder),{'source_hashes':{},'assets':[]})
-            auth.assert_called_once_with(['/usr/bin/sudo','-v'],check=True,timeout=180)
+            auth.assert_called_once_with()
             stop.assert_not_called();capture.assert_not_called()
 
     def test_exact_bounded_command_never_runs_project_code_as_root(self):
-        self.assertEqual(command(1)[:2],['/usr/bin/sudo','/usr/bin/powermetrics'])
+        self.assertEqual(command(1)[:3],['/usr/bin/sudo','-n','/usr/bin/powermetrics'])
         self.assertEqual(command(600)[-3:],['600','--format','plist'])
         for value in (True,0,601,1.0,None):
             with self.assertRaises(ValueError):command(value)

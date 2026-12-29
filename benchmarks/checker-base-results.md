@@ -1,5 +1,25 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Item 48 verdict: Native conversation, LiteRT work — 29 December 2026
+
+**Assessment complete; retain the owner's selected routing.** Native remains the conversation/default engine, LiteRT remains available for file, bookkeeping and coding work, and Small/Intel retain Native. This closes the bounded adoption assessment with a limited-use decision; broader default adoption is unqualified. Existing source/format failures and rejected experiments remain in their original reports. JSON and exact tool-note repairs pass their scoped checks. Both complete frontend/Kokoro/Stop/recovery arms pass at the accepted memory headroom without ending swap growth, and the original model/settings are restored.
+
+The successful owner-local power capture contains 88 valid samples. Analysis checks positive intervals, exact types, finite nonnegative metrics, component sums, independent energy/power arithmetic, wall/monotonic agreement, sample order and phase coverage. Fully contained samples cover 96.6% of Native's 20.885-second phase and 97.3% of LiteRT's 55.013-second phase. Sampler and model cleanup pass. The prior sampler timeout remains failed; no workload ran in that attempt.
+
+| Whole workload observation | Native | LiteRT |
+| --- | ---: | ---: |
+| Estimated mean CPU power | 5.37 W | 3.11 W |
+| Estimated mean GPU power | 5.34 W | 8.98 W |
+| Estimated mean CPU + GPU + ANE power | 10.71 W | 12.09 W |
+| Energy over covered sample intervals | 216.15 J | 647.31 J |
+| Stop to observed engine idle | 0.135 s | 26.732 s |
+
+These are machine-wide **component estimates during the workload**, including automation/background activity, rather than energy attributed solely to Gemma. The energy spans differ; this is not energy per answer. Baseline combined power averages 1.26 W. ANE power is zero and thermal pressure stays Nominal. LiteRT's prompt visible Stop does not immediately end computation; the longer phase and GPU activity make this conversation-and-cancellation workload more expensive. Fresh-turn speech is about 4.7 s for both in this capture; cached follow-ups continue to favour Native. Earlier coding/file speed results do not imply an energy win here.
+
+The installed tool reports only battery charge percentage, so total-system/DRAM/display/storage/adapter/wall-plug and physical-output-device energy remain unavailable. Those limits do not become invented savings or a universal quality release. Values are OS estimates on one M5, in one fixed-order block each, with approximately one-second timestamp precision. [Power units and integration reference](https://docs.green-coding.io/docs/measuring/metric-providers/powermetrics/); [source-bound results and limitations](whole-app-power-summary.json).
+
+Owner reports visible password characters during a prompt. No credential is read or logged by project code. The sampler is now non-interactive (`sudo -n`); a separate authentication helper suppresses terminal ECHO/ECHONL explicitly and restores the exact original attributes on success, error or interruption. Synthetic PTY tests prove no echoed fixture input and restoration without any real password. This hardening is subsequent to the captured source revision and is not a fabricated live-password test. No further password entry is required for this assessment.
+
 ## Owner-accepted RAM tradeoff: full workload passes — 29 December 2026
 
 The owner accepts using conserved RAM for measured speed/results. The earlier 12 GiB starting prerequisite was a precaution after a swap-guard failure, not a measured runtime minimum. A newly frozen continuation lowers only this admission floor to 9 GiB, keeping stable idle swap, the 256 MiB new-swap guard, 120-second phases, fixed models/context/thinking and exact restoration. Previous failures and blocked preflights remain unchanged. Actual released availability is 9.530 GiB; **both engines complete** the real frontend/Kokoro silent-sink workload, active-generation Stop, no late playback and recovery, with no ending swap growth. Original Native/model/context/settings restoration and owned cleanup pass. Memory-only mode never starts sudo or a power sampler.

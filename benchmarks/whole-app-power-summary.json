@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "date": "2026-12-29",
+  "status": "bounded_assessment_complete_keep_native_conversation_litert_work",
+  "capture_source_commit": "0b16a94",
+  "sample_count": 88,
+  "actual_released_available_bytes": 11563794432,
+  "source_sha256": {
+    "benchmarks/whole_app_power.py": "d6c5379e3ed970caa22199ecfff8a9f13662938fd51767e2cb7afd9ed66709d3",
+    "benchmarks/power_capture.py": "c6ae4cd19d2dc8e65c2f2873c15600c17d4525d886d1b514209ab6e7181dd1e9",
+    "benchmarks/whole_app_power_worker.py": "2e28c214a567980e7e03d34caa00b265061041223e53f9b5a38f35cbd639f523",
+    "benchmarks/browser_voice_workflow.py": "6fd36e29e049c894c46384f670bd5092669e4206f6dd41ebf85972a1c611deb3",
+    "benchmarks/browser_voice_probe.py": "c6e6b5ee5cf39d8773c61ac9df9d2a7c9d0fa218d86466ee3e792f9b8accd4ba",
+    "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "local_gemma.py": "f5c564f87e7dc0a7c4c62e613c680fb400dc60bd3752f833d77bb612258d1bbb",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+    "voice/retention.py": "29981c1dc68c7a49ff505d8461dbd6b9f7b4c1fe29c82ce0d6d73c83db818bc2",
+    "web/work_area.py": "812b77549c7b9608d1c1bfd0e3b98e644c167338ed028ec771d8936e08ae9ba7",
+    "web/routes_tasks.py": "5ab8e55b376a7af6d890906557599995ffb6486121cb99a3a2591eed29fac07c",
+    "web/image_generation.py": "0124d5d9c32046c2ea3438b61befd697f0d3b483b3c700e21cfdbd4cf8aabe2d",
+    "web/document_search_mcp_client.py": "b90e2de48066158b7e21324a5a7f65ba055882e229044fd46eea1d4894ec8fe6",
+    "web/excel_receipts.py": "275096ac383eb1d5770aab8f1ab1116bdaed5148208db17f35b8a99f82b6b640",
+    "web/internet.py": "e8266c913793d72facecf755785596556b5f018ca5aeb574d1b400d1030bf5e2",
+    "web/library.py": "4e6e2191d27413d838c719bdad6c9817998c869aa8ed4ebf692b0acccf1135ff",
+    "web/task_store.py": "dde8df4de45e5ca8418d29aa5a12f89cf4fa91c0e9c7fe66ec1ddabbc48bde9e",
+    "web/transcription_checks.py": "48e7246183e9dc03e0a228b88d8adfd6a771a245740adc37d0ee02d22c8be822",
+    "web/routes_files.py": "92e4cdafabeeae0c2efb29446108e65323a9ac96c577096bdc62358db75830fa",
+    "web/routes_speech.py": "d5e890c388eb2882589995f11d9ed8692dc0dd179e581cedc58f4b2516b1d387",
+    "web/diagnostics.py": "686da4b8b5af0c0f55bd2a0171f4b99ca10c9c67d35e00a608f156376a5057e3",
+    "web/document_search_mcp_server.py": "fd71467d6b6784ef13b8787f1a95bfb1201423aada78c55783d675a8f7f1ce75",
+    "web/generated_reply.py": "89d31cc6030b52ce67c20b4f3cfcdcd91d0d11f46c2ae22c928c1464ffb54375",
+    "web/access.py": "29c241eec30908cfae4bdaaffab15ee93c19db35d2e7c1c768980dc51b8c3ea4",
+    "web/__init__.py": "4409c1e26a68c3127d5d7e50818cfd322c38ca4a4a901f86c287fcffd46cbd0f",
+    "web/bookkeeping_skill.py": "42a8c9d8d05b06e34bdd58cabb1f350eb22bd05e5eefba7b37bf018f9f1be086",
+    "web/routes_tools.py": "dec89ad571bc0e96e5124664fa5d9c0e00d5e67cabeb06a5ee5270063b293b9a",
+    "web/action_boundary.py": "ce06838b0dfde9cb3e5719ec8e83c67d396bed313c3763f226f2ff07bddad2a4",
+    "web/access_sessions.py": "e06351c2b071e2cb7e2c5a35f838150f2b666d3663326dd9c861f68cd9eefa32",
+    "web/execution_store.py": "233d059a7cb2a253c54c687387f5bff035e05e579b7b4f07a6384a0b5e427247",
+    "web/context_filter.py": "c259d4ddbfec66a138930829095b0c47aa12afc36a1630b6ce05bae37e50948e",
+    "web/image_search.py": "17f1af4b86eae7967c059db2ffc69874bad8ccb6d92abf82a6c3d722fa32cdb6",
+    "web/custom_actions.py": "54c5846a43047ad97d6a0a9af97349f53e59fb683ae2fa9061564d3884b7cf54",
+    "web/gemma_helper_mcp_server.py": "149c19dfbcb5a0dd242188ec2a280e869443e04f3bc5acb10a7109c6129f102d",
+    "web/visualizations.py": "a0a8a178221692cd25f5afebebca1ffce3392bb26dcd4f8bc057773975e49eda",
+    "web/jobs.py": "c16854e7d714b56bf472e45d25c6254478234ee26bab8201697c494779669440",
+    "web/excel_mcp_server.py": "ce341e79396655ea289c9fede52c441e83b6e378499cbcd448941c2f2cde431d",
+    "web/chat.py": "20db436c1a4aac8c14f8f1c90e0e30ebdf691075498a163cd1f9d450a7ecad69",
+    "web/execution_scope.py": "bf023c00a93e5773179c6b34b41f7201c52a84fb3163294110aadb95fc19a82c",
+    "web/workbook_audit.py": "c86e246f3a15685304118659a14a560d566dd83de756ad1e8b482d8e8285d0b7",
+    "web/writing_skill.py": "b3650bd6f94de8d49bf2f9acbc40133dfaa0f1e46d3158a5784876815c8087a2",
+    "web/task_commands.py": "bd998347cff981997ea59eb5390191cce827530c8fdbef263a0769c10d4f19a1",
+    "web/storage.py": "ec85c8a76bc77f30a34d2a34a9fa9973cd28c6d85247be63fe7ed308e82167a4",
+    "web/app.py": "1a940f9df998c411ea318b13b8ae3dbbe1990b47b4fca0466749c1f2fddd67e6",
+    "web/routes_chat.py": "5c51993cad90c55693e86f8425d473c40e36e6f5b3d244ecc230fd855c4422d0",
+    "web/excel_mcp_client.py": "6681ed2f442f0dcb9e6c3f7bc1c4b39c9ed2feb42146d2ecdee0bf4c37dc9852",
+    "web/document_search.py": "b2fda665cdca326259501f8eef89c641b4a804f7d38fe75660f345a887c1ad3b",
+    "web/readback.py": "3cf83dc1ee31120fc08fa89657b48089b8e410426761b1760f552c360f5a1949",
+    "web/personal_context.py": "49db86fe87f3a381d20f4c8ef0bee3f8636910e9eccd6c095cd75ebd61de2710",
+    "web/asr_test_recordings.py": "776e838dff5d732f75052ac548d725f226ad7b60b461be73ea05ef837548b316",
+    "web/tool_checks.py": "d6f4bdb40054b5dd8251c3dcf9feb39a83c91f01a2f962502791145b0860a45c",
+    "web/document_evidence.py": "b5def7cefe0dd10a2904bed095688a74946b012cc72e464c3af5a213a51b6c20",
+    "web/static/servers.js": "cc987db014583f1d2cf05ede37fab4f26fb86078f9083bc68e9aa0d82ac30143",
+    "web/static/index.html": "035778173a95ba53448f6ccc8c4652c8a2f7a8876c7fc5540e49df92982ede67",
+    "web/static/visual_controls.js": "e075ed82ced5925684aabfbeace2102389bfada36ae3fc1664fd6369a04ccd67",
+    "web/static/styles.css": "08278900462bfe517a337e0ce63e608a64677944951673da6596156cd3a74c67",
+    "web/static/access.js": "c2a09790423c3b428a52678edbc99e66a45a645d8d4e4b6de490a3c015af5c30",
+    "web/static/recording_pause.js": "d70fafe00e80d77f2ba91c2a917b089345f365956bdc6b8e95d10d0756a03d1e",
+    "web/static/transcription_review.js": "292ac8da2214ead4e6028954555274389d20c8d34321704047d5fff1ef00582d",
+    "web/static/login.html": "61e81a2f62817d6c7cbe66844ce77e2898a31b4fe12200a77da22af7bbc4b22f",
+    "web/static/voice_metrics.js": "93fac8788086b98a7b0f506799ee9d82d88193435ece0b97a4877fd1a8188061",
+    "web/static/chart_views.js": "7f57d8ad580893a76807af622bbfd7f7216bf00df6af64e3597250bf0a1660b9",
+    "web/static/review_views.js": "f06cf7411c91e605eb1c5c3522660dd57fc7fd3416cf2dd46cd9a29d34accd8c",
+    "web/static/visualizations.js": "f9622372f2ddb3904fd9896b3130cf2fc60b9cf4bd6a952bf5db02f14c72bb6d",
+    "web/static/app.js": "61bc0303eee16dc0ee5f71e6c3ba0df8f83430e43b31e0478f2ecb5303d679c0",
+    "voice/wake_word.py": "3131bc0787a6b2dacec0218f9f51dc3446baeefbe977e769430ca96c1415aa9c",
+    "voice/whisper_check_worker.py": "4f5e4769a119352dea0e9f6fbad01672a4620883e96e33042a2abbcfac7efa97",
+    "voice/build_mlx_model.py": "48e42044320a5d74e09c9101870fd46db71f266fae16c1f9aec4a8cae8eb3cef",
+    "voice/transcription.py": "06f8e726c0ebff60c09243803420cbc34291836073ac47283a23d0609929f787",
+    "voice/speech_text.py": "3eda0c67fc6191e07debb4e8d2213d258961bd23b4691360fb1a3a836cfd2006",
+    "voice/transcription_check.py": "f9de4acfa105de2d7ed56973fcd1bfb74c1e542705d76e3f3f28fbae49d4bd6f",
+    "voice/onnx_worker.py": "1780b984ae8546941ef4b674213e098fa709da75fda9c3bf8b693c954d51d898",
+    "voice/audio_pcm.py": "7fe84e00ec0ea4706d4e4add49d6b2f711cd63c4cf8b516104e8b3b557a895f3",
+    "voice/speed.py": "078e60c3d9dee406f7bb7e51bc11c840930eb1d297b9f9b1de79f830583cc957",
+    "voice/mlx_worker.py": "7b0de0b31a9c5cc59cc3a50ef499e1a2101ffcd9b4cb7f127dd5beb4368be07a",
+    "voice/build_apple_speech.py": "cc509e1ce883059f916002354e1c421d68e4b84926ada846e4b7d40f7e58ac93",
+    "voice/__init__.py": "24b88329a641211adc047978fd3fa123e4bdbe3b82a2450551fb24e44b8ff9a7",
+    "voice/mp3_worker.py": "53fde9e763609a37ef080252405df742f69164b9f38c35864f79d66a8a4ef549",
+    "voice/native_checker.py": "e97a6751a5922c8a3a66d19b4466c264bbd02e4107a75625ee17832f6d99b4d0",
+    "voice/apple_transcription.py": "1ed3e238f2d2f1169bc73b05b5db8d77826825479bc04a256b6e89de6dbd6095",
+    "voice/speaker.py": "14fbb2b184867bdbbe332ec3802b33dcf3cdca616d9a9c7c26c13b8224246d03",
+    "voice/small_transcription.py": "2bd24c5f9491eac6520e8c0a50c038791a87ff2af4fce1471498e31d0b39a703",
+    "voice/worker_protocol.py": "8b00e465dbd27a1e830254c90e85fde01cd186c49fb92c768f07f523d882d672",
+    "voice/room_session.py": "a9eb5df0dd5ee5bea5aa3120b48d55386055b2d9a683ee98e78d8a883702bd6d",
+    "voice/build_native_checker.py": "249910b070d3e4b1465bd7415e5ad8f765197b17b064bfeca2adf8a5d3221b23",
+    "voice/listener.py": "3dfdce0fc531867f1a8228a7cf7aa4ea784016ff780321756105a6b10fd280ba",
+    "inference_backends/__init__.py": "97563a44e4d7e238f8cd872ebb7bc839b7173f1d2c21a0ba514e48feb0396801",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "inference_backends/litert_messages.py": "e7f46056dbb0d994186c77fb970145c2b07eeb18c09dcdf7198f0258ca985729",
+    "inference_backends/litert_http.py": "637e4fe46296c9b17bd2d693b704eaf5d7c4cdeca11c2cba43793a1e1e49d6c8",
+    "tool_fidelity.py": "465a785be0752c0a84f22ac42dce6a1fee464acc73ff742574f83cc13d8adb9f",
+    "model_messages.py": "b4c23530ca59df7161ca4c3442f8cca2c47cad67ed8893268e649784f2bab659",
+    "gemma_config.py": "ec7df0b543379e4ff441f056aaf5d233da710efe4fee942fdb3080e7e742279f",
+    "benchmarks/litert-provenance.json": "12b4e442d33f37fa31add83ec0718b13e0ae5c0b71f936ca0ac4d2fba766868d",
+    "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a"
+  },
+  "windows": [
+    {
+      "window": "baseline",
+      "phase_seconds": 10.005126953125,
+      "samples": 9,
+      "covered_seconds": 9.12847633,
+      "coverage": 0.9123798601224957,
+      "average_watts": {
+        "cpu": 1.2121413039842317,
+        "gpu": 0.050939485385358405,
+        "ane": 0.0,
+        "combined": 1.2630807767924466
+      },
+      "covered_soc_joules": 11.53,
+      "thermal": [
+        "Nominal"
+      ]
+    },
+    {
+      "window": "llama",
+      "phase_seconds": 20.884999990463257,
+      "samples": 20,
+      "covered_seconds": 20.175196907,
+      "coverage": 0.9660137379081937,
+      "average_watts": {
+        "cpu": 5.370355700477671,
+        "gpu": 5.343290523540205,
+        "ane": 0.0,
+        "combined": 10.713654646940341
+      },
+      "covered_soc_joules": 216.15,
+      "thermal": [
+        "Nominal"
+      ]
+    },
+    {
+      "window": "litert",
+      "phase_seconds": 55.01349687576294,
+      "samples": 53,
+      "covered_seconds": 53.543710148,
+      "coverage": 0.9732831612016564,
+      "average_watts": {
+        "cpu": 3.1079095238642305,
+        "gpu": 8.981434716367023,
+        "ane": 0.0,
+        "combined": 12.089343786766985
+      },
+      "covered_soc_joules": 647.308,
+      "thermal": [
+        "Nominal"
+      ]
+    }
+  ],
+  "workloads": [
+    {
+      "backend": "llama",
+      "guard": {
+        "elapsed_s": 20.80959299998358,
+        "deadline_seconds": 120,
+        "cleanup_confirmed": true,
+        "cleanup_error": null,
+        "exitcode": 0,
+        "stop_reason": null,
+        "sampled_process_tree_peak_rss_bytes": 12021727232,
+        "sampled_process_tree_peak_physical_bytes": 6720251296,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 11151392768,
+          "percent": 56.7,
+          "used": 10963451904,
+          "free": 1371734016,
+          "active": 8209645568,
+          "inactive": 9755492352,
+          "wired": 2753806336
+        },
+        "whole_host_min_available": 3194781696,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 5046763520,
+          "percent": 80.4,
+          "used": 14574354432,
+          "free": 1416282112,
+          "active": 3581804544,
+          "inactive": 3561095168,
+          "wired": 10992549888
+        },
+        "host_swap_start_bytes": 2177761280,
+        "host_swap_end_bytes": 2177761280
+      },
+      "workflow": {
+        "status": "complete",
+        "browser": {
+          "status": "complete",
+          "turns": [
+            {
+              "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+              "answer": "READY",
+              "first_playback_observed_seconds": 4.712072832975537,
+              "finished_seconds": 5.964686040999368
+            },
+            {
+              "label": "repeat; installed retention policy",
+              "answer": "READY",
+              "first_playback_observed_seconds": 0.6791207910282537,
+              "finished_seconds": 1.9132456249790266
+            },
+            {
+              "label": "fresh reply after Stop",
+              "answer": "READY",
+              "first_playback_observed_seconds": 2.285192667040974,
+              "finished_seconds": 3.536524625029415
+            }
+          ],
+          "checks": {
+            "no_late_playback": true,
+            "wav_audio": true,
+            "stop_and_recovery": true
+          },
+          "audio_output": "Chrome silent processing sink on loopback; no physical speaker output",
+          "current_turn": {
+            "label": "fresh reply after Stop",
+            "first_playback_observed_seconds": 2.285192667040974
+          },
+          "generation_busy_at_stop": true,
+          "native_busy_at_stop": true,
+          "stop_seconds": 0.02387825003825128,
+          "native_idle_seconds_after_stop": 0.1347032500198111
+        }
+      }
+    },
+    {
+      "backend": "litert",
+      "guard": {
+        "elapsed_s": 54.96788212505635,
+        "deadline_seconds": 120,
+        "cleanup_confirmed": true,
+        "cleanup_error": null,
+        "exitcode": 0,
+        "stop_reason": null,
+        "sampled_process_tree_peak_rss_bytes": 2037612544,
+        "sampled_process_tree_peak_physical_bytes": 5516381960,
+        "whole_host_before": {
+          "total": 25769803776,
+          "available": 5046763520,
+          "percent": 80.4,
+          "used": 14574354432,
+          "free": 1416282112,
+          "active": 3581804544,
+          "inactive": 3561095168,
+          "wired": 10992549888
+        },
+        "whole_host_min_available": 4538712064,
+        "whole_host_after": {
+          "total": 25769803776,
+          "available": 12497272832,
+          "percent": 51.5,
+          "used": 8846491648,
+          "free": 4887281664,
+          "active": 5878710272,
+          "inactive": 7563624448,
+          "wired": 2967781376
+        },
+        "host_swap_start_bytes": 2177761280,
+        "host_swap_end_bytes": 2177761280
+      },
+      "workflow": {
+        "status": "complete",
+        "browser": {
+          "status": "complete",
+          "turns": [
+            {
+              "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+              "answer": "READY",
+              "first_playback_observed_seconds": 4.681689624907449,
+              "finished_seconds": 5.921327166957781
+            },
+            {
+              "label": "repeat; installed retention policy",
+              "answer": "READY",
+              "first_playback_observed_seconds": 2.361998499953188,
+              "finished_seconds": 3.613534374977462
+            },
+            {
+              "label": "fresh reply after Stop",
+              "answer": "READY",
+              "first_playback_observed_seconds": 3.7895686659030616,
+              "finished_seconds": 5.042260540998541
+            }
+          ],
+          "checks": {
+            "no_late_playback": true,
+            "wav_audio": true,
+            "stop_and_recovery": true
+          },
+          "audio_output": "Chrome silent processing sink on loopback; no physical speaker output",
+          "current_turn": {
+            "label": "fresh reply after Stop",
+            "first_playback_observed_seconds": 3.7895686659030616
+          },
+          "generation_busy_at_stop": true,
+          "native_busy_at_stop": true,
+          "stop_seconds": 0.00600429205223918,
+          "native_idle_seconds_after_stop": 26.731595333083533
+        }
+      }
+    }
+  ],
+  "original_state_restored": true,
+  "private_settings_preserved": true,
+  "sampler_cleanup": {
+    "started": true,
+    "returncode": 0,
+    "bounded_samples": 300
+  },
+  "analysis": "Fully contained sample intervals only; timestamps interpreted as UTC sample ends with one-second timestamp granularity. Compare covered energies, not extrapolated full-phase totals. Validate exact types, nonnegative finite power, monotonic timestamps, wall/monotonic spans, coverage and independent energy/power arithmetic.",
+  "units_source": "https://docs.green-coding.io/docs/measuring/metric-providers/powermetrics/",
+  "limits": [
+    "Apple CPU/GPU/ANE model estimates for the entire machine during this workload; battery exposes charge percentage only. No DRAM/display/storage/adapter/wall-plug total or physical audio-device energy.",
+    "One fixed-order block each; desktop activity, cache and cancellation delays prevent universal speed, quality or energy-efficiency claims.",
+    "LiteRT observed idle after Stop is 26.732 seconds despite prompt visible Stop; preserve this cost.",
+    "Broad default adoption remains unqualified. Owner-selected Native conversation/LiteRT work retained; Small/Intel remain Native.",
+    "Password-echo report handled separately by synthetic terminal-tested no-echo authentication and non-interactive sampler. No real credential read, logged or used as a fixture."
+  ],
+  "private_raw_sha256": {
+    "plan.json": "343f90018d4b56c4be2a657a5c75171451dcd683c0adf5c8bc10f0a56ce6a9a9",
+    "controller.json": "f0297b212d49aafdad2e04d3a85f90d479044c8e5928b33eb874bc656d2e47ce",
+    "power.plist": "da886a698c989b904598d210bee23bc9099d048b3e086c0e68c9c081cf2601ff",
+    "analyse.py": "ef907ef65fecc3340b130f894584c76c5e68b5b9e6ef403a36cac73dd5f3beae"
+  }
+}
