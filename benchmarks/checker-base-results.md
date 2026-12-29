@@ -1,5 +1,20 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Owner-accepted RAM tradeoff: full workload passes — 29 December 2026
+
+The owner accepts using conserved RAM for measured speed/results. The earlier 12 GiB starting prerequisite was a precaution after a swap-guard failure, not a measured runtime minimum. A newly frozen continuation lowers only this admission floor to 9 GiB, keeping stable idle swap, the 256 MiB new-swap guard, 120-second phases, fixed models/context/thinking and exact restoration. Previous failures and blocked preflights remain unchanged. Actual released availability is 9.530 GiB; **both engines complete** the real frontend/Kokoro silent-sink workload, active-generation Stop, no late playback and recovery, with no ending swap growth. Original Native/model/context/settings restoration and owned cleanup pass. Memory-only mode never starts sudo or a power sampler.
+
+| Observation | Native | LiteRT |
+| --- | ---: | ---: |
+| Fresh-turn first speech after API ready | 8.532 s | 4.753 s |
+| Repeat first speech | 0.747 s | 2.361 s |
+| Recovery first speech | 2.268 s | 3.734 s |
+| Stop / observed idle after Stop | 0.0067 / 0.1168 s | 0.0117 / 0.1224 s |
+| Minimum whole-host available memory | 3.002 GiB | 3.474 GiB |
+| Overlapping owned-tree charged peak | 5.851 GiB | 5.070 GiB |
+
+These are one sequential block per engine with uncontrolled filesystem caches. Fresh speech starts after API readiness; it is not total cold launch latency. Group memory includes browser automation; overlapping process views do not establish controlled total-RAM savings. The mixed latency result remains consistent with Native conversation/LiteRT work; no automatic routing change or new README performance gain is claimed. This trial establishes current-workload resource feasibility at the accepted headroom, not a universal capacity/quality guarantee. CPU consumption, physical audio-device memory and full energy remain unmeasured here. **48 remains open for its energy gate.** [Frozen source and exact results](whole-app-memory-tradeoff.json).
+
 ## Exact tool-note repair and resource gate — 29 December 2026
 
 The final shared tool instruction preserves the original missing full stop on both installed M5 engines. Native passes the original public case plus 30 fresh held-out cases; LiteRT passes the original separately, then all 30 fresh cases. Checks compare decoded values and exact types, including empty strings, quotes, backslashes, newlines, multiple spaces and punctuation. No tool is executed and no output is rewritten. Earlier instruction failures remain recorded; this is the third and final proposal, with hidden results excluded from repair feedback.
