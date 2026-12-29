@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-29",
+  "items": [
+    75,
+    77,
+    78
+  ],
+  "status": "decoder_inference_not_reached_prerequisites_retained",
+  "scope": "First E2B installed-asset audio feasibility preparation on Small/Intel; no production route/default change, download or new recording. Frozen existing synthetic inputs only.",
+  "new_swap_limit_bytes": 268435456,
+  "per_response_seconds": 90,
+  "max_output_tokens": 160,
+  "trials": [
+    {
+      "machine": "Small",
+      "attempt": 1,
+      "source_head": "2f40ce03383ac6ce9602e9461c925085512e01bc",
+      "source_hashes": {
+        "benchmarks/native_audio_trial.py": "965f9f97bde97d7191273d0d20975a97eef8b66cd5fea7c767b228eae290d2da",
+        "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+        "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+        "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20"
+      },
+      "worker_sha256": "577605676a83be7ac0d3df9ab91e44ee8893bc86b69aa533b60dd0ee5efc3ec1",
+      "controller_sha256": "8a300a86e9a109da61728e9760f9d023668facae0fc36624fc01a39a826a79ff",
+      "assets": {
+        "gemma-4-E2B-it-Q4_K_M.gguf": {
+          "sha256": "f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3",
+          "bytes": 3106731392
+        },
+        "mmproj-BF16.gguf": {
+          "sha256": "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
+          "bytes": 986833856
+        }
+      },
+      "runtime_sha256": "7753b80cb1d28880069e09c339eff2cc03e9329fb00c305c97e7d417dd56bedf",
+      "context": 8192,
+      "thinking": false,
+      "cpu_only": false,
+      "fixture_hashes": {
+        "silence.wav": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+        "speech.wav": "01a3a0d6de612584a87f681aceb8bf9b9e247cdadac6e2cb7b929b634c173170"
+      },
+      "minimum_required_idle_available_bytes": 2147483648,
+      "minimum_idle_available_bytes": 2321137664,
+      "idle_swap_growth_bytes": 0,
+      "inference_cases": 0,
+      "raw_receipt_sha256": "8b884105922fc6bcd003f0dd1c5b236cef791bafd33cf534018bd6a4d64a0958",
+      "quality_release_qualified": false,
+      "status": "worker_import_failed_before_decoder",
+      "error": "ModuleNotFoundError: local_gemma",
+      "owned_cleanup_confirmed": true,
+      "original_model_identity_restored": true,
+      "private_settings_preserved": true,
+      "elapsed_seconds": 0.2481430839980021,
+      "guard_stop_reason": null
+    },
+    {
+      "machine": "Intel",
+      "attempt": 1,
+      "source_head": "2f40ce03383ac6ce9602e9461c925085512e01bc",
+      "source_hashes": {
+        "benchmarks/native_audio_trial.py": "965f9f97bde97d7191273d0d20975a97eef8b66cd5fea7c767b228eae290d2da",
+        "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+        "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+        "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20"
+      },
+      "worker_sha256": "577605676a83be7ac0d3df9ab91e44ee8893bc86b69aa533b60dd0ee5efc3ec1",
+      "controller_sha256": "8a300a86e9a109da61728e9760f9d023668facae0fc36624fc01a39a826a79ff",
+      "assets": {
+        "gemma-4-E2B-it-Q4_K_M.gguf": {
+          "sha256": "f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3",
+          "bytes": 3106731392
+        },
+        "mmproj-BF16.gguf": {
+          "sha256": "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
+          "bytes": 986833856
+        }
+      },
+      "runtime_sha256": "173e610f5606261a7818c334e050daa379d102e4be4c303cac9aca136174e6f7",
+      "context": 8192,
+      "thinking": false,
+      "cpu_only": true,
+      "fixture_hashes": {
+        "silence.wav": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+        "speech.wav": "01a3a0d6de612584a87f681aceb8bf9b9e247cdadac6e2cb7b929b634c173170"
+      },
+      "minimum_required_idle_available_bytes": 8589934592,
+      "minimum_idle_available_bytes": 15264288768,
+      "idle_swap_growth_bytes": 74711040,
+      "inference_cases": 0,
+      "raw_receipt_sha256": "46693c30a58bde0f74be59d32c27b28d3f2b8afdf70f3ad198a641f3135aec33",
+      "quality_release_qualified": false,
+      "status": "preflight_blocked_before_model_release",
+      "error": "Idle swap grows; no inference",
+      "owned_trial_process_started": false
+    },
+    {
+      "machine": "Small",
+      "attempt": 2,
+      "source_head": "2f40ce03383ac6ce9602e9461c925085512e01bc",
+      "source_hashes": {
+        "benchmarks/native_audio_trial.py": "965f9f97bde97d7191273d0d20975a97eef8b66cd5fea7c767b228eae290d2da",
+        "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+        "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+        "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+        "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20"
+      },
+      "worker_sha256": "37bd6484565a2213b2f0379f169c66039c23795a0a06cbfc1f6f3c8d1d0f056a",
+      "controller_sha256": "5fd45dfdb27d572825af8c2d2786eb9071512e23e92a9c9b5ef385a21a130b4e",
+      "assets": {
+        "gemma-4-E2B-it-Q4_K_M.gguf": {
+          "sha256": "f3504b387ee0962b2b041cf3691b1520118822642d67c5294f85ea62c68614b3",
+          "bytes": 3106731392
+        },
+        "mmproj-BF16.gguf": {
+          "sha256": "5399938a59d07b2ad2c30a7e6e9e51519eab4f696f68eb7e9a0e0bc360b4af34",
+          "bytes": 986833856
+        }
+      },
+      "runtime_sha256": "7753b80cb1d28880069e09c339eff2cc03e9329fb00c305c97e7d417dd56bedf",
+      "context": 8192,
+      "thinking": false,
+      "cpu_only": false,
+      "fixture_hashes": {
+        "silence.wav": "643f8a8dc8bd9c19225afffad2becfec5426180b3749cb208abdf1a6c8354efc",
+        "speech.wav": "01a3a0d6de612584a87f681aceb8bf9b9e247cdadac6e2cb7b929b634c173170"
+      },
+      "minimum_required_idle_available_bytes": 2147483648,
+      "minimum_idle_available_bytes": 1449754624,
+      "idle_swap_growth_bytes": 0,
+      "inference_cases": 0,
+      "raw_receipt_sha256": "00377571078f6b6b27ba16af32ad8ee7abe0f344c0b794c6b5849ffb7249d1c7",
+      "quality_release_qualified": false,
+      "status": "preflight_blocked_before_model_release",
+      "error": "Headroom prerequisite not met",
+      "owned_trial_process_started": false
+    }
+  ],
+  "decisions": [
+    "Small attempt 1 failed on missing repository import path before decoder inference; exact original model and settings restored.",
+    "Second Small proposal corrects only the worker import path and versioned artifact paths; same assets, fixtures, scoring, budgets and guards. Its 1.350 GiB headroom is below frozen 2 GiB requirement, so no decoder is started.",
+    "Intel attempt stops before model release because idle swap grows 71.25 MiB during the frozen preflight; this is not a runtime 256 MiB guard trip or proof of CPU/audio incompatibility. No automatic repeat.",
+    "Keep 75/77/78 open. Existing installed projector metadata is still not actual E2B decoding, fit, correctness, latency or Stop evidence.",
+    "Two proposals spent on the Small launch package; do not reset this budget. A changed prerequisite needs a new recorded continuation, not a threshold relaxation."
+  ],
+  "limits": [
+    "No E2B decoder answer or audio performance comparison was obtained.",
+    "No held-out English, real microphone, physical output, whole-system power, production route adoption or new quality score.",
+    "M5 original feasibility and subsequent silence/protocol failures remain separate and unmodified."
+  ],
+  "final_state": {
+    "Small_original_native_ready": true,
+    "Intel_original_inactive_preserved": true,
+    "no_audio_trial_processes_remain": true,
+    "receipt_hashes": {
+      "1": "c3bcdb1195bf525bfb0d3e50fb487f0679030ad318f5e6b29c95c6d54d9a7f74",
+      "2": "40a4be29013bdb55a7dde552c6eea29ed9076a5ee9c804caf7c3885322c1c5da"
+    }
+  }
+}

@@ -1,5 +1,12 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## E2B audio prerequisites — 29 December 2026
+
+The first Small decoder worker fails before inference because its direct-file launch lacks the project import path. Its original chat worker and private settings are restored. The second proposal fixes that launch path but stops before model release: 1.350 GiB available is below the frozen 2 GiB requirement. Intel stops at its idle preflight after 71.25 MiB swap growth; this is not the 256 MiB runtime guard or a CPU incompatibility finding. Neither machine produces an audio-decoder answer.
+
+Installed model, projector, runtime and synthetic fixture hashes are retained. Both trials have ended; Small's original Native model is ready and Intel remains inactive. Items 75/77/78 remain open. No replacement of Apple/Whisper, new recording, asset download or audio performance claim follows. [Attempts and exact prerequisites](peer-native-audio-summary.json).
+
+
 ## Whole voice follow-up — 29 December 2026
 
 The M5 completes two actual frontend/Kokoro replies through the silent processing sink, then reaches the unchanged 256 MiB new-swap guard during the longer response. First playback was 14.779 s for the fresh process and 0.696 s for the repeat; the test stopped before active Stop/recovery could be verified. Owned cleanup and exact original Native model/context restoration pass, with private settings preserved. This is a failed whole-workflow resource trial, not a speed improvement.
