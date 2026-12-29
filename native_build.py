@@ -100,6 +100,17 @@ def build_pcm(backend: str) -> Path:
     return artifact
 
 
+def prepare_app_launcher(bundle: Path) -> dict:
+    from app_launcher_build import prepare
+    return prepare(bundle, ROOT)
+
+
+def record_app_launcher(bundle: Path, details: dict) -> None:
+    record('app-launcher', bundle/'Contents/MacOS/Voice Assistant',
+           [ROOT/'app_launcher_build.py', ROOT/'setup_local.py', ROOT/'setup_app.py',
+            Path(__file__)], **details)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apple-speech", action="store_true", help="Compile the Swift helper on this Mac")

@@ -248,7 +248,9 @@ On the test iMac, this build substantially outperformed the MacPorts binary. Thi
 
 Benchmark conditions: same llama.cpp revision, E2B Q4_K_M model, six CPU threads, no GPU execution (`--device none --gpu-layers 0`), Flash Attention enabled, Q8 key/value cache, 128 prompt tokens, and 32 generated tokens. Each measurement used three repetitions; the table spans two benchmark sets run in opposite build order. Generation was approximately 1.9× faster with the native build. These short synthetic runs are not end-to-end chat or web-browsing latency guarantees.
 
-To build the Intel app wrapper after installation:
+The Intel installer also builds the app launcher on this Mac. It compiles the pinned py2app C launcher, prepares its alias resources, checks the embedded Python bootstrap and verifies the signed bundle before replacing an older app. Build evidence and the previous bundle stay privately under `.native-runtime`; a failed check preserves the installed app. This repairs the tested Intel app-context connection failure without changing SSH keys, routes or model files. The individual macOS identity trigger has not been isolated.
+
+To rebuild just the Intel app wrapper after installation, quit Gemma and run:
 
 ```bash
 .venv-app/bin/python setup_local.py

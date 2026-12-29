@@ -322,7 +322,7 @@
       }
     },
     "identity_experiment": {
-      "status": "native_probe_reaches_both_existing_Gemma_still_blocked",
+      "status": "normal_Intel_app_GUI_peer_access_repaired_installer_path_verified",
       "prior_alias_candidates": [
         {
           "stage": "intel-identity-candidate-build-raw.json",
@@ -410,9 +410,9 @@
           "intel-network-recheck-raw.json": "ac80f6dc1f57828a6c8351a0ab43ec8e76edc146a63279f6f63e904e640aea87"
         }
       },
-      "conclusion": "Clean native identity can reach both peers on retry; original Python alias Gemma remains blocked. Packaging/launch-chain repair is a candidate, exact responsible detail unproven. Lack of an Apple-issued identity alone does not explain the successful ad-hoc native control.",
+      "conclusion": "Normal Intel Voice Assistant.app, locally compiled with corrected alias resources and a distinct installation app identity, passes actual owner Finder peer checks. Earlier staged version also passes normal relaunch with old process cleanup. Standard installer now includes isolated native launcher build, embedded-bootstrap checks, strict/deep signing and rollback-preserving publication. Five trial apps removed; original bundle and small diagnostic evidence retained privately. Individual OS identity trigger remains unisolated; no key, route or global privacy change. Broader physical-memory/energy gates stay open.",
       "build_budget": {
-        "staged_proposals_spent": 5,
+        "staged_proposals_spent": 6,
         "total_owner_authorized": 8,
         "owner_extension_pending": false,
         "live_replacement_authorized": false
@@ -443,19 +443,75 @@
       "same_seven_network_and_launcher_sources_all_three": true,
       "after_owner_intel_chat": "All three models ready; fresh M5 and Small receipts reach all peers. Intel fresh completed receipt still reports both remote peers network_unreachable. Loading its model changes readiness, not outbound connectivity.",
       "proposal5": {
-        "status": "embedded_launcher_bootstrap_pass_GUI_pending",
+        "status": "owner_Finder_launch_and_relaunch_peer_access_pass",
         "candidate": "dist/Gemma Native Trial 5.app",
         "scope": "Internal python link points to materialized python-runtime in same bundle; retains original launcher alias detection without external symbolic links or vendor-source edits. Original bootstrap unchanged.",
         "strict_deep_signature_and_embedded_bootstrap_pass": true,
         "temporary_selftest_removed_plist_restored": true,
         "private_settings_and_model_state_preserved": true,
-        "actual_GUI_connectivity_qualified": false,
+        "actual_GUI_connectivity_qualified": true,
         "builder_sha256": "bcec538a394bd5c1e0675d496111ff1a33bf72e6cca16cae423c80e0a852ca26",
         "selftest_sha256": "b158c2ea59f40be47a69aeaffae58133e57df4c78eb4a4c63355ba8c89e6e0cc",
         "raw_sha256": {
           "intel-candidate5-build-raw.json": "c3f36a2224377fd6f9bd0b37dbaa3ba398bd15bbf23c1dd566b00865bdaf08c6",
-          "intel-candidate5-embedded-runtime-raw.json": "7093af28e7bc0615db09cb95a34b8a4ecd62e952529bd9b05bff22da4858064a"
-        }
+          "intel-candidate5-embedded-runtime-raw.json": "7093af28e7bc0615db09cb95a34b8a4ecd62e952529bd9b05bff22da4858064a",
+          "intel-candidate5-finder-success-raw.json": "3680ff24171ab253fdfb7648e3bcbf48c5c14eadd7f08b36dd62a5b60a142ad0",
+          "intel-candidate5-relaunch-raw.json": "752ddeddc6a1d218d334682cbad08a619ce73c3f775a92ff077a6bdd7e93a40b"
+        },
+        "owner_report": "Asked for two permissions; sees both other Macs.",
+        "receipt_age_seconds": 7.578,
+        "actual_parent_is_candidate5": true,
+        "peer_available": [
+          true,
+          true,
+          true
+        ],
+        "model_ready": [
+          false,
+          true,
+          true
+        ],
+        "relaunch_and_normal_installation_qualified": false,
+        "relaunch_qualified": true,
+        "owner_relaunch_report": "Both reachable again, pretty much immediately.",
+        "new_server_and_owned_parent_verified": true,
+        "old_server_and_launcher_gone": true
+      },
+      "proposal6": {
+        "status": "normal_app_published_owner_Finder_peer_access_pass",
+        "staged_proposal": 6,
+        "candidate": "dist/Gemma Local Build.app",
+        "build_source_sha256": {
+          "app_launcher_build.py": "1edd90db50e87487f8c275c95249607af313ae0b2c1b669f6aa84b676bd79d2b",
+          "setup_local.py": "fdf648d579103c8918561ece7e873ab4ca50b30e22e8cb8be75bfb1435b0e365",
+          "native_build.py": "351ae10d365cff6c3dd8a9d4dcd548cc3d097a404d296baeaa076f495acfbdcd"
+        },
+        "actual_parent_is_standard_candidate": true,
+        "strict_signature_verified": true,
+        "owner_report": "Initial early check unavailable, then both reachable after waiting.",
+        "checks": "Isolated Intel py2app build, local C compile, internal alias resource link, actual embedded-bootstrap self-test, strict/deep signature; rollback/publication failure and exact-type self-test regressions pass.",
+        "regression_tests": {
+          "python_methods": 896,
+          "default_skips": 11,
+          "elapsed_seconds": 23.128
+        },
+        "normal_installation_and_cleanup_complete": true,
+        "raw_sha256": {
+          "intel-production-build-v1-raw.json": "adaa60076e176a71c0d1225d2d8d07d169b4b9544f1bc3762ad4b9b0315bcc73",
+          "intel-production-finder-v1-raw.json": "393569bab7f15a8cb9a78c0d570a3a9be40424a504c78ee51a3010f604ed656d",
+          "production-python-tests.log": "e5685d898f11241d3d5816a829e75499216a861b8e7a1cd73e9e0ef78e72d5b7",
+          "intel-production-publication-v1-raw.json": "27e54f8d499ec2c1bc29774b013e0b3a162b755c476509b2bb406c0c518a84de",
+          "intel-production-publication-v2-raw.json": "ae7a9b81e4b330fd4ddcdf5cbf1388e948141f937db8196b2f1066e71d0792a3",
+          "intel-normal-app-finder-v1-raw.json": "26b3ae977290bcbef8910e1c67eb0e61abf285bfc76b12b2c4455ea9b85cc029"
+        },
+        "normal_app_parent_and_manifest_verified": true,
+        "old_app_kept_as_private_rollback": true,
+        "removed_temporary_apps": 5,
+        "remaining_dist_apps": [
+          "Voice Assistant.app"
+        ],
+        "owner_final_report": "Gemma opens; both peers reachable.",
+        "publication_failure_retained": "Private controller first passes a relative artifact path to the provenance recorder; rollback preserves original app/settings/model. Corrected controller uses absolute paths; no installer source change needed."
       }
     }
   }

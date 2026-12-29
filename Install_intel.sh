@@ -225,6 +225,9 @@ from model_updates import install_gemma
 install_gemma(PROFILES[sys.argv[1]], prepare_draft=True)
 PY
 
+printf '\n%s\n' 'Building this Intel Mac’s app launcher locally and checking its Python bootstrap and signature...'
+.venv-app/bin/python setup_local.py
+
 printf '\n%s\n' 'Configuring optional RAG/SSH before local model validation...'
 .venv-app/bin/python configure_helper.py --install
 printf '\n%s\n' 'Validating this installation with the local Stop/switch test...'
