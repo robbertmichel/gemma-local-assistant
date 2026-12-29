@@ -60,7 +60,7 @@ class ConfigurationTest(unittest.TestCase):
         self.assertEqual(settings.setting('tts', 'voice'), 'af_bella')
 
     def test_invalid_ini_is_not_overwritten(self):
-        for text in ('[installation]\nschema=99\n', '[tts]\nspeed=nan\n', '[chat]\ncpu_only=maybe\n', '[model.small]\nfiles=/absolute.gguf\n'):
+        for text in ('[installation]\nschema=99\n', '[tts]\nspeed=nan\n', '[tts]\nonnx_worker_python= \n', '[chat]\ncpu_only=maybe\n', '[model.small]\nfiles=/absolute.gguf\n'):
             self.path.write_text(text)
             with self.assertRaises(ValueError):
                 configure(self.path, hardware=self.hardware('arm64'))

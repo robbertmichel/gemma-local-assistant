@@ -1,0 +1,433 @@
+{
+  "date": "2026-12-29",
+  "scope": "Intel CPU existing in-process ONNX versus staged isolated NumPy 2 worker, same configured Kokoro files/Bella/1.1. No live environment/code/configuration activation during tests.",
+  "runs": [
+    {
+      "version": 1,
+      "seed_control": null,
+      "status": "failed",
+      "modes": [
+        {
+          "mode": "baseline",
+          "elapsed_seconds": 7.306570233995444,
+          "rows": [
+            {
+              "file": "baseline-0-0.wav",
+              "seconds": 1.930858214996988,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "26742e69e52f76ee9e6acb53315a55d0894b665e4bf78418014edb793df10e59"
+            },
+            {
+              "file": "baseline-0-1.wav",
+              "seconds": 1.2716565400041873,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "f03918d4fa7968124f8be22f364ebe99658c8da8ebc6b668a33964e9711298c6"
+            },
+            {
+              "file": "baseline-1-0.wav",
+              "seconds": 0.9503118169959635,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "5f481a296076d88cc7ff66f409059eefc7b596887b5e93837ac98e8a9219f0c1"
+            },
+            {
+              "file": "baseline-1-1.wav",
+              "seconds": 1.2796850070008077,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "b3cc0e4ca1a7208a7d7fb9b7c707ad29b433149e1b1202f3878b8402c5285472"
+            }
+          ],
+          "warm_same_engine": true,
+          "initial_load_seconds": 1.5664829590095906,
+          "warm_worker_cleanup": true,
+          "stop": null,
+          "recovery_worker_exited": null,
+          "owned_group_cleanup_confirmed": true
+        },
+        {
+          "mode": "fixed",
+          "elapsed_seconds": 19.2586841579905,
+          "rows": [
+            {
+              "file": "fixed-0-0.wav",
+              "seconds": 2.213029945996823,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "8c91ae246fd5d7b1263c033a7ea5c1e83025c8074fc4fd4319a90c475f723a6d"
+            },
+            {
+              "file": "fixed-0-1.wav",
+              "seconds": 1.2414122790069086,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "d99ab0532a382c441048d7e1a2d2f02c4768ac76d298e9860e0e8b3dde2766f2"
+            },
+            {
+              "file": "fixed-1-0.wav",
+              "seconds": 0.9435283549973974,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "6b0df8d0610781f1fd1c4036582bcb6db72b3532c0251939ae847ce81697d4bf"
+            },
+            {
+              "file": "fixed-1-1.wav",
+              "seconds": 4.862260783993406,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "f3eb5fd76c835347edb51c63600931a99049c4afd96892e717fd1053a2bc9e4e"
+            },
+            {
+              "file": "fixed-recovery.wav",
+              "seconds": 1.8408233399968594,
+              "shape": [
+                1,
+                2,
+                24000,
+                35199
+              ],
+              "sha256": "eb58a580cb12f2cf806f43c5f3f44abc555bfcf14f2e2f01dda83eb98edf32db"
+            }
+          ],
+          "warm_same_engine": true,
+          "initial_load_seconds": 1.3762131889961893,
+          "warm_worker_cleanup": true,
+          "stop": {
+            "active_cpu_work_observed": true,
+            "seconds": 0.08362755000416655,
+            "thread_finished": true,
+            "worker_exited": true,
+            "no_late_audio": true,
+            "errors": [
+              "RuntimeError"
+            ]
+          },
+          "recovery_worker_exited": true,
+          "owned_group_cleanup_confirmed": true
+        }
+      ],
+      "fidelity": {
+        "within": [
+          {
+            "max_lsb": 1780,
+            "rms_lsb": 109.88782532821254
+          },
+          {
+            "max_lsb": 2657,
+            "rms_lsb": 123.48692676685461
+          },
+          {
+            "max_lsb": 2655,
+            "rms_lsb": 126.9460866587168
+          },
+          {
+            "max_lsb": 1650,
+            "rms_lsb": 123.0434215502073
+          }
+        ],
+        "across": [
+          {
+            "max_lsb": 3041,
+            "rms_lsb": 120.17227000251334
+          },
+          {
+            "max_lsb": 2167,
+            "rms_lsb": 111.63843147371892
+          },
+          {
+            "max_lsb": 1823,
+            "rms_lsb": 115.63298382785379
+          },
+          {
+            "max_lsb": 1687,
+            "rms_lsb": 111.55649904638575
+          }
+        ],
+        "passed": false
+      },
+      "cleanup_uncertain": false,
+      "private_settings_preserved": true,
+      "inactive_model_state_preserved": true,
+      "new_swap_bytes": 0,
+      "raw_snapshot_sha256": "a4b38e48a4cd0730234f94eb13601c511a9c2e583c2c720db2f38c79b31a7429"
+    },
+    {
+      "version": 2,
+      "seed_control": 42,
+      "status": "complete",
+      "modes": [
+        {
+          "mode": "baseline",
+          "elapsed_seconds": 7.064716883993242,
+          "rows": [
+            {
+              "file": "baseline-0-0.wav",
+              "seconds": 1.9061032110039378,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "7748d36515f07309eb8919be75c35215aa07d0d5de469147169b68809d37a544"
+            },
+            {
+              "file": "baseline-0-1.wav",
+              "seconds": 1.3061240919923875,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "c5f601bb7dedd8ac4e77ca7a520bbf9c38922dd905e4808f01cfdfa58a394c27"
+            },
+            {
+              "file": "baseline-1-0.wav",
+              "seconds": 0.9602792130026501,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "18bad2ba664b3651c217df9b0081f2ad9d70ba658004a5b6926eaeb295f04162"
+            },
+            {
+              "file": "baseline-1-1.wav",
+              "seconds": 1.3188926949951565,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "4af920f81b796d72cb54031347213a708d5955a1315e04d25d1199c233623cc6"
+            }
+          ],
+          "warm_same_engine": true,
+          "initial_load_seconds": 1.178295530989999,
+          "warm_worker_cleanup": true,
+          "stop": null,
+          "recovery_worker_exited": null,
+          "owned_group_cleanup_confirmed": true
+        },
+        {
+          "mode": "fixed",
+          "elapsed_seconds": 19.410184006992495,
+          "rows": [
+            {
+              "file": "fixed-0-0.wav",
+              "seconds": 2.139519185991958,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "7748d36515f07309eb8919be75c35215aa07d0d5de469147169b68809d37a544"
+            },
+            {
+              "file": "fixed-0-1.wav",
+              "seconds": 1.2779779350094032,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "c5f601bb7dedd8ac4e77ca7a520bbf9c38922dd905e4808f01cfdfa58a394c27"
+            },
+            {
+              "file": "fixed-1-0.wav",
+              "seconds": 0.9469036560039967,
+              "shape": [
+                1,
+                2,
+                24000,
+                62447
+              ],
+              "sha256": "18bad2ba664b3651c217df9b0081f2ad9d70ba658004a5b6926eaeb295f04162"
+            },
+            {
+              "file": "fixed-1-1.wav",
+              "seconds": 3.6996262989996467,
+              "shape": [
+                1,
+                2,
+                24000,
+                89696
+              ],
+              "sha256": "4af920f81b796d72cb54031347213a708d5955a1315e04d25d1199c233623cc6"
+            },
+            {
+              "file": "fixed-recovery.wav",
+              "seconds": 1.956960005001747,
+              "shape": [
+                1,
+                2,
+                24000,
+                35199
+              ],
+              "sha256": "fefa08761b32ab3b7ddff6fbae0b642866c3bfc25aae95eca16cba113df70733"
+            }
+          ],
+          "warm_same_engine": true,
+          "initial_load_seconds": 1.3508494519919623,
+          "warm_worker_cleanup": true,
+          "stop": {
+            "active_cpu_work_observed": true,
+            "seconds": 0.08188357300241478,
+            "thread_finished": true,
+            "worker_exited": true,
+            "no_late_audio": true,
+            "errors": [
+              "RuntimeError"
+            ]
+          },
+          "recovery_worker_exited": true,
+          "owned_group_cleanup_confirmed": true
+        }
+      ],
+      "fidelity": {
+        "within": [
+          {
+            "max_lsb": 2039,
+            "rms_lsb": 131.99554529882425
+          },
+          {
+            "max_lsb": 2271,
+            "rms_lsb": 109.46949404175629
+          },
+          {
+            "max_lsb": 2039,
+            "rms_lsb": 131.99554529882425
+          },
+          {
+            "max_lsb": 2271,
+            "rms_lsb": 109.46949404175629
+          }
+        ],
+        "across": [
+          {
+            "max_lsb": 0,
+            "rms_lsb": 0.0
+          },
+          {
+            "max_lsb": 0,
+            "rms_lsb": 0.0
+          },
+          {
+            "max_lsb": 0,
+            "rms_lsb": 0.0
+          },
+          {
+            "max_lsb": 0,
+            "rms_lsb": 0.0
+          }
+        ],
+        "passed": true
+      },
+      "cleanup_uncertain": false,
+      "private_settings_preserved": true,
+      "inactive_model_state_preserved": true,
+      "new_swap_bytes": 0,
+      "raw_snapshot_sha256": "47bb7492d4239836b71b04f2c60994d8e9c31e11bf49f2923091eb36b4ba0f21"
+    }
+  ],
+  "decision": "Implement separate Intel speech dependency environment and preserve legacy execution when absent. Protocol/warm/Stop/recovery and seeded numerical path pass; original unseeded gate stays failed.",
+  "limitations": [
+    "Test-only seed control is not installed or enabled in production. Ordinary same-stack outputs also vary.",
+    "Four paired seeded WAVs are numerical regression controls, not physical listening, broad pronunciation, model-quality or held-out speaker qualification.",
+    "Stop observes worker CPU work after submission, not an instrumented decoder-specific phase.",
+    "Originally inactive chat model is a changed condition from earlier guarded active-model voice failure, which remains failed.",
+    "Configured weight paths were shared, but immutable pre-inference model/package hashes were not recorded in this plan. No full release/provenance gate or energy/memory saving claim.",
+    "Different control phases and a fixed-arm generation outlier remain; no paired speedup or README performance point."
+  ],
+  "postrun_provenance": {
+    "staged_onnx_environment_removed": true,
+    "candidates": [
+      {
+        "version": 1,
+        "duplicate_candidate_removed": true,
+        "files_archived": 18
+      },
+      {
+        "version": 2,
+        "duplicate_candidate_removed": true,
+        "files_archived": 20
+      }
+    ],
+    "awake_lease_exited": true,
+    "private_settings_preserved": true,
+    "model_state_preserved": true,
+    "postrun_packages": {
+      "legacy_parent": {
+        "kokoro-onnx": "0.6.1",
+        "onnxruntime": "1.23.2",
+        "numpy": "1.26.4"
+      },
+      "isolated_worker": {
+        "kokoro-onnx": "0.6.1",
+        "onnxruntime": "1.23.2",
+        "numpy": "2.6.0"
+      }
+    },
+    "postrun_asset_sha256": {
+      "onnx_model": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "onnx_voices": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "provenance_timing": "Package/asset hashes captured after trials; not retroactive pre-inference pins.",
+    "description": "Captured after the comparison; not retroactive pre-inference pins."
+  },
+  "local_advice": {
+    "model": "gemma-4-12B-it-gpu.litertlm",
+    "backend": "litert",
+    "attempts": 2,
+    "initial_issue": "Mistook an intentional disabled production seed control for a blocked gate.",
+    "repair_feedback": "Separate passed/failed/pending gates from a verified intentional setting. Frozen evidence unchanged.",
+    "host_review": "Corrected response matches the supplied earlier snapshot. Fresh app build later passes independently; advice is not live inspection or test execution.",
+    "source_sha256": "c42fe0343eed91e013a184182391c47bd6c2648030bbb08cbd826c356f937529",
+    "artifact_sha256": {
+      "onnx-local-review.json": "5c5be5acc3e76f2ae9a4e4049fe65b1376d5aafd040266e99fb5eb650cd24858",
+      "onnx-local-review-repair.json": "8191a2ad9cb63fbf4ebfbe585128705fe87d701a3b12ea33629f7cba1602f516"
+    },
+    "exact_original_native_restored": true,
+    "private_settings_preserved": true,
+    "new_swap_bytes": 0
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "date": "2026-12-29",
+  "status": "python_dependency_groups_qualified",
+  "scope": "Fresh isolated Python environments, no system-site packages: ARM core/full app plus voice/image/browser; Intel NumPy 1 app, NumPy 2 speech, separate browser. Resolver/install versions, pip check and imports executed. No live installation or model changes.",
+  "machines": [
+    {
+      "machine": "M5",
+      "runs": [
+        {
+          "name": "clean-dependencies-20261228-v1",
+          "groups": [
+            {
+              "id": "app",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.5505009579937905
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 5.3357041670242324
+              },
+              "resolved_distributions": 72,
+              "install": {
+                "exitcode": 0,
+                "seconds": 55.11817945796065
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 1.0193449169164523
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 12.971335457987152
+              }
+            },
+            {
+              "id": "voice",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.2838760840240866
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 7.6197026669979095
+              },
+              "resolved_distributions": 98,
+              "install": {
+                "exitcode": 0,
+                "seconds": 46.242130500031635
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.7689752079313621
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 8.372323666932061
+              }
+            },
+            {
+              "id": "image",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.038878040970303
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 4.556804124964401
+              },
+              "resolved_distributions": 60,
+              "install": {
+                "exitcode": 0,
+                "seconds": 56.167503874981776
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.7821800829842687
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 0.2608056250028312
+              }
+            },
+            {
+              "id": "browser",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.073210542090237
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 3.593793334090151
+              },
+              "resolved_distributions": 26,
+              "install": {
+                "exitcode": 0,
+                "seconds": 5.910540833021514
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.5230567910475656
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 1.2887844999786466
+              }
+            }
+          ],
+          "private_settings_preserved": true,
+          "model_state_preserved": true,
+          "guard_stop_reason": null,
+          "sampled_new_swap_bytes": 0,
+          "minimum_free_disk_bytes": 160904728576,
+          "remaining_stage_environments": [],
+          "requirements_source_hashes": {
+            "app": {
+              "requirements-app.txt": "d5b64419ed017b78d52364406059a91ca56f8986c7e5834746cbfc7b4de9a551"
+            },
+            "voice": {
+              "voice/requirements-mlx.txt": "64faaa78b2d8027b69307a9f56128162889b9bd14b33c7393f76741e85bfb6dd"
+            },
+            "image": {
+              "flux/requirements.txt": "37d2c175d8e32869a4e2dfb59596aacc4690b87012706c5ec9d9252bddb7c93e"
+            },
+            "browser": {
+              "browser_agent/requirements.txt": "a1de6518ebc30406554d4a64ca8232656706545f21132d9f4e2b90280441fbf9"
+            }
+          },
+          "artifact_sha256": {
+            "browser-install.json": "8c7f85e03176e1898cbc6eb7d1d13a27660dbecf774de05fd97603e2ab121f26",
+            "plan.json": "b9fe5889b079c2ce9dab4547c94a02d568041868f3ce162f3cf8c63fa8037ab8",
+            "app-install.json": "68eedd6b1c7a6d61b41bfbdca43ea8a579d463a28b8fcd920e7c012d5d9555a9",
+            "result.json": "e9e538aff51d94c4dcd22e186a5568c58cd6f3496d68d09c3b334d8cb0d37761",
+            "image-install.json": "08d3a74a666a6112f4ba51b1243426a7630027f61e0a54c5825f76cc5e25dde3",
+            "voice-resolve.json": "20cc5578176ed97ba192776832b3ba46f514a33fe0e5fce90d765a0696607984",
+            "voice-install.json": "20cc5578176ed97ba192776832b3ba46f514a33fe0e5fce90d765a0696607984",
+            "image-resolve.json": "08d3a74a666a6112f4ba51b1243426a7630027f61e0a54c5825f76cc5e25dde3",
+            "app-resolve.json": "68eedd6b1c7a6d61b41bfbdca43ea8a579d463a28b8fcd920e7c012d5d9555a9",
+            "browser-resolve.json": "8c7f85e03176e1898cbc6eb7d1d13a27660dbecf774de05fd97603e2ab121f26"
+          }
+        }
+      ],
+      "accepted_groups": {
+        "app": "clean-dependencies-20261228-v1",
+        "voice": "clean-dependencies-20261228-v1",
+        "image": "clean-dependencies-20261228-v1",
+        "browser": "clean-dependencies-20261228-v1"
+      },
+      "raw_snapshot_sha256": "cd5f31b4926b82b0c9f9e89f7a48101c391c9292bc9fe05cae234b8a13ccc6b0"
+    },
+    {
+      "machine": "Intel",
+      "runs": [
+        {
+          "name": "clean-dependencies-20261228-v1",
+          "groups": [
+            {
+              "id": "app",
+              "status": "resolver_failed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.5497181700047804
+              },
+              "resolve": {
+                "exitcode": 1,
+                "seconds": 10.935800831008237
+              }
+            },
+            {
+              "id": "browser",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.814155252999626
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 12.502322202999494
+              },
+              "resolved_distributions": 26,
+              "install": {
+                "exitcode": 0,
+                "seconds": 6.90724815899739
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.5181749949988443
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 1.2747124730085488
+              }
+            }
+          ],
+          "private_settings_preserved": true,
+          "model_state_preserved": true,
+          "guard_stop_reason": null,
+          "sampled_new_swap_bytes": 0,
+          "minimum_free_disk_bytes": 805608513536,
+          "remaining_stage_environments": [],
+          "requirements_source_hashes": {
+            "app": {
+              "requirements-app.txt": "d5b64419ed017b78d52364406059a91ca56f8986c7e5834746cbfc7b4de9a551",
+              "requirements-intel-kokoro.txt": "58d61acdf905f9c74af36cfc349d1f1a644c81a90324b99213a43dd93c266d0a"
+            },
+            "browser": {
+              "browser_agent/requirements.txt": "a1de6518ebc30406554d4a64ca8232656706545f21132d9f4e2b90280441fbf9"
+            }
+          },
+          "artifact_sha256": {
+            "browser-install.json": "7390fe016ee21be511bc28e364a8697d25211a44e8519aa5043fe60ed2608403",
+            "plan.json": "ec6f17af219f003e3f3dc2a91acf30aa64e60a98da5224839acbb2c4f4ac8511",
+            "result.json": "6bbaff7da5ddd43b0b1109fb4e390b27d1a48bbaca2305036cf92ab6d98b8ea8",
+            "browser-resolve.json": "7390fe016ee21be511bc28e364a8697d25211a44e8519aa5043fe60ed2608403"
+          }
+        },
+        {
+          "name": "clean-dependencies-20261229-intel-v2",
+          "groups": [
+            {
+              "id": "app",
+              "status": "install_failed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.5477659320022212
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 48.52800946000207
+              },
+              "resolved_distributions": 72,
+              "install": {
+                "exitcode": 1,
+                "seconds": 103.4683124669973
+              }
+            },
+            {
+              "id": "onnx",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.5407728490099544
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 3.069182270002784
+              },
+              "resolved_distributions": 17,
+              "install": {
+                "exitcode": 0,
+                "seconds": 16.29180928898859
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.5075212080118945
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 1.7868401540035848
+              }
+            }
+          ],
+          "private_settings_preserved": true,
+          "model_state_preserved": true,
+          "guard_stop_reason": null,
+          "sampled_new_swap_bytes": 24641536,
+          "minimum_free_disk_bytes": 804936470528,
+          "remaining_stage_environments": [],
+          "requirements_source_hashes": {
+            "app": {
+              "requirements-app.txt": "d5b64419ed017b78d52364406059a91ca56f8986c7e5834746cbfc7b4de9a551"
+            },
+            "onnx": {
+              "requirements-intel-kokoro.txt": "58d61acdf905f9c74af36cfc349d1f1a644c81a90324b99213a43dd93c266d0a"
+            }
+          },
+          "artifact_sha256": {
+            "plan.json": "384617c38d18a401c303073404283d1a7df9c9afbc911e4d58a59e235e7a9d54",
+            "app-install.json": "9936469c92eddcc4dc81f204a2b7e76f1648d66bcdc0e75d4a74bb2aaeac1797",
+            "result.json": "8a6c6d718edf0177d21648e9982ed85d5bf4d1442e6f531278cd0b64fa73b81b",
+            "onnx-install.json": "8fc80e3a240332ec45879afa2561c7876d2732057ee71c9a17ca8afe71f9cd24",
+            "onnx-resolve.json": "8fc80e3a240332ec45879afa2561c7876d2732057ee71c9a17ca8afe71f9cd24",
+            "app-resolve.json": "9936469c92eddcc4dc81f204a2b7e76f1648d66bcdc0e75d4a74bb2aaeac1797"
+          }
+        },
+        {
+          "name": "clean-dependencies-20261229-intel-v3",
+          "groups": [
+            {
+              "id": "app",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 2.5448709899937967
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 33.4583728180005
+              },
+              "resolved_distributions": 72,
+              "install": {
+                "exitcode": 0,
+                "seconds": 195.84991136199096
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.7721782799926586
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 25.844620346004376
+              }
+            }
+          ],
+          "private_settings_preserved": true,
+          "model_state_preserved": true,
+          "guard_stop_reason": null,
+          "sampled_new_swap_bytes": 182452224,
+          "minimum_free_disk_bytes": 803367809024,
+          "remaining_stage_environments": [],
+          "requirements_source_hashes": {
+            "app": {
+              "requirements-app.txt": "d5b64419ed017b78d52364406059a91ca56f8986c7e5834746cbfc7b4de9a551"
+            }
+          },
+          "artifact_sha256": {
+            "plan.json": "938279f7b011892d4b5ab206e5a602eaa68830db939c0deb857c04f1f2d62377",
+            "app-install.json": "9936469c92eddcc4dc81f204a2b7e76f1648d66bcdc0e75d4a74bb2aaeac1797",
+            "result.json": "87b648b2683f199c4c38867b2b7fb25c48aad973992502931f04b0626562399f",
+            "awake-lease.json": "760344a947c70bf1f81cc23384cae1f27fc633774748f9b42a7e875fed38b333",
+            "app-resolve.json": "9936469c92eddcc4dc81f204a2b7e76f1648d66bcdc0e75d4a74bb2aaeac1797"
+          }
+        }
+      ],
+      "accepted_groups": {
+        "browser": "clean-dependencies-20261228-v1",
+        "onnx": "clean-dependencies-20261229-intel-v2",
+        "app": "clean-dependencies-20261229-intel-v3"
+      },
+      "raw_snapshot_sha256": "1ee2fac48414a0157509710397c3cad0563e2a2b0d2d006bc492bcafa028cbe8"
+    },
+    {
+      "machine": "Small",
+      "runs": [
+        {
+          "name": "clean-dependencies-20261228-v1",
+          "groups": [
+            {
+              "id": "app",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 1.5628048750804737
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 6.734635874978267
+              },
+              "resolved_distributions": 72,
+              "install": {
+                "exitcode": 0,
+                "seconds": 41.07154962501954
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.5228873339947313
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 8.240415415959433
+              }
+            },
+            {
+              "id": "voice",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 1.5607639589579776
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 6.756760709104128
+              },
+              "resolved_distributions": 98,
+              "install": {
+                "exitcode": 0,
+                "seconds": 34.86181920906529
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.5227637080242857
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 4.625268459087238
+              }
+            },
+            {
+              "id": "image",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 1.5659982910146937
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 3.894702500081621
+              },
+              "resolved_distributions": 60,
+              "install": {
+                "exitcode": 0,
+                "seconds": 41.66995595896151
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.5231825830414891
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 0.26619591703638434
+              }
+            },
+            {
+              "id": "browser",
+              "status": "passed",
+              "venv": {
+                "exitcode": 0,
+                "seconds": 1.5642127499449998
+              },
+              "resolve": {
+                "exitcode": 0,
+                "seconds": 3.6306931249564514
+              },
+              "resolved_distributions": 26,
+              "install": {
+                "exitcode": 0,
+                "seconds": 4.913379208068363
+              },
+              "resolver_install_versions_match": true,
+              "pip_check": {
+                "exitcode": 0,
+                "seconds": 0.26265304104890674
+              },
+              "imports": {
+                "exitcode": 0,
+                "seconds": 0.5224314589286223
+              }
+            }
+          ],
+          "private_settings_preserved": true,
+          "model_state_preserved": true,
+          "guard_stop_reason": null,
+          "sampled_new_swap_bytes": 0,
+          "minimum_free_disk_bytes": 16876175360,
+          "remaining_stage_environments": [],
+          "requirements_source_hashes": {
+            "app": {
+              "requirements-app.txt": "d5b64419ed017b78d52364406059a91ca56f8986c7e5834746cbfc7b4de9a551"
+            },
+            "voice": {
+              "voice/requirements-mlx.txt": "64faaa78b2d8027b69307a9f56128162889b9bd14b33c7393f76741e85bfb6dd"
+            },
+            "image": {
+              "flux/requirements.txt": "37d2c175d8e32869a4e2dfb59596aacc4690b87012706c5ec9d9252bddb7c93e"
+            },
+            "browser": {
+              "browser_agent/requirements.txt": "a1de6518ebc30406554d4a64ca8232656706545f21132d9f4e2b90280441fbf9"
+            }
+          },
+          "artifact_sha256": {
+            "browser-install.json": "6f676dcf71ec620d8825acf58ac9bc3d0f8aee6698642e29893d9ebdd61d08ca",
+            "plan.json": "22b22fc84d30b7751801c26a4abb8b7ac2092a3609d628b2894b779b77b86109",
+            "app-install.json": "4fd0c56ca506f390da9ecebd33e7777c428e2cb1e507977a9842e05e3c4bcb99",
+            "result.json": "93d4138fb4bfdbdf1f425115da31a59eca3f0a1fa258367ca90f976771b51c76",
+            "image-install.json": "9febac62ea000e481cd98a8847e44fe7b16565648b8921d487f82638161d4521",
+            "voice-resolve.json": "c491a6825f6d4f6816b7828c4f10115edb84d21ffe5fec26d10252c5f6b378ce",
+            "voice-install.json": "c491a6825f6d4f6816b7828c4f10115edb84d21ffe5fec26d10252c5f6b378ce",
+            "image-resolve.json": "9febac62ea000e481cd98a8847e44fe7b16565648b8921d487f82638161d4521",
+            "app-resolve.json": "4fd0c56ca506f390da9ecebd33e7777c428e2cb1e507977a9842e05e3c4bcb99",
+            "browser-resolve.json": "6f676dcf71ec620d8825acf58ac9bc3d0f8aee6698642e29893d9ebdd61d08ca"
+          }
+        }
+      ],
+      "accepted_groups": {
+        "app": "clean-dependencies-20261228-v1",
+        "voice": "clean-dependencies-20261228-v1",
+        "image": "clean-dependencies-20261228-v1",
+        "browser": "clean-dependencies-20261228-v1"
+      },
+      "raw_snapshot_sha256": "4f0982af9423aca5d3a05762c7eff15a562ada49acedee435b969e6ea4ddaf99"
+    }
+  ],
+  "current_source_sha256": {
+    "Install_intel.sh": "6ac0890492d336f3bf0530fc119c2449f585b34fb3b6a29c3ce5da45ad76add6",
+    "requirements-intel-app.txt": "000f508260676f4011de61474c3c2abaa80e6b45bfb142d0cbd28115d8abadf2",
+    "requirements-intel-kokoro.txt": "58d61acdf905f9c74af36cfc349d1f1a644c81a90324b99213a43dd93c266d0a",
+    "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+    "voice/onnx_worker.py": "1780b984ae8546941ef4b674213e098fa709da75fda9c3bf8b693c954d51d898",
+    "voice/retention.py": "29981c1dc68c7a49ff505d8461dbd6b9f7b4c1fe29c82ce0d6d73c83db818bc2",
+    "voice/worker_protocol.py": "8b00e465dbd27a1e830254c90e85fde01cd186c49fb92c768f07f523d882d672",
+    "gemma_config.py": "ec7df0b543379e4ff441f056aaf5d233da710efe4fee942fdb3080e7e742279f",
+    "gemma.ini.example": "10edc844192d6ae470baa7ab75b8fbe084cfb8f8e1871658c12915a2b424916a",
+    "web/diagnostics.py": "686da4b8b5af0c0f55bd2a0171f4b99ca10c9c67d35e00a608f156376a5057e3"
+  },
+  "intel_recipe_expansion_verified": true,
+  "cleanup": {
+    "staged_onnx_environment_removed": true,
+    "candidates": [
+      {
+        "version": 1,
+        "duplicate_candidate_removed": true,
+        "files_archived": 18
+      },
+      {
+        "version": 2,
+        "duplicate_candidate_removed": true,
+        "files_archived": 20
+      }
+    ],
+    "awake_lease_exited": true,
+    "private_settings_preserved": true,
+    "model_state_preserved": true,
+    "postrun_packages": {
+      "legacy_parent": {
+        "kokoro-onnx": "0.6.1",
+        "onnxruntime": "1.23.2",
+        "numpy": "1.26.4"
+      },
+      "isolated_worker": {
+        "kokoro-onnx": "0.6.1",
+        "onnxruntime": "1.23.2",
+        "numpy": "2.6.0"
+      }
+    },
+    "postrun_asset_sha256": {
+      "onnx_model": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+      "onnx_voices": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    },
+    "provenance_timing": "Package/asset hashes captured after trials; not retroactive pre-inference pins."
+  },
+  "limitations": [
+    "Intel original combined environment fails the real NumPy dependency conflict; retained.",
+    "Separated Intel v2 app build fails because test SSH PATH omitted CMake. v3 uses installer MacPorts PATH/LLVM_DIR and passes. No original failure overwritten.",
+    "Intel v2 legacy cleanup predicate omitted the new ONNX label; explicit final inventory/cleanup verifies removal after voice trials.",
+    "ARM voice recipe retains its documented --ignore-requires-python flag; imports do not establish upstream support for every optional Python 3.15 path.",
+    "These are Python dependency checks, not clean OS/Homebrew/MacPorts installation, model/English-language asset preparation, full native rebuild or every browser provider.",
+    "Command timers are local monotonic active time; do not present them as calendar waiting or performance improvements."
+  ]
+}

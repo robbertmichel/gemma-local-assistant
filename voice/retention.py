@@ -94,7 +94,7 @@ def acquire_voice(*, voice=None, speed=DEFAULT_SPEED, cancelled=None):
     voice = voice or setting('tts', 'voice', 'KOKORO_VOICE')
     speed = speech_speed(speed)
     key = (KokoroVoice, voice, speed, setting('tts', 'runtime', 'KOKORO_RUNTIME'),
-           *(setting('tts', key) for key in ('worker_python', 'mlx_model', 'onnx_model', 'onnx_voices')))
+           *(setting('tts', key) for key in ('worker_python', 'onnx_worker_python', 'mlx_model', 'onnx_model', 'onnx_voices')))
     return _POOL.acquire(KokoroVoice, key, voice=voice, speed=speed, cancelled=cancelled)
 
 

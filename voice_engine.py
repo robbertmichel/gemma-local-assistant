@@ -1,4 +1,4 @@
-"""Kokoro v1.0 FP16 speech through a persistent MLX/Metal worker."""
+"""Persistent Kokoro speech through MLX or isolated CPU ONNX workers."""
 
 import atexit
 import base64
@@ -17,6 +17,7 @@ from voice.worker_protocol import ResponseReader, read_ready
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 WORKER_PYTHON = path_setting("tts", "worker_python")
+ONNX_WORKER_PYTHON = path_setting("tts", "onnx_worker_python")
 ONNX_MODEL = path_setting("tts", "onnx_model")
 ONNX_VOICES = path_setting("tts", "onnx_voices")
 
@@ -30,19 +31,26 @@ class KokoroVoice:
         if expected_language is None or self.lang_code != expected_language:
             raise ValueError("Choose af_heart, af_bella (American), or bf_emma (British)")
         self.onnx = setting("tts", "runtime", "KOKORO_RUNTIME").lower() == "onnx"
+        self.worker = None
         if cancelled is not None and cancelled.is_set():
             raise InterruptedError("Speech worker startup cancelled")
         if self.onnx:
-            self._start_onnx()
+            if ONNX_WORKER_PYTHON.is_file():
+                self._start_worker(ONNX_WORKER_PYTHON, "voice.onnx_worker", cancelled)
+            else:
+                self._start_onnx()
             atexit.register(self.close)
             return
         if not WORKER_PYTHON.exists():
             raise RuntimeError("MLX environment missing; see README.md")
-        self.worker_log = (PROJECT_ROOT / "voice" / "mlx-worker.log").open("a")
-        self.worker = None
+        self._start_worker(WORKER_PYTHON, "voice.mlx_worker", cancelled)
+        atexit.register(self.close)
+
+    def _start_worker(self, python, module, cancelled):
+        self.worker_log = (PROJECT_ROOT / "voice" / ("onnx-worker.log" if self.onnx else "mlx-worker.log")).open("a")
         try:
             self.worker = subprocess.Popen(
-                [str(WORKER_PYTHON), "-u", "-m", "voice.mlx_worker"],
+                [str(python), "-u", "-m", module],
                 cwd=str(PROJECT_ROOT), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                 stderr=self.worker_log, text=True, bufsize=1,
             )
@@ -54,7 +62,6 @@ class KokoroVoice:
             else:
                 self.worker_log.close()
             raise
-        atexit.register(self.close)
 
     def _start_onnx(self) -> None:
         if not ONNX_MODEL.is_file() or not ONNX_VOICES.is_file():
@@ -72,7 +79,7 @@ class KokoroVoice:
     def close(self) -> None:
         # Bound exit callbacks retain self, including a closed ONNX session.
         atexit.unregister(self.close)
-        if self.onnx:
+        if self.onnx and self.worker is None:
             engine, self.engine = self.engine, None
             voices = getattr(engine, "voices", None)
             close = getattr(voices, "close", None)
@@ -98,7 +105,7 @@ class KokoroVoice:
 
     def stop(self) -> None:
         """Stop current playback immediately, including queued worker input."""
-        if self.onnx:
+        if self.onnx and self.worker is None:
             return
         try:
             if self.worker.poll() is None:
@@ -116,36 +123,41 @@ class KokoroVoice:
         if not text.strip():
             return None
         print(f"Assistant: {text}")
-        if self.onnx:
+        if self.onnx and self.worker is None:
             language = "en-gb" if self.lang_code == "b" else "en-us"
             audio, sample_rate = self.engine.create(
                 text, voice=self.voice, speed=self.speed, lang=language)
             wav = self._onnx_wav(audio, sample_rate)
             if return_audio:
                 return base64.b64encode(wav).decode("ascii")
-            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temporary:
-                path = temporary.name
-                temporary.write(wav)
-            try:
-                subprocess.run(["/usr/bin/afplay", path], check=True,
-                               capture_output=True, text=True)
-            finally:
-                os.unlink(path)
+            self._play_wav(wav)
             return None
         def ignored(line: str) -> None:
             self.worker_log.write("Ignored worker stdout: " + line[:200] + "\n")
             self.worker_log.flush()
         try:
             self.worker.stdin.write(json.dumps({"text": text, "voice": self.voice,
-                "lang_code": self.lang_code, "speed": self.speed, "return_audio": return_audio}) + "\n")
+                "lang_code": self.lang_code, "speed": self.speed, "return_audio": return_audio or self.onnx}) + "\n")
             self.worker.stdin.flush()
             result = self.response_reader.read(on_ignored=ignored)
         except BaseException:
             self.stop()
             raise
         if not result.get("ok"):
-            raise RuntimeError("MLX Kokoro error: " + result.get("error", "unknown"))
+            raise RuntimeError("Kokoro error: " + result.get("error", "unknown"))
+        if self.onnx and not return_audio:
+            self._play_wav(base64.b64decode(result['audio'], validate=True))
         return result.get("audio") if return_audio else None
+
+    def _play_wav(self, wav):
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temporary:
+            path = temporary.name
+            temporary.write(wav)
+        try:
+            subprocess.run(["/usr/bin/afplay", path], check=True,
+                           capture_output=True, text=True)
+        finally:
+            os.unlink(path)
 
 if __name__ == "__main__":
     # This part allows you to test the engine manually

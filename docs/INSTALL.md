@@ -231,6 +231,8 @@ bash Install_intel.sh --profile small
 bash Run_intel.sh
 ```
 
+Intel keeps the app and Whisper on NumPy 1, and installs Kokoro with NumPy 2 in `.venv-onnx`. The speech worker returns WAV audio to the app; the model files, Bella voice and default speed stay the same. `[tts] onnx_worker_python` in the private INI selects its interpreter. The installer checks both environments before finishing and removes the old parent Kokoro distribution only after verifying a separate replacement. Existing installations keep their in-process ONNX path until the separate worker environment is prepared. No new voice weights are needed for this separation.
+
 Intel accepts `small` (default), `medium`, or `large`; `large` selects the existing `full` 26B profile. Rerunning the installer reuses downloaded model files and builds incrementally. It updates MacPorts and outdated ports, upgrades pip, and installs Stagehand in a separate Python 3.12 environment named `.venv-stagehand315` for compatibility with the browser bridge.
 
 #### Native llama.cpp rebuild on Intel

@@ -1,0 +1,3 @@
+-r requirements-app.txt
+# Intel Torch's NumPy 1 ABI stays separate from Kokoro's NumPy 2 worker.
+numpy<2

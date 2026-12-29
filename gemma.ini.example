@@ -59,6 +59,8 @@ runtime = mlx
 voice = af_bella
 speed = 1.1
 worker_python = .venv-mlx315/bin/python
+; Isolated NumPy 2 environment; older installs keep in-process ONNX until installed.
+onnx_worker_python = .venv-onnx/bin/python
 mlx_model = models/kokoro-82m-v1.0-fp16
 onnx_model = models/kokoro-onnx/kokoro-v1.0.onnx
 onnx_voices = models/kokoro-onnx/voices-v1.0.bin

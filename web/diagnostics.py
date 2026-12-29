@@ -1,6 +1,7 @@
 """Read-only setup/resource diagnostics; never starts workers or loads models."""
 
 import json
+import importlib.util
 import os
 from pathlib import Path
 import platform
@@ -120,6 +121,15 @@ def snapshot() -> dict:
             errors.append("GEMMA_WHISPER_CHECK_BACKEND must be cpp or python.")
     runtime = setting("tts", "runtime", "KOKORO_RUNTIME").lower()
     if runtime == "onnx":
+        worker = path_setting('tts', 'onnx_worker_python')
+        legacy = False
+        if not worker.is_file():
+            try:
+                legacy = importlib.util.find_spec('kokoro_onnx') is not None
+            except (ImportError, ValueError):
+                pass
+        sections['speech'].append(asset('ONNX worker Python', worker, not legacy,
+            'Run the Intel voice installer.', executable=True))
         for path in (ONNX_MODEL, ONNX_VOICES):
             sections["speech"].append(asset(path.name, path, True, "Run the Intel voice installer."))
     else:

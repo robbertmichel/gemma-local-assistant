@@ -1,5 +1,17 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Fresh dependency environments and CPU speech isolation — 2026-12-29
+
+All eleven fresh Python dependency groups pass: app, MLX voice, image and browser on M5 and Small; app, CPU voice and browser on Intel. Each executes real resolution, installation, version reconciliation, pip check and imports. The ARM voice recipe retains its documented Python-range override. These checks do not install a clean OS/package manager, prepare every language/model asset or qualify every browser provider. [Dependency evidence](fresh-dependency-summary.json).
+
+Intel exposes a genuine conflict: Kokoro 0.6.1 requires NumPy 2, while its Torch ABI needs NumPy 1. The installer now keeps the app and speech in separate environments, verifies a separate configured replacement before removing the old parent Kokoro distribution, and checks both. Existing live installations keep their working path until the new environment is prepared. The first separated app build also fails because our SSH test omits MacPorts CMake from PATH; the corrected prerequisite environment passes. Both failures remain recorded.
+
+The new optional CPU worker generates WAVs through the existing owned-process lifecycle. Strict bounded requests reject duplicate/unknown fields, invalid types, voices, language and speed; only the caller plays audio. Legacy installations and the 16 GiB warm rule remain supported. Empty interpreter configuration is rejected without overwriting the INI. Initial test-fixture errors and the missing-validation failure are preserved; final 842 Python methods pass with eleven skips, alongside 42 targeted methods.
+
+Both actual Intel speech arms produce four valid WAVs and reuse one warm engine. The original unseeded numerical gate fails: cross-stack maximum 3,041 LSB exceeds the preregistered within-variation allowance of 2,660 LSB. A separately frozen seed-42 comparison uses the same rule and produces four byte-identical paired WAVs. Seed control is test-only; ordinary production variation is unchanged. Worker CPU-work-observed Stop, no late audio, fresh recovery and owned cleanup pass with no new swap. The earlier active-chat swap rejection remains failed; this trial requires inactive chat. No physical listening, full immutable pre-inference model/package manifest, whole-host energy or new speed/RAM claim follows. [Speech evidence and original failures](onnx-isolation-summary.json).
+
+A local Gemma/LiteRT claims review needs one repair: it initially treats an intentionally disabled seed setting as a blocked gate. Concrete feedback produces a correct distinction on the same frozen evidence. Host checks decide acceptance; the model does not execute tests. Exact original Native state and private settings are restored after both calls. Temporary environments and duplicate candidate files are removed after preserving reports, source inventories and WAVs. No new README performance point is justified.
+
 ## Chrome Automation denial no longer blocks launch — 2026-12-28
 
 An Intel screenshot shows macOS denying the existing-tab Apple Events check with -1743. The launcher now handles that precise denial by opening Gemma through the ordinary macOS URL opener. Successful tab reuse is unchanged; unrelated script errors, malformed replies and URL-opening failures remain visible. No permissions are changed and no browser or server process is stopped. A new tab may appear because inspection was denied.

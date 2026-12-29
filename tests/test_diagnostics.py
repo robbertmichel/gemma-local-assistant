@@ -59,6 +59,21 @@ assert result['limits']
         subprocess.run([sys.executable, "-c", code], check=True, timeout=15,
                        capture_output=True, text=True)
 
+    def test_missing_onnx_worker_is_required_unless_legacy_package_is_present(self):
+        original=diagnostic.path_setting
+        def path(section,key):
+            return Path('/missing-test-onnx-worker/python') if (section,key)==('tts','onnx_worker_python') else original(section,key)
+        for legacy in (None,object()):
+            with (self.subTest(legacy=legacy is not None),
+                  patch.dict('os.environ',KOKORO_RUNTIME='onnx'),
+                  patch.object(diagnostic,'path_setting',side_effect=path),
+                  patch.object(diagnostic.importlib.util,'find_spec',return_value=legacy),
+                  patch.object(diagnostic,'_capture',return_value=None)):
+                value=diagnostic.snapshot()
+                worker=next(row for row in value['assets']['speech'] if row['name']=='ONNX worker Python')
+                self.assertEqual(worker['required'],legacy is None)
+                self.assertFalse(worker['ready'])
+
     def test_route_uses_same_read_only_snapshot(self):
         from web.app import app
         with patch.object(diagnostic, "snapshot", return_value={"files_ready": {"chat": False}}):

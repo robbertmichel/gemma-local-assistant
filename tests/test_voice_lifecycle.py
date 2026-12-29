@@ -11,6 +11,12 @@ from voice_engine import KokoroVoice
 
 
 class VoiceLifecycleTest(unittest.TestCase):
+    def setUp(self):
+        # These cases exercise the legacy in-process implementation explicitly.
+        from pathlib import Path
+        override=patch('voice_engine.ONNX_WORKER_PYTHON',Path('/missing-test-onnx-worker/python'))
+        override.start();self.addCleanup(override.stop)
+
     def test_closed_onnx_wrapper_and_model_are_collectible(self):
         def start(voice):
             voice.engine=SimpleEngine()

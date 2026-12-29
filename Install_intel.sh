@@ -136,7 +136,7 @@ fi
 printf '%s\n' 'Updating pip...'
 .venv-app/bin/python -m pip install --upgrade pip
 printf '%s\n' 'Installing core Python packages...'
-.venv-app/bin/python -m pip install -r requirements-app.txt
+.venv-app/bin/python -m pip install -r requirements-intel-app.txt
 if [[ "$profile_explicit" -eq 0 && -f "${GEMMA_CONFIG:-$project_root/gemma.ini}" ]]; then
   model_profile="$(.venv-app/bin/python -c 'from gemma_config import setting; print(setting("installation", "profile"))')"
 fi
@@ -148,9 +148,6 @@ if [[ "${GEMMA_BUILD_DORY:-0}" == 1 ]]; then
   printf '%s\n' 'Building the optional pinned Dory CPU experiment on this Mac; no model is selected.'
   .venv-app/bin/python -m native_build --dory-experiment
 fi
-# The current Intel macOS Torch wheel was built against NumPy 1.x.
-.venv-app/bin/python -m pip install 'numpy<2'
-
 printf '%s\n' 'Compiling the selected PCM audio converter for this Mac...'
 .venv-app/bin/python -m native_build --pcm-backend c
 
@@ -174,12 +171,24 @@ CACHE_WHISPER
 fi
 
 printf '%s\n' 'Installing CPU Kokoro through ONNX Runtime...'
-.venv-app/bin/python -m pip install -r requirements-intel-kokoro.txt
-# kokoro-onnx currently allows pip to select NumPy 2; keep Intel Torch and
-# Whisper on the NumPy 1.x ABI instead.
-.venv-app/bin/python -m pip install 'numpy<2'
-site_packages="$project_root/.venv-app/lib/python3.12/site-packages"
-find "$site_packages" -maxdepth 1 -name '~umpy*' -exec rm -rf -- {} +
+# Kokoro declares NumPy 2; Intel Torch needs NumPy 1. Keep both valid.
+if [[ ! -x .venv-onnx/bin/python ]]; then
+  "$python_command" -m venv .venv-onnx
+fi
+.venv-onnx/bin/python -m pip install --upgrade pip
+.venv-onnx/bin/python -m pip install -r requirements-intel-kokoro.txt
+.venv-onnx/bin/python -m pip check
+onnx_python="$(.venv-app/bin/python -c 'from gemma_config import path_setting; print(path_setting("tts", "onnx_worker_python"))')"
+"$onnx_python" -c 'import kokoro_onnx,numpy; assert int(numpy.__version__.split(".")[0]) >= 2'
+# Do not remove the legacy parent package unless its replacement is separate.
+"$onnx_python" - "$project_root/.venv-app" <<'CHECK_ONNX_ENV'
+from pathlib import Path
+import sys
+if Path(sys.prefix).resolve() == Path(sys.argv[1]).resolve():
+    raise SystemExit('Configure tts.onnx_worker_python in a separate environment.')
+CHECK_ONNX_ENV
+.venv-app/bin/python -m pip uninstall -y kokoro-onnx
+.venv-app/bin/python -m pip check
 
 printf '%s\n' 'Installing Stagehand browser packages...'
 # Keep the directory name expected by browser_agent/bridge.py. Intel uses

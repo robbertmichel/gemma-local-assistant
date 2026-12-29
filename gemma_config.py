@@ -39,6 +39,8 @@ def validate(config: configparser.ConfigParser) -> None:
             raise ValueError(f'Invalid gemma.ini [{section}] {key}')
     if not 0.8 <= config.getfloat('tts', 'speed') <= 1.6:
         raise ValueError('gemma.ini speech speed must be 0.8–1.6')
+    if not config['tts']['onnx_worker_python'].strip():
+        raise ValueError('gemma.ini ONNX worker interpreter must not be empty')
     config.getboolean('chat', 'cpu_only')
     if config['chat']['work_backend'] and config['chat']['backend'] != 'llama':
         raise ValueError('Work routing requires Native conversation backend')
