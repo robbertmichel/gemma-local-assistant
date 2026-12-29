@@ -322,7 +322,7 @@
       }
     },
     "identity_experiment": {
-      "status": "standalone_native_probe_prepared_owner_GUI_pending",
+      "status": "native_probe_reaches_both_existing_Gemma_still_blocked",
       "prior_alias_candidates": [
         {
           "stage": "intel-identity-candidate-build-raw.json",
@@ -361,13 +361,61 @@
       "negative_configuration_self_tests": 10,
       "configuration_restored_signature_reverified": true,
       "model_requests_or_authentication": false,
-      "GUI_success_claimed": false,
+      "GUI_success_claimed": true,
       "limits": "Local ad-hoc signature is not Apple-issued. This is a separate native diagnostic, not repaired Gemma or a proven identity diagnosis. Preserve failed proposals and existing permission state.",
       "additional_raw_sha256": {
         "intel-alias-symlinks-raw.json": "053dfa908bc44af3638e49049134e20e376bc3112b3b46bf442d5e60332ea3fb",
         "intel-identity-candidate-details.json": "ff5ceb71ec8cbf548f617e891a1aaec7ac5223c1cfc951eb41e45732207b12fd",
         "intel-identity-candidate-verify-v2.json": "5bc90d6905b48459330ba932548d79b9d3afe29017a00cea828ca0c9b8341de3",
         "intel-native-probe-negative-tests.json": "3e5ddcd3622738f2ed006f866a6e1192ab4d3d6c23b47f0782ad547366b7e569"
+      },
+      "native_GUI": {
+        "attempts": [
+          {
+            "attempt": 1,
+            "checks": [
+              {
+                "connected_flag": 0,
+                "errno": 65
+              },
+              {
+                "connected_flag": 0,
+                "errno": 65
+              }
+            ],
+            "timestamp": 1798569281.060822
+          },
+          {
+            "attempt": 2,
+            "checks": [
+              {
+                "connected_flag": 1,
+                "errno": 0
+              },
+              {
+                "connected_flag": 1,
+                "errno": 0
+              }
+            ],
+            "timestamp": 1798569346.385154
+          }
+        ],
+        "raw_connected_flag_type": "Objective-C NSNumber serializes the C comparison as integer 0/1; preserved explicitly, not silently reported as a native JSON Boolean.",
+        "scope": "Self-contained native probe only; opens/closes registered IPv4 SSH ports. No authentication/model or full Gemma functionality acceptance.",
+        "owner_report": "First test both error 65; Test again both error 0/reachable.",
+        "ordinary_Gemma_fresh_receipt_still_both_network_unavailable": true,
+        "terminal_both_ready": true,
+        "raw_sha256": {
+          "intel-native-probe-gui-raw.json": "fab50b0924f83dfd0fdd45e0e06e180885ecc03b12b1df87def1e306a7c347c0",
+          "intel-network-recheck-raw.json": "ac80f6dc1f57828a6c8351a0ab43ec8e76edc146a63279f6f63e904e640aea87"
+        }
+      },
+      "conclusion": "Clean native identity can reach both peers on retry; original Python alias Gemma remains blocked. Packaging/launch-chain repair is a candidate, exact responsible detail unproven. Lack of an Apple-issued identity alone does not explain the successful ad-hoc native control.",
+      "build_budget": {
+        "staged_proposals_spent": 3,
+        "additional_staged_proposals_requested": 3,
+        "owner_extension_pending": true,
+        "live_replacement_authorized": false
       }
     }
   }
