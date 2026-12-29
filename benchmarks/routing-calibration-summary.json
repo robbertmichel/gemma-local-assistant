@@ -1,7 +1,7 @@
 {
   "date": "2026-12-29",
   "item": 153,
-  "status": "complete",
+  "status": "bounded_calibration_complete_keep_fixed_routing",
   "scope": "M5 installed Native-MTP/LiteRT ring-buffer 16K thinking-off model-only calibration. Twelve frozen synthetic conversation readback/coding single-edit/bookkeeping/source-extraction controls, each fresh prompt and real cached-history follow-up, ABBA process order. Diagnostics only, no held-out quality release, voice/energy or production policy change.",
   "source_head": "4e75371a803a15eeb2f8478a918cfedc9965151b",
   "source_hashes": {
@@ -2947,7 +2947,11 @@
         ]
       },
       "litert_execution_saving_ms": 1238.8209165073931,
-      "optimistic_minimum_repeats_to_pay_component_switch": 4
+      "optimistic_minimum_repeats_to_pay_component_switch": 4,
+      "measured_engine_handoff_ms": 4223.295792005956,
+      "point_estimate_repeats_to_pay_one_way_handoff": 4,
+      "point_estimate_repeats_to_pay_round_trip": 7,
+      "single_isolated_request_pays_one_way_handoff": false
     },
     {
       "case": "coding-short",
@@ -2967,7 +2971,11 @@
         ]
       },
       "litert_execution_saving_ms": 1991.410312941298,
-      "optimistic_minimum_repeats_to_pay_component_switch": 3
+      "optimistic_minimum_repeats_to_pay_component_switch": 3,
+      "measured_engine_handoff_ms": 4223.295792005956,
+      "point_estimate_repeats_to_pay_one_way_handoff": 3,
+      "point_estimate_repeats_to_pay_round_trip": 4,
+      "single_isolated_request_pays_one_way_handoff": false
     },
     {
       "case": "coding-medium",
@@ -2987,7 +2995,11 @@
         ]
       },
       "litert_execution_saving_ms": 3024.5138544705696,
-      "optimistic_minimum_repeats_to_pay_component_switch": 2
+      "optimistic_minimum_repeats_to_pay_component_switch": 2,
+      "measured_engine_handoff_ms": 4223.295792005956,
+      "point_estimate_repeats_to_pay_one_way_handoff": 2,
+      "point_estimate_repeats_to_pay_round_trip": 3,
+      "single_isolated_request_pays_one_way_handoff": false
     },
     {
       "case": "coding-medium",
@@ -3007,7 +3019,11 @@
         ]
       },
       "litert_execution_saving_ms": 2208.5667294450104,
-      "optimistic_minimum_repeats_to_pay_component_switch": 3
+      "optimistic_minimum_repeats_to_pay_component_switch": 3,
+      "measured_engine_handoff_ms": 4223.295792005956,
+      "point_estimate_repeats_to_pay_one_way_handoff": 2,
+      "point_estimate_repeats_to_pay_round_trip": 4,
+      "single_isolated_request_pays_one_way_handoff": false
     },
     {
       "case": "coding-long",
@@ -3027,7 +3043,11 @@
         ]
       },
       "litert_execution_saving_ms": 2136.9685624958947,
-      "optimistic_minimum_repeats_to_pay_component_switch": 3
+      "optimistic_minimum_repeats_to_pay_component_switch": 3,
+      "measured_engine_handoff_ms": 4223.295792005956,
+      "point_estimate_repeats_to_pay_one_way_handoff": 2,
+      "point_estimate_repeats_to_pay_round_trip": 4,
+      "single_isolated_request_pays_one_way_handoff": false
     },
     {
       "case": "coding-long",
@@ -3047,7 +3067,11 @@
         ]
       },
       "litert_execution_saving_ms": 1490.9591044997796,
-      "optimistic_minimum_repeats_to_pay_component_switch": 4
+      "optimistic_minimum_repeats_to_pay_component_switch": 4,
+      "measured_engine_handoff_ms": 4223.295792005956,
+      "point_estimate_repeats_to_pay_one_way_handoff": 3,
+      "point_estimate_repeats_to_pay_round_trip": 6,
+      "single_isolated_request_pays_one_way_handoff": false
     }
   ],
   "resources": {
@@ -3076,7 +3100,124 @@
     "Only pairs correct in both repeats on both engines enter speed calculations. Original failed outputs stay in private raw receipts.",
     "Two blocks per backend and an interrupted context if guard fails cannot establish a stable population crossover or prediction model.",
     "Unload-plus-ready component sums omit framework handoff overhead; optimistic repeat counts are lower bounds, not a fully measured switching recommendation.",
-    "No physical audio, microphone, whole-host energy or production policy change. Keep item 153 open for full handoff accounting and broader utility/uncertainty acceptance.",
-    "Native prompt_n and cache_n are separate reported counters; SDK prompt_tokens is a full request counter. Do not equate uncached prompt_n with total prompt length or infer SDK prefix-cache hits from a warm worker."
-  ]
+    "Native prompt_n and cache_n are separate reported counters; SDK prompt_tokens is a full request counter. Do not equate uncached prompt_n with total prompt length or infer SDK prefix-cache hits from a warm worker.",
+    "Full engine handoff is one observed transition per direction in a separate clean continuation, not a paired distribution or browser/UI request latency guarantee. Repeat thresholds are conditional point estimates, excluding any unmeasured user/transport overhead and assuming savings persist. No adoption follows."
+  ],
+  "full_engine_handoff": {
+    "scope": "M5 model-only full engine handoff span: Native to LiteRT to Native, each three exact READY replies. Timer includes prior stop, runtime/framework teardown and next startup through ready and first complete answer. No UI, voice, energy, new quality release or production policy change.",
+    "source_head": "196411c35591d60b72c6c4272632bf6ca7aa5ad0",
+    "source_hashes": {
+      "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+      "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+      "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+      "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+      "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+      "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+      "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+      "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+      "inference_backends/litert_http.py": "cd22bd984e90d98c9602f0b7460383ed449ae2d3d8a25c43a38af61894143539",
+      "inference_backends/litert_protocol.py": "78b51d46bbd2e121a88fec647ba501d7bef01d2b8660be0244657ae2d085aa41"
+    },
+    "driver_hashes": {
+      "worker.py": "72748920404669cd76ecd98dfeff7e4d926d02341645ca0166cbc2e5924154e7",
+      "cases.py": "29724f2cc6b22d6ea56bb135a24bbb4f00c0ca881bfd95f9a6bf6929866e2a4c"
+    },
+    "blocks": [
+      {
+        "backend": "llama",
+        "load_ready_ms": 2028.7729169940576,
+        "stop_through_next_ready_ms": null,
+        "stop_through_first_answer_ms": null,
+        "reply_ms": [
+          368.8712500734255,
+          234.18320796918124,
+          231.42974998336285
+        ],
+        "correct_replies": 3,
+        "resources": {
+          "log": ".native-runtime/inference-cancel/368f40f84a3c46cba3b1bae41dab9aee/server.log",
+          "peak_server_rss_bytes": 8250408960,
+          "peak_server_charged_bytes": 1047845728,
+          "host_swap_before": 3148939264,
+          "host_swap_peak": 3148939264,
+          "host_swap_after": 3148939264,
+          "guard_stop_reason": null,
+          "deadline_seconds": 180
+        }
+      },
+      {
+        "backend": "litert",
+        "load_ready_ms": 4043.9725411124527,
+        "stop_through_next_ready_ms": 4223.295792005956,
+        "stop_through_first_answer_ms": 5123.90495906584,
+        "reply_ms": [
+          900.3932500490919,
+          248.95674991421402,
+          246.37595796957612
+        ],
+        "correct_replies": 3,
+        "resources": {
+          "log": ".native-runtime/inference-cancel/d58206c6a283432d820a2aea4f01ac20/server.log",
+          "peak_server_rss_bytes": 792543232,
+          "peak_server_charged_bytes": 2204372928,
+          "host_swap_before": 3148939264,
+          "host_swap_peak": 3148939264,
+          "host_swap_after": 3148939264,
+          "guard_stop_reason": null,
+          "deadline_seconds": 180
+        }
+      },
+      {
+        "backend": "llama",
+        "load_ready_ms": 3533.4417920093983,
+        "stop_through_next_ready_ms": 3598.55062502902,
+        "stop_through_first_answer_ms": 3980.077667045407,
+        "reply_ms": [
+          381.2016249867156,
+          232.99249995034188,
+          235.64925009850413
+        ],
+        "correct_replies": 3,
+        "resources": {
+          "log": ".native-runtime/inference-cancel/e6ff6fe74e204a639f122abc923e00c5/server.log",
+          "peak_server_rss_bytes": 5462540288,
+          "peak_server_charged_bytes": 1047223184,
+          "host_swap_before": 3148939264,
+          "host_swap_peak": 3148939264,
+          "host_swap_after": 3148939264,
+          "guard_stop_reason": null,
+          "deadline_seconds": 180
+        }
+      }
+    ],
+    "total_elapsed_seconds": 13.550952624995261,
+    "whole_host_min_available_bytes": 4433133568,
+    "host_swap_start_bytes": 3148939264,
+    "host_swap_end_bytes": 3148939264,
+    "guard_stop_reason": null,
+    "owned_cleanup_confirmed": true,
+    "original_backend_model_context_restored": true,
+    "private_settings_preserved": true,
+    "raw_receipt_hashes": {
+      "plan.json": "8441a971c1023d2953d5d6ad3be207d9f8dc6103b4ba52b8c1be6544d8a9bfcd",
+      "result.json": "d5b0fc283ed11770b3c852434c27b80eb37eebf221e1ec057f980974fc3c43a5",
+      "controller.json": "b84b78f3e7d6d7a4263fe5b056431465c149a8c43217c88325dbc0b81fdbcdc3",
+      "observer.json": "e6ea4aa8c60fd6f40ec7a1f42736c1f0a1cef9d9ae12c1f85dd8eeb37ad2ec02"
+    },
+    "failed_prerequisite": {
+      "attempt": 1,
+      "reason": "Tracked checkpoint had uncommitted changes; clean-checkout preflight rejected before model release/observer.",
+      "model_inference_requests": 0,
+      "plan_sha256": "410702377fc24966d44c188cec02a5124eaed78e981cf9c36210ff381192a6d9",
+      "error_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "repair": "Commit verified matrix/checkpoint, then versioned second proposal with unchanged protocol, prerequisites, fixtures, budgets and source; refreshed HEAD only. Two proposals total."
+  },
+  "decision": {
+    "task": "Comparison and disposition complete, with original failures retained; no adaptive router deployed.",
+    "policy": "Keep owner fixed Native conversation / LiteRT file-work routing.",
+    "supported_observation": "One-way SDK handoff outweighs savings of every qualified single coding control. Conditional repeats can repay overhead only if comparable work remains on the same loaded backend.",
+    "proposal": "Consider batching file work rather than rapid backend alternation. Do not select by prompt/output length alone: the tested longer control does not have the largest saving. Require a conservative expected saved execution time greater than measured transition cost, with quality/resource gates, before proposing a later adaptive production change.",
+    "not_established": "Reliable threshold for open conversation, real coding development, complex bookkeeping or documents; population crossover or automatic prediction model."
+  }
 }

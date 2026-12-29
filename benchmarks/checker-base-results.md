@@ -1,5 +1,23 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Full engine handoff and disposition — 29 December 2026
+
+The clean second handoff proposal passes all nine READY controls. Native Stop through LiteRT ready takes 4.223 s, and through its first complete answer 5.124 s. Returning to Native takes 3.599 s through ready, 3.980 s through the first answer. These spans include the runtime/framework gap; they are isolated engine measurements, not browser or microphone response times. The 13.551 s handoff trial adds no ending swap, confirms owned cleanup and restores the exact original Native model/backend/context and private settings. The original clean-checkout preflight failure remains recorded.
+
+| Matched coding control | Native execution | LiteRT execution | Similar replies to repay one-way handoff |
+| --- | ---: | ---: | ---: |
+| Short, fresh prompt | 3.670 s | 2.431 s | 4 |
+| Short, cached-history follow-up | 3.794 s | 1.802 s | 3 |
+| Medium, fresh prompt | 7.540 s | 4.516 s | 2 |
+| Medium, cached-history follow-up | 6.720 s | 4.512 s | 2 |
+| Long, fresh prompt | 16.168 s | 14.031 s | 2 |
+| Long, cached-history follow-up | 15.687 s | 14.196 s | 3 |
+
+Execution figures are medians over two blocks per engine, using only pairs passing both exact AST/reference checks. Repeat counts are conditional point estimates, assuming comparable savings persist on one backend. A round trip requires 3–7 such replies. No single control repays switching, and longer input/output does not consistently mean a larger saving. One transition per direction is not a stable latency distribution.
+
+Close the bounded calibration comparison with its failed format controls and limited scope retained. Keep fixed routing; batching file work is a candidate for later evaluation, not an installed adaptive policy. Move both wholly completed routing and E4B/calibration categories to DONE.md with historical IDs intact: active progress becomes 79/145 closed after archival (87/153 before it). No new performance-history gain point is added because no production improvement was adopted. [All timings, CPU/token/resource views and failed prerequisites](routing-calibration-summary.json).
+
+
 ## Switching calibration, fixed controls — 29 December 2026
 
 The M5 completes 96 model-only requests in Native/LiteRT/LiteRT/Native order, with fresh prompts and cached-history follow-ups at three sizes. Each engine passes 12 of its 48 strict outputs: the coding controls. Other controls add quotes or Markdown fences; the quoted-description prompt leaves the enclosing-quote expectation ambiguous, so those strict failures do not establish changed meaning. No failed pair enters the speed comparison.
