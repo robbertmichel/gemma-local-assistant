@@ -1,0 +1,440 @@
+{
+  "date": "2026-12-29",
+  "item": 48,
+  "status": "explicit_JSON_transport_repair_verified_broader_adoption_open",
+  "scope": "Item 48 production HTTP constrained JSON development repair: unchanged public synthetic prompt/reference cases plus two frozen fresh controls and same 15872-token near-capacity algorithm. Syntax and exact source scored separately. Schema arm contains names/types only, never expected values. No quality-release, new asset, voice or policy change.",
+  "thinking": false,
+  "context": 16384,
+  "assets": {
+    "llama": {
+      "file": "gemma-4-12b-it-qat-q4_0.gguf",
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "bytes": 6975879296
+    },
+    "litert": {
+      "file": "gemma-4-12B-it-gpu.litertlm",
+      "sha256": "c5906aebced63602be5e2681b7df34a44eee222c9143fd7d296a6aa75967cf7d",
+      "bytes": 6410108448
+    }
+  },
+  "source_hashes_at_live_HTTP_trial": {
+    "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+    "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+    "local_gemma.py": "d942e8402c0366258b57ffa4c5e824268dfa3ca7f184698f780813a93c2f6868",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "inference_backends/litert_http.py": "cd22bd984e90d98c9602f0b7460383ed449ae2d3d8a25c43a38af61894143539",
+    "inference_backends/litert_protocol.py": "04108465894c9813266f41a1a38debac9a83a8f24448e3e8bcedb6937aa23556",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/model-qualification-cases.json": "61793db8cbf5b467ad5ee7f3a9adfb3285291288d875b1bc572a9b0e9e791ed6"
+  },
+  "final_source_hashes": {
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "inference_backends/litert_protocol.py": "04108465894c9813266f41a1a38debac9a83a8f24448e3e8bcedb6937aa23556",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "local_gemma.py": "5d687503399db64104ec9c3786b2a994281cf9c90db31799b5a7450ec34f09ca",
+    "web/visualizations.py": "a0a8a178221692cd25f5afebebca1ffce3392bb26dcd4f8bc057773975e49eda",
+    "tests/test_litert_constraints.py": "db1e0c7e04c80d49ae600cfbc2848e0b6b3976d5597ed330346cc49208772f27",
+    "tests/test_structured_chat.py": "ce8bfc6444c7f72e343a6c6bbc0e0cef3d874124989750028dfa0e3778eee1f7"
+  },
+  "later_correction": "Public chat wrapper initially dropped format/response_format before the inner client. Public-entry regression exposes it; four forwarding lines repair it. Adapter HTTP bytes unchanged; final 36 focused and 864 full methods verify final source.",
+  "rows": [
+    {
+      "id": "amount-negation",
+      "mode": "json_object",
+      "answer": "{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 2118.756541982293,
+      "native": {
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 58,
+          "total_tokens": 94
+        }
+      }
+    },
+    {
+      "id": "amount-negation",
+      "mode": "json_schema",
+      "answer": "{\n  \"name\": \"Nora\",\n  \"amount_eur\": 13,\n  \"rejected_amount_eur\": 30\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1788.3506249636412,
+      "native": {
+        "usage": {
+          "completion_tokens": 36,
+          "prompt_tokens": 58,
+          "total_tokens": 94
+        }
+      }
+    },
+    {
+      "id": "arithmetic",
+      "mode": "json_object",
+      "answer": "{\"total\": 391}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1376.9006669754162,
+      "native": {
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 31,
+          "total_tokens": 40
+        }
+      }
+    },
+    {
+      "id": "arithmetic",
+      "mode": "json_schema",
+      "answer": "{\"total\": 391}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1378.6183750489727,
+      "native": {
+        "usage": {
+          "completion_tokens": 9,
+          "prompt_tokens": 31,
+          "total_tokens": 40
+        }
+      }
+    },
+    {
+      "id": "exact-source",
+      "mode": "json_object",
+      "answer": "{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1741.2330830702558,
+      "native": {
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 57,
+          "total_tokens": 100
+        }
+      }
+    },
+    {
+      "id": "exact-source",
+      "mode": "json_schema",
+      "answer": "{\n  \"original\": \"Launch Tuesday. Design approves. Invite 50 teams.\",\n  \"revised\": \"Launch Thursday. Design and Support approve. Invite 50 teams.\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1749.4977499591187,
+      "native": {
+        "usage": {
+          "completion_tokens": 43,
+          "prompt_tokens": 57,
+          "total_tokens": 100
+        }
+      }
+    },
+    {
+      "id": "history-correction",
+      "mode": "json_object",
+      "answer": "{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1536.5288329776376,
+      "native": {
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 67,
+          "total_tokens": 91
+        }
+      }
+    },
+    {
+      "id": "history-correction",
+      "mode": "json_schema",
+      "answer": "{\n  \"day\": \"Tuesday\",\n  \"time\": \"15:30\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1546.7409589327872,
+      "native": {
+        "usage": {
+          "completion_tokens": 24,
+          "prompt_tokens": 67,
+          "total_tokens": 91
+        }
+      }
+    },
+    {
+      "id": "quotation-literal",
+      "mode": "json_object",
+      "answer": "{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1621.2434170302004,
+      "native": {
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 51,
+          "total_tokens": 81
+        }
+      }
+    },
+    {
+      "id": "quotation-literal",
+      "mode": "json_schema",
+      "answer": "{\n  \"text\": \"Nora said \\\"thirteen, not thirty\\\"; file C:\\\\drafts\\\\note.txt\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1602.8024159604684,
+      "native": {
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 51,
+          "total_tokens": 81
+        }
+      }
+    },
+    {
+      "id": "tool-result",
+      "mode": "json_object",
+      "answer": "{\n  \"total_eur\": 391\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1419.3523339927197,
+      "native": {
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 71,
+          "total_tokens": 86
+        }
+      }
+    },
+    {
+      "id": "tool-result",
+      "mode": "json_schema",
+      "answer": "{\n  \"total_eur\": 391\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1394.1430830163881,
+      "native": {
+        "usage": {
+          "completion_tokens": 15,
+          "prompt_tokens": 71,
+          "total_tokens": 86
+        }
+      }
+    },
+    {
+      "id": "long-context",
+      "mode": "json_object",
+      "answer": "{\"receipt\": \"NORA-13\"}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 29537.308584083803,
+      "native": {
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 11928,
+          "total_tokens": 11939
+        }
+      }
+    },
+    {
+      "id": "long-context",
+      "mode": "json_schema",
+      "answer": "{\"receipt\": \"NORA-13\"}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 30713.900666101836,
+      "native": {
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 11928,
+          "total_tokens": 11939
+        }
+      }
+    },
+    {
+      "id": "new-null-vs-zero",
+      "mode": "json_object",
+      "answer": "{\n  \"amount\": null,\n  \"rejected_amount\": 0\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1594.7659580269828,
+      "native": {
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 37,
+          "total_tokens": 57
+        }
+      }
+    },
+    {
+      "id": "new-null-vs-zero",
+      "mode": "json_schema",
+      "answer": "{\n  \"amount\": null,\n  \"rejected_amount\": 0\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1592.0294580282643,
+      "native": {
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 37,
+          "total_tokens": 57
+        }
+      }
+    },
+    {
+      "id": "new-exact-source",
+      "mode": "json_object",
+      "answer": "{\n  \"original\": \"Keep 4 teams.\",\n  \"revised\": \"Keep 7 teams, not 4.\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1808.1465000286698,
+      "native": {
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 41,
+          "total_tokens": 72
+        }
+      }
+    },
+    {
+      "id": "new-exact-source",
+      "mode": "json_schema",
+      "answer": "{\n  \"original\": \"Keep 4 teams.\",\n  \"revised\": \"Keep 7 teams, not 4.\"\n}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 1867.3615000443533,
+      "native": {
+        "usage": {
+          "completion_tokens": 31,
+          "prompt_tokens": 41,
+          "total_tokens": 72
+        }
+      }
+    },
+    {
+      "id": "near-capacity",
+      "mode": "json_object",
+      "answer": "{\"receipt\": \"NORA-13\"}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 43379.119833000004,
+      "native": {
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 15885,
+          "total_tokens": 15896
+        }
+      }
+    },
+    {
+      "id": "near-capacity",
+      "mode": "json_schema",
+      "answer": "{\"receipt\": \"NORA-13\"}",
+      "valid_json": true,
+      "reference_exact": true,
+      "complete": true,
+      "finish_reason": "stop",
+      "wall_ms": 45647.03049999662,
+      "native": {
+        "usage": {
+          "completion_tokens": 11,
+          "prompt_tokens": 15885,
+          "total_tokens": 15896
+        }
+      }
+    }
+  ],
+  "near_capacity_input_tokens": 15872,
+  "resources": {
+    "elapsed_s": 180.37402566696983,
+    "exitcode": 0,
+    "stop_reason": null,
+    "cleanup_confirmed": true,
+    "sampled_process_tree_peak_rss_bytes": 991559680,
+    "sampled_process_tree_peak_physical_bytes": 3470348560,
+    "whole_host_min_available": 4252401664,
+    "host_swap_start_bytes": 3115384832,
+    "host_swap_end_bytes": 3115384832
+  },
+  "restored_original_backend_model_context": true,
+  "private_settings_preserved": true,
+  "validation": {
+    "focused_methods": 36,
+    "full_methods": 864,
+    "default_skips": 11,
+    "optional_observer_methods_separately_passed": 7,
+    "optional_real_sandbox_methods_separately_passed": 3,
+    "remaining_unexecuted_optional": "One real Tk window check. No JSON method skipped.",
+    "initial_errors_retained": [
+      "Red missing module, absent SDK forwarding and dropped public client format.",
+      "Default-sandbox full run cannot bind two existing tunnel fixtures; authorised loopback run passes.",
+      "SDK observer -m unittest loads app-only Flask; documented direct-file invocation passes."
+    ]
+  },
+  "extra_reload_smoke": {
+    "status": "preflight_blocked_before_model_release",
+    "minimum_available_bytes": 4585799680,
+    "required_available_bytes": 6442450944,
+    "plan_sha256": "ec9c37b4ea6a8bf0d43d8ee35b9a91c994cd84edd6d3c6235c069084e67989e8",
+    "error_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "actual_Native_LiteRT_public_entry_reload_smoke_claimed": false
+  },
+  "raw_receipt_hashes": {
+    "plan.json": "aff218a7107a8e8416eca275b71eb07d7aa8fce39dd83ebb8b2baf81cb045ee7",
+    "result.json": "30a6aef0279f5a6601d1edfb3fa255ccdc788918627ed6ae95e96c82396a7eee",
+    "controller.json": "493d6e9c429a9098491f582e8df891272495f554986ac96b3cc932178e080963",
+    "observer.json": "57e43c7fde623f02f49591de8ef3d46e32401b97f65c9f770d5203e2bc874e89",
+    "tests-final-full.log": "0246474c902ca5366b03b45602220c9aafeb229f9dba982a6ac61b7e686ff6be",
+    "tests-final-focused.log": "be587e19f7d454d7e934435f6e06728ae0dee19f3735225147a27dc3fb1c5430",
+    "tests-observer-sdk-direct.log": "ad670aafce69fc5dd34a2382e67c1f22aa306ddfb03d0c973d066d80b393957d",
+    "tests-real-sandbox.log": "e2ccf2912a604c26df75b7f6194b22203720b709dfc2673c712d6758e43bb956"
+  },
+  "limits": [
+    "Explicit format=json / response_format is required; prose alone is not a grammar contract. The visualization planner now requests JSON explicitly.",
+    "JSON object mode enforces syntax only; strict schema mode is a bounded documented subset. Neither establishes factual truth or arithmetic correctness.",
+    "Original source/scorer/fence failures remain unchanged. Old near-capacity source value was correct but Markdown-wrapped; not a demonstrated semantic extraction defect.",
+    "Tool-string fidelity, controlled whole-app memory and whole-host energy remain separate unqualified gates under 48. No broad release or performance gain claimed.",
+    "Optional extra full client reload blocked by headroom, not bypassed. Native format forwarding has executed unit coverage; this package does not claim that extra hardware smoke passed."
+  ]
+}

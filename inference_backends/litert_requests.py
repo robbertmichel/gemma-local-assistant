@@ -33,7 +33,7 @@ def decode(body):
 def chat(payload):
     allowed = {'messages', 'model', 'stream', 'max_tokens', 'temperature', 'tools',
                'top_k', 'top_p', 'seed', 'min_p', 'repeat_penalty', 'cache_prompt',
-               'chat_template_kwargs'}
+               'chat_template_kwargs', 'response_format'}
     if set(payload)-allowed:
         raise ValueError('Unknown chat request field')
     messages = payload.get('messages')
@@ -76,6 +76,11 @@ def chat(payload):
         if type(name) is not str or not 0 < len(name) <= 128 or name in names:
             raise ValueError('Invalid or duplicate tool name')
         names.add(name)
+    if 'response_format' in payload:
+        from inference_backends.litert_constraints import schema
+        schema(payload['response_format'])
+        if tools or thinking['enable_thinking']:
+            raise ValueError('Structured replies require tools absent and thinking off')
     # Sampler controls outside these qualified settings are never silently ignored.
     for key, expected in {'top_k':64,'top_p':.95,'seed':42,'min_p':0,'repeat_penalty':1}.items():
         if key in payload and (type(payload[key]) not in (int,float) or payload[key] != expected):

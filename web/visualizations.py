@@ -188,7 +188,7 @@ def plan_visualization(kind: str, prompt: str, history: list[dict], attachment: 
         model=MODEL_NAME,
         messages=[{"role": "system", "content": instructions}, *recent,
                   {"role": "user", "content": content}],
-        think=False, options={"temperature": 0, "num_predict": 900},
+        think=False, format="json", options={"temperature": 0, "num_predict": 900},
     )
     result = (response["message"]["content"] or "").strip()
     result = re.sub(r"^\x60{3}(?:json)?\s*|\s*\x60{3}$", "", result, flags=re.I)

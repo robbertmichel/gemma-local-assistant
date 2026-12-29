@@ -1,5 +1,16 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Explicit JSON output repair — 29 December 2026
+
+The production LiteRT adapter now accepts explicit JSON-object and bounded strict-schema requests, enables LL_GUIDANCE, forwards the SDK response format and validates the completed output. The public chat client forwards both parameter forms; visualization planning requests JSON explicitly. Ordinary conversation and tool requests keep their existing formats. Invalid or incomplete structured output cannot be accepted by stripping fences.
+
+All twenty actual HTTP cases pass syntax and exact reference checks, including original public source/amount/quote/history cases, two fresh synthetic controls and 15,872-token near-capacity extraction. Both JSON modes pass. No guard stop or ending swap growth; original Native model/backend/context/settings restored. The original near-capacity NORA-13 value was already correct inside Markdown, so this repairs formatting rather than demonstrating recovered source knowledge.
+
+Validation: 36 focused methods and 864 full methods pass, with eleven default skips. Seven observer methods pass separately in the isolated SDK environment, and three real macOS sandbox methods pass when explicitly enabled. The one optional real Tk-window check remains unexecuted. Original red tests, sandbox-denied loopback run and wrong-environment observer import remain recorded. Review catches and fixes the initially dropped public-client parameter. An extra actual Native/LiteRT public-client reload smoke is blocked before model release by its frozen 6 GiB headroom condition; no pass is claimed for it.
+
+[Exact source, answers, limits and receipts](litert-json-repair-summary.json). Item 48 remains open for tool-note string fidelity and controlled whole-app memory/energy. The owner asks to finish that work before moving to 63. No universal model-quality or performance release follows from valid JSON.
+
+
 ## Full engine handoff and disposition — 29 December 2026
 
 The clean second handoff proposal passes all nine READY controls. Native Stop through LiteRT ready takes 4.223 s, and through its first complete answer 5.124 s. Returning to Native takes 3.599 s through ready, 3.980 s through the first answer. These spans include the runtime/framework gap; they are isolated engine measurements, not browser or microphone response times. The 13.551 s handoff trial adds no ending swap, confirms owned cleanup and restores the exact original Native model/backend/context and private settings. The original clean-checkout preflight failure remains recorded.

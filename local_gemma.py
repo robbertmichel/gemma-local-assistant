@@ -333,10 +333,14 @@ def _messages_for_api(messages):
         raise RequestError(str(exc)) from exc
 
 
-def chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, **_kwargs):
+def chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, format=None, response_format=None, **_kwargs):
     from inference_backends import routing
     arguments = dict(model=model, messages=messages, stream=stream, think=think,
                      options=options, tools=tools, cancelled=cancelled, **_kwargs)
+    if format is not None:
+        arguments['format'] = format
+    if response_format is not None:
+        arguments['response_format'] = response_format
     if routing.current() is not None or not setting('chat', 'work_backend'):
         return _chat(**arguments)
     prompt, path, history = routing.message_task(messages)
@@ -349,9 +353,28 @@ def chat(model, messages, stream=False, think=False, options=None, tools=None, c
         return _chat(**arguments)
 
 
-def _chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, **_kwargs):
+def _chat(model, messages, stream=False, think=False, options=None, tools=None, cancelled=None, format=None, response_format=None, **_kwargs):
     if cancelled is not None and cancelled.is_set():
         raise InterruptedError("Gemma response cancelled")
+    if format is not None:
+        if response_format is not None:
+            raise ValueError('Specify format or response_format, not both')
+        if format == 'json':
+            response_format = {'type':'json_object'}
+        elif type(format) is dict:
+            response_format = {'type':'json_schema','json_schema':{
+                'name':'gemma_response','strict':True,'schema':format}}
+        else:
+            raise ValueError('Use json or an explicit JSON schema')
+    structured_options = {}
+    if response_format is not None:
+        if tools or think:
+            raise ValueError('Structured replies require tools absent and thinking off')
+        from inference_backends.litert_constraints import schema
+        from tool_arguments import copy_object
+        definition = schema(response_format)
+        structured_options['format'] = 'json' if definition == {'type':'object'} else definition
+        response_format = copy_object(response_format)
     options = options or {}
     api_messages = _messages_for_api(messages)
     from model_messages import has_images
@@ -364,7 +387,7 @@ def _chat(model, messages, stream=False, think=False, options=None, tools=None, 
                     try:
                         response = native_ollama.chat(
                             model="gemma4-26b-16k:latest", messages=messages,
-                            stream=False, think=think, options=options)
+                            stream=False, think=think, options=options, **structured_options)
                     finally:
                         native_ollama.generate(model="gemma4-26b-16k:latest", prompt="", keep_alive=0)
                 content = response["message"]["content"] or ""
@@ -376,11 +399,13 @@ def _chat(model, messages, stream=False, think=False, options=None, tools=None, 
             try:
                 return native_ollama.chat(model="gemma4-26b-16k:latest",
                                           messages=messages, stream=False,
-                                          think=think, options=options)
+                                          think=think, options=options, **structured_options)
             finally:
                 native_ollama.generate(model="gemma4-26b-16k:latest", prompt="", keep_alive=0)
     payload = {"model": TARGET.stem, "messages": api_messages,
                "stream": stream, "chat_template_kwargs": {"enable_thinking": bool(think)}}
+    if response_format is not None:
+        payload["response_format"] = response_format
     if "num_predict" in options:
         payload["max_tokens"] = options["num_predict"]
     if "temperature" in options:
