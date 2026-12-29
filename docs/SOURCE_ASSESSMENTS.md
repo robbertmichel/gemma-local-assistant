@@ -1,5 +1,9 @@
 # Source assessments for Gemma
 
+## Browser search lifecycle/provider follow-up — assessed 2026-12-29
+
+The installed Stagehand 4.5.0 launch implementation starts a separate Chrome process/session, uses an explicit profile and selects a free debug port. Google fallback now uses the existing owned process/profile cleanup; Google and retained Qwant forward that profile. Nine corrected real-browser lifecycle controls pass across M5/Small/Intel, with listener ownership and persisted main-browser identities. The earlier diagnostic accidentally counts helpers and loses a process identity; keep its failed/unattributed result. Google reaches an explicit challenge in the M5 observation and Qwant reports temporary unavailability; all initial headless provider probes return no links. Keep existing profile loading and delays; this is not evidence that a longer wait or shared browser fixes availability. [Results](../benchmarks/search-lifecycle-summary.json).
+
 Last assessed: 2026-12-28. Living register; decisions apply to this project and can change.
 
 ## OrcaRouter Gemma 4 12B guide — reference, assessed 2026-12-28

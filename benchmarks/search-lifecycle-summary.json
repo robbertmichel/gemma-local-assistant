@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-29",
+  "status": "bounded_comparison_complete",
+  "scope": "Real Chrome normal/timeout/forced exit on three Macs, plus frozen public-provider observations. No model callbacks, browser profile sharing, delay tuning or live model/configuration changes.",
+  "machines": [
+    {
+      "machine": "M5",
+      "corrected_controls": [
+        {
+          "mode": "normal",
+          "seconds": 1.2128619590075687,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 0,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "timeout",
+          "seconds": 15.172958457958885,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": null,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "forced",
+          "seconds": 0.885816500056535,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 91,
+          "owner_chrome_preserved": true
+        }
+      ],
+      "initial_provider_outcomes": [
+        {
+          "mode": "public-google",
+          "seconds": 1.634509333060123,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "signals": {
+            "host": "www.google.com",
+            "organic": 0,
+            "captcha": true,
+            "consent": false
+          },
+          "all_https": true,
+          "python_docs_present": false,
+          "provider_ready": false,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 0,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "public-qwant",
+          "seconds": 3.3551866250345483,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "signals": {
+            "host": "www.qwant.com",
+            "organic": 0,
+            "captcha": false,
+            "consent": false
+          },
+          "all_https": true,
+          "python_docs_present": false,
+          "provider_ready": false,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 1,
+          "owner_chrome_preserved": true
+        }
+      ],
+      "new_swap_bytes": 0,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "source_hashes": {
+        "browser_agent/ownership.py": "e2e6115dcabf0b55add68305de68017c613b33466371bcd2715463bf2cf031af",
+        "browser_agent/page_compact.py": "3e3908fdc809318bc10fc25ae379784447a0d08948b88c3ac48971cc677eda3c",
+        "browser_agent/search_process.py": "7033d07e40b7b47c5bc587d13964059faeb18098e73d7adf3d296d73040ce769",
+        "browser_agent/public_text.py": "726f90ed110dc6f791c5d9b870d527b8e6794429fdc9199d755d80427a9f2881",
+        "browser_agent/bridge.py": "d47bbb6da9d04097ca981f2903be87f966686e268932cd819acf390fae8ad714",
+        "browser_agent/agent.py": "09172db149523a7a034c546cc8a315618ed7b03799e96bc6bba24093ef436649",
+        "browser_agent/search_qwant.py": "a1fa0c084368ed4addb5f839f858665901dd53d02a459fcf27c35d0e5ac237bc",
+        "browser_agent/pihole_filter.py": "3455f4396503075503f64d78ad4b90aaf55b50015386c768bb5faf2d2f5ae3c8",
+        "browser_agent/search_google.py": "825401a9d0129d929f760949f161e1e6dd0a625f51bd60662ffbdd52628090e9",
+        "browser_agent/process.py": "ccecc48f73c723eac7de38560e08ea2a44fca8e563ad1ed9ef06dd5e69fab76e",
+        "browser_agent/install_launchagent.py": "af8a8bb118bfbf3f5c535ea07b87a1ee1999376b9c86e0cf0a514b2938e8fb98",
+        "browser_agent/llama_model.py": "1fb863c7e1d35721ea643f68b717b79c620afb6985d5f8e43410134ceef9b8fb",
+        "browser_identity.py": "0c5d626ab97e2e36db9bdba4b9618fd5013e1795108f36413468d28fe187d575",
+        "fixture-worker.py": "6f379d04f64b231af41a29c83271efebe10a8394501153a31a98ed3f4ee29dc5"
+      },
+      "runtime_packages": {
+        "stagehand": "4.5.0",
+        "pywebview": "6.2.1"
+      },
+      "artifact_sha256": {
+        "plan.json": "c4de78b6c22baf1304b9cf2e4b32ecf1c26b208d97c3b1cf7f662952dd4064ec",
+        "result.json": "f688a98637222d22a2e5cb0ef8b2ba0e68c88527b89f820397dd0bf29ea34574",
+        "files.json": "a85740bf3b1c98691669187ef828a9ec3f5b0ed7ecb827417ee8defa5630188a"
+      },
+      "initial_artifact_sha256": {
+        "plan.json": "6fd29b78f499b7023212624686a0a072173c49e19fd80161452cd8293b9ce602",
+        "result.json": "3064c8d4c0ffcea5656068dfdbd837c9b54459531302f4557fa00314335e8324",
+        "files.json": "80e73a6eaf45b787e16ec5d1f48c0c2b4c595bbc2c8ec0f5b28cc2f8a08a5b69"
+      },
+      "initial_new_swap_bytes": 0
+    },
+    {
+      "machine": "Intel",
+      "corrected_controls": [
+        {
+          "mode": "normal",
+          "seconds": 2.1854966490063816,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 0,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "timeout",
+          "seconds": 15.276606245010043,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": null,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "forced",
+          "seconds": 1.6398889889969723,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 91,
+          "owner_chrome_preserved": true
+        }
+      ],
+      "initial_provider_outcomes": [
+        {
+          "mode": "public-google",
+          "seconds": 2.50181611100561,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "signals": {
+            "host": "www.google.com",
+            "organic": 0,
+            "captcha": true,
+            "consent": false
+          },
+          "all_https": true,
+          "python_docs_present": false,
+          "provider_ready": false,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 0,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "public-qwant",
+          "seconds": 4.710184684998239,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "signals": {
+            "host": "www.qwant.com",
+            "organic": 0,
+            "captcha": false,
+            "consent": false
+          },
+          "all_https": true,
+          "python_docs_present": false,
+          "provider_ready": false,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 1,
+          "owner_chrome_preserved": true
+        }
+      ],
+      "new_swap_bytes": 0,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "source_hashes": {
+        "browser_agent/ownership.py": "e2e6115dcabf0b55add68305de68017c613b33466371bcd2715463bf2cf031af",
+        "browser_agent/page_compact.py": "3e3908fdc809318bc10fc25ae379784447a0d08948b88c3ac48971cc677eda3c",
+        "browser_agent/search_process.py": "7033d07e40b7b47c5bc587d13964059faeb18098e73d7adf3d296d73040ce769",
+        "browser_agent/public_text.py": "726f90ed110dc6f791c5d9b870d527b8e6794429fdc9199d755d80427a9f2881",
+        "browser_agent/bridge.py": "d47bbb6da9d04097ca981f2903be87f966686e268932cd819acf390fae8ad714",
+        "browser_agent/agent.py": "09172db149523a7a034c546cc8a315618ed7b03799e96bc6bba24093ef436649",
+        "browser_agent/search_qwant.py": "a1fa0c084368ed4addb5f839f858665901dd53d02a459fcf27c35d0e5ac237bc",
+        "browser_agent/pihole_filter.py": "3455f4396503075503f64d78ad4b90aaf55b50015386c768bb5faf2d2f5ae3c8",
+        "browser_agent/search_google.py": "825401a9d0129d929f760949f161e1e6dd0a625f51bd60662ffbdd52628090e9",
+        "browser_agent/process.py": "ccecc48f73c723eac7de38560e08ea2a44fca8e563ad1ed9ef06dd5e69fab76e",
+        "browser_agent/install_launchagent.py": "af8a8bb118bfbf3f5c535ea07b87a1ee1999376b9c86e0cf0a514b2938e8fb98",
+        "browser_agent/llama_model.py": "1fb863c7e1d35721ea643f68b717b79c620afb6985d5f8e43410134ceef9b8fb",
+        "browser_identity.py": "0c5d626ab97e2e36db9bdba4b9618fd5013e1795108f36413468d28fe187d575",
+        "fixture-worker.py": "6f379d04f64b231af41a29c83271efebe10a8394501153a31a98ed3f4ee29dc5"
+      },
+      "runtime_packages": {
+        "stagehand": "4.5.0",
+        "pywebview": "6.2.1"
+      },
+      "artifact_sha256": {
+        "plan.json": "c4de78b6c22baf1304b9cf2e4b32ecf1c26b208d97c3b1cf7f662952dd4064ec",
+        "result.json": "896474f72c65b3495d8347874715127c035937697d1bc3ee289c3f529cb1c338",
+        "files.json": "a85740bf3b1c98691669187ef828a9ec3f5b0ed7ecb827417ee8defa5630188a"
+      },
+      "initial_artifact_sha256": {
+        "plan.json": "6fd29b78f499b7023212624686a0a072173c49e19fd80161452cd8293b9ce602",
+        "result.json": "cd99765c46ed3140ccb38163cceaa4668ea6d2b4bcea9adfbb0cf824cb55db52",
+        "files.json": "80e73a6eaf45b787e16ec5d1f48c0c2b4c595bbc2c8ec0f5b28cc2f8a08a5b69"
+      },
+      "initial_new_swap_bytes": 262144
+    },
+    {
+      "machine": "Small",
+      "corrected_controls": [
+        {
+          "mode": "normal",
+          "seconds": 1.6074357919860631,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 0,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "timeout",
+          "seconds": 15.17997249995824,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": null,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "forced",
+          "seconds": 1.0662355829263106,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "debug_endpoint_owned": true,
+          "signals": null,
+          "actual_launch": true,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 91,
+          "owner_chrome_preserved": true
+        }
+      ],
+      "initial_provider_outcomes": [
+        {
+          "mode": "public-google",
+          "seconds": 1.8648160829907283,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "signals": {
+            "host": "www.google.com",
+            "organic": 0,
+            "captcha": true,
+            "consent": false
+          },
+          "all_https": true,
+          "python_docs_present": false,
+          "provider_ready": false,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 0,
+          "owner_chrome_preserved": true
+        },
+        {
+          "mode": "public-qwant",
+          "seconds": 3.410437374957837,
+          "result_count": 0,
+          "profile_removed": true,
+          "owned_chrome_gone": true,
+          "navigation_started": true,
+          "signals": {
+            "host": "www.qwant.com",
+            "organic": 0,
+            "captcha": false,
+            "consent": false
+          },
+          "all_https": true,
+          "python_docs_present": false,
+          "provider_ready": false,
+          "owned_worker_group_gone": true,
+          "transport_exitcode": 1,
+          "owner_chrome_preserved": true
+        }
+      ],
+      "new_swap_bytes": 0,
+      "private_settings_preserved": true,
+      "model_state_preserved": true,
+      "source_hashes": {
+        "browser_agent/ownership.py": "e2e6115dcabf0b55add68305de68017c613b33466371bcd2715463bf2cf031af",
+        "browser_agent/page_compact.py": "3e3908fdc809318bc10fc25ae379784447a0d08948b88c3ac48971cc677eda3c",
+        "browser_agent/search_process.py": "7033d07e40b7b47c5bc587d13964059faeb18098e73d7adf3d296d73040ce769",
+        "browser_agent/public_text.py": "726f90ed110dc6f791c5d9b870d527b8e6794429fdc9199d755d80427a9f2881",
+        "browser_agent/bridge.py": "d47bbb6da9d04097ca981f2903be87f966686e268932cd819acf390fae8ad714",
+        "browser_agent/agent.py": "09172db149523a7a034c546cc8a315618ed7b03799e96bc6bba24093ef436649",
+        "browser_agent/search_qwant.py": "a1fa0c084368ed4addb5f839f858665901dd53d02a459fcf27c35d0e5ac237bc",
+        "browser_agent/pihole_filter.py": "3455f4396503075503f64d78ad4b90aaf55b50015386c768bb5faf2d2f5ae3c8",
+        "browser_agent/search_google.py": "825401a9d0129d929f760949f161e1e6dd0a625f51bd60662ffbdd52628090e9",
+        "browser_agent/process.py": "ccecc48f73c723eac7de38560e08ea2a44fca8e563ad1ed9ef06dd5e69fab76e",
+        "browser_agent/install_launchagent.py": "af8a8bb118bfbf3f5c535ea07b87a1ee1999376b9c86e0cf0a514b2938e8fb98",
+        "browser_agent/llama_model.py": "1fb863c7e1d35721ea643f68b717b79c620afb6985d5f8e43410134ceef9b8fb",
+        "browser_identity.py": "0c5d626ab97e2e36db9bdba4b9618fd5013e1795108f36413468d28fe187d575",
+        "fixture-worker.py": "6f379d04f64b231af41a29c83271efebe10a8394501153a31a98ed3f4ee29dc5"
+      },
+      "runtime_packages": {
+        "stagehand": "4.5.0",
+        "pywebview": "6.2.1"
+      },
+      "artifact_sha256": {
+        "plan.json": "c4de78b6c22baf1304b9cf2e4b32ecf1c26b208d97c3b1cf7f662952dd4064ec",
+        "result.json": "f6d45d65efa4ae880ed3b650900234bfebf95dad4ee22ae15d1d8db189a58bb9",
+        "files.json": "a85740bf3b1c98691669187ef828a9ec3f5b0ed7ecb827417ee8defa5630188a"
+      },
+      "initial_artifact_sha256": {
+        "plan.json": "6fd29b78f499b7023212624686a0a072173c49e19fd80161452cd8293b9ce602",
+        "result.json": "d8b47810b313e7a5e309e0c256b94f3a17bf50f6cea1bba29929c8fb371fda54",
+        "files.json": "80e73a6eaf45b787e16ec5d1f48c0c2b4c595bbc2c8ec0f5b28cc2f8a08a5b69"
+      },
+      "initial_new_swap_bytes": 0
+    }
+  ],
+  "retained_diagnostic": {
+    "status": "failed",
+    "error_type": "AssertionError",
+    "case_outcomes": [
+      {
+        "mode": "public-google",
+        "seconds": 1.7180482919793576,
+        "result_count": 0,
+        "profile_removed": true,
+        "owned_chrome_gone": true,
+        "navigation_started": true,
+        "signals": {
+          "host": "www.google.com",
+          "path": "/sorry/index",
+          "organic": 0,
+          "headings": 0,
+          "links": 3,
+          "captchaForm": true,
+          "sorry": true,
+          "explicitTraffic": true,
+          "unavailable": false,
+          "consent": false
+        },
+        "readiness_observations": [
+          {
+            "host": "www.google.com",
+            "path": "/sorry/index",
+            "organic": 0,
+            "headings": 0,
+            "links": 3,
+            "captchaForm": true,
+            "sorry": true,
+            "explicitTraffic": true,
+            "unavailable": false,
+            "consent": false
+          }
+        ],
+        "all_https": true,
+        "python_docs_present": false,
+        "provider_ready": false,
+        "owned_worker_group_gone": true,
+        "transport_exitcode": 0,
+        "owner_chrome_preserved": true
+      },
+      {
+        "mode": "public-qwant",
+        "seconds": 3.5522923339158297,
+        "result_count": 0,
+        "profile_removed": true,
+        "owned_chrome_gone": true,
+        "navigation_started": true,
+        "signals": {
+          "host": "www.qwant.com",
+          "path": "/",
+          "organic": 0,
+          "headings": 0,
+          "links": 30,
+          "captchaForm": false,
+          "sorry": false,
+          "explicitTraffic": false,
+          "unavailable": true,
+          "consent": false
+        },
+        "readiness_observations": [
+          {
+            "host": "www.qwant.com",
+            "path": "/",
+            "organic": 0,
+            "headings": 0,
+            "links": 27,
+            "captchaForm": false,
+            "sorry": false,
+            "explicitTraffic": false,
+            "unavailable": false,
+            "consent": false
+          },
+          {
+            "host": "www.qwant.com",
+            "path": "/",
+            "organic": 0,
+            "headings": 0,
+            "links": 30,
+            "captchaForm": false,
+            "sorry": false,
+            "explicitTraffic": false,
+            "unavailable": true,
+            "consent": false
+          }
+        ],
+        "all_https": true,
+        "python_docs_present": false,
+        "provider_ready": false,
+        "owned_worker_group_gone": true,
+        "transport_exitcode": 1,
+        "owner_chrome_preserved": false
+      }
+    ],
+    "result_sha256": "4e724b4e0db2a7208e85153b83024639ada7af4bb97d8b043ebc34691099395a",
+    "oracle_defect": "Original substring matched helper/renderer processes as well as main browsers; original identity baseline was not retained. The preservation failure remains unattributed, not retroactively passed.",
+    "postrun_main_browser_observation": "Main M5 Chrome remained running with its 21 December start time. No claim that every earlier helper PID survived."
+  },
+  "decision": "Use owned search process/profile cleanup; retain current per-chat profile policy and Google/Qwant waits. Provider checks complete with unavailable outcomes, not a positive universal readiness claim.",
+  "limitations": [
+    "Google M5 diagnostic reaches /sorry/index with explicit traffic/captcha form; observation stops there. Qwant reports temporary unavailability. No challenge interaction or evasion.",
+    "Initial three-machine provider runs have zero results. More delay or browser reuse is not justified by these observations.",
+    "Corrected oracle protects main browser identities; independently verified fresh profile/debug listener and owned group cleanup protect lifecycle scope. Renderer identity churn is not a main-browser closure verdict.",
+    "Original diagnostic failure and missing baseline are retained; corrected runs use reference-tested roles and persisted before/after snapshots.",
+    "No matched speedup, whole-app physical memory/energy, private browser session or full pristine-OS installation qualification."
+  ]
+}

@@ -1,5 +1,13 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Search process ownership and provider observations — 2026-12-29
+
+Google fallback now uses the same owned process/profile lifecycle as page reading. Both Google and retained Qwant pass the explicit profile to Stagehand. Timeout and malformed provider results return cleanly; uncertain cleanup surfaces instead of launching another fallback. Strict result parsing rejects malformed/duplicate fields. Six new transport methods and four reference-labelled browser-identity methods pass; full 852 Python methods pass with eleven skips, alongside 53 targeted checks and existing JavaScript extraction checks.
+
+Actual Chrome normal completion, a 15-second timeout and forced exit pass on all three Macs. New listener ownership is verified before use, main-browser identities are saved before/after, owned groups/profiles disappear and existing main browsers remain. Corrected controls add no swap. Earlier observation includes a failed preservation check: its substring oracle also counts renderer/helper processes, and the original identity baseline was not retained. Preserve that failure as unattributed. The regular M5 main browser remains alive from 21 December; this does not prove which earlier helper changed.
+
+All initial public Google/Qwant probes return no links. A bounded M5 observation reaches Google’s explicit challenge page and detects Qwant temporary unavailability; it stops at those barriers. Keep per-chat profiles and existing delays. Availability is a measured outcome, not assumed success, and no new speed, universal provider availability or whole-app energy claim follows. [Evidence, source hashes and original failure](search-lifecycle-summary.json). This completes item 67’s bounded dependency/lifecycle/provider comparison; whole voice/resource gates remain in 63/71.
+
 ## Fresh dependency environments and CPU speech isolation — 2026-12-29
 
 All eleven fresh Python dependency groups pass: app, MLX voice, image and browser on M5 and Small; app, CPU voice and browser on Intel. Each executes real resolution, installation, version reconciliation, pip check and imports. The ARM voice recipe retains its documented Python-range override. These checks do not install a clean OS/package manager, prepare every language/model asset or qualify every browser provider. [Dependency evidence](fresh-dependency-summary.json).

@@ -3,7 +3,6 @@
 import json
 import html
 import re
-import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from urllib.parse import parse_qs, quote, unquote, urlparse
@@ -341,17 +340,8 @@ def _search_wikipedia(query: str) -> list[dict[str, str]]:
 
 
 def _search_google(query: str, kind: str, blocked_domains: set[str]) -> list[dict[str, str]]:
-    try:
-        result = subprocess.run(
-            [str(STAGEHAND_PYTHON), "-m", "browser_agent.search_google", "--", query, kind],
-            cwd=ROOT, capture_output=True, text=True, timeout=15, check=True,
-        )
-        return [
-            item for item in json.loads(result.stdout)
-            if not is_blocked(urlparse(item["url"]).hostname or "", blocked_domains)
-        ]
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return []
+    from browser_agent.search_process import google
+    return google(STAGEHAND_PYTHON, ROOT, query, kind, blocked_domains)
 
 
 def _search_github_releases(query: str) -> list[dict[str, str]]:

@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import os
 from urllib.parse import urlencode
 
 from stagehand import Stagehand, local_browser
@@ -14,7 +15,8 @@ async def search(query: str, kind: str) -> list[dict[str, str]]:
     parameters = {"q": query}
     if kind == "NEWS":
         parameters["tbm"] = "nws"
-    browser = await local_browser.launch(headless=True)
+    browser = await local_browser.launch(headless=True,
+        user_data_dir=os.environ.get("GEMMA_BROWSER_PROFILE"))
     try:
         stagehand = await Stagehand.create(browser=browser, model=stagehand_generate)
         try:

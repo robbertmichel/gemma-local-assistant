@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from browser_agent.process import run_agent
 from browser_agent.ownership import browser_environment
+from benchmarks.browser_identity import snapshot, missing as missing_browsers
 
 def run(mode="stop"):
  import psutil
@@ -11,7 +12,7 @@ def run(mode="stop"):
   raise RuntimeError("Installed Stagehand runtime required")
  if mode not in {'stop','answer','forced-stop'}:raise ValueError('Unknown mode')
  root=Path.cwd();stop=threading.Event();requested=threading.Event();release=threading.Event()
- before={p.pid:p.create_time() for p in psutil.process_iter(['name']) if 'chrome' in p.info['name'].lower()}
+ before=snapshot()
  owned={};profiles=set();errors=[];outcome={}
  class Page(BaseHTTPRequestHandler):
   def log_message(self,*args):pass
@@ -71,7 +72,7 @@ def run(mode="stop"):
   try:return psutil.Process(pid).create_time()==created and psutil.Process(pid).status()!=psutil.STATUS_ZOMBIE
   except psutil.Error:return False
  left=[pid for pid,created in owned.items() if alive(pid,created)]
- missing=[pid for pid,created in before.items() if not alive(pid,created)]
+ missing=missing_browsers(before,snapshot())
  remaining_profiles=[p for p in profiles if Path(p).exists()]
  assert requested.is_set() and profiles,'No actual owned Chrome/page evidence'
  assert not left and not remaining_profiles and not errors,(left,remaining_profiles,errors)

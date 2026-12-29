@@ -25,9 +25,12 @@ class InternetTests(unittest.TestCase):
             search.assert_called_once()
 
     def setUp(self):
-        patcher = patch("web.internet._search_duckduckgo", return_value=[])
-        patcher.start()
-        self.addCleanup(patcher.stop)
+        # Provider-ranking cases override these mocks explicitly when relevant.
+        # An unrelated fallback must never open Chrome during a unit test.
+        for name in ("_search_duckduckgo", "_search_google"):
+            patcher = patch("web.internet."+name, return_value=[])
+            patcher.start()
+            self.addCleanup(patcher.stop)
 
     def test_duckduckgo_precedes_google_when_relevant(self):
         source = {"title": "Open WebUI", "url": "https://example.com/open-webui",

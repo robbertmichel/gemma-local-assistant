@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+import os
 from urllib.parse import quote
 
 from stagehand import Stagehand, local_browser
@@ -12,7 +13,8 @@ from browser_agent.pihole_filter import filter_page, load_domains
 
 
 async def search(query: str, kind: str) -> list[dict[str, str]]:
-    browser = await local_browser.launch(headless=True)
+    browser = await local_browser.launch(headless=True,
+        user_data_dir=os.environ.get("GEMMA_BROWSER_PROFILE"))
     try:
         stagehand = await Stagehand.create(browser=browser, model=stagehand_generate)
         try:

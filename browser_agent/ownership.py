@@ -59,4 +59,7 @@ def browser_environment(environment):
     try:
         yield owned
     finally:
-        close_profile(profile)
+        try:
+            close_profile(profile)
+        except (OSError, subprocess.SubprocessError) as error:
+            raise RuntimeError("Owned browser cleanup is unconfirmed; its profile is retained") from error
