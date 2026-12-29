@@ -279,6 +279,96 @@
       "deadline_seconds": 600,
       "source_sha256": "5a63d480e0d7c77d1049900c91f3c1ed48e0f42f6bba9a399e73e79352d6296f",
       "limits": "Browser RSS overlaps and is not guaranteed freeable RAM. Original 2.404 GiB baseline and failed-run 0.84 GiB minimum are distinct; old swap failure retained. No physical output or energy claim."
+    },
+    "post_reboot": {
+      "owner_rebooted_and_launched_normally": true,
+      "owner_gui_both_network_unavailable": true,
+      "fresh_app_ssh_both_no_route": true,
+      "terminal_both_ready": true,
+      "ping_traceroute_controls": [
+        {
+          "ping_transmitted": 3,
+          "ping_received": 3,
+          "loss_percent": 0,
+          "rtt_min_avg_max_stddev_ms": [
+            22.197,
+            97.683,
+            194.442,
+            71.91
+          ],
+          "traceroute_hops": 1,
+          "target_reached": true,
+          "interface": "en1"
+        },
+        {
+          "ping_transmitted": 3,
+          "ping_received": 3,
+          "loss_percent": 0,
+          "rtt_min_avg_max_stddev_ms": [
+            7.33,
+            44.175,
+            109.532,
+            46.34
+          ],
+          "traceroute_hops": 1,
+          "target_reached": true,
+          "interface": "en1"
+        }
+      ],
+      "scope": "Bounded Terminal-context routing controls only; not a GUI TCP permission pass.",
+      "raw_sha256": {
+        "intel-network-recheck-raw.json": "bb0e377d52debabdff0c8a5bc430c44fef737b88263f299caa4ac6f298b58dff",
+        "intel-ping-traceroute-raw.json": "31c6254e3937a91794eb8723407c7079a60f3855e5ea2f9708d0fbedafbb3878"
+      }
+    },
+    "identity_experiment": {
+      "status": "standalone_native_probe_prepared_owner_GUI_pending",
+      "prior_alias_candidates": [
+        {
+          "stage": "intel-identity-candidate-build-raw.json",
+          "status": "failed",
+          "error": "verify failed",
+          "private_settings_preserved": true,
+          "live_app_preserved": true,
+          "model_state_preserved": true,
+          "raw_sha256": "406b3834845b78452ffb2b2cd0db59bf91f796603cf8ad0f41ad56f884e6b7c9"
+        },
+        {
+          "stage": "intel-identity-candidate-build-v2-raw.json",
+          "status": "failed",
+          "error": "verify failed",
+          "private_settings_preserved": true,
+          "live_app_preserved": true,
+          "model_state_preserved": true,
+          "raw_sha256": "22e1606ac987cd3f042fc80738f185d49370721d5c29706a14133336e69b064e"
+        }
+      ],
+      "alias_findings": "Existing and copied alias bundles contain two dangling Python resource links. After correcting those in the second candidate, strict verification still rejects external symbolic links; main executable signature verifies. Neither failed app launched or substituted for the live app.",
+      "native_probe": {
+        "stage": "intel-native-probe-build-raw.json",
+        "status": "prepared_not_launched",
+        "error": null,
+        "private_settings_preserved": true,
+        "live_app_preserved": true,
+        "model_state_preserved": true,
+        "raw_sha256": "8c2d8e326d72c18a89efd01d735cb7430ecbeeec894754c225183f7f711bd104"
+      },
+      "native_probe_source_sha256": "65fd90304afd342d34803f49dc4ca0f5f9213e38c24ad2a4a968ca0c11fe0c34",
+      "strict_signature_passed": true,
+      "unique_main_uuid_verified": true,
+      "no_external_symlinks": true,
+      "positive_configuration_self_test": true,
+      "negative_configuration_self_tests": 10,
+      "configuration_restored_signature_reverified": true,
+      "model_requests_or_authentication": false,
+      "GUI_success_claimed": false,
+      "limits": "Local ad-hoc signature is not Apple-issued. This is a separate native diagnostic, not repaired Gemma or a proven identity diagnosis. Preserve failed proposals and existing permission state.",
+      "additional_raw_sha256": {
+        "intel-alias-symlinks-raw.json": "053dfa908bc44af3638e49049134e20e376bc3112b3b46bf442d5e60332ea3fb",
+        "intel-identity-candidate-details.json": "ff5ceb71ec8cbf548f617e891a1aaec7ac5223c1cfc951eb41e45732207b12fd",
+        "intel-identity-candidate-verify-v2.json": "5bc90d6905b48459330ba932548d79b9d3afe29017a00cea828ca0c9b8341de3",
+        "intel-native-probe-negative-tests.json": "3e5ddcd3622738f2ed006f866a6e1192ab4d3d6c23b47f0782ad547366b7e569"
+      }
     }
   }
 }
