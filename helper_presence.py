@@ -80,7 +80,7 @@ def local_status() -> dict:
             'backend': info['backend'] if info else None}
 
 
-def probe(peer: dict, *, diagnostics: dict | None = None) -> dict:
+def probe(peer: dict, *, diagnostics: dict | None = None,tcp_diagnostic: bool=False) -> dict:
     pending = not peer.get('project')
     try:
         settings = connection(peer['address'], peer.get('project') or '/')
@@ -96,7 +96,12 @@ def probe(peer: dict, *, diagnostics: dict | None = None) -> dict:
     if pending: arguments[-1]='/usr/bin/true'
     try:
         process = subprocess.run([settings['command'], *arguments], capture_output=True, text=True, timeout=5)
-        note(returncode=process.returncode, stderr=process.stderr[:2048])
+        detail={'returncode':process.returncode,'stderr':process.stderr[:2048]}
+        if (tcp_diagnostic and diagnostics is not None and process.returncode
+                and _ssh_failure(process.stderr) in {'network_blocked','network_unreachable'}):
+            from helper_network_diagnostics import connection_check
+            detail['tcp_comparison']=connection_check(settings['command'],arguments)
+        note(**detail)
         if process.returncode:
             return _unavailable(peer, _ssh_failure(process.stderr))
         if len(process.stdout)>4096: raise ValueError('No verified response')
@@ -123,7 +128,7 @@ def probe(peer: dict, *, diagnostics: dict | None = None) -> dict:
         return _unavailable(peer, 'unavailable')
 
 
-def _refresh() -> None:
+def _refresh(diagnose_network: bool=False) -> None:
     global _snapshot, _updated, _running
     known, value, diagnostics = [], None, {}
     try:
@@ -132,7 +137,8 @@ def _refresh() -> None:
         known = saved_servers()
         peers = [row for row in directory() if row['id']!=own][:8]
         with ThreadPoolExecutor(max_workers=4) as pool:
-            rows = list(pool.map(lambda peer:probe(peer,diagnostics=diagnostics),peers))
+            options={'tcp_diagnostic':True} if diagnose_network else {}
+            rows = list(pool.map(lambda peer:probe(peer,diagnostics=diagnostics,**options),peers))
         servers = [{'id':'local', 'label':known[0]['label'], **local_status()}]
         for peer, result in zip(peers, rows):
             row = {'id':peer['id'], 'label':peer.get('label') or 'Gemma computer',
@@ -166,7 +172,7 @@ def snapshot(force: bool = False) -> dict:
         elapsed = time.monotonic()-_updated
         if not _running and (elapsed>=20 or (force and elapsed>=3)):
             _running=True
-            threading.Thread(target=_refresh,name='gemma-peer-presence',daemon=True).start()
+            threading.Thread(target=_refresh,args=(force,),name='gemma-peer-presence',daemon=True).start()
         previous = {row['id']:row for row in _snapshot.get('servers', [])}
         rows = [dict(previous.get(row['id'], row), id=row['id'], label=row['label'])
                 for row in known] if known is not None else [dict(row) for row in previous.values()]

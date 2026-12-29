@@ -29,5 +29,136 @@
     "intel-app-metadata-raw.json": "dc43d900fe2474e93b6c9ddc19fc55c0b7175bde9f783c4c489c205cbbad1e31",
     "intel-network-metadata-repair-raw.json": "f8092e2d4bae82d7321b8a729e43faca19c85145a145c56904343ae96660661f",
     "power-preflight-error.log": "9b3a3b7a78f239c4473bb193476b1a860c91f1c2b4fab9c7639eceea414a60fb"
+  },
+  "follow_up_2026_12_29": {
+    "status": "Intel_memory_passes_GUI_network_unresolved",
+    "gui": {
+      "owner_clean_relaunch": true,
+      "owner_permission_off_on_relaunch": true,
+      "owner_result_both_peers_network_unavailable": true,
+      "fresh_receipt_age_seconds": 3.666192054748535,
+      "app_ssh_returncodes": [
+        255,
+        255
+      ],
+      "app_ssh_error": "No route to host",
+      "terminal_peer_controls_ready": 2,
+      "same_ssh_program": true,
+      "effective_ssh_targets_match": true,
+      "os_log_reports_local_network_preference_allowed": true,
+      "macos": "15.8.3",
+      "correct_matching_bundle_count": 1,
+      "network_usage_description_present": true,
+      "main_executable_uuid_present": true,
+      "unsigned": true,
+      "valid_signing_identities": 0,
+      "third_party_network_extensions_reported": false,
+      "cause": "Unresolved; unsigned identity is a hypothesis, not a confirmed permission denial. No privacy reset, key/route change or privileged workaround."
+    },
+    "intel_memory_continuation": {
+      "status": "complete",
+      "cpu_only": true,
+      "context": 8192,
+      "minimum_preregistered_available_gib_before_release": 16,
+      "actual_available_gib_before_release": 17.07494354248047,
+      "elapsed_seconds": 33.33709298899339,
+      "minimum_host_available_bytes": 15342776320,
+      "overlapping_tree_peak_charged_bytes": 2164711424,
+      "host_swap_start_bytes": 263979008,
+      "host_swap_end_bytes": 263979008,
+      "browser": {
+        "status": "complete",
+        "turns": [
+          {
+            "label": "fresh speech engine; fresh process, filesystem caches uncontrolled",
+            "answer": "READY",
+            "first_playback_observed_seconds": 7.859697528008837,
+            "finished_seconds": 8.493591450009262
+          },
+          {
+            "label": "repeat; installed retention policy",
+            "answer": "READY",
+            "first_playback_observed_seconds": 1.8794328509975458,
+            "finished_seconds": 2.5134355969930766
+          },
+          {
+            "label": "fresh reply after Stop",
+            "answer": "READY",
+            "first_playback_observed_seconds": 2.7786739129951457,
+            "finished_seconds": 3.413317629994708
+          }
+        ],
+        "checks": {
+          "no_late_playback": true,
+          "wav_audio": true,
+          "stop_and_recovery": true
+        },
+        "audio_output": "Chrome silent processing sink on loopback; no physical speaker output",
+        "current_turn": {
+          "label": "fresh reply after Stop",
+          "first_playback_observed_seconds": 2.7786739129951457
+        },
+        "generation_busy_at_stop": true,
+        "native_busy_at_stop": true,
+        "stop_seconds": 0.014805005004745908,
+        "native_idle_seconds_after_stop": 0.2347560549969785
+      },
+      "originally_inactive_restored": true,
+      "cleanup_confirmed": true,
+      "settings_preserved": true,
+      "prior_failed_workflow_preserved": true,
+      "scope": "Same actual frontend/model/Kokoro silent processing workload. No physical speaker/microphone or whole-host energy qualification.",
+      "source_head": "8bdb32676beb9916c1bfa5b05b5b0d8255a56742",
+      "source_sha256": {
+        "benchmarks/browser_voice_workflow.py": "6fd36e29e049c894c46384f670bd5092669e4206f6dd41ebf85972a1c611deb3",
+        "benchmarks/browser_voice_probe.py": "c6e6b5ee5cf39d8773c61ac9df9d2a7c9d0fa218d86466ee3e792f9b8accd4ba",
+        "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+        "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+        "benchmarks/litert_app_qualification.py": "31e74ac6e041279e186baa408f9eebb255da9a813497110e7316c2171efdcc02",
+        "local_gemma.py": "f5c564f87e7dc0a7c4c62e613c680fb400dc60bd3752f833d77bb612258d1bbb",
+        "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+        "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+        "voice/retention.py": "29981c1dc68c7a49ff505d8461dbd6b9f7b4c1fe29c82ce0d6d73c83db818bc2",
+        "voice/onnx_worker.py": "1780b984ae8546941ef4b674213e098fa709da75fda9c3bf8b693c954d51d898",
+        "voice/worker_protocol.py": "8b00e465dbd27a1e830254c90e85fde01cd186c49fb92c768f07f523d882d672",
+        "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+        "web/routes_chat.py": "5c51993cad90c55693e86f8425d473c40e36e6f5b3d244ecc230fd855c4422d0",
+        "browser_agent/ownership.py": "e2e6115dcabf0b55add68305de68017c613b33466371bcd2715463bf2cf031af"
+      }
+    },
+    "small_readiness": {
+      "minimum_available_gib": 2.367,
+      "prior_comparable_before_failure_gib": 2.404,
+      "unchanged_trial_not_repeated": true
+    },
+    "m5_reused_evidence": "whole-app-memory-tradeoff.json and whole-app-power-summary.json; physical audio/device limits retained",
+    "prepared_gui_diagnostics": {
+      "manual_force_refresh_only": true,
+      "numeric_configured_ssh_target_only": true,
+      "ssh_config_timeout_seconds": 2,
+      "socket_timeout_seconds": 0.5,
+      "private_receipt_only": true,
+      "availability_not_overridden": true,
+      "actual_gui_comparison_pending": true,
+      "focused_tests": 17,
+      "full_python_methods": 887,
+      "default_skips": 11,
+      "source_sha256": {
+        "helper_presence.py": "fa955f282bcd0acb4d23fae355b2779c9cb3a07e5247e09f8ad88a03e006d2b0",
+        "helper_network_diagnostics.py": "dd03cfe99e20364aad315644972fa32dd9f183f4545bc837e2a84b48544eaf24",
+        "tests/test_helper_network_diagnostics.py": "9851530efa544424d2b83cd09dd3abf1ee45752d53605ba5a9c525ccab45004f",
+        "tests/test_helper_presence_network.py": "e94e729bcbac4a4b9acbdba75b765bb41842fa36836b034fefae9537b0285940"
+      }
+    },
+    "raw_receipt_sha256": {
+      "intel-network-recheck-raw.json": "6ef2d5370f8bbf45dd2428a66bd19dbbb76dd30c83c02ef652e4054193b83695",
+      "intel-identity-raw-v2.json": "d1d7d124763d4f25daf12bdbdb1ea09c806a78d332f8492753943beaab3600ce",
+      "intel-platform-uuid-raw.json": "70f66f5980538101ce81ebb78b23c04aac9068da1511a40fbfd4d00e98ce7ff4",
+      "intel-network-filters-raw.json": "a1b54b44c657cf01b3bc15f68da1b65f66be986074faaeba173d4ef21e746c7b",
+      "intel-network-log-raw.json": "03fdd42a4e7a583eaed678ba292ecf469d693cfab4bf7a80114be8bbce338bb0",
+      "intel-effective-targets-raw.json": "95e6f5629cd4e2adf86b61567b4f5ae6b198146000f2ab111d4610c9de538627",
+      "intel-workflow-readback-v1.json": "22081e814623dfab3e6d80c05750490b8b585e9c3b1c04d344fe06afb2c3d8ed"
+    },
+    "base_revision": "db7d259"
   }
 }

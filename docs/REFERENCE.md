@@ -128,6 +128,8 @@ Unsaved edits survive view changes and page navigation for up to eight edited pa
 
 ## Project layout and checks
 
+For an app-only saved-server connection failure, open `/api/helper/servers?refresh=1` in that computer's signed-in Gemma browser and allow a few seconds. A forced refresh compares a failed SSH network connection with a direct TCP connection from the same app process. It evaluates only the configured SSH target, uses numeric addresses without an extra DNS lookup, and bounds configuration/socket checks to two seconds/half a second. Automatic polling does not run this extra check. Results stay in ignored per-process presence receipts; the public server status and authentication rules remain unchanged. A successful direct TCP comparison is diagnostic evidence, not proof that SSH or the model is ready.
+
 For setup diagnostics, run `.venv-app/bin/python -m web.diagnostics`, or read `/api/diagnostics` from the local web app after restarting it. The summary checks the selected profile, native checker, speech/browser worker files and model assets, with repair actions for missing files. It does not start workers, load models, build or download anything. File readiness does not establish Apple locale-asset readiness, package/ABI compatibility or running-service health. Memory counters distinguish total RAM, free/inactive pages and this process's peak RSS; they are not a guaranteed model budget or whole-app physical footprint. The summary does not dump environment variables or credentials.
 
 | Path | Purpose |
