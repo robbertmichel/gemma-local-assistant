@@ -1,0 +1,3082 @@
+{
+  "date": "2026-12-29",
+  "item": 153,
+  "status": "complete",
+  "scope": "M5 installed Native-MTP/LiteRT ring-buffer 16K thinking-off model-only calibration. Twelve frozen synthetic conversation readback/coding single-edit/bookkeeping/source-extraction controls, each fresh prompt and real cached-history follow-up, ABBA process order. Diagnostics only, no held-out quality release, voice/energy or production policy change.",
+  "source_head": "4e75371a803a15eeb2f8478a918cfedc9965151b",
+  "source_hashes": {
+    "benchmarks/model_probe.py": "f3e12568ff6d3563a0c81387c7acfbeb226e2f891855a01745e0cf59ebdb3351",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+    "benchmarks/programming_trial.py": "4d4e668a616e0ca13e59917d4f1827889d9c36d2460e8fd8366690e7b3385375",
+    "local_gemma.py": "fd5bbcc54ebe2ebde7906323f0fd135fb23d9d27f11586bd0f7024a77b90f973",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "inference_backends/litert_http.py": "cd22bd984e90d98c9602f0b7460383ed449ae2d3d8a25c43a38af61894143539",
+    "inference_backends/litert_protocol.py": "78b51d46bbd2e121a88fec647ba501d7bef01d2b8660be0244657ae2d085aa41"
+  },
+  "private_driver_hashes": {
+    "worker.py": "c565f1992709bb19e7ea878254fcc8a4c4c70633ab16159663210e2eb88c9f32",
+    "cases.py": "29724f2cc6b22d6ea56bb135a24bbb4f00c0ca881bfd95f9a6bf6929866e2a4c"
+  },
+  "assets": {
+    "llama": {
+      "file": "gemma-4-12b-it-qat-q4_0.gguf",
+      "sha256": "93567e57a8fe10b23569b9d9ec38cd005deedf71e29477c421a4b83f418a538b",
+      "bytes": 6975879296
+    },
+    "litert": {
+      "file": "gemma-4-12B-it-gpu.litertlm",
+      "sha256": "c5906aebced63602be5e2681b7df34a44eee222c9143fd7d296a6aa75967cf7d",
+      "bytes": 6410108448
+    }
+  },
+  "draft_sha256": "17259cea28396b3dab40066eb546a69cbea2a61d4024b1175ea4bea59a3920c3",
+  "thinking": false,
+  "context": 16384,
+  "cache_prompt_requested": true,
+  "new_swap_limit_bytes": 268435456,
+  "order": [
+    "llama",
+    "litert",
+    "litert",
+    "llama"
+  ],
+  "fixed_cases": [
+    {
+      "id": "conversation-short",
+      "family": "conversation",
+      "size": "short",
+      "kind": "text",
+      "reference": "The garden has 1 quiet paths and a shaded bench.",
+      "prompt": "Read back only this quoted description, without commentary: \"The garden has 1 quiet paths and a shaded bench.\""
+    },
+    {
+      "id": "coding-short",
+      "family": "coding",
+      "size": "short",
+      "kind": "ast",
+      "reference": "def adjusted_values(values):\n    result = []\n    result.append(values[0]+1)\n    return result\n",
+      "prompt": "Fix only the first append: it must add 1 to values[0]. Return the complete Python function without Markdown or explanation. Preserve all other behaviour.\ndef adjusted_values(values):\n    result = []\n    result.append(values[0]-1)\n    return result\n"
+    },
+    {
+      "id": "bookkeeping-short",
+      "family": "bookkeeping",
+      "size": "short",
+      "kind": "json",
+      "reference": {
+        "subtotal": "1.25",
+        "tax": "0.26",
+        "total": "1.51"
+      },
+      "prompt": "For these invoice rows compute subtotal, 21% tax rounded HALF_UP to cents, and total. Return only JSON with exactly subtotal,tax,total as decimal strings with two digits after the decimal point.\n[{\"name\": \"item-0\", \"quantity\": 1, \"unit_price\": \"1.25\"}]"
+    },
+    {
+      "id": "document-short",
+      "family": "document",
+      "size": "short",
+      "kind": "json",
+      "reference": [
+        {
+          "id": "R0",
+          "fee": 2
+        }
+      ],
+      "prompt": "Extract every current fee, ignoring old fees. Return only the ordered JSON list of objects with exactly id and fee; fee must be an integer.\n[{\"id\": \"R0\", \"old_fee\": 50, \"current_fee\": 2}]"
+    },
+    {
+      "id": "conversation-medium",
+      "family": "conversation",
+      "size": "medium",
+      "kind": "text",
+      "reference": "The garden has 1 quiet paths and a shaded bench. The garden has 2 quiet paths and a shaded bench. The garden has 3 quiet paths and a shaded bench. The garden has 4 quiet paths and a shaded bench.",
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nRead back only this quoted description, without commentary: \"The garden has 1 quiet paths and a shaded bench. The garden has 2 quiet paths and a shaded bench. The garden has 3 quiet paths and a shaded bench. The garden has 4 quiet paths and a shaded bench.\""
+    },
+    {
+      "id": "coding-medium",
+      "family": "coding",
+      "size": "medium",
+      "kind": "ast",
+      "reference": "def adjusted_values(values):\n    result = []\n    result.append(values[0]+1)\n    result.append(values[1]+2)\n    result.append(values[2]+3)\n    result.append(values[3]+4)\n    return result\n",
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nFix only the first append: it must add 1 to values[0]. Return the complete Python function without Markdown or explanation. Preserve all other behaviour.\ndef adjusted_values(values):\n    result = []\n    result.append(values[0]-1)\n    result.append(values[1]+2)\n    result.append(values[2]+3)\n    result.append(values[3]+4)\n    return result\n"
+    },
+    {
+      "id": "bookkeeping-medium",
+      "family": "bookkeeping",
+      "size": "medium",
+      "kind": "json",
+      "reference": {
+        "subtotal": "12.50",
+        "tax": "2.63",
+        "total": "15.13"
+      },
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nFor these invoice rows compute subtotal, 21% tax rounded HALF_UP to cents, and total. Return only JSON with exactly subtotal,tax,total as decimal strings with two digits after the decimal point.\n[{\"name\": \"item-0\", \"quantity\": 1, \"unit_price\": \"1.25\"}, {\"name\": \"item-1\", \"quantity\": 2, \"unit_price\": \"1.25\"}, {\"name\": \"item-2\", \"quantity\": 3, \"unit_price\": \"1.25\"}, {\"name\": \"item-3\", \"quantity\": 4, \"unit_price\": \"1.25\"}]"
+    },
+    {
+      "id": "document-medium",
+      "family": "document",
+      "size": "medium",
+      "kind": "json",
+      "reference": [
+        {
+          "id": "R0",
+          "fee": 2
+        },
+        {
+          "id": "R1",
+          "fee": 3
+        },
+        {
+          "id": "R2",
+          "fee": 4
+        },
+        {
+          "id": "R3",
+          "fee": 5
+        }
+      ],
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nExtract every current fee, ignoring old fees. Return only the ordered JSON list of objects with exactly id and fee; fee must be an integer.\n[{\"id\": \"R0\", \"old_fee\": 50, \"current_fee\": 2}, {\"id\": \"R1\", \"old_fee\": 51, \"current_fee\": 3}, {\"id\": \"R2\", \"old_fee\": 52, \"current_fee\": 4}, {\"id\": \"R3\", \"old_fee\": 53, \"current_fee\": 5}]"
+    },
+    {
+      "id": "conversation-long",
+      "family": "conversation",
+      "size": "long",
+      "kind": "text",
+      "reference": "The garden has 1 quiet paths and a shaded bench. The garden has 2 quiet paths and a shaded bench. The garden has 3 quiet paths and a shaded bench. The garden has 4 quiet paths and a shaded bench. The garden has 5 quiet paths and a shaded bench. The garden has 6 quiet paths and a shaded bench. The garden has 7 quiet paths and a shaded bench. The garden has 8 quiet paths and a shaded bench. The garden has 9 quiet paths and a shaded bench. The garden has 10 quiet paths and a shaded bench. The garden has 11 quiet paths and a shaded bench. The garden has 12 quiet paths and a shaded bench.",
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nArchive 20: checked; historical, unrelated to current request.\nArchive 21: checked; historical, unrelated to current request.\nArchive 22: checked; historical, unrelated to current request.\nArchive 23: checked; historical, unrelated to current request.\nArchive 24: checked; historical, unrelated to current request.\nArchive 25: checked; historical, unrelated to current request.\nArchive 26: checked; historical, unrelated to current request.\nArchive 27: checked; historical, unrelated to current request.\nArchive 28: checked; historical, unrelated to current request.\nArchive 29: checked; historical, unrelated to current request.\nArchive 30: checked; historical, unrelated to current request.\nArchive 31: checked; historical, unrelated to current request.\nArchive 32: checked; historical, unrelated to current request.\nArchive 33: checked; historical, unrelated to current request.\nArchive 34: checked; historical, unrelated to current request.\nArchive 35: checked; historical, unrelated to current request.\nArchive 36: checked; historical, unrelated to current request.\nArchive 37: checked; historical, unrelated to current request.\nArchive 38: checked; historical, unrelated to current request.\nArchive 39: checked; historical, unrelated to current request.\nArchive 40: checked; historical, unrelated to current request.\nArchive 41: checked; historical, unrelated to current request.\nArchive 42: checked; historical, unrelated to current request.\nArchive 43: checked; historical, unrelated to current request.\nArchive 44: checked; historical, unrelated to current request.\nArchive 45: checked; historical, unrelated to current request.\nArchive 46: checked; historical, unrelated to current request.\nArchive 47: checked; historical, unrelated to current request.\nArchive 48: checked; historical, unrelated to current request.\nArchive 49: checked; historical, unrelated to current request.\nArchive 50: checked; historical, unrelated to current request.\nArchive 51: checked; historical, unrelated to current request.\nArchive 52: checked; historical, unrelated to current request.\nArchive 53: checked; historical, unrelated to current request.\nArchive 54: checked; historical, unrelated to current request.\nArchive 55: checked; historical, unrelated to current request.\nArchive 56: checked; historical, unrelated to current request.\nArchive 57: checked; historical, unrelated to current request.\nArchive 58: checked; historical, unrelated to current request.\nArchive 59: checked; historical, unrelated to current request.\nArchive 60: checked; historical, unrelated to current request.\nArchive 61: checked; historical, unrelated to current request.\nArchive 62: checked; historical, unrelated to current request.\nArchive 63: checked; historical, unrelated to current request.\nArchive 64: checked; historical, unrelated to current request.\nArchive 65: checked; historical, unrelated to current request.\nArchive 66: checked; historical, unrelated to current request.\nArchive 67: checked; historical, unrelated to current request.\nArchive 68: checked; historical, unrelated to current request.\nArchive 69: checked; historical, unrelated to current request.\nArchive 70: checked; historical, unrelated to current request.\nArchive 71: checked; historical, unrelated to current request.\nArchive 72: checked; historical, unrelated to current request.\nArchive 73: checked; historical, unrelated to current request.\nArchive 74: checked; historical, unrelated to current request.\nArchive 75: checked; historical, unrelated to current request.\nArchive 76: checked; historical, unrelated to current request.\nArchive 77: checked; historical, unrelated to current request.\nArchive 78: checked; historical, unrelated to current request.\nArchive 79: checked; historical, unrelated to current request.\nRead back only this quoted description, without commentary: \"The garden has 1 quiet paths and a shaded bench. The garden has 2 quiet paths and a shaded bench. The garden has 3 quiet paths and a shaded bench. The garden has 4 quiet paths and a shaded bench. The garden has 5 quiet paths and a shaded bench. The garden has 6 quiet paths and a shaded bench. The garden has 7 quiet paths and a shaded bench. The garden has 8 quiet paths and a shaded bench. The garden has 9 quiet paths and a shaded bench. The garden has 10 quiet paths and a shaded bench. The garden has 11 quiet paths and a shaded bench. The garden has 12 quiet paths and a shaded bench.\""
+    },
+    {
+      "id": "coding-long",
+      "family": "coding",
+      "size": "long",
+      "kind": "ast",
+      "reference": "def adjusted_values(values):\n    result = []\n    result.append(values[0]+1)\n    result.append(values[1]+2)\n    result.append(values[2]+3)\n    result.append(values[3]+4)\n    result.append(values[4]+5)\n    result.append(values[5]+6)\n    result.append(values[6]+7)\n    result.append(values[7]+8)\n    result.append(values[8]+9)\n    result.append(values[9]+10)\n    result.append(values[10]+11)\n    result.append(values[11]+12)\n    return result\n",
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nArchive 20: checked; historical, unrelated to current request.\nArchive 21: checked; historical, unrelated to current request.\nArchive 22: checked; historical, unrelated to current request.\nArchive 23: checked; historical, unrelated to current request.\nArchive 24: checked; historical, unrelated to current request.\nArchive 25: checked; historical, unrelated to current request.\nArchive 26: checked; historical, unrelated to current request.\nArchive 27: checked; historical, unrelated to current request.\nArchive 28: checked; historical, unrelated to current request.\nArchive 29: checked; historical, unrelated to current request.\nArchive 30: checked; historical, unrelated to current request.\nArchive 31: checked; historical, unrelated to current request.\nArchive 32: checked; historical, unrelated to current request.\nArchive 33: checked; historical, unrelated to current request.\nArchive 34: checked; historical, unrelated to current request.\nArchive 35: checked; historical, unrelated to current request.\nArchive 36: checked; historical, unrelated to current request.\nArchive 37: checked; historical, unrelated to current request.\nArchive 38: checked; historical, unrelated to current request.\nArchive 39: checked; historical, unrelated to current request.\nArchive 40: checked; historical, unrelated to current request.\nArchive 41: checked; historical, unrelated to current request.\nArchive 42: checked; historical, unrelated to current request.\nArchive 43: checked; historical, unrelated to current request.\nArchive 44: checked; historical, unrelated to current request.\nArchive 45: checked; historical, unrelated to current request.\nArchive 46: checked; historical, unrelated to current request.\nArchive 47: checked; historical, unrelated to current request.\nArchive 48: checked; historical, unrelated to current request.\nArchive 49: checked; historical, unrelated to current request.\nArchive 50: checked; historical, unrelated to current request.\nArchive 51: checked; historical, unrelated to current request.\nArchive 52: checked; historical, unrelated to current request.\nArchive 53: checked; historical, unrelated to current request.\nArchive 54: checked; historical, unrelated to current request.\nArchive 55: checked; historical, unrelated to current request.\nArchive 56: checked; historical, unrelated to current request.\nArchive 57: checked; historical, unrelated to current request.\nArchive 58: checked; historical, unrelated to current request.\nArchive 59: checked; historical, unrelated to current request.\nArchive 60: checked; historical, unrelated to current request.\nArchive 61: checked; historical, unrelated to current request.\nArchive 62: checked; historical, unrelated to current request.\nArchive 63: checked; historical, unrelated to current request.\nArchive 64: checked; historical, unrelated to current request.\nArchive 65: checked; historical, unrelated to current request.\nArchive 66: checked; historical, unrelated to current request.\nArchive 67: checked; historical, unrelated to current request.\nArchive 68: checked; historical, unrelated to current request.\nArchive 69: checked; historical, unrelated to current request.\nArchive 70: checked; historical, unrelated to current request.\nArchive 71: checked; historical, unrelated to current request.\nArchive 72: checked; historical, unrelated to current request.\nArchive 73: checked; historical, unrelated to current request.\nArchive 74: checked; historical, unrelated to current request.\nArchive 75: checked; historical, unrelated to current request.\nArchive 76: checked; historical, unrelated to current request.\nArchive 77: checked; historical, unrelated to current request.\nArchive 78: checked; historical, unrelated to current request.\nArchive 79: checked; historical, unrelated to current request.\nFix only the first append: it must add 1 to values[0]. Return the complete Python function without Markdown or explanation. Preserve all other behaviour.\ndef adjusted_values(values):\n    result = []\n    result.append(values[0]-1)\n    result.append(values[1]+2)\n    result.append(values[2]+3)\n    result.append(values[3]+4)\n    result.append(values[4]+5)\n    result.append(values[5]+6)\n    result.append(values[6]+7)\n    result.append(values[7]+8)\n    result.append(values[8]+9)\n    result.append(values[9]+10)\n    result.append(values[10]+11)\n    result.append(values[11]+12)\n    return result\n"
+    },
+    {
+      "id": "bookkeeping-long",
+      "family": "bookkeeping",
+      "size": "long",
+      "kind": "json",
+      "reference": {
+        "subtotal": "97.50",
+        "tax": "20.48",
+        "total": "117.98"
+      },
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nArchive 20: checked; historical, unrelated to current request.\nArchive 21: checked; historical, unrelated to current request.\nArchive 22: checked; historical, unrelated to current request.\nArchive 23: checked; historical, unrelated to current request.\nArchive 24: checked; historical, unrelated to current request.\nArchive 25: checked; historical, unrelated to current request.\nArchive 26: checked; historical, unrelated to current request.\nArchive 27: checked; historical, unrelated to current request.\nArchive 28: checked; historical, unrelated to current request.\nArchive 29: checked; historical, unrelated to current request.\nArchive 30: checked; historical, unrelated to current request.\nArchive 31: checked; historical, unrelated to current request.\nArchive 32: checked; historical, unrelated to current request.\nArchive 33: checked; historical, unrelated to current request.\nArchive 34: checked; historical, unrelated to current request.\nArchive 35: checked; historical, unrelated to current request.\nArchive 36: checked; historical, unrelated to current request.\nArchive 37: checked; historical, unrelated to current request.\nArchive 38: checked; historical, unrelated to current request.\nArchive 39: checked; historical, unrelated to current request.\nArchive 40: checked; historical, unrelated to current request.\nArchive 41: checked; historical, unrelated to current request.\nArchive 42: checked; historical, unrelated to current request.\nArchive 43: checked; historical, unrelated to current request.\nArchive 44: checked; historical, unrelated to current request.\nArchive 45: checked; historical, unrelated to current request.\nArchive 46: checked; historical, unrelated to current request.\nArchive 47: checked; historical, unrelated to current request.\nArchive 48: checked; historical, unrelated to current request.\nArchive 49: checked; historical, unrelated to current request.\nArchive 50: checked; historical, unrelated to current request.\nArchive 51: checked; historical, unrelated to current request.\nArchive 52: checked; historical, unrelated to current request.\nArchive 53: checked; historical, unrelated to current request.\nArchive 54: checked; historical, unrelated to current request.\nArchive 55: checked; historical, unrelated to current request.\nArchive 56: checked; historical, unrelated to current request.\nArchive 57: checked; historical, unrelated to current request.\nArchive 58: checked; historical, unrelated to current request.\nArchive 59: checked; historical, unrelated to current request.\nArchive 60: checked; historical, unrelated to current request.\nArchive 61: checked; historical, unrelated to current request.\nArchive 62: checked; historical, unrelated to current request.\nArchive 63: checked; historical, unrelated to current request.\nArchive 64: checked; historical, unrelated to current request.\nArchive 65: checked; historical, unrelated to current request.\nArchive 66: checked; historical, unrelated to current request.\nArchive 67: checked; historical, unrelated to current request.\nArchive 68: checked; historical, unrelated to current request.\nArchive 69: checked; historical, unrelated to current request.\nArchive 70: checked; historical, unrelated to current request.\nArchive 71: checked; historical, unrelated to current request.\nArchive 72: checked; historical, unrelated to current request.\nArchive 73: checked; historical, unrelated to current request.\nArchive 74: checked; historical, unrelated to current request.\nArchive 75: checked; historical, unrelated to current request.\nArchive 76: checked; historical, unrelated to current request.\nArchive 77: checked; historical, unrelated to current request.\nArchive 78: checked; historical, unrelated to current request.\nArchive 79: checked; historical, unrelated to current request.\nFor these invoice rows compute subtotal, 21% tax rounded HALF_UP to cents, and total. Return only JSON with exactly subtotal,tax,total as decimal strings with two digits after the decimal point.\n[{\"name\": \"item-0\", \"quantity\": 1, \"unit_price\": \"1.25\"}, {\"name\": \"item-1\", \"quantity\": 2, \"unit_price\": \"1.25\"}, {\"name\": \"item-2\", \"quantity\": 3, \"unit_price\": \"1.25\"}, {\"name\": \"item-3\", \"quantity\": 4, \"unit_price\": \"1.25\"}, {\"name\": \"item-4\", \"quantity\": 5, \"unit_price\": \"1.25\"}, {\"name\": \"item-5\", \"quantity\": 6, \"unit_price\": \"1.25\"}, {\"name\": \"item-6\", \"quantity\": 7, \"unit_price\": \"1.25\"}, {\"name\": \"item-7\", \"quantity\": 8, \"unit_price\": \"1.25\"}, {\"name\": \"item-8\", \"quantity\": 9, \"unit_price\": \"1.25\"}, {\"name\": \"item-9\", \"quantity\": 10, \"unit_price\": \"1.25\"}, {\"name\": \"item-10\", \"quantity\": 11, \"unit_price\": \"1.25\"}, {\"name\": \"item-11\", \"quantity\": 12, \"unit_price\": \"1.25\"}]"
+    },
+    {
+      "id": "document-long",
+      "family": "document",
+      "size": "long",
+      "kind": "json",
+      "reference": [
+        {
+          "id": "R0",
+          "fee": 2
+        },
+        {
+          "id": "R1",
+          "fee": 3
+        },
+        {
+          "id": "R2",
+          "fee": 4
+        },
+        {
+          "id": "R3",
+          "fee": 5
+        },
+        {
+          "id": "R4",
+          "fee": 6
+        },
+        {
+          "id": "R5",
+          "fee": 7
+        },
+        {
+          "id": "R6",
+          "fee": 8
+        },
+        {
+          "id": "R7",
+          "fee": 9
+        },
+        {
+          "id": "R8",
+          "fee": 10
+        },
+        {
+          "id": "R9",
+          "fee": 11
+        },
+        {
+          "id": "R10",
+          "fee": 12
+        },
+        {
+          "id": "R11",
+          "fee": 13
+        }
+      ],
+      "prompt": "Archive 0: checked; historical, unrelated to current request.\nArchive 1: checked; historical, unrelated to current request.\nArchive 2: checked; historical, unrelated to current request.\nArchive 3: checked; historical, unrelated to current request.\nArchive 4: checked; historical, unrelated to current request.\nArchive 5: checked; historical, unrelated to current request.\nArchive 6: checked; historical, unrelated to current request.\nArchive 7: checked; historical, unrelated to current request.\nArchive 8: checked; historical, unrelated to current request.\nArchive 9: checked; historical, unrelated to current request.\nArchive 10: checked; historical, unrelated to current request.\nArchive 11: checked; historical, unrelated to current request.\nArchive 12: checked; historical, unrelated to current request.\nArchive 13: checked; historical, unrelated to current request.\nArchive 14: checked; historical, unrelated to current request.\nArchive 15: checked; historical, unrelated to current request.\nArchive 16: checked; historical, unrelated to current request.\nArchive 17: checked; historical, unrelated to current request.\nArchive 18: checked; historical, unrelated to current request.\nArchive 19: checked; historical, unrelated to current request.\nArchive 20: checked; historical, unrelated to current request.\nArchive 21: checked; historical, unrelated to current request.\nArchive 22: checked; historical, unrelated to current request.\nArchive 23: checked; historical, unrelated to current request.\nArchive 24: checked; historical, unrelated to current request.\nArchive 25: checked; historical, unrelated to current request.\nArchive 26: checked; historical, unrelated to current request.\nArchive 27: checked; historical, unrelated to current request.\nArchive 28: checked; historical, unrelated to current request.\nArchive 29: checked; historical, unrelated to current request.\nArchive 30: checked; historical, unrelated to current request.\nArchive 31: checked; historical, unrelated to current request.\nArchive 32: checked; historical, unrelated to current request.\nArchive 33: checked; historical, unrelated to current request.\nArchive 34: checked; historical, unrelated to current request.\nArchive 35: checked; historical, unrelated to current request.\nArchive 36: checked; historical, unrelated to current request.\nArchive 37: checked; historical, unrelated to current request.\nArchive 38: checked; historical, unrelated to current request.\nArchive 39: checked; historical, unrelated to current request.\nArchive 40: checked; historical, unrelated to current request.\nArchive 41: checked; historical, unrelated to current request.\nArchive 42: checked; historical, unrelated to current request.\nArchive 43: checked; historical, unrelated to current request.\nArchive 44: checked; historical, unrelated to current request.\nArchive 45: checked; historical, unrelated to current request.\nArchive 46: checked; historical, unrelated to current request.\nArchive 47: checked; historical, unrelated to current request.\nArchive 48: checked; historical, unrelated to current request.\nArchive 49: checked; historical, unrelated to current request.\nArchive 50: checked; historical, unrelated to current request.\nArchive 51: checked; historical, unrelated to current request.\nArchive 52: checked; historical, unrelated to current request.\nArchive 53: checked; historical, unrelated to current request.\nArchive 54: checked; historical, unrelated to current request.\nArchive 55: checked; historical, unrelated to current request.\nArchive 56: checked; historical, unrelated to current request.\nArchive 57: checked; historical, unrelated to current request.\nArchive 58: checked; historical, unrelated to current request.\nArchive 59: checked; historical, unrelated to current request.\nArchive 60: checked; historical, unrelated to current request.\nArchive 61: checked; historical, unrelated to current request.\nArchive 62: checked; historical, unrelated to current request.\nArchive 63: checked; historical, unrelated to current request.\nArchive 64: checked; historical, unrelated to current request.\nArchive 65: checked; historical, unrelated to current request.\nArchive 66: checked; historical, unrelated to current request.\nArchive 67: checked; historical, unrelated to current request.\nArchive 68: checked; historical, unrelated to current request.\nArchive 69: checked; historical, unrelated to current request.\nArchive 70: checked; historical, unrelated to current request.\nArchive 71: checked; historical, unrelated to current request.\nArchive 72: checked; historical, unrelated to current request.\nArchive 73: checked; historical, unrelated to current request.\nArchive 74: checked; historical, unrelated to current request.\nArchive 75: checked; historical, unrelated to current request.\nArchive 76: checked; historical, unrelated to current request.\nArchive 77: checked; historical, unrelated to current request.\nArchive 78: checked; historical, unrelated to current request.\nArchive 79: checked; historical, unrelated to current request.\nExtract every current fee, ignoring old fees. Return only the ordered JSON list of objects with exactly id and fee; fee must be an integer.\n[{\"id\": \"R0\", \"old_fee\": 50, \"current_fee\": 2}, {\"id\": \"R1\", \"old_fee\": 51, \"current_fee\": 3}, {\"id\": \"R2\", \"old_fee\": 52, \"current_fee\": 4}, {\"id\": \"R3\", \"old_fee\": 53, \"current_fee\": 5}, {\"id\": \"R4\", \"old_fee\": 54, \"current_fee\": 6}, {\"id\": \"R5\", \"old_fee\": 55, \"current_fee\": 7}, {\"id\": \"R6\", \"old_fee\": 56, \"current_fee\": 8}, {\"id\": \"R7\", \"old_fee\": 57, \"current_fee\": 9}, {\"id\": \"R8\", \"old_fee\": 58, \"current_fee\": 10}, {\"id\": \"R9\", \"old_fee\": 59, \"current_fee\": 11}, {\"id\": \"R10\", \"old_fee\": 60, \"current_fee\": 12}, {\"id\": \"R11\", \"old_fee\": 61, \"current_fee\": 13}]"
+    }
+  ],
+  "blocks": [
+    {
+      "index": 0,
+      "backend": "llama",
+      "load_ready_ms": 1527.2660000482574,
+      "previous_unload_ms": 0,
+      "shutdown": {
+        "stop_ms": 204.50041606090963,
+        "exited": true
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/c10d60357485461492b1ce99bc809b73/server.log",
+        "peak_server_rss_bytes": 10483728384,
+        "peak_server_charged_bytes": 3163677096,
+        "host_swap_before": 3400597504,
+        "host_swap_peak": 3400597504,
+        "host_swap_after": 3400597504,
+        "guard_stop_reason": null,
+        "deadline_seconds": 1100
+      },
+      "strict_correct": 6,
+      "requests": 24,
+      "cases": [
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 3103.193375049159,
+          "first_content_or_tool_ms": 1664.3693330697715,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 251,
+          "model_cpu_seconds": 0.07039304166666666,
+          "output_characters": 50,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 53,
+              "prompt_ms": 1658.13,
+              "prompt_per_token_ms": 31.28547169811321,
+              "prompt_per_second": 31.96371816443825,
+              "predicted_n": 14,
+              "predicted_ms": 1438.776,
+              "predicted_per_token_ms": 110.67507692307693,
+              "predicted_per_second": 9.035457917007234,
+              "draft_n": 10,
+              "draft_n_accepted": 8
+            }
+          },
+          "prompt_tokens": 53,
+          "output_tokens": 14,
+          "native_cached_tokens": 0
+        },
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 2393.167332978919,
+          "first_content_or_tool_ms": 1160.7195000397041,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 440,
+          "model_cpu_seconds": 0.05138570833333328,
+          "output_characters": 50,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 48,
+              "prompt_n": 40,
+              "prompt_ms": 1155.313,
+              "prompt_per_token_ms": 28.882825000000004,
+              "prompt_per_second": 34.622652043212526,
+              "predicted_n": 14,
+              "predicted_ms": 1232.339,
+              "predicted_per_token_ms": 94.79530769230769,
+              "predicted_per_second": 10.5490453519689,
+              "draft_n": 10,
+              "draft_n_accepted": 8
+            }
+          },
+          "prompt_tokens": 40,
+          "output_tokens": 14,
+          "native_cached_tokens": 48
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 3672.760749934241,
+          "first_content_or_tool_ms": 1398.0213329195976,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 392,
+          "model_cpu_seconds": 0.0804992083333334,
+          "output_characters": 93,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 73,
+              "prompt_ms": 1392.127,
+              "prompt_per_token_ms": 19.07023287671233,
+              "prompt_per_second": 52.43774454485834,
+              "predicted_n": 29,
+              "predicted_ms": 2274.683,
+              "predicted_per_token_ms": 81.23867857142857,
+              "predicted_per_second": 12.309407508650656,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "prompt_tokens": 73,
+          "output_tokens": 29,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 3790.2820840245113,
+          "first_content_or_tool_ms": 1555.1754999905825,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 625,
+          "model_cpu_seconds": 0.08766100000000004,
+          "output_characters": 93,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 85,
+              "prompt_n": 55,
+              "prompt_ms": 1548.694,
+              "prompt_per_token_ms": 28.158072727272728,
+              "prompt_per_second": 35.51379420337394,
+              "predicted_n": 29,
+              "predicted_ms": 2234.895,
+              "predicted_per_token_ms": 79.81767857142857,
+              "predicted_per_second": 12.528552795545204,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "prompt_tokens": 55,
+          "output_tokens": 29,
+          "native_cached_tokens": 85
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 4505.685665993951,
+          "first_content_or_tool_ms": 1277.7246250770986,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 402,
+          "model_cpu_seconds": 0.7615875833333332,
+          "output_characters": 72,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 86,
+              "prompt_ms": 1270.851,
+              "prompt_per_token_ms": 14.777337209302328,
+              "prompt_per_second": 67.67119040705794,
+              "predicted_n": 43,
+              "predicted_ms": 3227.576,
+              "predicted_per_token_ms": 76.84704761904761,
+              "predicted_per_second": 13.012861664605264,
+              "draft_n": 28,
+              "draft_n_accepted": 28
+            }
+          },
+          "prompt_tokens": 86,
+          "output_tokens": 43,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 4648.569207987748,
+          "first_content_or_tool_ms": 1521.5557080227882,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 629,
+          "model_cpu_seconds": 0.1270399166666668,
+          "output_characters": 72,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 98,
+              "prompt_n": 69,
+              "prompt_ms": 1512.916,
+              "prompt_per_token_ms": 21.92631884057971,
+              "prompt_per_second": 45.607290821169194,
+              "predicted_n": 43,
+              "predicted_ms": 3126.776,
+              "predicted_per_token_ms": 74.44704761904761,
+              "predicted_per_second": 13.432366117687996,
+              "draft_n": 28,
+              "draft_n_accepted": 28
+            }
+          },
+          "prompt_tokens": 69,
+          "output_tokens": 43,
+          "native_cached_tokens": 98
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 3210.368874948472,
+          "first_content_or_tool_ms": 1005.4704999784008,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 335,
+          "model_cpu_seconds": 0.08270016666666646,
+          "output_characters": 52,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 68,
+              "prompt_ms": 998.758,
+              "prompt_per_token_ms": 14.687617647058824,
+              "prompt_per_second": 68.08456102479279,
+              "predicted_n": 31,
+              "predicted_ms": 2204.637,
+              "predicted_per_token_ms": 73.48790000000001,
+              "predicted_per_second": 13.607682353149292,
+              "draft_n": 20,
+              "draft_n_accepted": 20
+            }
+          },
+          "prompt_tokens": 68,
+          "output_tokens": 31,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 3827.0694999955595,
+          "first_content_or_tool_ms": 1579.7502089990303,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 537,
+          "model_cpu_seconds": 0.09835229166666659,
+          "output_characters": 52,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 80,
+              "prompt_n": 57,
+              "prompt_ms": 1573.038,
+              "prompt_per_token_ms": 27.597157894736842,
+              "prompt_per_second": 36.235615414249374,
+              "predicted_n": 31,
+              "predicted_ms": 2247.143,
+              "predicted_per_token_ms": 74.90476666666667,
+              "predicted_per_second": 13.350285228843914,
+              "draft_n": 20,
+              "draft_n_accepted": 20
+            }
+          },
+          "prompt_tokens": 57,
+          "output_tokens": 31,
+          "native_cached_tokens": 80
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 6543.957791058347,
+          "first_content_or_tool_ms": 2874.2001249920577,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1668,
+          "model_cpu_seconds": 1.3525814166666663,
+          "output_characters": 197,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 362,
+              "prompt_ms": 2867.668,
+              "prompt_per_token_ms": 7.921734806629835,
+              "prompt_per_second": 126.23497559689615,
+              "predicted_n": 50,
+              "predicted_ms": 3669.718,
+              "predicted_per_token_ms": 74.89220408163266,
+              "predicted_per_second": 13.352524635407955,
+              "draft_n": 34,
+              "draft_n_accepted": 32
+            }
+          },
+          "prompt_tokens": 362,
+          "output_tokens": 50,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 5665.182667085901,
+          "first_content_or_tool_ms": 1645.6067090621218,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2004,
+          "model_cpu_seconds": 0.1599849166666667,
+          "output_characters": 197,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 374,
+              "prompt_n": 76,
+              "prompt_ms": 1638.309,
+              "prompt_per_token_ms": 21.55669736842105,
+              "prompt_per_second": 46.389295303877354,
+              "predicted_n": 50,
+              "predicted_ms": 4019.493,
+              "predicted_per_token_ms": 82.0304693877551,
+              "predicted_per_second": 12.190592196578027,
+              "draft_n": 34,
+              "draft_n_accepted": 32
+            }
+          },
+          "prompt_tokens": 76,
+          "output_tokens": 50,
+          "native_cached_tokens": 374
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 7593.278917018324,
+          "first_content_or_tool_ms": 2555.340792052448,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 1758,
+          "model_cpu_seconds": 0.8686356666666664,
+          "output_characters": 186,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 122,
+              "prompt_n": 294,
+              "prompt_ms": 2548.737,
+              "prompt_per_token_ms": 8.669173469387756,
+              "prompt_per_second": 115.35125044286642,
+              "predicted_n": 65,
+              "predicted_ms": 5037.546,
+              "predicted_per_token_ms": 78.71165625,
+              "predicted_per_second": 12.704598627982751,
+              "draft_n": 44,
+              "draft_n_accepted": 42
+            }
+          },
+          "prompt_tokens": 294,
+          "output_tokens": 65,
+          "native_cached_tokens": 122
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 6785.547791980207,
+          "first_content_or_tool_ms": 1638.7822499964386,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 2087,
+          "model_cpu_seconds": 0.28853558333333296,
+          "output_characters": 186,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 411,
+              "prompt_n": 91,
+              "prompt_ms": 1628.46,
+              "prompt_per_token_ms": 17.895164835164834,
+              "prompt_per_second": 55.881016420421744,
+              "predicted_n": 65,
+              "predicted_ms": 5146.458,
+              "predicted_per_token_ms": 80.41340625,
+              "predicted_per_second": 12.435737355672583,
+              "draft_n": 44,
+              "draft_n_accepted": 42
+            }
+          },
+          "prompt_tokens": 91,
+          "output_tokens": 65,
+          "native_cached_tokens": 411
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 5930.638874997385,
+          "first_content_or_tool_ms": 2607.6562920352444,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1873,
+          "model_cpu_seconds": 0.7655897083333327,
+          "output_characters": 74,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 159,
+              "prompt_n": 309,
+              "prompt_ms": 2597.977,
+              "prompt_per_token_ms": 8.407692556634304,
+              "prompt_per_second": 118.9386973017852,
+              "predicted_n": 45,
+              "predicted_ms": 3322.721,
+              "predicted_per_token_ms": 75.51638636363636,
+              "predicted_per_second": 13.242159061805069,
+              "draft_n": 30,
+              "draft_n_accepted": 30
+            }
+          },
+          "prompt_tokens": 309,
+          "output_tokens": 45,
+          "native_cached_tokens": 159
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 5206.015958916396,
+          "first_content_or_tool_ms": 1654.4762919656932,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2102,
+          "model_cpu_seconds": 0.19911595833333384,
+          "output_characters": 74,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 463,
+              "prompt_n": 71,
+              "prompt_ms": 1646.452,
+              "prompt_per_token_ms": 23.189464788732394,
+              "prompt_per_second": 43.123030613707535,
+              "predicted_n": 45,
+              "predicted_ms": 3550.601,
+              "predicted_per_token_ms": 80.69547727272727,
+              "predicted_per_second": 12.392268238532012,
+              "draft_n": 30,
+              "draft_n_accepted": 30
+            }
+          },
+          "prompt_tokens": 71,
+          "output_tokens": 45,
+          "native_cached_tokens": 463
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 7036.130083026364,
+          "first_content_or_tool_ms": 1844.2847080295905,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1770,
+          "model_cpu_seconds": 0.8064080416666666,
+          "output_characters": 118,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 211,
+              "prompt_n": 236,
+              "prompt_ms": 1832.986,
+              "prompt_per_token_ms": 7.766889830508475,
+              "prompt_per_second": 128.75166531550158,
+              "predicted_n": 69,
+              "predicted_ms": 5191.667,
+              "predicted_per_token_ms": 76.34804411764706,
+              "predicted_per_second": 13.097912481674959,
+              "draft_n": 46,
+              "draft_n_accepted": 45
+            }
+          },
+          "prompt_tokens": 236,
+          "output_tokens": 69,
+          "native_cached_tokens": 211
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 7162.527290987782,
+          "first_content_or_tool_ms": 1876.4284999342635,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2056,
+          "model_cpu_seconds": 0.8778014999999997,
+          "output_characters": 118,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 442,
+              "prompt_n": 95,
+              "prompt_ms": 1868.958,
+              "prompt_per_token_ms": 19.67324210526316,
+              "prompt_per_second": 50.83046274983172,
+              "predicted_n": 69,
+              "predicted_ms": 5285.785,
+              "predicted_per_token_ms": 77.73213235294118,
+              "predicted_per_second": 12.864692756137453,
+              "draft_n": 46,
+              "draft_n_accepted": 46
+            }
+          },
+          "prompt_tokens": 95,
+          "output_tokens": 69,
+          "native_cached_tokens": 442
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 19657.730875071138,
+          "first_content_or_tool_ms": 7812.278459081426,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 5903,
+          "model_cpu_seconds": 2.989876999999999,
+          "output_characters": 592,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 210,
+              "prompt_n": 1168,
+              "prompt_ms": 7802.926,
+              "prompt_per_token_ms": 6.680587328767124,
+              "prompt_per_second": 149.6874377637312,
+              "predicted_n": 149,
+              "predicted_ms": 11844.942,
+              "predicted_per_token_ms": 80.03339189189188,
+              "predicted_per_second": 12.494784693753672,
+              "draft_n": 100,
+              "draft_n_accepted": 98
+            }
+          },
+          "prompt_tokens": 1168,
+          "output_tokens": 149,
+          "native_cached_tokens": 210
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 14567.31445796322,
+          "first_content_or_tool_ms": 2693.6487909406424,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6634,
+          "model_cpu_seconds": 1.0547873333333335,
+          "output_characters": 592,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1374,
+              "prompt_n": 174,
+              "prompt_ms": 2681.161,
+              "prompt_per_token_ms": 15.408971264367816,
+              "prompt_per_second": 64.89725906053384,
+              "predicted_n": 149,
+              "predicted_ms": 11873.514,
+              "predicted_per_token_ms": 80.22644594594594,
+              "predicted_per_second": 12.46471769014632,
+              "draft_n": 100,
+              "draft_n_accepted": 98
+            }
+          },
+          "prompt_tokens": 174,
+          "output_tokens": 149,
+          "native_cached_tokens": 1374
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 15849.506917060353,
+          "first_content_or_tool_ms": 2779.2596250073984,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 5859,
+          "model_cpu_seconds": 1.2565598749999995,
+          "output_characters": 439,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1121,
+              "prompt_n": 296,
+              "prompt_ms": 2772.128,
+              "prompt_per_token_ms": 9.365297297297298,
+              "prompt_per_second": 106.77717623428643,
+              "predicted_n": 166,
+              "predicted_ms": 13069.54,
+              "predicted_per_token_ms": 79.20933333333333,
+              "predicted_per_second": 12.624774858181697,
+              "draft_n": 110,
+              "draft_n_accepted": 110
+            }
+          },
+          "prompt_tokens": 296,
+          "output_tokens": 166,
+          "native_cached_tokens": 1121
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 15844.625917030498,
+          "first_content_or_tool_ms": 2762.209792039357,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 6449,
+          "model_cpu_seconds": 1.0787835833333324,
+          "output_characters": 439,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1413,
+              "prompt_n": 191,
+              "prompt_ms": 2750.731,
+              "prompt_per_token_ms": 14.401732984293195,
+              "prompt_per_second": 69.43608807985949,
+              "predicted_n": 166,
+              "predicted_ms": 13082.156,
+              "predicted_per_token_ms": 79.28579393939394,
+              "predicted_per_second": 12.612599941477534,
+              "draft_n": 110,
+              "draft_n_accepted": 110
+            }
+          },
+          "prompt_tokens": 191,
+          "output_tokens": 166,
+          "native_cached_tokens": 1413
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 7367.960916948505,
+          "first_content_or_tool_ms": 3451.008207979612,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6254,
+          "model_cpu_seconds": 1.5372053333333335,
+          "output_characters": 75,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1160,
+              "prompt_n": 413,
+              "prompt_ms": 3442.847,
+              "prompt_per_token_ms": 8.336191283292978,
+              "prompt_per_second": 119.9588596298354,
+              "predicted_n": 46,
+              "predicted_ms": 3916.334,
+              "predicted_per_token_ms": 87.02964444444444,
+              "predicted_per_second": 11.490337647401882,
+              "draft_n": 34,
+              "draft_n_accepted": 28
+            }
+          },
+          "prompt_tokens": 413,
+          "output_tokens": 46,
+          "native_cached_tokens": 1160
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 5167.930166935548,
+          "first_content_or_tool_ms": 1710.5087919626385,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6484,
+          "model_cpu_seconds": 0.21804479166666724,
+          "output_characters": 75,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1569,
+              "prompt_n": 71,
+              "prompt_ms": 1698.987,
+              "prompt_per_token_ms": 23.929394366197183,
+              "prompt_per_second": 41.789607572041454,
+              "predicted_n": 46,
+              "predicted_ms": 3457.083,
+              "predicted_per_token_ms": 76.82406666666667,
+              "predicted_per_second": 13.016754298349214,
+              "draft_n": 30,
+              "draft_n_accepted": 30
+            }
+          },
+          "prompt_tokens": 71,
+          "output_tokens": 46,
+          "native_cached_tokens": 1569
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 18954.0604170179,
+          "first_content_or_tool_ms": 3513.1917080143467,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6056,
+          "model_cpu_seconds": 1.7530625416666652,
+          "output_characters": 332,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1160,
+              "prompt_n": 385,
+              "prompt_ms": 3506.125,
+              "prompt_per_token_ms": 9.106818181818182,
+              "prompt_per_second": 109.80783628649863,
+              "predicted_n": 195,
+              "predicted_ms": 15440.535,
+              "predicted_per_token_ms": 79.59038659793815,
+              "predicted_per_second": 12.564331482037376,
+              "draft_n": 130,
+              "draft_n_accepted": 129
+            }
+          },
+          "prompt_tokens": 385,
+          "output_tokens": 195,
+          "native_cached_tokens": 1160
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 18318.12374992296,
+          "first_content_or_tool_ms": 2738.0328339058906,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6612,
+          "model_cpu_seconds": 1.0918881666666649,
+          "output_characters": 332,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1541,
+              "prompt_n": 220,
+              "prompt_ms": 2729.6,
+              "prompt_per_token_ms": 12.407272727272726,
+              "prompt_per_second": 80.5978898007034,
+              "predicted_n": 195,
+              "predicted_ms": 15579.629,
+              "predicted_per_token_ms": 80.30736597938144,
+              "predicted_per_second": 12.452157878727407,
+              "draft_n": 130,
+              "draft_n_accepted": 130
+            }
+          },
+          "prompt_tokens": 220,
+          "output_tokens": 195,
+          "native_cached_tokens": 1541
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "backend": "litert",
+      "load_ready_ms": 4590.084208059125,
+      "previous_unload_ms": 204.50041606090963,
+      "shutdown": {
+        "stop_ms": 23.740791948512197,
+        "exited": true
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/ce8841b749d24337a8c38fcc54d92387/server.log",
+        "peak_server_rss_bytes": 785252352,
+        "peak_server_charged_bytes": 2873200600,
+        "host_swap_before": 3400597504,
+        "host_swap_peak": 3400597504,
+        "host_swap_after": 3400597504,
+        "guard_stop_reason": null,
+        "deadline_seconds": 1100
+      },
+      "strict_correct": 6,
+      "requests": 24,
+      "cases": [
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 1494.790583034046,
+          "first_content_or_tool_ms": 1344.174874946475,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 251,
+          "model_cpu_seconds": 0.34574279166666677,
+          "output_characters": 50,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 53,
+              "total_tokens": 67
+            }
+          },
+          "prompt_tokens": 53,
+          "output_tokens": 14,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 1023.3907089568675,
+          "first_content_or_tool_ms": 656.543374992907,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 440,
+          "model_cpu_seconds": 0.01779954166666642,
+          "output_characters": 50,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 88,
+              "total_tokens": 102
+            }
+          },
+          "prompt_tokens": 88,
+          "output_tokens": 14,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 2644.8299170006067,
+          "first_content_or_tool_ms": 1844.9000839609653,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 392,
+          "model_cpu_seconds": 0.024539458333333042,
+          "output_characters": 93,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 90,
+              "total_tokens": 119
+            }
+          },
+          "prompt_tokens": 90,
+          "output_tokens": 29,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 1789.2245419789106,
+          "first_content_or_tool_ms": 1064.4422080367804,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 625,
+          "model_cpu_seconds": 0.022283333333333433,
+          "output_characters": 93,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 140,
+              "total_tokens": 169
+            }
+          },
+          "prompt_tokens": 140,
+          "output_tokens": 29,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 2076.3799579581246,
+          "first_content_or_tool_ms": 1000.8314169244841,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 402,
+          "model_cpu_seconds": 0.027586791666666555,
+          "output_characters": 72,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 43,
+              "prompt_tokens": 103,
+              "total_tokens": 146
+            }
+          },
+          "prompt_tokens": 103,
+          "output_tokens": 43,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 2782.357958960347,
+          "first_content_or_tool_ms": 1672.8172089206055,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 629,
+          "model_cpu_seconds": 0.04320454166666654,
+          "output_characters": 72,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 43,
+              "prompt_tokens": 167,
+              "total_tokens": 210
+            }
+          },
+          "prompt_tokens": 167,
+          "output_tokens": 43,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 1912.7778749680147,
+          "first_content_or_tool_ms": 992.4582910025492,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 335,
+          "model_cpu_seconds": 0.028054249999999947,
+          "output_characters": 52,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 31,
+              "prompt_tokens": 85,
+              "total_tokens": 116
+            }
+          },
+          "prompt_tokens": 85,
+          "output_tokens": 31,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 2060.761334025301,
+          "first_content_or_tool_ms": 1254.4910419965163,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 537,
+          "model_cpu_seconds": 0.03502133333333335,
+          "output_characters": 52,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 31,
+              "prompt_tokens": 137,
+              "total_tokens": 168
+            }
+          },
+          "prompt_tokens": 137,
+          "output_tokens": 31,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 3154.836583067663,
+          "first_content_or_tool_ms": 2128.078915993683,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1668,
+          "model_cpu_seconds": 0.04080670833333344,
+          "output_characters": 197,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 379,
+              "total_tokens": 429
+            }
+          },
+          "prompt_tokens": 379,
+          "output_tokens": 50,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 4258.730084053241,
+          "first_content_or_tool_ms": 2892.5549590494484,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2004,
+          "model_cpu_seconds": 0.04690887500000018,
+          "output_characters": 197,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 450,
+              "total_tokens": 500
+            }
+          },
+          "prompt_tokens": 450,
+          "output_tokens": 50,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 4516.149792005308,
+          "first_content_or_tool_ms": 2959.8110830411315,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 1758,
+          "model_cpu_seconds": 0.047038208333333165,
+          "output_characters": 186,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 416,
+              "total_tokens": 481
+            }
+          },
+          "prompt_tokens": 416,
+          "output_tokens": 65,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 4412.830458022654,
+          "first_content_or_tool_ms": 2938.3435420459136,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 2087,
+          "model_cpu_seconds": 0.0394748749999998,
+          "output_characters": 186,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 502,
+              "total_tokens": 567
+            }
+          },
+          "prompt_tokens": 502,
+          "output_tokens": 65,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 3979.477458051406,
+          "first_content_or_tool_ms": 3048.664833069779,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1873,
+          "model_cpu_seconds": 0.028962708333333254,
+          "output_characters": 74,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 45,
+              "prompt_tokens": 468,
+              "total_tokens": 513
+            }
+          },
+          "prompt_tokens": 468,
+          "output_tokens": 45,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 4147.512334049679,
+          "first_content_or_tool_ms": 3226.432583993301,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2102,
+          "model_cpu_seconds": 0.035388541666666606,
+          "output_characters": 74,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 45,
+              "prompt_tokens": 534,
+              "total_tokens": 579
+            }
+          },
+          "prompt_tokens": 534,
+          "output_tokens": 45,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 4659.903333988041,
+          "first_content_or_tool_ms": 2972.0783750526607,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1770,
+          "model_cpu_seconds": 0.03959950000000001,
+          "output_characters": 118,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 69,
+              "prompt_tokens": 447,
+              "total_tokens": 516
+            }
+          },
+          "prompt_tokens": 447,
+          "output_tokens": 69,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 5659.329209011048,
+          "first_content_or_tool_ms": 3518.741542007774,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2056,
+          "model_cpu_seconds": 0.05503504166666673,
+          "output_characters": 118,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 69,
+              "prompt_tokens": 537,
+              "total_tokens": 606
+            }
+          },
+          "prompt_tokens": 537,
+          "output_tokens": 69,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 12504.143917001784,
+          "first_content_or_tool_ms": 8083.811167045496,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 5903,
+          "model_cpu_seconds": 0.09110941666666661,
+          "output_characters": 592,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 149,
+              "prompt_tokens": 1378,
+              "total_tokens": 1527
+            }
+          },
+          "prompt_tokens": 1378,
+          "output_tokens": 149,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 13313.986541936174,
+          "first_content_or_tool_ms": 8728.763832943514,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6634,
+          "model_cpu_seconds": 0.09469812499999986,
+          "output_characters": 592,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 149,
+              "prompt_tokens": 1548,
+              "total_tokens": 1697
+            }
+          },
+          "prompt_tokens": 1548,
+          "output_tokens": 149,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 14430.572250043042,
+          "first_content_or_tool_ms": 8410.483708954416,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 5859,
+          "model_cpu_seconds": 0.1268035833333332,
+          "output_characters": 439,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 1417,
+              "total_tokens": 1583
+            }
+          },
+          "prompt_tokens": 1417,
+          "output_tokens": 166,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 13927.17099993024,
+          "first_content_or_tool_ms": 8710.581708000973,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 6449,
+          "model_cpu_seconds": 0.10066375000000027,
+          "output_characters": 439,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 1604,
+              "total_tokens": 1770
+            }
+          },
+          "prompt_tokens": 1604,
+          "output_tokens": 166,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 10613.6191659607,
+          "first_content_or_tool_ms": 8995.33912492916,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6254,
+          "model_cpu_seconds": 0.07055487499999957,
+          "output_characters": 75,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 46,
+              "prompt_tokens": 1573,
+              "total_tokens": 1619
+            }
+          },
+          "prompt_tokens": 1573,
+          "output_tokens": 46,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 10278.031750000082,
+          "first_content_or_tool_ms": 9071.740334038623,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6484,
+          "model_cpu_seconds": 0.05634633333333405,
+          "output_characters": 75,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 46,
+              "prompt_tokens": 1640,
+              "total_tokens": 1686
+            }
+          },
+          "prompt_tokens": 1640,
+          "output_tokens": 46,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 15168.80916710943,
+          "first_content_or_tool_ms": 8901.348500046879,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6056,
+          "model_cpu_seconds": 0.10438325000000015,
+          "output_characters": 332,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 195,
+              "prompt_tokens": 1545,
+              "total_tokens": 1740
+            }
+          },
+          "prompt_tokens": 1545,
+          "output_tokens": 195,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 15938.052000012249,
+          "first_content_or_tool_ms": 9758.272166945972,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6612,
+          "model_cpu_seconds": 0.11101645833333351,
+          "output_characters": 332,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 195,
+              "prompt_tokens": 1761,
+              "total_tokens": 1956
+            }
+          },
+          "prompt_tokens": 1761,
+          "output_tokens": 195,
+          "native_cached_tokens": null
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "backend": "litert",
+      "load_ready_ms": 4591.448207967915,
+      "previous_unload_ms": 23.740791948512197,
+      "shutdown": {
+        "stop_ms": 19.678083015605807,
+        "exited": true
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/f58f69e044a049e3af3f03ed496543a4/server.log",
+        "peak_server_rss_bytes": 800718848,
+        "peak_server_charged_bytes": 2878966976,
+        "host_swap_before": 3400597504,
+        "host_swap_peak": 3400597504,
+        "host_swap_after": 3400597504,
+        "guard_stop_reason": null,
+        "deadline_seconds": 1100
+      },
+      "strict_correct": 6,
+      "requests": 24,
+      "cases": [
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 593.9430419821292,
+          "first_content_or_tool_ms": 432.67545895650983,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 251,
+          "model_cpu_seconds": 0.2338182083333331,
+          "output_characters": 50,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 53,
+              "total_tokens": 67
+            }
+          },
+          "prompt_tokens": 53,
+          "output_tokens": 14,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 858.7058329721913,
+          "first_content_or_tool_ms": 621.0363330319524,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 440,
+          "model_cpu_seconds": 0.013993458333333209,
+          "output_characters": 50,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 14,
+              "prompt_tokens": 88,
+              "total_tokens": 102
+            }
+          },
+          "prompt_tokens": 88,
+          "output_tokens": 14,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 2217.078582965769,
+          "first_content_or_tool_ms": 1344.993583043106,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 392,
+          "model_cpu_seconds": 0.021893958333333297,
+          "output_characters": 93,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 90,
+              "total_tokens": 119
+            }
+          },
+          "prompt_tokens": 90,
+          "output_tokens": 29,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 1815.5482910806313,
+          "first_content_or_tool_ms": 1214.6083330735564,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 625,
+          "model_cpu_seconds": 0.042019583333333,
+          "output_characters": 93,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 140,
+              "total_tokens": 169
+            }
+          },
+          "prompt_tokens": 140,
+          "output_tokens": 29,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 2119.929499924183,
+          "first_content_or_tool_ms": 944.638125016354,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 402,
+          "model_cpu_seconds": 0.022428374999999945,
+          "output_characters": 72,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 43,
+              "prompt_tokens": 103,
+              "total_tokens": 146
+            }
+          },
+          "prompt_tokens": 103,
+          "output_tokens": 43,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 2994.2120839841664,
+          "first_content_or_tool_ms": 1847.275709034875,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 629,
+          "model_cpu_seconds": 0.03683416666666628,
+          "output_characters": 72,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 43,
+              "prompt_tokens": 167,
+              "total_tokens": 210
+            }
+          },
+          "prompt_tokens": 167,
+          "output_tokens": 43,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 1878.776166937314,
+          "first_content_or_tool_ms": 1032.4885419104248,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 335,
+          "model_cpu_seconds": 0.02524170833333328,
+          "output_characters": 52,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 31,
+              "prompt_tokens": 85,
+              "total_tokens": 116
+            }
+          },
+          "prompt_tokens": 85,
+          "output_tokens": 31,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 1891.8849170440808,
+          "first_content_or_tool_ms": 1180.2904580254108,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 537,
+          "model_cpu_seconds": 0.03132066666666644,
+          "output_characters": 52,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 31,
+              "prompt_tokens": 137,
+              "total_tokens": 168
+            }
+          },
+          "prompt_tokens": 137,
+          "output_tokens": 31,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 3319.46083297953,
+          "first_content_or_tool_ms": 2275.3862909739837,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1668,
+          "model_cpu_seconds": 0.02968720833333316,
+          "output_characters": 197,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 379,
+              "total_tokens": 429
+            }
+          },
+          "prompt_tokens": 379,
+          "output_tokens": 50,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 4087.3051250819117,
+          "first_content_or_tool_ms": 3003.584625083022,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2004,
+          "model_cpu_seconds": 0.03158316666666694,
+          "output_characters": 197,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 50,
+              "prompt_tokens": 450,
+              "total_tokens": 500
+            }
+          },
+          "prompt_tokens": 450,
+          "output_tokens": 50,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 4515.725250006653,
+          "first_content_or_tool_ms": 2789.222666993737,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 1758,
+          "model_cpu_seconds": 0.03531083333333329,
+          "output_characters": 186,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 416,
+              "total_tokens": 481
+            }
+          },
+          "prompt_tokens": 416,
+          "output_tokens": 65,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 4610.234791995026,
+          "first_content_or_tool_ms": 2787.9248339449987,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 2087,
+          "model_cpu_seconds": 0.03692200000000023,
+          "output_characters": 186,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 65,
+              "prompt_tokens": 502,
+              "total_tokens": 567
+            }
+          },
+          "prompt_tokens": 502,
+          "output_tokens": 65,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 3699.7514999238774,
+          "first_content_or_tool_ms": 2774.243082967587,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1873,
+          "model_cpu_seconds": 0.028688999999999854,
+          "output_characters": 74,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 45,
+              "prompt_tokens": 468,
+              "total_tokens": 513
+            }
+          },
+          "prompt_tokens": 468,
+          "output_tokens": 45,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 4254.651083960198,
+          "first_content_or_tool_ms": 3270.7217499846593,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2102,
+          "model_cpu_seconds": 0.034263749999999926,
+          "output_characters": 74,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 45,
+              "prompt_tokens": 534,
+              "total_tokens": 579
+            }
+          },
+          "prompt_tokens": 534,
+          "output_tokens": 45,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 4739.532666048035,
+          "first_content_or_tool_ms": 3074.137374991551,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1770,
+          "model_cpu_seconds": 0.03516733333333333,
+          "output_characters": 118,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 69,
+              "prompt_tokens": 447,
+              "total_tokens": 516
+            }
+          },
+          "prompt_tokens": 447,
+          "output_tokens": 69,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 5349.3042920017615,
+          "first_content_or_tool_ms": 3346.9074580352753,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2056,
+          "model_cpu_seconds": 0.04568829166666677,
+          "output_characters": 118,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 69,
+              "prompt_tokens": 537,
+              "total_tokens": 606
+            }
+          },
+          "prompt_tokens": 537,
+          "output_tokens": 69,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 12429.295209003612,
+          "first_content_or_tool_ms": 7696.467375033535,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 5903,
+          "model_cpu_seconds": 0.07431899999999991,
+          "output_characters": 592,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 149,
+              "prompt_tokens": 1378,
+              "total_tokens": 1527
+            }
+          },
+          "prompt_tokens": 1378,
+          "output_tokens": 149,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 13341.326875030063,
+          "first_content_or_tool_ms": 8501.94400001783,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6634,
+          "model_cpu_seconds": 0.08659550000000027,
+          "output_characters": 592,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 149,
+              "prompt_tokens": 1548,
+              "total_tokens": 1697
+            }
+          },
+          "prompt_tokens": 1548,
+          "output_tokens": 149,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 13630.578125012107,
+          "first_content_or_tool_ms": 8458.0017500557,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 5859,
+          "model_cpu_seconds": 0.0780401249999998,
+          "output_characters": 439,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 1417,
+              "total_tokens": 1583
+            }
+          },
+          "prompt_tokens": 1417,
+          "output_tokens": 166,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 14464.390416047536,
+          "first_content_or_tool_ms": 8958.307957975194,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 6449,
+          "model_cpu_seconds": 0.0934785416666668,
+          "output_characters": 439,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 166,
+              "prompt_tokens": 1604,
+              "total_tokens": 1770
+            }
+          },
+          "prompt_tokens": 1604,
+          "output_tokens": 166,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 10725.47891701106,
+          "first_content_or_tool_ms": 8865.864041959867,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6254,
+          "model_cpu_seconds": 0.06255554166666677,
+          "output_characters": 75,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 46,
+              "prompt_tokens": 1573,
+              "total_tokens": 1619
+            }
+          },
+          "prompt_tokens": 1573,
+          "output_tokens": 46,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 10377.476542023942,
+          "first_content_or_tool_ms": 8921.99004208669,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6484,
+          "model_cpu_seconds": 0.05374016666666659,
+          "output_characters": 75,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 46,
+              "prompt_tokens": 1640,
+              "total_tokens": 1686
+            }
+          },
+          "prompt_tokens": 1640,
+          "output_tokens": 46,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 15111.955750035122,
+          "first_content_or_tool_ms": 8633.683416992426,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6056,
+          "model_cpu_seconds": 0.09670545833333266,
+          "output_characters": 332,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 195,
+              "prompt_tokens": 1545,
+              "total_tokens": 1740
+            }
+          },
+          "prompt_tokens": 1545,
+          "output_tokens": 195,
+          "native_cached_tokens": null
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 16324.148625019006,
+          "first_content_or_tool_ms": 9878.994249971583,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6612,
+          "model_cpu_seconds": 0.09852262499999975,
+          "output_characters": 332,
+          "reported_usage": {
+            "usage": {
+              "completion_tokens": 195,
+              "prompt_tokens": 1761,
+              "total_tokens": 1956
+            }
+          },
+          "prompt_tokens": 1761,
+          "output_tokens": 195,
+          "native_cached_tokens": null
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "backend": "llama",
+      "load_ready_ms": 3055.0107080489397,
+      "previous_unload_ms": 19.678083015605807,
+      "shutdown": {
+        "stop_ms": 201.6070419922471,
+        "exited": true
+      },
+      "resources": {
+        "log": ".native-runtime/inference-cancel/cad95fb3fed94b4e9d670c43d4f9ee3c/server.log",
+        "peak_server_rss_bytes": 9423290368,
+        "peak_server_charged_bytes": 3235406296,
+        "host_swap_before": 3400597504,
+        "host_swap_peak": 3400597504,
+        "host_swap_after": 3333488640,
+        "guard_stop_reason": null,
+        "deadline_seconds": 1100
+      },
+      "strict_correct": 6,
+      "requests": 24,
+      "cases": [
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 1932.3021660093218,
+          "first_content_or_tool_ms": 931.0034579830244,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 251,
+          "model_cpu_seconds": 0.05768437500000012,
+          "output_characters": 50,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 53,
+              "prompt_ms": 915.101,
+              "prompt_per_token_ms": 17.266056603773585,
+              "prompt_per_second": 57.91710423221044,
+              "predicted_n": 14,
+              "predicted_ms": 1001.192,
+              "predicted_per_token_ms": 77.01476923076923,
+              "predicted_per_second": 12.984522449240504,
+              "draft_n": 10,
+              "draft_n_accepted": 8
+            }
+          },
+          "prompt_tokens": 53,
+          "output_tokens": 14,
+          "native_cached_tokens": 0
+        },
+        {
+          "case": "conversation-short",
+          "family": "conversation",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 2601.4430000213906,
+          "first_content_or_tool_ms": 1561.4451660076156,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 440,
+          "model_cpu_seconds": 0.0645026666666666,
+          "output_characters": 50,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 48,
+              "prompt_n": 40,
+              "prompt_ms": 1556.122,
+              "prompt_per_token_ms": 38.90305,
+              "prompt_per_second": 25.704925449289963,
+              "predicted_n": 14,
+              "predicted_ms": 1039.997,
+              "predicted_per_token_ms": 79.99976923076923,
+              "predicted_per_second": 12.500036057796319,
+              "draft_n": 10,
+              "draft_n_accepted": 8
+            }
+          },
+          "prompt_tokens": 40,
+          "output_tokens": 14,
+          "native_cached_tokens": 48
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 3666.7895830469206,
+          "first_content_or_tool_ms": 1164.4261659821495,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 392,
+          "model_cpu_seconds": 0.07717266666666667,
+          "output_characters": 93,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 73,
+              "prompt_ms": 1157.966,
+              "prompt_per_token_ms": 15.862547945205478,
+              "prompt_per_second": 63.04157462308911,
+              "predicted_n": 29,
+              "predicted_ms": 2502.302,
+              "predicted_per_token_ms": 89.36792857142858,
+              "predicted_per_second": 11.189696527437533,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "prompt_tokens": 73,
+          "output_tokens": 29,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "coding-short",
+          "family": "coding",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 3797.3113749176264,
+          "first_content_or_tool_ms": 1564.0687919221818,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 625,
+          "model_cpu_seconds": 0.09687195833333329,
+          "output_characters": 93,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 85,
+              "prompt_n": 55,
+              "prompt_ms": 1557.61,
+              "prompt_per_token_ms": 28.320181818181815,
+              "prompt_per_second": 35.31050776510166,
+              "predicted_n": 29,
+              "predicted_ms": 2233.247,
+              "predicted_per_token_ms": 79.75882142857142,
+              "predicted_per_second": 12.537798102941592,
+              "draft_n": 20,
+              "draft_n_accepted": 18
+            }
+          },
+          "prompt_tokens": 55,
+          "output_tokens": 29,
+          "native_cached_tokens": 85
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 4565.6124169472605,
+          "first_content_or_tool_ms": 1363.0349999293685,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 402,
+          "model_cpu_seconds": 0.7156422083333333,
+          "output_characters": 72,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 86,
+              "prompt_ms": 1356.544,
+              "prompt_per_token_ms": 15.773767441860466,
+              "prompt_per_second": 63.396395546329494,
+              "predicted_n": 43,
+              "predicted_ms": 3202.232,
+              "predicted_per_token_ms": 76.24361904761905,
+              "predicted_per_second": 13.115851693443823,
+              "draft_n": 28,
+              "draft_n_accepted": 28
+            }
+          },
+          "prompt_tokens": 86,
+          "output_tokens": 43,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "bookkeeping-short",
+          "family": "bookkeeping",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 4773.54720805306,
+          "first_content_or_tool_ms": 1713.406917057,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 629,
+          "model_cpu_seconds": 0.1366985833333335,
+          "output_characters": 72,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 98,
+              "prompt_n": 69,
+              "prompt_ms": 1705.782,
+              "prompt_per_token_ms": 24.721478260869564,
+              "prompt_per_second": 40.450655476491136,
+              "predicted_n": 43,
+              "predicted_ms": 3059.7,
+              "predicted_per_token_ms": 72.85,
+              "predicted_per_second": 13.726835964310226,
+              "draft_n": 28,
+              "draft_n_accepted": 28
+            }
+          },
+          "prompt_tokens": 69,
+          "output_tokens": 43,
+          "native_cached_tokens": 98
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "fresh_prompt",
+          "wall_ms": 3300.9420420276,
+          "first_content_or_tool_ms": 1078.0124170705676,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 335,
+          "model_cpu_seconds": 0.09968862499999986,
+          "output_characters": 52,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 68,
+              "prompt_ms": 1070.274,
+              "prompt_per_token_ms": 15.739323529411763,
+              "prompt_per_second": 63.53513212504462,
+              "predicted_n": 31,
+              "predicted_ms": 2222.703,
+              "predicted_per_token_ms": 74.09009999999999,
+              "predicted_per_second": 13.497079906762172,
+              "draft_n": 20,
+              "draft_n_accepted": 20
+            }
+          },
+          "prompt_tokens": 68,
+          "output_tokens": 31,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "document-short",
+          "family": "document",
+          "size": "short",
+          "phase": "cached_followup",
+          "wall_ms": 3968.9124589785933,
+          "first_content_or_tool_ms": 1576.7060839571059,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 537,
+          "model_cpu_seconds": 0.09831429166666683,
+          "output_characters": 52,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 80,
+              "prompt_n": 57,
+              "prompt_ms": 1569.57,
+              "prompt_per_token_ms": 27.536315789473683,
+              "prompt_per_second": 36.31567881649114,
+              "predicted_n": 31,
+              "predicted_ms": 2391.868,
+              "predicted_per_token_ms": 79.72893333333333,
+              "predicted_per_second": 12.542498164614436,
+              "draft_n": 20,
+              "draft_n_accepted": 20
+            }
+          },
+          "prompt_tokens": 57,
+          "output_tokens": 31,
+          "native_cached_tokens": 80
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 6551.685041980818,
+          "first_content_or_tool_ms": 2727.2419169312343,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1668,
+          "model_cpu_seconds": 1.379223833333333,
+          "output_characters": 197,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 17,
+              "prompt_n": 362,
+              "prompt_ms": 2719.193,
+              "prompt_per_token_ms": 7.5115828729281775,
+              "prompt_per_second": 133.12773311787726,
+              "predicted_n": 50,
+              "predicted_ms": 3824.25,
+              "predicted_per_token_ms": 78.04591836734694,
+              "predicted_per_second": 12.812969863371904,
+              "draft_n": 34,
+              "draft_n_accepted": 32
+            }
+          },
+          "prompt_tokens": 362,
+          "output_tokens": 50,
+          "native_cached_tokens": 17
+        },
+        {
+          "case": "conversation-medium",
+          "family": "conversation",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 5597.525916993618,
+          "first_content_or_tool_ms": 1661.482458934188,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2004,
+          "model_cpu_seconds": 0.18925770833333333,
+          "output_characters": 197,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 374,
+              "prompt_n": 76,
+              "prompt_ms": 1653.603,
+              "prompt_per_token_ms": 21.757934210526315,
+              "prompt_per_second": 45.96024559703871,
+              "predicted_n": 50,
+              "predicted_ms": 3936.025,
+              "predicted_per_token_ms": 80.32704081632653,
+              "predicted_per_second": 12.449107919792176,
+              "draft_n": 34,
+              "draft_n_accepted": 32
+            }
+          },
+          "prompt_tokens": 76,
+          "output_tokens": 50,
+          "native_cached_tokens": 374
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 7487.6238339347765,
+          "first_content_or_tool_ms": 2594.6816250216216,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 1758,
+          "model_cpu_seconds": 0.7971908750000001,
+          "output_characters": 186,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 122,
+              "prompt_n": 294,
+              "prompt_ms": 2587.921,
+              "prompt_per_token_ms": 8.80245238095238,
+              "prompt_per_second": 113.60470431670828,
+              "predicted_n": 65,
+              "predicted_ms": 4892.736,
+              "predicted_per_token_ms": 76.449,
+              "predicted_per_second": 13.08061583539353,
+              "draft_n": 44,
+              "draft_n_accepted": 42
+            }
+          },
+          "prompt_tokens": 294,
+          "output_tokens": 65,
+          "native_cached_tokens": 122
+        },
+        {
+          "case": "coding-medium",
+          "family": "coding",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 6654.650916927494,
+          "first_content_or_tool_ms": 1757.9773749457672,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 2087,
+          "model_cpu_seconds": 0.21809262499999993,
+          "output_characters": 186,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 411,
+              "prompt_n": 91,
+              "prompt_ms": 1749.757,
+              "prompt_per_token_ms": 19.228098901098903,
+              "prompt_per_second": 52.00722157419573,
+              "predicted_n": 65,
+              "predicted_ms": 4896.661,
+              "predicted_per_token_ms": 76.510328125,
+              "predicted_per_second": 13.070130850389683,
+              "draft_n": 44,
+              "draft_n_accepted": 42
+            }
+          },
+          "prompt_tokens": 91,
+          "output_tokens": 65,
+          "native_cached_tokens": 411
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 6107.010083971545,
+          "first_content_or_tool_ms": 2731.7780420416966,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1873,
+          "model_cpu_seconds": 0.8073060416666669,
+          "output_characters": 74,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 159,
+              "prompt_n": 309,
+              "prompt_ms": 2725.754,
+              "prompt_per_token_ms": 8.821210355987054,
+              "prompt_per_second": 113.36312814729429,
+              "predicted_n": 45,
+              "predicted_ms": 3374.846,
+              "predicted_per_token_ms": 76.70104545454545,
+              "predicted_per_second": 13.037631939353677,
+              "draft_n": 30,
+              "draft_n_accepted": 30
+            }
+          },
+          "prompt_tokens": 309,
+          "output_tokens": 45,
+          "native_cached_tokens": 159
+        },
+        {
+          "case": "bookkeeping-medium",
+          "family": "bookkeeping",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 5050.137958023697,
+          "first_content_or_tool_ms": 1649.909833096899,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2102,
+          "model_cpu_seconds": 0.19095162499999918,
+          "output_characters": 74,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 463,
+              "prompt_n": 71,
+              "prompt_ms": 1639.422,
+              "prompt_per_token_ms": 23.090450704225354,
+              "prompt_per_second": 43.30794633718469,
+              "predicted_n": 45,
+              "predicted_ms": 3400.102,
+              "predicted_per_token_ms": 77.27504545454545,
+              "predicted_per_second": 12.940788246940828,
+              "draft_n": 30,
+              "draft_n_accepted": 30
+            }
+          },
+          "prompt_tokens": 71,
+          "output_tokens": 45,
+          "native_cached_tokens": 463
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "fresh_prompt",
+          "wall_ms": 7234.260916942731,
+          "first_content_or_tool_ms": 1992.2985839657485,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 1770,
+          "model_cpu_seconds": 0.7927714583333338,
+          "output_characters": 118,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 211,
+              "prompt_n": 236,
+              "prompt_ms": 1986.155,
+              "prompt_per_token_ms": 8.415911016949153,
+              "prompt_per_second": 118.8225490961179,
+              "predicted_n": 69,
+              "predicted_ms": 5241.732,
+              "predicted_per_token_ms": 77.08429411764706,
+              "predicted_per_second": 12.97281127688329,
+              "draft_n": 46,
+              "draft_n_accepted": 45
+            }
+          },
+          "prompt_tokens": 236,
+          "output_tokens": 69,
+          "native_cached_tokens": 211
+        },
+        {
+          "case": "document-medium",
+          "family": "document",
+          "size": "medium",
+          "phase": "cached_followup",
+          "wall_ms": 7248.672374989837,
+          "first_content_or_tool_ms": 2082.349249976687,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 2056,
+          "model_cpu_seconds": 0.8430767500000007,
+          "output_characters": 118,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 442,
+              "prompt_n": 95,
+              "prompt_ms": 2075.592,
+              "prompt_per_token_ms": 21.848336842105265,
+              "prompt_per_second": 45.77007427278579,
+              "predicted_n": 69,
+              "predicted_ms": 5165.937,
+              "predicted_per_token_ms": 75.96966176470588,
+              "predicted_per_second": 13.163149298955835,
+              "draft_n": 46,
+              "draft_n_accepted": 46
+            }
+          },
+          "prompt_tokens": 95,
+          "output_tokens": 69,
+          "native_cached_tokens": 442
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 20708.480832981877,
+          "first_content_or_tool_ms": 7871.173166087829,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 5903,
+          "model_cpu_seconds": 3.2789190833333333,
+          "output_characters": 592,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 210,
+              "prompt_n": 1168,
+              "prompt_ms": 7860.43,
+              "prompt_per_token_ms": 6.729820205479452,
+              "prompt_per_second": 148.5923798061938,
+              "predicted_n": 149,
+              "predicted_ms": 12836.258,
+              "predicted_per_token_ms": 86.73147297297297,
+              "predicted_per_second": 11.529839926869654,
+              "draft_n": 100,
+              "draft_n_accepted": 98
+            }
+          },
+          "prompt_tokens": 1168,
+          "output_tokens": 149,
+          "native_cached_tokens": 210
+        },
+        {
+          "case": "conversation-long",
+          "family": "conversation",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 15366.65666603949,
+          "first_content_or_tool_ms": 2466.196750057861,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6634,
+          "model_cpu_seconds": 1.8391079583333327,
+          "output_characters": 592,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1374,
+              "prompt_n": 174,
+              "prompt_ms": 2452.734,
+              "prompt_per_token_ms": 14.096172413793102,
+              "prompt_per_second": 70.94124352661153,
+              "predicted_n": 149,
+              "predicted_ms": 12899.816,
+              "predicted_per_token_ms": 87.16091891891892,
+              "predicted_per_second": 11.473031863400221,
+              "draft_n": 100,
+              "draft_n_accepted": 98
+            }
+          },
+          "prompt_tokens": 174,
+          "output_tokens": 149,
+          "native_cached_tokens": 1374
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 16485.580582986586,
+          "first_content_or_tool_ms": 2883.413082920015,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 5859,
+          "model_cpu_seconds": 1.7430776666666676,
+          "output_characters": 439,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1121,
+              "prompt_n": 296,
+              "prompt_ms": 2867.823,
+              "prompt_per_token_ms": 9.688591216216215,
+              "prompt_per_second": 103.21418023357788,
+              "predicted_n": 166,
+              "predicted_ms": 13601.885,
+              "predicted_per_token_ms": 82.43566666666666,
+              "predicted_per_second": 12.130671594415038,
+              "draft_n": 110,
+              "draft_n_accepted": 110
+            }
+          },
+          "prompt_tokens": 296,
+          "output_tokens": 166,
+          "native_cached_tokens": 1121
+        },
+        {
+          "case": "coding-long",
+          "family": "coding",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 15528.853707946837,
+          "first_content_or_tool_ms": 2470.875957980752,
+          "correct": true,
+          "finish_reason": "stop",
+          "prompt_bytes": 6449,
+          "model_cpu_seconds": 1.0713163750000008,
+          "output_characters": 439,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1413,
+              "prompt_n": 191,
+              "prompt_ms": 2462.018,
+              "prompt_per_token_ms": 12.890146596858639,
+              "prompt_per_second": 77.57863671183557,
+              "predicted_n": 166,
+              "predicted_ms": 13057.719,
+              "predicted_per_token_ms": 79.1376909090909,
+              "predicted_per_second": 12.63620391892336,
+              "draft_n": 110,
+              "draft_n_accepted": 110
+            }
+          },
+          "prompt_tokens": 191,
+          "output_tokens": 166,
+          "native_cached_tokens": 1413
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 7573.057417059317,
+          "first_content_or_tool_ms": 3590.082957991399,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6254,
+          "model_cpu_seconds": 1.4551311666666673,
+          "output_characters": 75,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1160,
+              "prompt_n": 413,
+              "prompt_ms": 3582.967,
+              "prompt_per_token_ms": 8.675464891041162,
+              "prompt_per_second": 115.26759805490812,
+              "predicted_n": 46,
+              "predicted_ms": 3982.921,
+              "predicted_per_token_ms": 88.50935555555556,
+              "predicted_per_second": 11.298240663071148,
+              "draft_n": 34,
+              "draft_n_accepted": 28
+            }
+          },
+          "prompt_tokens": 413,
+          "output_tokens": 46,
+          "native_cached_tokens": 1160
+        },
+        {
+          "case": "bookkeeping-long",
+          "family": "bookkeeping",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 5149.125874973834,
+          "first_content_or_tool_ms": 1684.6210419898853,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6484,
+          "model_cpu_seconds": 0.20278508333333356,
+          "output_characters": 75,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1569,
+              "prompt_n": 71,
+              "prompt_ms": 1676.7,
+              "prompt_per_token_ms": 23.61549295774648,
+              "prompt_per_second": 42.34508260273156,
+              "predicted_n": 46,
+              "predicted_ms": 3464.336,
+              "predicted_per_token_ms": 76.98524444444443,
+              "predicted_per_second": 12.989502172999385,
+              "draft_n": 30,
+              "draft_n_accepted": 30
+            }
+          },
+          "prompt_tokens": 71,
+          "output_tokens": 46,
+          "native_cached_tokens": 1569
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "fresh_prompt",
+          "wall_ms": 19040.31241708435,
+          "first_content_or_tool_ms": 3619.7115830145776,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6056,
+          "model_cpu_seconds": 1.7576472083333323,
+          "output_characters": 332,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1160,
+              "prompt_n": 385,
+              "prompt_ms": 3612.818,
+              "prompt_per_token_ms": 9.383942857142857,
+              "prompt_per_second": 106.56501379255751,
+              "predicted_n": 195,
+              "predicted_ms": 15420.406,
+              "predicted_per_token_ms": 79.48662886597938,
+              "predicted_per_second": 12.580732310160963,
+              "draft_n": 130,
+              "draft_n_accepted": 129
+            }
+          },
+          "prompt_tokens": 385,
+          "output_tokens": 195,
+          "native_cached_tokens": 1160
+        },
+        {
+          "case": "document-long",
+          "family": "document",
+          "size": "long",
+          "phase": "cached_followup",
+          "wall_ms": 18264.85433394555,
+          "first_content_or_tool_ms": 2640.0240840157494,
+          "correct": false,
+          "finish_reason": "stop",
+          "prompt_bytes": 6612,
+          "model_cpu_seconds": 1.069654625,
+          "output_characters": 332,
+          "reported_usage": {
+            "timings": {
+              "cache_n": 1541,
+              "prompt_n": 220,
+              "prompt_ms": 2633.0,
+              "prompt_per_token_ms": 11.968181818181819,
+              "prompt_per_second": 83.55488036460312,
+              "predicted_n": 195,
+              "predicted_ms": 15624.594,
+              "predicted_per_token_ms": 80.5391443298969,
+              "predicted_per_second": 12.416322625727108,
+              "draft_n": 130,
+              "draft_n_accepted": 130
+            }
+          },
+          "prompt_tokens": 220,
+          "output_tokens": 195,
+          "native_cached_tokens": 1541
+        }
+      ]
+    }
+  ],
+  "directional_component_overheads": [
+    {
+      "from": "llama",
+      "to": "litert",
+      "unload_plus_ready_ms": 4794.584624120034,
+      "limit": "Component sum excludes between-component framework overhead and is not full user-visible switching latency."
+    },
+    {
+      "from": "litert",
+      "to": "llama",
+      "unload_plus_ready_ms": 3074.6887910645455,
+      "limit": "Component sum excludes between-component framework overhead and is not full user-visible switching latency."
+    }
+  ],
+  "strictly_reference_passing_pairs": [
+    {
+      "case": "coding-short",
+      "phase": "fresh_prompt",
+      "median_ms": {
+        "llama": 3669.775166490581,
+        "litert": 2430.9542499831878
+      },
+      "observed_range_ms": {
+        "llama": [
+          3666.7895830469206,
+          3672.760749934241
+        ],
+        "litert": [
+          2217.078582965769,
+          2644.8299170006067
+        ]
+      },
+      "litert_execution_saving_ms": 1238.8209165073931,
+      "optimistic_minimum_repeats_to_pay_component_switch": 4
+    },
+    {
+      "case": "coding-short",
+      "phase": "cached_followup",
+      "median_ms": {
+        "llama": 3793.796729471069,
+        "litert": 1802.386416529771
+      },
+      "observed_range_ms": {
+        "llama": [
+          3790.2820840245113,
+          3797.3113749176264
+        ],
+        "litert": [
+          1789.2245419789106,
+          1815.5482910806313
+        ]
+      },
+      "litert_execution_saving_ms": 1991.410312941298,
+      "optimistic_minimum_repeats_to_pay_component_switch": 3
+    },
+    {
+      "case": "coding-medium",
+      "phase": "fresh_prompt",
+      "median_ms": {
+        "llama": 7540.45137547655,
+        "litert": 4515.937521005981
+      },
+      "observed_range_ms": {
+        "llama": [
+          7487.6238339347765,
+          7593.278917018324
+        ],
+        "litert": [
+          4515.725250006653,
+          4516.149792005308
+        ]
+      },
+      "litert_execution_saving_ms": 3024.5138544705696,
+      "optimistic_minimum_repeats_to_pay_component_switch": 2
+    },
+    {
+      "case": "coding-medium",
+      "phase": "cached_followup",
+      "median_ms": {
+        "llama": 6720.0993544538505,
+        "litert": 4511.53262500884
+      },
+      "observed_range_ms": {
+        "llama": [
+          6654.650916927494,
+          6785.547791980207
+        ],
+        "litert": [
+          4412.830458022654,
+          4610.234791995026
+        ]
+      },
+      "litert_execution_saving_ms": 2208.5667294450104,
+      "optimistic_minimum_repeats_to_pay_component_switch": 3
+    },
+    {
+      "case": "coding-long",
+      "phase": "fresh_prompt",
+      "median_ms": {
+        "llama": 16167.54375002347,
+        "litert": 14030.575187527575
+      },
+      "observed_range_ms": {
+        "llama": [
+          15849.506917060353,
+          16485.580582986586
+        ],
+        "litert": [
+          13630.578125012107,
+          14430.572250043042
+        ]
+      },
+      "litert_execution_saving_ms": 2136.9685624958947,
+      "optimistic_minimum_repeats_to_pay_component_switch": 3
+    },
+    {
+      "case": "coding-long",
+      "phase": "cached_followup",
+      "median_ms": {
+        "llama": 15686.739812488668,
+        "litert": 14195.780707988888
+      },
+      "observed_range_ms": {
+        "llama": [
+          15528.853707946837,
+          15844.625917030498
+        ],
+        "litert": [
+          13927.17099993024,
+          14464.390416047536
+        ]
+      },
+      "litert_execution_saving_ms": 1490.9591044997796,
+      "optimistic_minimum_repeats_to_pay_component_switch": 4
+    }
+  ],
+  "resources": {
+    "elapsed_s": 723.7416176670231,
+    "stop_reason": null,
+    "exitcode": 0,
+    "cleanup_confirmed": true,
+    "sampled_process_tree_peak_rss_bytes": 10531569664,
+    "sampled_process_tree_peak_physical_bytes": 3283821664,
+    "whole_host_min_available": 5055676416,
+    "host_swap_start_bytes": 3400597504,
+    "host_swap_end_bytes": 3333488640
+  },
+  "original_backend_model_context_restored": true,
+  "private_settings_preserved": true,
+  "raw_receipt_hashes": {
+    "plan.json": "df31ee06bc3076a5b1354e1c231d45dcea19cd3ffd11bffd60ddd7981b1ee4b6",
+    "result.json": "c6983d2b6a4755c53992e942f4b138b5e4b8daa4ff5c6ff6e433cfccc23aa788",
+    "controller.json": "1186dd2d09822f84ba3404b9efe0a62e712baaeff261e12fcaaf09c66ce19cea",
+    "observer.json": "89400e6aed744bb3fd11f875e9d8b8d9b992d34a9ac92c5192c26d345ecc01ff"
+  },
+  "limits": [
+    "Frozen synthetic controls are development diagnostics, not representative open conversation, coding repair ability, real bookkeeping or held-out utility.",
+    "Conversation prompt asks to read a quoted description without explicitly banning enclosing quotes; strict reference failures here do not establish changed meaning or an unambiguous semantic defect.",
+    "Markdown fences violate the exact JSON-only contract; no after-the-fact fence stripping or hidden-test feedback.",
+    "Only pairs correct in both repeats on both engines enter speed calculations. Original failed outputs stay in private raw receipts.",
+    "Two blocks per backend and an interrupted context if guard fails cannot establish a stable population crossover or prediction model.",
+    "Unload-plus-ready component sums omit framework handoff overhead; optimistic repeat counts are lower bounds, not a fully measured switching recommendation.",
+    "No physical audio, microphone, whole-host energy or production policy change. Keep item 153 open for full handoff accounting and broader utility/uncertainty acceptance.",
+    "Native prompt_n and cache_n are separate reported counters; SDK prompt_tokens is a full request counter. Do not equate uncached prompt_n with total prompt length or infer SDK prefix-cache hits from a warm worker."
+  ]
+}

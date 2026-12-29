@@ -1,5 +1,14 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Switching calibration, fixed controls — 29 December 2026
+
+The M5 completes 96 model-only requests in Native/LiteRT/LiteRT/Native order, with fresh prompts and cached-history follow-ups at three sizes. Each engine passes 12 of its 48 strict outputs: the coding controls. Other controls add quotes or Markdown fences; the quoted-description prompt leaves the enclosing-quote expectation ambiguous, so those strict failures do not establish changed meaning. No failed pair enters the speed comparison.
+
+Across the six qualifying coding case/phase pairs, LiteRT execution medians are 1.239–3.025 s shorter. Unload-plus-ready components take 4.795 s toward LiteRT and 3.075 s back to Native. These exclude the framework gap and are not full user-visible switching times. A single control does not repay even that component cost. The separate full engine handoff preflight rejects an uncommitted checkpoint before model release; the matrix remains valid and the handoff will resume from a clean committed checkout.
+
+The matrix takes 723.742 s, reaches a minimum 4.708 GiB host available, ends with 64 MiB less swap and has no guard stop. Original Native backend/model/context and private settings are restored. CPU work, token counters, process memory and all failures remain in the [calibration data](routing-calibration-summary.json). These are frozen development controls, not broad coding/voice/quality or power scores. Current routing stays fixed.
+
+
 ## E2B audio prerequisites — 29 December 2026
 
 The first Small decoder worker fails before inference because its direct-file launch lacks the project import path. Its original chat worker and private settings are restored. The second proposal fixes that launch path but stops before model release: 1.350 GiB available is below the frozen 2 GiB requirement. Intel stops at its idle preflight after 71.25 MiB swap growth; this is not the 256 MiB runtime guard or a CPU incompatibility finding. Neither machine produces an audio-decoder answer.
