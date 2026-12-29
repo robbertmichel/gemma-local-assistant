@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "date": "2026-12-29",
+  "scope": "M5 installed Native 12B QAT Q4_0 and LiteRT 12B GPU, thinking off, 16K context. Exact synthetic tool-argument fidelity; no tool execution or broad quality/ASR/energy release.",
+  "repair": "Third and final generic instruction proposal preserves exact prose punctuation and decodes JSON source literals once. No output rewriting or automatic unescaping.",
+  "prior_failures": [
+    "Original parsed note omitted its final full stop; serialized JSON backslashes were not extra decoded characters.",
+    "First policy overescaped four development cases.",
+    "Second policy passed 30 held-out cases on each engine but still lost the original public full stop on LiteRT.",
+    "Final-policy LiteRT preflight initially blocked below its unchanged 6 GiB starting requirement; no inference. Owner closed unused apps before continuation."
+  ],
+  "final_native": {
+    "public_original_passed": true,
+    "fresh_held_out_passed": 30,
+    "fresh_held_out_total": 30,
+    "new_swap_peak_bytes": 0,
+    "model_and_settings_preserved": true
+  },
+  "final_litert": {
+    "public_original_passed_separate_run": true,
+    "fresh_held_out_passed": 30,
+    "fresh_held_out_total": 30,
+    "guard_elapsed_seconds": 40.738014166941866,
+    "minimum_host_available_bytes": 5231984640,
+    "overlapping_tree_peak_charged_bytes": 2354958872,
+    "host_swap_start_bytes": 2194538496,
+    "host_swap_end_bytes": 2194538496,
+    "guard_stop_reason": null,
+    "cleanup_confirmed": true,
+    "original_state_restored": true,
+    "model_identity_preserved": true,
+    "private_settings_preserved": true
+  },
+  "limits": [
+    "Same 256 MiB new-host-swap limit; 240-second whole-trial and 30-second per-answer deadlines.",
+    "Literal cases cover empty strings, quotes, backslashes, newlines, multiple spaces and punctuation. Hidden results were not repair feedback.",
+    "Single-machine correctness gate. Process-tree charged memory overlaps; not a controlled whole-app memory saving. No timing improvement or energy claim.",
+    "Whole-app released-memory preflight remains below 12 GiB: latest 9.882781982421875 GiB, stable swap, no workload or sudo capture. Item 48 remains open."
+  ],
+  "source_sha256": {
+    "tool_fidelity.py": "465a785be0752c0a84f22ac42dce6a1fee464acc73ff742574f83cc13d8adb9f",
+    "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+    "local_gemma.py": "f5c564f87e7dc0a7c4c62e613c680fb400dc60bd3752f833d77bb612258d1bbb",
+    "inference_backends/litert_http.py": "637e4fe46296c9b17bd2d693b704eaf5d7c4cdeca11c2cba43793a1e1e49d6c8",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "tests/test_tool_fidelity.py": "bacd9a060964d4c0d6587d54375c7de132281c63e312ee305ad222e107932071",
+    "tests/test_model_integrity.py": "cb0563ff0162d5545effb2dfd1d878f0598757ed12dba67b140dba530700e5b9"
+  }
+}

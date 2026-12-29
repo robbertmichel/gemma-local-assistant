@@ -64,6 +64,9 @@ def stream(lm,engine,payload,state,cancelled,active):
     definition=constraints.schema(payload['response_format']) if 'response_format' in payload else None
     conversation_options,send_options=constraints.options(lm,definition)
     history=wire_messages(payload['messages'])
+    if payload.get('tools'):
+        from tool_fidelity import messages_with_fidelity
+        history=messages_with_fidelity(history)
     if not history:raise ValueError('Messages must not be empty')
     while not state.lock.acquire(timeout=.05):
         if cancelled.is_set():raise InterruptedError('Caller stopped')

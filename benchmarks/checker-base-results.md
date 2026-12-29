@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Exact tool-note repair and resource gate — 29 December 2026
+
+The final shared tool instruction preserves the original missing full stop on both installed M5 engines. Native passes the original public case plus 30 fresh held-out cases; LiteRT passes the original separately, then all 30 fresh cases. Checks compare decoded values and exact types, including empty strings, quotes, backslashes, newlines, multiple spaces and punctuation. No tool is executed and no output is rewritten. Earlier instruction failures remain recorded; this is the third and final proposal, with hidden results excluded from repair feedback.
+
+The LiteRT final continuation completes in 40.738 s under the unchanged guard, without ending swap growth. Minimum host availability is 4.873 GiB and overlapping process-tree charged peak is 2.193 GiB; these are component observations, not whole-app memory savings. Owned cleanup and exact original Native/model/context/settings restoration pass. Full-byte checksum verification now uses Darwin descriptor-local cache/read-ahead hints, without skipping bytes or globally purging caches. No general memory or speed gain is established by that change.
+
+Current source checks: 875 Python methods pass with eleven default skips; all 31 Node tests pass. The fresh whole-app preflight after the owner closes unused apps still records only 9.883 GiB minimum released availability, below the fixed 12 GiB requirement, with stable swap. It starts neither a workload nor the administrator-only Apple power sampler and restores the original model/settings. **Item 48 remains open for whole-app memory and energy qualification.** A standalone owner-Terminal capture is prepared; its source manifest must match and its memory prerequisite must pass before capture. No cross-machine qualification or performance-graph improvement point follows from this correctness repair.
+
+[Exact results, retained failures and source hashes](litert-tool-fidelity-summary.json).
+
 ## Explicit JSON output repair — 29 December 2026
 
 The production LiteRT adapter now accepts explicit JSON-object and bounded strict-schema requests, enables LL_GUIDANCE, forwards the SDK response format and validates the completed output. The public chat client forwards both parameter forms; visualization planning requests JSON explicitly. Ordinary conversation and tool requests keep their existing formats. Invalid or incomplete structured output cannot be accepted by stripping fences.

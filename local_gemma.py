@@ -377,6 +377,9 @@ def _chat(model, messages, stream=False, think=False, options=None, tools=None, 
         response_format = copy_object(response_format)
     options = options or {}
     api_messages = _messages_for_api(messages)
+    if tools and TARGET != backend_selection.target():
+        from tool_fidelity import messages_with_fidelity
+        api_messages = messages_with_fidelity(api_messages)
     from model_messages import has_images
     vision = has_images(api_messages)
     if vision and PROFILE == FULL and (not TARGET.is_file() or not MMPROJ.is_file()):

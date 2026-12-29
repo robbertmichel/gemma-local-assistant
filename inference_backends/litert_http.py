@@ -97,10 +97,7 @@ def engine_options(args, lm):
 
 def main() -> None:
     import litert_lm as lm
-    import hashlib
-    def sha256(path):
-        with path.open("rb") as source:
-            return hashlib.file_digest(source,"sha256").hexdigest()
+    from model_integrity import model_sha256
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model',type=Path,required=True)
     parser.add_argument('--port',type=int,required=True)
@@ -113,7 +110,7 @@ def main() -> None:
     root=Path(__file__).resolve().parents[1]
     provenance=json.loads((root/'benchmarks/litert-provenance.json').read_text())
     pinned=next(row for row in provenance['larger_models'] if row['file']==args.model.name)
-    if sha256(args.model)!=pinned['sha256']:raise ValueError('Pinned SDK model checksum mismatch')
+    if model_sha256(args.model)!=pinned['sha256']:raise ValueError('Pinned SDK model checksum mismatch')
     cache=root/'.native-runtime/litert-qualification/http-cache';cache.mkdir(parents=True,exist_ok=True)
     with lm.Engine(str(args.model),cache_dir=str(cache),**engine_options(args,lm)) as engine:
         server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
