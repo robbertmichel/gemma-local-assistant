@@ -139,7 +139,7 @@
       "socket_timeout_seconds": 0.5,
       "private_receipt_only": true,
       "availability_not_overridden": true,
-      "actual_gui_comparison_pending": true,
+      "actual_gui_comparison_pending": false,
       "focused_tests": 17,
       "full_python_methods": 887,
       "default_skips": 11,
@@ -148,7 +148,8 @@
         "helper_network_diagnostics.py": "dd03cfe99e20364aad315644972fa32dd9f183f4545bc837e2a84b48544eaf24",
         "tests/test_helper_network_diagnostics.py": "9851530efa544424d2b83cd09dd3abf1ee45752d53605ba5a9c525ccab45004f",
         "tests/test_helper_presence_network.py": "e94e729bcbac4a4b9acbdba75b765bb41842fa36836b034fefae9537b0285940"
-      }
+      },
+      "actual_gui_outcome": "numeric_target_unavailable on both hostname peers; diagnostic skipped, not a TCP failure"
     },
     "raw_receipt_sha256": {
       "intel-network-recheck-raw.json": "6ef2d5370f8bbf45dd2428a66bd19dbbb76dd30c83c02ef652e4054193b83695",
@@ -159,6 +160,54 @@
       "intel-effective-targets-raw.json": "95e6f5629cd4e2adf86b61567b4f5ae6b198146000f2ab111d4610c9de538627",
       "intel-workflow-readback-v1.json": "22081e814623dfab3e6d80c05750490b8b585e9c3b1c04d344fe06afb2c3d8ed"
     },
-    "base_revision": "db7d259"
+    "base_revision": "db7d259",
+    "gui_diagnostic_revision2": {
+      "scope": "Same configured SSH targets, opt-in manual app refresh. Resolve hostnames in a bounded child and test one address per family. No public availability override.",
+      "ssh_config_timeout_seconds": 2,
+      "resolver_timeout_seconds": 1,
+      "socket_timeout_seconds": 0.5,
+      "maximum_addresses": 2,
+      "source_sha256": {
+        "helper_presence.py": "fa955f282bcd0acb4d23fae355b2779c9cb3a07e5247e09f8ad88a03e006d2b0",
+        "helper_network_diagnostics.py": "4ca0fe2e7115871ddd20ae951139f78ee3b1ddcc6ffa164e558d9e1b66918f32",
+        "tests/test_helper_network_diagnostics.py": "f05295d26658109c4685a466c8de80db6f98020955c8d12ef878d5d280fb5cce",
+        "tests/test_helper_presence_network.py": "e94e729bcbac4a4b9acbdba75b765bb41842fa36836b034fefae9537b0285940"
+      },
+      "actual_terminal_candidate_source_sha256": "4ca0fe2e7115871ddd20ae951139f78ee3b1ddcc6ffa164e558d9e1b66918f32",
+      "actual_terminal_checks": [
+        [
+          {
+            "family": 6,
+            "connected": false,
+            "errno": 65
+          },
+          {
+            "family": 4,
+            "connected": true,
+            "errno": null
+          }
+        ],
+        [
+          {
+            "family": 6,
+            "connected": false,
+            "errno": 65
+          },
+          {
+            "family": 4,
+            "connected": true,
+            "errno": null
+          }
+        ]
+      ],
+      "real_gui_comparison_pending": true,
+      "focused_tests": 20,
+      "full_python_methods": 890,
+      "default_skips": 11,
+      "raw_sha256": {
+        "intel-terminal-dns-candidate.json": "811b2fbeeeec665a64244c1f70a3a2d32bbdddb791c1b41e428d15824f6986b3",
+        "intel-network-recheck-raw.json": "53fb622aaef4b7de76fe5dafc97d6e2c5f41cfcbb7e558869d7dacb2cdffe104"
+      }
+    }
   }
 }
