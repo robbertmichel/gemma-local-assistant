@@ -1,5 +1,20 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Paired owner voice checks — 30 December 2026
+
+One utterance is recorded on all three Macs. Automatic stopping passes on all three. M5 captures the intended EUR 17/not 70 sentence; the owner reports Intel matches it. Small merges that amount correction into EUR 170, while its compact checker retains 17 euros not 70 among other word errors. This is a useful disagreement warning, not full checker accuracy or an ASR quality pass.
+
+The owner then deliberately edits the draft to EUR 24 on each Mac. All three speak the edit and omit Repeat only. M5 feels slowest; no acoustic timestamps or causal latency conclusion are supplied. A subsequent generated-explanation/Stop/Record/fresh-reply sequence passes physically on all three: stopped speech stays stopped, capture works, no old speech returns, and the fresh reply omits Repeat only. Intel Send feels slow, with pickup versus button feedback unresolved. Source sets busy before fetch but has earlier synchronous UI/audio work; source alone does not establish a paint or lost-click defect.
+
+| Whole-host sampled window | M5 | Intel | Small |
+| --- | ---: | ---: | ---: |
+| Edited-reply window: minimum available | 9.20 GiB | 22.88 GiB | 2.18 GiB |
+| Edited-reply window: peak new swap | 0 | 0 | 0 |
+| Stop/Record/recovery window: minimum available | 3.94 GiB | 20.22 GiB | 0.49 GiB |
+| Stop/Record/recovery window: peak new swap | 0 | 0 | **396.44 MiB** |
+
+Each window has two-second whole-host samples: 157 per Mac for the first, 177 for the second. They include idle and uncontrolled activity without exact per-click boundaries, so they are not exclusive model memory, acoustic timing, energy or a causal hardware ranking. The observers only read memory and stop normally; they do not kill the normal app. **Small remains unqualified for the resource gate**, despite functional success. Native slot settlement and new late-check behaviour were not observed directly. Current product source hashes match across all three; no source restart or configuration/model change is made for capture. [Source-bound observations and preserved earlier trials](frontend-resource-followup.json). Remote B and accessibility C still need the owner; no broad TODO parent is closed from these partial checks.
+
 ## Item 134: internal Native API browser boundary repaired — 30 December 2026
 
 The existing M5 Native server accepts foreign-origin metadata and tokenization requests with HTTP 200 and echoed CORS permission. This demonstrates the server-side gap without generation or owner credentials; it does not claim that a browser's separate Local Network policy was bypassed. Native text/vision startup now explicitly sets `--cors-origins localhost`, using the installed server's actual Host/Origin/Fetch-Site guard. This rejects simple cross-site requests before endpoint handling, rather than only hiding a response. Trusted non-browser clients remain supported. The selected Dory 2 command gets the same flag; archived Dory 1 behaviour is unchanged. LiteRT already checks Host/Origin.

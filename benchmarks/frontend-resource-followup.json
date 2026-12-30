@@ -514,5 +514,182 @@
         "publication_failure_retained": "Private controller first passes a relative artifact path to the provenance recorder; rollback preserves original app/settings/model. Corrected controller uses absolute paths; no installer source change needed."
       }
     }
+  },
+  "human_bundle_A_2026_12_30": {
+    "status": "physical_voice_controls_pass_small_recognition_and_resource_findings_open",
+    "scope": "Owner-driven normal app use on three Macs, one shared spoken source for A1; no production change or controlled automatic kill guard.",
+    "source_snapshots": [
+      {
+        "node": 0,
+        "source_commit": "9b0a9a75220ff272c658253238052d1c20a9046d",
+        "source_sha256": {
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "app.py": "f48455faf709d2e64925b84fded4e206314c4a57773f4121e40323e836fa0e6b",
+          "web/app.py": "1a940f9df998c411ea318b13b8ae3dbbe1990b47b4fca0466749c1f2fddd67e6",
+          "web/static/app.js": "61bc0303eee16dc0ee5f71e6c3ba0df8f83430e43b31e0478f2ecb5303d679c0",
+          "web/static/voice_metrics.js": "93fac8788086b98a7b0f506799ee9d82d88193435ece0b97a4877fd1a8188061",
+          "web/static/transcription_review.js": "292ac8da2214ead4e6028954555274389d20c8d34321704047d5fff1ef00582d",
+          "web/static/recording_pause.js": "d70fafe00e80d77f2ba91c2a917b089345f365956bdc6b8e95d10d0756a03d1e",
+          "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+          "ears_engine.py": "c121a4b17dce3bd42f43a7472cf43279e242acf53118bf5bb8ef5722b8f48d76"
+        },
+        "selected_model": "gemma-4-12b-it-qat-q4_0.gguf",
+        "context": 16384,
+        "cpu_only": false
+      },
+      {
+        "node": 1,
+        "source_commit": "86876cbfe3b997016ad31bbd262ff907d0f82b97",
+        "source_sha256": {
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "app.py": "f48455faf709d2e64925b84fded4e206314c4a57773f4121e40323e836fa0e6b",
+          "web/app.py": "1a940f9df998c411ea318b13b8ae3dbbe1990b47b4fca0466749c1f2fddd67e6",
+          "web/static/app.js": "61bc0303eee16dc0ee5f71e6c3ba0df8f83430e43b31e0478f2ecb5303d679c0",
+          "web/static/voice_metrics.js": "93fac8788086b98a7b0f506799ee9d82d88193435ece0b97a4877fd1a8188061",
+          "web/static/transcription_review.js": "292ac8da2214ead4e6028954555274389d20c8d34321704047d5fff1ef00582d",
+          "web/static/recording_pause.js": "d70fafe00e80d77f2ba91c2a917b089345f365956bdc6b8e95d10d0756a03d1e",
+          "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+          "ears_engine.py": "c121a4b17dce3bd42f43a7472cf43279e242acf53118bf5bb8ef5722b8f48d76"
+        },
+        "selected_model": "gemma-4-E2B-it-Q4_K_M.gguf",
+        "context": 8192,
+        "cpu_only": true
+      },
+      {
+        "node": 2,
+        "source_commit": "86876cbfe3b997016ad31bbd262ff907d0f82b97",
+        "source_sha256": {
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "app.py": "f48455faf709d2e64925b84fded4e206314c4a57773f4121e40323e836fa0e6b",
+          "web/app.py": "1a940f9df998c411ea318b13b8ae3dbbe1990b47b4fca0466749c1f2fddd67e6",
+          "web/static/app.js": "61bc0303eee16dc0ee5f71e6c3ba0df8f83430e43b31e0478f2ecb5303d679c0",
+          "web/static/voice_metrics.js": "93fac8788086b98a7b0f506799ee9d82d88193435ece0b97a4877fd1a8188061",
+          "web/static/transcription_review.js": "292ac8da2214ead4e6028954555274389d20c8d34321704047d5fff1ef00582d",
+          "web/static/recording_pause.js": "d70fafe00e80d77f2ba91c2a917b089345f365956bdc6b8e95d10d0756a03d1e",
+          "voice_engine.py": "232d38233593677aa0a0e103a1c8a4ec4ce0d5341f35c55d1d7ba2762a3530df",
+          "ears_engine.py": "c121a4b17dce3bd42f43a7472cf43279e242acf53118bf5bb8ef5722b8f48d76"
+        },
+        "selected_model": "gemma-4-E2B-it-Q4_K_M.gguf",
+        "context": 8192,
+        "cpu_only": false
+      }
+    ],
+    "A1": {
+      "auto_recording_stop": {
+        "M5": true,
+        "Intel": true,
+        "Small": true
+      },
+      "primary_amount_negation": {
+        "M5": "correct in supplied screenshot",
+        "Intel": "owner reports same sentence as M5",
+        "Small": "17/not 70 merged into 170"
+      },
+      "small_checker": "Compact alternative retains 17 euros not 70 but has other word errors; not a full accurate transcript claim",
+      "intel_checker": "not supplied"
+    },
+    "A2": {
+      "spoken_edited_24_correct_all": true,
+      "repeat_only_omitted_all": true,
+      "owner_relative_wait": "M5 slowest, unmeasured",
+      "displayed_replies_supplied": false,
+      "explicit_clarity_ratings": false,
+      "new_late_checker_event_observed": null,
+      "memory_window": [
+        {
+          "machine": "M5",
+          "status": "complete",
+          "samples": 157,
+          "first_utc": "2026-12-30T21:24:30.796625+00:00",
+          "last_utc": "2026-12-30T21:29:43.471958+00:00",
+          "minimum_available_gib": 9.195938110351562,
+          "peak_new_swap_mib": 0.0,
+          "duration_seconds": 312.6765128339175,
+          "capture_was_bounded": true
+        },
+        {
+          "machine": "Intel",
+          "status": "complete",
+          "samples": 157,
+          "first_utc": "2026-12-30T21:24:28.858648+00:00",
+          "last_utc": "2026-12-30T21:29:41.297186+00:00",
+          "minimum_available_gib": 22.879959106445312,
+          "peak_new_swap_mib": 0.0,
+          "duration_seconds": 312.42935526499787,
+          "capture_was_bounded": true
+        },
+        {
+          "machine": "Small",
+          "status": "complete",
+          "samples": 157,
+          "first_utc": "2026-12-30T21:24:31.116393+00:00",
+          "last_utc": "2026-12-30T21:29:43.789835+00:00",
+          "minimum_available_gib": 2.18310546875,
+          "peak_new_swap_mib": 0.0,
+          "duration_seconds": 312.66421449999325,
+          "capture_was_bounded": true
+        }
+      ]
+    },
+    "A3": {
+      "physical_stop_stays_stopped_all": true,
+      "record_recovery_works_all": true,
+      "fresh_reply_only_all": true,
+      "repeat_only_omitted_all": true,
+      "intel_send": "Owner reports slow pickup or button feedback, unresolved without click/paint timestamps",
+      "native_active_slot_observed": null,
+      "memory_window": [
+        {
+          "machine": "M5",
+          "status": "complete",
+          "samples": 177,
+          "first_utc": "2026-12-30T21:30:58.047510+00:00",
+          "last_utc": "2026-12-30T21:36:50.810346+00:00",
+          "minimum_available_gib": 3.9359893798828125,
+          "peak_new_swap_mib": 0.0,
+          "duration_seconds": 352.7641568330582,
+          "capture_was_bounded": true
+        },
+        {
+          "machine": "Intel",
+          "status": "complete",
+          "samples": 177,
+          "first_utc": "2026-12-30T21:30:56.117012+00:00",
+          "last_utc": "2026-12-30T21:36:48.713349+00:00",
+          "minimum_available_gib": 20.216373443603516,
+          "peak_new_swap_mib": 0.0,
+          "duration_seconds": 352.5859509629954,
+          "capture_was_bounded": true
+        },
+        {
+          "machine": "Small",
+          "status": "complete",
+          "samples": 177,
+          "first_utc": "2026-12-30T21:30:58.267005+00:00",
+          "last_utc": "2026-12-30T21:36:51.119518+00:00",
+          "minimum_available_gib": 0.494110107421875,
+          "peak_new_swap_mib": 396.4375,
+          "duration_seconds": 352.84207537502516,
+          "capture_was_bounded": true
+        }
+      ]
+    },
+    "raw_sha256": {
+      "A1-owner-results.json": "bd84573ad8b16752ab252d2df323479ed3809eca8bc439d36aeb53da93fd6540",
+      "A2-owner-results.json": "6077734c5a8fea40978dd86e19c1003e464a8942421a17a65bc1921b098b9748",
+      "A3/owner-results.json": "dd091e0a37c33554024a357f8332cb46b8ef31e436cf2050e724c0cf1a24aec0",
+      "memory-A-collection.json": "a8d66f076f0a334bc3b936f317894377ef490fba3ec6d3530edeba826a5c06a0",
+      "A3/memory-A-collection.json": "b91e1b6963eeb1d401958fb81a201332b679be8c8af3f1adc6c9b724a50951f2",
+      "source-state-snapshots.json": "4212a2aa5bd1ce0ea92600848721133df5036afa4d0df3d32b241112401aa702"
+    },
+    "limits": [
+      "Small A3 peak new host swap 396.4375 MiB exceeds the project 256 MiB acceptance threshold; functional pass does not close resource qualification.",
+      "Two-second whole-host observation windows include idle/uncontrolled activity, lack per-click/acoustic boundaries and cannot attribute memory solely to Gemma.",
+      "Edited speech does not repair initial ASR accuracy. No retained waveform/verified phonetic reference, WER, disjoint-speaker release, energy or full installation/hardware claim.",
+      "B remote audio/GUI and C independent screen reader remain pending; Dory coding stays paused until those owner tests."
+    ]
   }
 }
