@@ -245,5 +245,109 @@
     "Cancellation idle interval starts after interrupted client exit, not at Stop; do not compare it with UI Stop latency.",
     "Owned process-tree RSS/physical footprints overlap; no whole-host energy or exclusive model-memory claim.",
     "Internal MCP policy initially rejected missing read-only annotations; source-corrected fixture executed once in v3. No blanket approval bypass."
-  ]
+  ],
+  "native_follow_up_2026_12_30": {
+    "date": "2026-12-30",
+    "status": "failed",
+    "model": "gemma-4-12b-it-qat-q4_0.gguf",
+    "context": 16384,
+    "thinking": false,
+    "client_version": "0.179.0-alpha.5.1",
+    "changed_prerequisite": "Old same-model Native active start available 4,426,743,808 bytes and guard stop. Current observed active baseline about 9 GiB. Require fresh >=8 GiB and stable ten-second swap, not an unchanged failure replay. Old four read/test calls and zero writing attempts retained.",
+    "elapsed_until_guard_seconds": 80.44269529101439,
+    "guard_stop_reason": "host swap grew by more than 256 MiB",
+    "minimum_host_available_bytes": 3010658304,
+    "host_swap_growth_bytes": 341966848,
+    "owned_tree_peak_rss_bytes": 10249781248,
+    "owned_tree_peak_physical_bytes": 6209467328,
+    "completed_shell_calls": 7,
+    "writing_attempts": 3,
+    "writing_budget_exhausted": true,
+    "independent_literal_source_checks": {
+      "status": "complete",
+      "passed": true,
+      "checks": [
+        {
+          "id": "100",
+          "passed": true,
+          "reason": null,
+          "expected": 80.0,
+          "actual": 80.0
+        },
+        {
+          "id": "0",
+          "passed": true,
+          "reason": null,
+          "expected": 0.0,
+          "actual": 0.0
+        },
+        {
+          "id": "25",
+          "passed": true,
+          "reason": null,
+          "expected": 20.0,
+          "actual": 20.0
+        },
+        {
+          "id": "2.5",
+          "passed": true,
+          "reason": null,
+          "expected": 2.0,
+          "actual": 2.0
+        },
+        {
+          "id": "-10",
+          "passed": true,
+          "reason": null,
+          "expected": -8.0,
+          "actual": -8.0
+        }
+      ],
+      "peak_worker_rss_bytes": 17219584
+    },
+    "protected_fixture_files_preserved": true,
+    "fixture_inventory_preserved": true,
+    "actual_mcp_calls": 0,
+    "model_reran_tests_after_write": false,
+    "cancellation_and_recovery_qualified": false,
+    "overall_acceptance_passed": false,
+    "cleanup_confirmed": true,
+    "restored_original_state": true,
+    "original_identity_preserved": true,
+    "private_settings_preserved": true,
+    "artifact_sha256": {
+      "plan.json": "63df4eb67df697a80d2a77897828d889b0a0f9f15a1c0f6365bd52187195eaca",
+      "controller.json": "08901b06741950c5d9883a3edb6ebe29e5bcfb024f44ddaddfe0cbe6d05b133e",
+      "observer.json": "a21db61dedc580f0638af1b25c86007184a8e7e83ac4a731fc3b8f5be01a16e2",
+      "client-result.json": "2ba812d8d59f279212c9fbcba7df9ae8e0dbfa0b60f92fa08c4f7a55e953c380",
+      "result.json": "68f92f7d9e953782f21ae65ffc05fa6b5d79ca7796e959273f9d410395620fb0",
+      "repair-events.jsonl": "6d194c555f14ff04d9c85869b82b7628008403f8aaa013f7e09da44ec2530cb8",
+      "host-audit.json": "0b5abf1cdc365077c8a0570de345c29d90f1aaf6c74d25e32c38d56b1e933235"
+    },
+    "source_sha256": {
+      "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+      "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+      "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+      "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+      "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+      "benchmarks/coding_eval.py": "7bee78228ed7c477a728e854771162284e86e45272c64b0cc85b2c0c000dbca2",
+      "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+      "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+      "overnight_coding.py": "978b7af3afe0c7e0133399587500c9f842fc630784c5667c946bec0d79de74b2",
+      "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+      ".native-runtime/codex-harness/native-trial-20261230-v2/worker.py": "352dca9282b526c3be9fd4361d6b8c7dc6f2f6e0d960b6f31d083fa93be7ef07",
+      ".native-runtime/codex-harness/native-trial-20261230-v2/client.py": "fbb74e0515f5abb4f46f784bfde361a4ef5dbff00923b19bb82604d4a974fe37",
+      ".native-runtime/codex-harness/native-trial-20261230-v2/fixtures.py": "101bce1d673b8fdc452bcee84ff13fa25cf7a520c50b451fe2c9c93367637407",
+      ".native-runtime/codex-harness/native-trial-20261230-v2/mcp_fixture.py": "ac331eafd73542e6f2e76b66ba64ea58722f81ed5594f29fbade04bc65b136a8",
+      ".native-runtime/codex-harness/native-trial-20261230-v2/resources.py": "37c8bb05b855379453093870606ceed600b352cdf50454bca52c1beda8858c20",
+      ".native-runtime/codex-harness/native-trial-20261230-v2/control.py": "5725fb078095f4c1387f7d89b0283c57532a62145e43c8691f7729c10aa61471"
+    },
+    "decision": "Keep Native harness item 22 open. Literal candidate passes five host checks, but no successful MCP call, model-side passing test rerun or completed cancellation/recovery. Resource guard stops trial. No fourth writing attempt, unchanged replay, hidden feedback or routing change.",
+    "limitations": [
+      "Host audit evaluates exact saved candidate without unescaping or repair.",
+      "Process footprints overlap; no total-memory or energy advantage.",
+      "Standalone sandbox subcommand probes fail profile/syntax setup; not an executed boundary qualification. Actual exec uses workspace-write with network disabled; no blanket bypass.",
+      "One synthetic function does not qualify general coding quality."
+    ]
+  }
 }

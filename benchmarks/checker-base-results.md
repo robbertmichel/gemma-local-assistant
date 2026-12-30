@@ -167,6 +167,14 @@ This took repairs. The first run failed MCP policy because the fixture omitted r
 
 All three guarded runs finish without a resource stop, preserve private settings and restore the original Native worker. Their minimum whole-host available memory is 3.40–3.52 GiB; ending swap decreases in each run. Owned-tree RSS and charged footprints overlap and do not establish total host energy. Cancellation becomes idle 0.133 seconds after the interrupted client exits; that clock excludes time already spent interrupting the client. Keep the existing Helper and routing: one simple repair does not qualify general coding quality, and the existing LiteRT Responses/namespace limitation and original Native swap failure remain. Installed binary versus pinned source-build equivalence is still unproven.
 
+### Native follow-up — 30 December 2026
+
+A materially improved starting baseline permits a fresh bounded Native trial: the same 12B QAT/16K model, thinking explicitly off, local-only client and disposable fixture. The original low-headroom failure is retained. The model executes seven shell commands, including a real failing public test and three writing attempts. Two commands fail; the third writes a repair whose literal saved bytes pass all five independent host checks. Protected tests/instructions and fixture inventory remain unchanged. No hidden results or host code corrections are fed back.
+
+**Overall acceptance still fails.** The 256 MiB whole-host swap-growth guard stops the trial after 80.443 seconds, with 326.125 MiB ending growth and minimum available memory 2.804 GiB. Sampling/cleanup can overshoot the guard. There is no successful MCP call: the model tries the MCP tool name as a shell command. It does not rerun public tests after writing; cancellation/recovery remains unqualified. The three writing attempts are spent. A correct candidate is a useful partial result, not a completed agent workflow or broad coding score.
+
+Owned cleanup and exact original Native backend/model/context restoration pass; private settings are preserved. No production default changes, fourth writing attempt or unchanged resource retry follows. Small/Intel harness trials remain gated on a complete M5 path. Standalone sandbox subcommand probes fail profile/syntax setup before executing a boundary test; this is not sandbox qualification. The actual agent uses its explicit workspace-write profile with network disabled and no blanket bypass. [Preserved source-bound Native continuation and original oMLX results](harness-agentic-summary.json).
+
 ## Literal speech with checker evidence — 2026-12-28
 
 The owner’s Small retest stops recording automatically and Apple captures the intended amount/negation, but Gemma speaks the leading “Repeat only.” instruction too. The earlier punctuation fix handles this text when sent alone. A completed Whisper disagreement instead enables the speech-review path, which previously bypassed literal recitation.
