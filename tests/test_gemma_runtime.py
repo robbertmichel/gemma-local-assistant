@@ -36,7 +36,8 @@ class GemmaRuntimeTest(unittest.TestCase):
                     "--spec-draft-ngl", layers, "--host", "127.0.0.1",
                     "--port", "18082", "--ctx-size", "16384", "--parallel", "1",
                     "--batch-size", "512", "--ubatch-size", "512", "--cache-ram", "0",
-                    "--gpu-layers", layers, "--flash-attn", "on", "--jinja", "--no-webui", "--no-mmproj",
+                    "--gpu-layers", layers, "--flash-attn", "on", "--jinja", "--no-webui",
+                    "--cors-origins", "localhost", "--no-mmproj",
                 ])
 
     def test_previous_small_profile_names_select_e2b(self):

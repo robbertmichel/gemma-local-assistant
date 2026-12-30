@@ -123,5 +123,84 @@
     "raw_sha256": "aad6debf88908f0614d7d8b7e9dad0da4e01c103d28bf3f1db1ace8eaa24b862",
     "guard_sha256": "00e11d0cd5af2b036b5ffb92ead27ef8804ea557958c29a2ab2314bd39744016",
     "settings_and_model_preserved": true
+  },
+  "internal_model_origin_guard_2026_12_30": {
+    "status": "all_three_actual_Native_boundary_proofs_pass_deployment_pending",
+    "before": "Existing M5 Native server accepts foreign Origin metadata/tokenization with HTTP 200 and echoed allow-origin. This is server-side protocol evidence, not a bypass of browser local-network permission. No generation/owner credentials used.",
+    "repair": "Installed --cors-origins localhost enforces server-side Host/Origin/Fetch-Site checks; preserve trusted non-browser clients and reject simple cross-origin requests, not just response reading. Native text/vision command and selected Dory 2 command hardened; Dory 1 archived command unchanged. LiteRT already checks Host/Origin.",
+    "source_sha256": {
+      "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+      "benchmarks/dory_version_trial.py": "997343b361fc7e3d2b7079632b3fc9a23eb58ef2c74fbd3536eb213ee1590899",
+      "tests/test_gemma_runtime.py": "d0585f5d2a8225d5d000d0520633f1bf8ad2a6dd696b2ad837d08041cb837f72",
+      "tests/test_dory_version.py": "6b5fdc6c454f56a957969a5f7f7233c41e8bfbe8962289463d475147dac9e024"
+    },
+    "machines": [
+      {
+        "machine": "M5",
+        "http_checks": 12,
+        "trusted_and_same_origin_tokenization_unchanged": true,
+        "foreign_Origin_Host_Fetch_Site_rejected": true,
+        "OPTIONS_no_foreign_CORS_permission": true,
+        "READY_passed": true,
+        "original_model_state_restored": true,
+        "private_settings_preserved": true,
+        "guard_stop": null,
+        "cleanup_confirmed": true,
+        "ending_swap_growth_bytes": 0,
+        "minimum_host_available_bytes": 5665325056
+      },
+      {
+        "machine": "Intel",
+        "http_checks": 12,
+        "trusted_and_same_origin_tokenization_unchanged": true,
+        "foreign_Origin_Host_Fetch_Site_rejected": true,
+        "OPTIONS_no_foreign_CORS_permission": true,
+        "READY_passed": true,
+        "original_model_state_restored": true,
+        "private_settings_preserved": true,
+        "guard_stop": null,
+        "cleanup_confirmed": true,
+        "ending_swap_growth_bytes": 0,
+        "minimum_host_available_bytes": 16955191296
+      },
+      {
+        "machine": "Small",
+        "http_checks": 12,
+        "trusted_and_same_origin_tokenization_unchanged": true,
+        "foreign_Origin_Host_Fetch_Site_rejected": true,
+        "OPTIONS_no_foreign_CORS_permission": true,
+        "READY_passed": true,
+        "original_model_state_restored": true,
+        "private_settings_preserved": true,
+        "guard_stop": null,
+        "cleanup_confirmed": true,
+        "ending_swap_growth_bytes": 0,
+        "minimum_host_available_bytes": 1211531264
+      }
+    ],
+    "regression": {
+      "focused_methods": 37,
+      "full_python_methods": 896,
+      "default_skips": 11,
+      "elapsed_seconds": 22.757
+    },
+    "raw_sha256": {
+      "native-cross-origin-before.json": "3844b1098827909602c6355c8d6379da9f43381d533c82bd5c718cf1e7efad70",
+      "preflight-three-macs.json": "b95b4dc252aca21b4c4e137b8ceaddec38afe74d5d184b44a28238f6cad5ec6f",
+      "native-command-red.log": "3f1e68251a17bc4ab8b9e0812b910e3d191ee3aa5fd237f19f9e2ee2a539dd3f",
+      "dory2-command-red.log": "5282ddbb87f2556594722a31c1b98ebe06ee5d142767cac7686bb479398dc66e",
+      "origin-focused.log": "2e6ffe7c0ee53407a33147de1f94fa66ec1b09feaf5542e220a6aa3909e5d188",
+      "full-python.log": "f8e4880cf01ecf1514119bc3bb7543d969910e8a1fa7f5a85f4ef9048c9eafd4",
+      "plan.json": "a29fc93f4dedb880249872b98373cb8f23634fbf35a313284eefe8e32249eee2",
+      "controller.json": "0e7a9bacda6d94791b8fe358628fc88c3edc139b12d5469502793363d260922b",
+      "worker-result.json": "c790e4e28786e6626a97f0bd50afc20812170c1802ea37e0f7f437fecbc1332c",
+      "node-1-origin-proof-raw.json": "d91847a9341a87a11e14a7093f08df65999493160bbf195d43cffabd0d35edc0",
+      "node-2-origin-proof-raw.json": "4dfede8027e091428013112592709c0b3e36385c83e4c94b58b4f37b3f60ede8"
+    },
+    "limits": [
+      "No password/SSH key/route/OS permission change, model adoption, energy or performance claim.",
+      "Silent isolated Native workers only; not physical audio/microphone/complete clean installer acceptance.",
+      "Production-source sync and app reload remain pending; actual Dory 2 HTTP check remains part of its next guarded runtime trial."
+    ]
   }
 }

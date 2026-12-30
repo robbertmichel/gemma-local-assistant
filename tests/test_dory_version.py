@@ -64,6 +64,9 @@ class DoryVersionTests(unittest.TestCase):
             override = cmd[cmd.index('--override-kv')+1]
             prefix = 'dory' if version == 'dory1' else 'dory2'
             self.assertEqual(override, f'{prefix}.num_loops=int:4,{prefix}.recurrent_kv_cache_mode=str:last_loop')
+            if version == 'dory2':
+                self.assertEqual(cmd.count('--cors-origins'), 1)
+                self.assertEqual(cmd[cmd.index('--cors-origins')+1], 'localhost')
         for version in ('', 'dory3', None, True):
             with self.assertRaises(ValueError):
                 configuration(version)

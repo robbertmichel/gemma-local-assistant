@@ -70,6 +70,7 @@ def configuration(variant):
     else:
         cmd[0] = str(ROOT/'.native-runtime/dory2/build/bin/llama-server')
         cmd[-1] = cmd[-1].replace('dory.', 'dory2.')
+        cmd += ['--cors-origins', 'localhost']
     return asset, expected, cmd
 
 

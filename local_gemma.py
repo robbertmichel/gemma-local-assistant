@@ -130,7 +130,9 @@ def _server_command(*, vision=False):
                 # Gemma's quantized KV cache requires Flash Attention even for
                 # CPU-only inference; gpu-layers=0 still keeps execution on CPU.
                 "--flash-attn", "on", "--jinja",
-                "--no-webui"]
+                # Reject foreign browser origins/hosts before endpoint handling;
+                # trusted server-side clients do not send an Origin header.
+                "--no-webui", "--cors-origins", "localhost"]
     if vision:
         command += ["--mmproj", str(MMPROJ)]
     else:

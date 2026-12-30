@@ -307,6 +307,8 @@ Leave that Terminal open. Open <http://127.0.0.1:8766/login> in your browser and
 
 The web server and the forwarded port listen on localhost. SSH carries the connection between computers; Full Disk Access and router port forwarding are not required. Direct LAN/public web access is not enabled. Keep SSH destinations, keys and browser credentials out of GitHub.
 
+Native's internal model API also uses server-side origin checks. Foreign browser origins and hostnames are rejected; trusted local programs can still use the API. This closes a separate boundary from the Gemma page's password. After installing this update, restart Gemma and its model worker so they load the new policy. A server restart revokes the old browser session, so sign in again; there is still no idle-session lock.
+
 To check a saved helper connection without entering a browser password or sending model work:
 
 ```bash
