@@ -125,7 +125,7 @@
     "settings_and_model_preserved": true
   },
   "internal_model_origin_guard_2026_12_30": {
-    "status": "all_three_actual_Native_boundary_proofs_pass_deployment_pending",
+    "status": "deployed_all_three_normal_apps_reloaded_and_six_SSH_directions_pass",
     "before": "Existing M5 Native server accepts foreign Origin metadata/tokenization with HTTP 200 and echoed allow-origin. This is server-side protocol evidence, not a bypass of browser local-network permission. No generation/owner credentials used.",
     "repair": "Installed --cors-origins localhost enforces server-side Host/Origin/Fetch-Site checks; preserve trusted non-browser clients and reject simple cross-origin requests, not just response reading. Native text/vision command and selected Dory 2 command hardened; Dory 1 archived command unchanged. LiteRT already checks Host/Origin.",
     "source_sha256": {
@@ -195,12 +195,93 @@
       "controller.json": "0e7a9bacda6d94791b8fe358628fc88c3edc139b12d5469502793363d260922b",
       "worker-result.json": "c790e4e28786e6626a97f0bd50afc20812170c1802ea37e0f7f437fecbc1332c",
       "node-1-origin-proof-raw.json": "d91847a9341a87a11e14a7093f08df65999493160bbf195d43cffabd0d35edc0",
-      "node-2-origin-proof-raw.json": "4dfede8027e091428013112592709c0b3e36385c83e4c94b58b4f37b3f60ede8"
+      "node-2-origin-proof-raw.json": "4dfede8027e091428013112592709c0b3e36385c83e4c94b58b4f37b3f60ede8",
+      "node-0-web-reload-raw.json": "76211c83e4f84321188b0521ff8e51204fcde669300fbd23ab878bdb42dc8718",
+      "node-0-tunnel-matrix-raw.json": "d942b869cf535a187d27445adde0e8e5083ae1df8f7a927657b7465b11a3d91f",
+      "node-1-web-reload-raw.json": "cf248edd104ab30302c710f2672740b5d2f945ff0ebfde1ce3289dab1dc39842",
+      "node-1-tunnel-matrix-raw.json": "a5b065db708da1ad90d379cb0b2a7d06c34f69b73f004f6f96ed96ead69a0136",
+      "node-2-web-reload-raw.json": "76211c83e4f84321188b0521ff8e51204fcde669300fbd23ab878bdb42dc8718",
+      "node-2-tunnel-matrix-raw.json": "2c73c30936ce8b332377c724efbc5e3b9e8f0b0efdd9bb3efbd635d4f6058933"
     },
     "limits": [
       "No password/SSH key/route/OS permission change, model adoption, energy or performance claim.",
       "Silent isolated Native workers only; not physical audio/microphone/complete clean installer acceptance.",
-      "Production-source sync and app reload remain pending; actual Dory 2 HTTP check remains part of its next guarded runtime trial."
-    ]
+      "Selected Dory 2 command is configured; its actual HTTP guard still awaits the next guarded Dory runtime. Normal-app reload uses unchanged approved bundles; this is not a new independent owner GUI/privacy qualification."
+    ],
+    "production_source_commit": "ff66cd9",
+    "app_reload": [
+      {
+        "machine": "M5",
+        "status": "complete",
+        "model_originally_active": true,
+        "fresh_app_owned_web_process": true,
+        "anonymous_API_denied": true,
+        "login_ready": true,
+        "browser_session_restart_revocation_expected": true,
+        "original_model_process_preserved": true,
+        "private_settings_preserved": true
+      },
+      {
+        "machine": "Intel",
+        "status": "complete",
+        "model_originally_active": false,
+        "fresh_app_owned_web_process": true,
+        "anonymous_API_denied": true,
+        "login_ready": true,
+        "browser_session_restart_revocation_expected": true,
+        "original_model_process_preserved": true,
+        "private_settings_preserved": true
+      },
+      {
+        "machine": "Small",
+        "status": "complete",
+        "model_originally_active": true,
+        "fresh_app_owned_web_process": true,
+        "anonymous_API_denied": true,
+        "login_ready": true,
+        "browser_session_restart_revocation_expected": true,
+        "original_model_process_preserved": true,
+        "private_settings_preserved": true
+      }
+    ],
+    "ssh_route_boundary_matrix": [
+      {
+        "source_node": 0,
+        "destination_node": 1,
+        "cycles": 2,
+        "login_API_Host_boundaries_and_owned_tunnel_cleanup_pass": true
+      },
+      {
+        "source_node": 0,
+        "destination_node": 2,
+        "cycles": 2,
+        "login_API_Host_boundaries_and_owned_tunnel_cleanup_pass": true
+      },
+      {
+        "source_node": 1,
+        "destination_node": 0,
+        "cycles": 2,
+        "login_API_Host_boundaries_and_owned_tunnel_cleanup_pass": true
+      },
+      {
+        "source_node": 1,
+        "destination_node": 2,
+        "cycles": 2,
+        "login_API_Host_boundaries_and_owned_tunnel_cleanup_pass": true
+      },
+      {
+        "source_node": 2,
+        "destination_node": 0,
+        "cycles": 2,
+        "login_API_Host_boundaries_and_owned_tunnel_cleanup_pass": true
+      },
+      {
+        "source_node": 2,
+        "destination_node": 1,
+        "cycles": 2,
+        "login_API_Host_boundaries_and_owned_tunnel_cleanup_pass": true
+      }
+    ],
+    "owner_browser_sign_in_required_after_restart": true
   }
 }
