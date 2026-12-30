@@ -100,5 +100,96 @@
       "controller.json": "1e91779c58f10dea66407f14bc350d20cc790f5fa2329727538dd411f3b6cdd4",
       "plan.json": "1342386f5d8432f3db504ff5500d339573185f0e4d4b44c2315418ef62243945"
     }
+  },
+  "follow_up_2026_12_30": {
+    "status": "capacity_deferred_after_verification_IO_correction",
+    "trials": [
+      {
+        "version": 3,
+        "status": "capacity_deferred",
+        "attempted_blocks": 0,
+        "released_headroom_samples": [
+          {
+            "available": 9385590784,
+            "swap": 2102263808
+          },
+          {
+            "available": 9391702016,
+            "swap": 2102263808
+          },
+          {
+            "available": 9321398272,
+            "swap": 2102263808
+          }
+        ],
+        "planning_requirement_bytes": 12538602208,
+        "same_reserve_and_swap_guard": true,
+        "exact_original_identity_and_settings_restored": true,
+        "verification_memory_before": null,
+        "verification_memory_after": null,
+        "raw_receipt_sha256": {
+          "controller.json": "27ae99ec2671a9c18547dbb2b19a6c5b07e6766e8681ad912f7c1cfd5b9e2792",
+          "plan.json": "6fcda2a1d3d9a61d41b58462d7f8d9f6c1ef020e5f28e60311ac90a4731a703e"
+        }
+      },
+      {
+        "version": 4,
+        "status": "capacity_deferred",
+        "attempted_blocks": 0,
+        "released_headroom_samples": [
+          {
+            "available": 10655907840,
+            "swap": 2102263808
+          },
+          {
+            "available": 10655711232,
+            "swap": 2102263808
+          },
+          {
+            "available": 10655711232,
+            "swap": 2102263808
+          }
+        ],
+        "planning_requirement_bytes": 12538602208,
+        "same_reserve_and_swap_guard": true,
+        "exact_original_identity_and_settings_restored": true,
+        "verification_memory_before": {
+          "available": 9692151808,
+          "swap": 2102263808
+        },
+        "verification_memory_after": {
+          "available": 9690349568,
+          "swap": 2102263808
+        },
+        "raw_receipt_sha256": {
+          "controller.json": "587693401119d9d9d50f98f4947255f80140d10bb04f2423f854e49d36fd2f3d",
+          "plan.json": "e019ac59760030e63fc40d93b3c9e50a7664029867d283eaa217b8c1f3fcee39"
+        }
+      }
+    ],
+    "remaining_planning_headroom_bytes": 1882890976,
+    "integrity_repair": "Worker and fresh controller reuse existing full-byte model_sha256 with descriptor-local F_NOCACHE/F_RDAHEAD instead of caching model bytes. File size and complete expected digest unchanged; malformed size/digest rejected before Runtime. No purge, global OS setting, reserve or swap-guard change.",
+    "source_sha256": {
+      "benchmarks/dory_precision_probe.py": "6f711231d1a8a42d21fdbc454fd89ef53e7d08dde8ac755150953500872f2033",
+      "tests/test_dory_precision_probe.py": "69163ed8590faf758318230ed8b8f356d0600f72519a8b25225165693d9309ed",
+      "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a"
+    },
+    "regressions": {
+      "focused_methods": 14,
+      "full_python_methods": 897,
+      "default_skips": 11,
+      "elapsed_seconds": 23.139
+    },
+    "raw_sha256": {
+      "precision-integrity-red.log": "829fcd8bdb6baad22d719c672ec7e3c5fdb24d67e6c5cfd30f82801d05e15bd5",
+      "precision-integrity-focused.log": "64bd319ed777ce8b5ba1d074ef7cf4406921e1f9ee5ef6e2dba096f58d9dc624",
+      "precision-integrity-full.log": "363f6b059b3adddeacb718e49ef2773d5f91a7f6ead070f1a9fc906a5ee62533"
+    },
+    "limits": [
+      "No BF16/Q5 candidate loaded and no coding, CPU, peak memory, voice, Stop or speed result from these deferred trials.",
+      "Sequential headroom differences are not a controlled causal memory/speed improvement; verification itself leaves sampled availability almost unchanged in v4.",
+      "About 1.75 GiB more measured released headroom is needed under the unchanged planning rule. Do not retry unchanged or call this a model-quality rejection.",
+      "Selected Dory 2 Q5, Native conversation and LiteRT work remain unchanged; larger Apple hardware baseline remains unavailable."
+    ]
   }
 }

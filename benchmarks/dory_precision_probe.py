@@ -7,7 +7,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import local_gemma as gemma
-from benchmarks.coding_bundle_v2 import ROOT, digest, private_json
+from benchmarks.coding_bundle_v2 import ROOT, private_json
+from model_integrity import model_sha256
 from benchmarks.coding_generation_v2 import collect
 from benchmarks.dory_version_trial import configuration as selected
 from benchmarks.inference_runtime import Runtime
@@ -35,7 +36,7 @@ def run(precision,cache,output):
     if resident(gemma) is not None or gemma._healthy():
         raise RuntimeError('Exclusive controller must release the original worker first')
     asset,checksum,size,command=configuration(precision,cache)
-    if asset.stat().st_size!=size or digest(asset)!=checksum:
+    if asset.stat().st_size!=size or model_sha256(asset)!=checksum:
         raise ValueError('Dory 2 precision asset changed')
     profile=dataclasses.replace(gemma.PROFILE,directory=asset.parent,files=(asset.name,),
                                 draft=None,projector=None,context=4096)

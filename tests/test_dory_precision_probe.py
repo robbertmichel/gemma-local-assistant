@@ -45,3 +45,22 @@ class DoryPrecisionProbeTest(unittest.TestCase):
                 try:probe.run('bf16','last_loop',output)
                 finally:start.assert_not_called()
             self.assertFalse(output.exists())
+
+    def test_bad_asset_rejected_before_loading_through_full_nocache_verifier(self):
+        from model_integrity import model_sha256
+        for size in (3, 4):
+            with self.subTest(declared_size=size), tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);asset=root/'model.gguf';asset.write_bytes(b'abc')
+                output=root/'result.json'
+                with patch('inference_backends.routing.resident',return_value=None), \
+                     patch.object(probe.gemma,'_healthy',return_value=False), \
+                     patch.object(probe,'configuration',return_value=(asset,'0'*64,size,['fake'])), \
+                     patch.object(probe,'model_sha256',wraps=model_sha256,create=True) as verify, \
+                     patch.object(probe,'Runtime') as runtime:
+                    with self.assertRaisesRegex(ValueError,'precision asset changed'):
+                        probe.run('bf16','last_loop',output)
+                    runtime.assert_not_called()
+                    if size==3:verify.assert_called_once_with(asset)
+                    else:verify.assert_not_called()
+                self.assertEqual(asset.read_bytes(),b'abc')
+                self.assertFalse(output.exists())
