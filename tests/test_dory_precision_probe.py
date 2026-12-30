@@ -4,7 +4,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+from contextlib import ExitStack
 
 from benchmarks import dory_precision_probe as probe
 
@@ -64,3 +65,48 @@ class DoryPrecisionProbeTest(unittest.TestCase):
                     else:verify.assert_not_called()
                 self.assertEqual(asset.read_bytes(),b'abc')
                 self.assertFalse(output.exists())
+
+    def test_stop_uses_isolated_chat_and_restores_router_on_success_and_failure(self):
+        import benchmarks.inference_cases as cases
+        daily_chat=probe.gemma.chat
+        for fail in (False,True):
+            with self.subTest(stop_fails=fail), tempfile.TemporaryDirectory() as temporary:
+                root=Path(temporary);asset=root/'model.gguf';asset.write_bytes(b'abc')
+                output=root/'result.json';runtime=MagicMock()
+                runtime.__enter__.return_value=runtime
+                runtime.reason=None;runtime.summary.return_value={}
+                runtime.start.return_value={};runtime.stop.return_value={'exited':True}
+                job=MagicMock()
+                def create_job():
+                    self.assertIs(probe.gemma.chat,probe.gemma._chat)
+                    return job
+                def busy(*args,**kwargs):
+                    self.assertIs(probe.gemma.chat,probe.gemma._chat)
+                    return [{'is_processing':True}]
+                def stop(*args,**kwargs):
+                    self.assertIs(probe.gemma.chat,probe.gemma._chat)
+                    if fail:raise RuntimeError('synthetic Stop failure')
+                    return {'settled':True}
+                with ExitStack() as stack:
+                    for target,name,kwargs in (
+                        ('inference_backends.routing','resident',{'return_value':None}),
+                        (probe.gemma,'_healthy',{'return_value':False}),
+                        (probe,'configuration',{'return_value':(asset,'verified',3,['fake'])}),
+                        (probe,'model_sha256',{'return_value':'verified'}),
+                        (probe,'Runtime',{'return_value':runtime}),
+                        (probe,'collect',{'return_value':{'finish_reason':'stop','answer':'READY','private_reasoning_characters':0}}),
+                        (cases,'Job',{'side_effect':create_job}),
+                        (cases,'wait_busy',{'side_effect':busy}),
+                        (cases,'stop_job',{'side_effect':stop})):
+                        if isinstance(target,str):stack.enter_context(patch(target+'.'+name,**kwargs))
+                        else:stack.enter_context(patch.object(target,name,**kwargs))
+                    if fail:
+                        with self.assertRaisesRegex(RuntimeError,'synthetic Stop failure'):
+                            probe.run('bf16','last_loop',output)
+                    else:probe.run('bf16','last_loop',output)
+                self.assertIs(probe.gemma.chat,daily_chat)
+                job.cancelled.set.assert_called_once()
+                job.thread.join.assert_called_once_with(timeout=5)
+                runtime.stop.assert_called_once()
+                self.assertEqual(asset.read_bytes(),b'abc')
+                self.assertEqual(json.loads(output.read_text())['status'],'failed' if fail else 'complete')

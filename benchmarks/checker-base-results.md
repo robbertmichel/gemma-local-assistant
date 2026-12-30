@@ -237,6 +237,20 @@ Local Gemma supplies three bounded reviews: the first exceeds its output limit; 
 
 ## Dory 2 BF16 capacity preflight — 2026-12-28
 
+Latest outcome, 30 December: **Dory 2 BF16 fits the short four-loop/4K capacity controls on this M5**, with both last-loop and per-loop KV modes. The owner explicitly approves a 2 GiB planning reserve after the 4 GiB estimate still defers a fresh 10.45–10.54 GiB released baseline. The 256 MiB swap-growth guard stays unchanged. All four Q5/BF16 cache arms now pass loading, READY, observed active-generation Stop and READY recovery, without new swap; original Native identity/context/settings and owned cleanup are restored.
+
+| Short capacity control | Q5 last-loop | BF16 last-loop | BF16 per-loop | Q5 per-loop |
+| --- | ---: | ---: | ---: | ---: |
+| READY reply | 0.502 s | 0.893 s | 0.808 s | 0.451 s |
+| Stop to observed idle | 126 ms | 293 ms | 297 ms | 138 ms |
+| Peak model RSS | 3.25 GiB | 8.05 GiB | 8.21 GiB | 3.37 GiB |
+| Minimum whole-host available | 7.77 GiB | 5.53 GiB | 5.56 GiB | 8.61 GiB |
+| New swap | 0 | 0 | 0 | 0 |
+
+These are one short control per setting, across two runs, with uncontrolled filesystem caches. They are not long-code timing, repeated speed comparisons or a quality result. RSS/charged views overlap; no total-memory or energy advantage is claimed. Four-loop programming, useful-context, physical voice and broader hardware qualification remain open under 138–140.
+
+Two host test-code defects are retained. The capacity Stop fixture initially invokes daily routing instead of the isolated Dory worker; the repair reuses the established Dory version-trial chat scope, with success/error routing-restoration regression. Eight focused checks pass. The 898-method suite has eleven skips and two sandbox-denied socket checks; those two unchanged checks pass separately with loopback permission. The next controller completes Q5/BF16 last-loop, then its exclusive JSON writer correctly rejects a second save to the same progress filename. Versioned progress filenames fix that controller defect; only the remaining per-loop arms run afterward. No completed arm is replayed or failed controller relabelled. [All original deferrals, failures, successful components and source-bound checks](dory2-bf16-capacity-summary.json).
+
 Follow-up 30 December: the owner requests this comparison tonight. A fresh third preflight still measures only 8.68–8.75 GiB after releasing the actual Native worker, below the unchanged 11.68 GiB requirement. It runs zero blocks and restores the exact original model/backend/context/settings. Inspection finds the capacity verifier uses cached large-file reads even though the project already has a descriptor-local non-caching full-byte verifier. The worker and fourth controller now reuse that helper; file size and complete expected SHA-256 remain mandatory, and a new malformed-size/digest integration check rejects before Runtime construction. Fourteen focused and all 897 Python methods pass (eleven skips), with the original red retained.
 
 The controlled fourth preflight verifies all model bytes without a noticeable change in sampled availability during verification, then measures 9.924 GiB released availability. That is still about 1.754 GiB short of the same planning threshold, so no Q5/BF16 block starts. Original identity/settings are restored. The sequential headroom difference is not a controlled causal RAM or speed gain, and the 4 GiB reserve is not a proven model minimum. Keep 138/139 open until measured headroom improves; no BF16 coding, CPU, peak memory, voice, Stop or latency score exists from these deferred attempts. Larger Apple hardware remains unavailable. [All preserved trials and source-bound checks](dory2-bf16-capacity-summary.json).

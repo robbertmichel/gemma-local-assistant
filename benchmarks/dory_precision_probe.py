@@ -58,12 +58,15 @@ def run(precision,cache,output):
                             or result['private_reasoning_characters']):
                         raise RuntimeError('READY control incomplete or incorrect; no quality conclusion')
                     return result
-                record['ready']=ready();job=Job()
-                try:
-                    busy=wait_busy(runtime,job,min_decoded=1,timeout=60)
-                    record['stop']=stop_job(runtime,job,busy,timeout=15)
-                finally:
-                    job.cancelled.set();job.thread.join(timeout=5)
+                record['ready']=ready()
+                # Keep the experimental target instead of applying daily task routing.
+                with patch.object(gemma,'chat',gemma._chat):
+                    job=Job()
+                    try:
+                        busy=wait_busy(runtime,job,min_decoded=1,timeout=60)
+                        record['stop']=stop_job(runtime,job,busy,timeout=15)
+                    finally:
+                        job.cancelled.set();job.thread.join(timeout=5)
                 record['recovery']=ready();record['status']='complete'
             finally:
                 record['shutdown']=runtime.stop();record['resources']=runtime.summary()

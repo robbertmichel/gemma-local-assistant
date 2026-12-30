@@ -191,5 +191,308 @@
       "About 1.75 GiB more measured released headroom is needed under the unchanged planning rule. Do not retry unchanged or call this a model-quality rejection.",
       "Selected Dory 2 Q5, Native conversation and LiteRT work remain unchanged; larger Apple hardware baseline remains unavailable."
     ]
+  },
+  "approved_two_gib_follow_up_2026_12_30": {
+    "status": "four_short_capacity_components_verified_across_two_runs",
+    "owner_decision": "Explicitly approves two-GiB planning reserve for controlled test; 256 MiB swap guard unchanged.",
+    "trials": [
+      {
+        "version": 5,
+        "status": "capacity_deferred",
+        "planning_requirement_bytes": 12538602208,
+        "released_available_min": 11220090880,
+        "released_available_max": 11321491456,
+        "released_swap_stable": true,
+        "attempted_blocks": 0,
+        "error_type": null,
+        "error": null,
+        "original_identity_and_settings_restored": true,
+        "source_sha256": {
+          "benchmarks/dory_precision_probe.py": "6f711231d1a8a42d21fdbc454fd89ef53e7d08dde8ac755150953500872f2033",
+          "benchmarks/dory_version_trial.py": "997343b361fc7e3d2b7079632b3fc9a23eb58ef2c74fbd3536eb213ee1590899",
+          "benchmarks/dory_trial.py": "9671742946abe127086c8ad4c413c3625d65a43f5fa2456ee1808a8420d67750",
+          "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+          "benchmarks/inference_cases.py": "4ad66c112505e5610b709dbc24b21a552809a63c11dede34bcbdffc0636118fc",
+          "benchmarks/coding_generation_v2.py": "16232ce39941ed7a05df94f26f10508a612aec672aad26da873dac6ecb794df4",
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+          "overnight_coding.py": "978b7af3afe0c7e0133399587500c9f842fc630784c5667c946bec0d79de74b2",
+          "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+          "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+          "benchmarks/coding_bundle_v2.py": "c8270a3b3b5df25d459e6f86e3ee318cf108e564f83677c481d5fb08c6c0d2ee",
+          "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+          "tests/test_model_integrity.py": "cb0563ff0162d5545effb2dfd1d878f0598757ed12dba67b140dba530700e5b9",
+          "tests/test_dory_precision_probe.py": "69163ed8590faf758318230ed8b8f356d0600f72519a8b25225165693d9309ed"
+        },
+        "controller_sha256": "d0a7df94d8e88147609f37e4d8946316a7a802b1f1095d94503d2d68a6e36f0e",
+        "raw_sha256": {
+          "controller.json": "a80446d1ed58296138c1cfe7b5efa77a40bb9147ff2ef19bf8616170b5756ecc",
+          "plan.json": "ba0f6860e6fae1f33b73c89a3d960d467d049e540e1be85f85bf5b841faf8813"
+        },
+        "components": []
+      },
+      {
+        "version": 6,
+        "status": "failed",
+        "planning_requirement_bytes": 10391118560,
+        "released_available_min": 10938417152,
+        "released_available_max": 11021680640,
+        "released_swap_stable": true,
+        "attempted_blocks": 1,
+        "error_type": "RuntimeError",
+        "error": "Capacity block incomplete; no replay or later load",
+        "original_identity_and_settings_restored": true,
+        "source_sha256": {
+          "benchmarks/dory_precision_probe.py": "6f711231d1a8a42d21fdbc454fd89ef53e7d08dde8ac755150953500872f2033",
+          "benchmarks/dory_version_trial.py": "997343b361fc7e3d2b7079632b3fc9a23eb58ef2c74fbd3536eb213ee1590899",
+          "benchmarks/dory_trial.py": "9671742946abe127086c8ad4c413c3625d65a43f5fa2456ee1808a8420d67750",
+          "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+          "benchmarks/inference_cases.py": "4ad66c112505e5610b709dbc24b21a552809a63c11dede34bcbdffc0636118fc",
+          "benchmarks/coding_generation_v2.py": "16232ce39941ed7a05df94f26f10508a612aec672aad26da873dac6ecb794df4",
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+          "overnight_coding.py": "978b7af3afe0c7e0133399587500c9f842fc630784c5667c946bec0d79de74b2",
+          "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+          "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+          "benchmarks/coding_bundle_v2.py": "c8270a3b3b5df25d459e6f86e3ee318cf108e564f83677c481d5fb08c6c0d2ee",
+          "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+          "tests/test_model_integrity.py": "cb0563ff0162d5545effb2dfd1d878f0598757ed12dba67b140dba530700e5b9",
+          "tests/test_dory_precision_probe.py": "69163ed8590faf758318230ed8b8f356d0600f72519a8b25225165693d9309ed"
+        },
+        "controller_sha256": "39ec7dedaf57e1da535e89c7cc1d813f7b30e97d712e0e105bfc56da7602c074",
+        "raw_sha256": {
+          "controller.json": "df89e37ab7b0a72d804883002420cd3e042cce9a3a4a385fe63e244bbb9455d1",
+          "plan.json": "420142c5641ef086f735337c1d7f2b48565137963b8c8f6da88c0931fe783dfa",
+          "result-0.json": "80fb84d6db1aaba698295e6a9f6931d940b65d29e6878c45b49281de9c61ec46",
+          "guard-0.json": "57dee81e581eaed37eb0252c62586e9a05bd564bfe1f967ba3e393c81fff8235"
+        },
+        "components": [
+          {
+            "precision": "q5",
+            "cache": "last_loop",
+            "status": "failed",
+            "load_ms": 1521.2517909239978,
+            "ready_ms": 521.0592921357602,
+            "ready_correct": true,
+            "stop_idle_ms": null,
+            "recovery_correct": false,
+            "resources": {
+              "log": ".native-runtime/inference-cancel/86729a92070d4a1f97f907efb8ac6774/server.log",
+              "peak_server_rss_bytes": 3462283264,
+              "peak_server_charged_bytes": 427986400,
+              "host_swap_before": 2310012928,
+              "host_swap_peak": 2310012928,
+              "host_swap_after": 2310012928,
+              "guard_stop_reason": null,
+              "deadline_seconds": 710
+            },
+            "guard_stop": null,
+            "guard_cleanup_confirmed": true,
+            "minimum_available_bytes": 9618325504,
+            "swap_growth_bytes": 0
+          }
+        ]
+      },
+      {
+        "version": 7,
+        "status": "failed",
+        "planning_requirement_bytes": 10391118560,
+        "released_available_min": 11620630528,
+        "released_available_max": 11698601984,
+        "released_swap_stable": true,
+        "attempted_blocks": 2,
+        "error_type": "FileExistsError",
+        "error": "[Errno 17] File exists: '.native-runtime/dory2-capacity-20261230-v7/progress.json'",
+        "original_identity_and_settings_restored": true,
+        "source_sha256": {
+          "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+          "benchmarks/dory_version_trial.py": "997343b361fc7e3d2b7079632b3fc9a23eb58ef2c74fbd3536eb213ee1590899",
+          "benchmarks/dory_trial.py": "9671742946abe127086c8ad4c413c3625d65a43f5fa2456ee1808a8420d67750",
+          "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+          "benchmarks/inference_cases.py": "4ad66c112505e5610b709dbc24b21a552809a63c11dede34bcbdffc0636118fc",
+          "benchmarks/coding_generation_v2.py": "16232ce39941ed7a05df94f26f10508a612aec672aad26da873dac6ecb794df4",
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+          "overnight_coding.py": "978b7af3afe0c7e0133399587500c9f842fc630784c5667c946bec0d79de74b2",
+          "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+          "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+          "benchmarks/coding_bundle_v2.py": "c8270a3b3b5df25d459e6f86e3ee318cf108e564f83677c481d5fb08c6c0d2ee",
+          "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+          "tests/test_model_integrity.py": "cb0563ff0162d5545effb2dfd1d878f0598757ed12dba67b140dba530700e5b9",
+          "tests/test_dory_precision_probe.py": "0ec91ce46c53ce7545c0111c8728dde6fc38ab7571239a99335e172569a2ef0c"
+        },
+        "controller_sha256": "cfc39ce918851c2a59a64b8818423a324332d0a8fd488e5792c4e3a3dece0786",
+        "raw_sha256": {
+          "controller.json": "ac46750d37bf3b7f5c575353b7c9f43fce037d80914bf40310684698108f85a4",
+          "plan.json": "ad781b44bf3c96be32f9d33a8e9b7692369dcda5b8f6e44cf1f0f6e858b5dd18",
+          "result-0.json": "c5864b5f024c0451f8b9c6498768509f736449a957061b46515dca55c8bd1a52",
+          "guard-0.json": "300bf6e7ea74a8492c461fb6d59f9228c008780377d2170d244d080c7a80b9c4",
+          "result-1.json": "bfd80859d0ce5b561082fabbbca932c284867cb4821e5b6fe1f15e152bc858e4",
+          "guard-1.json": "009bc318cb74bba75951fe983612b30742531f84d0c24cd2b63d3c3a170d6b25"
+        },
+        "components": [
+          {
+            "precision": "q5",
+            "cache": "last_loop",
+            "status": "complete",
+            "load_ms": 1018.782583065331,
+            "ready_ms": 501.7690828535706,
+            "ready_correct": true,
+            "stop_idle_ms": 126.21858296915889,
+            "recovery_correct": true,
+            "resources": {
+              "log": ".native-runtime/inference-cancel/08b0b4672fc344dab53efc8abb7b9966/server.log",
+              "peak_server_rss_bytes": 3489775616,
+              "peak_server_charged_bytes": 429772256,
+              "host_swap_before": 2310012928,
+              "host_swap_peak": 2310012928,
+              "host_swap_after": 2310012928,
+              "guard_stop_reason": null,
+              "deadline_seconds": 710
+            },
+            "guard_stop": null,
+            "guard_cleanup_confirmed": true,
+            "minimum_available_bytes": 8348090368,
+            "swap_growth_bytes": 0
+          },
+          {
+            "precision": "bf16",
+            "cache": "last_loop",
+            "status": "complete",
+            "load_ms": 2524.027165956795,
+            "ready_ms": 892.8586251568049,
+            "ready_correct": true,
+            "stop_idle_ms": 292.5408340524882,
+            "recovery_correct": true,
+            "resources": {
+              "log": ".native-runtime/inference-cancel/f3a21c8fd3ea49bf8989ce6c383a8d1b/server.log",
+              "peak_server_rss_bytes": 8638496768,
+              "peak_server_charged_bytes": 432020488,
+              "host_swap_before": 2310012928,
+              "host_swap_peak": 2310012928,
+              "host_swap_after": 2310012928,
+              "guard_stop_reason": null,
+              "deadline_seconds": 710
+            },
+            "guard_stop": null,
+            "guard_cleanup_confirmed": true,
+            "minimum_available_bytes": 5937692672,
+            "swap_growth_bytes": 0
+          }
+        ]
+      },
+      {
+        "version": 8,
+        "status": "complete",
+        "planning_requirement_bytes": 10391118560,
+        "released_available_min": 11159044096,
+        "released_available_max": 11248762880,
+        "released_swap_stable": true,
+        "attempted_blocks": 2,
+        "error_type": null,
+        "error": null,
+        "original_identity_and_settings_restored": true,
+        "source_sha256": {
+          "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+          "benchmarks/dory_version_trial.py": "997343b361fc7e3d2b7079632b3fc9a23eb58ef2c74fbd3536eb213ee1590899",
+          "benchmarks/dory_trial.py": "9671742946abe127086c8ad4c413c3625d65a43f5fa2456ee1808a8420d67750",
+          "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+          "benchmarks/inference_cases.py": "4ad66c112505e5610b709dbc24b21a552809a63c11dede34bcbdffc0636118fc",
+          "benchmarks/coding_generation_v2.py": "16232ce39941ed7a05df94f26f10508a612aec672aad26da873dac6ecb794df4",
+          "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+          "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+          "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+          "overnight_coding.py": "978b7af3afe0c7e0133399587500c9f842fc630784c5667c946bec0d79de74b2",
+          "helper_host.py": "30b2aba8c8d5da4bc7cd442245c3d7497c4cc973176692ca5f13116d760b9f8d",
+          "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+          "benchmarks/coding_bundle_v2.py": "c8270a3b3b5df25d459e6f86e3ee318cf108e564f83677c481d5fb08c6c0d2ee",
+          "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+          "tests/test_model_integrity.py": "cb0563ff0162d5545effb2dfd1d878f0598757ed12dba67b140dba530700e5b9",
+          "tests/test_dory_precision_probe.py": "0ec91ce46c53ce7545c0111c8728dde6fc38ab7571239a99335e172569a2ef0c"
+        },
+        "controller_sha256": "471cfbde605984112de3a06241f816ea725ee2109a092ba4ea2d6e726bd73eea",
+        "raw_sha256": {
+          "controller.json": "22ca2c5a95911db9691ddd5c2b575e61da7e509e4abf500401238e9ed678f087",
+          "plan.json": "672f497cded68b8bd5a0b555fafe80cb4d8b991c7ac2ed690f8d98ab55272932",
+          "result-0.json": "10fba53931fdf6dab6539ea64301ab351d5729e01ce0c5b4acf0b88732891840",
+          "guard-0.json": "96d1dbd0ad60035db7af31b56b4ea2a6168723e733b35bedec70766b26bb3919",
+          "result-1.json": "1d940c15af46f35fd9501aec4f10c982533e1c2d26ea21e5a5b8de860e6795e2",
+          "guard-1.json": "27c8b2299e3f8cd18185ddd2c7c3331c3bfdb7251867ce9ca879ed74695e1f10"
+        },
+        "components": [
+          {
+            "precision": "bf16",
+            "cache": "per_loop",
+            "status": "complete",
+            "load_ms": 1517.6612921059132,
+            "ready_ms": 808.4644589107484,
+            "ready_correct": true,
+            "stop_idle_ms": 296.59491614438593,
+            "recovery_correct": true,
+            "resources": {
+              "log": ".native-runtime/inference-cancel/c0de059defbd4585a50081f934286160/server.log",
+              "peak_server_rss_bytes": 8819064832,
+              "peak_server_charged_bytes": 582868168,
+              "host_swap_before": 2310012928,
+              "host_swap_peak": 2310012928,
+              "host_swap_after": 2310012928,
+              "guard_stop_reason": null,
+              "deadline_seconds": 710
+            },
+            "guard_stop": null,
+            "guard_cleanup_confirmed": true,
+            "minimum_available_bytes": 5968461824,
+            "swap_growth_bytes": 0
+          },
+          {
+            "precision": "q5",
+            "cache": "per_loop",
+            "status": "complete",
+            "load_ms": 1011.6577090229839,
+            "ready_ms": 450.5213750526309,
+            "ready_correct": true,
+            "stop_idle_ms": 137.65858416445553,
+            "recovery_correct": true,
+            "resources": {
+              "log": ".native-runtime/inference-cancel/3679a060f9d24650be936a6d1a568a14/server.log",
+              "peak_server_rss_bytes": 3619848192,
+              "peak_server_charged_bytes": 580783680,
+              "host_swap_before": 2310012928,
+              "host_swap_peak": 2310012928,
+              "host_swap_after": 2310012928,
+              "guard_stop_reason": null,
+              "deadline_seconds": 710
+            },
+            "guard_stop": null,
+            "guard_cleanup_confirmed": true,
+            "minimum_available_bytes": 9244131328,
+            "swap_growth_bytes": 0
+          }
+        ]
+      }
+    ],
+    "regressions": {
+      "focused_methods": 8,
+      "full_methods": 898,
+      "default_skips": 11,
+      "full_sandbox_socket_failures": 2,
+      "unchanged_socket_rechecks_passed": 2
+    },
+    "check_sha256": {
+      "stop-route-red.log": "167819de583634d74834a0dd5eac828e792e17621eeb3912fd227298ebb488bd",
+      "stop-route-focused.log": "a3368a96609729e1369d057dfefa6cbe072afa751335d84019542cf280c86090",
+      "stop-route-full.log": "f71e3a73600804f3d49948d0261b46dcb4b784f6dff8df02a3eea3314b81b94b",
+      "stop-route-loopback-checks.log": "5008d5e601f54670958ecada784405c32412350587ae563a90da12a3dc365fe5"
+    },
+    "limits": [
+      "V6 Stop daily-routing fixture error retained; corrected using existing isolated Dory chat scope.",
+      "V7 exclusive progress-filename collision retained; completed controls preserved and only remaining per-loop arms run in v8.",
+      "Four loops/thinking off/4K; short READY and active Stop/recovery only, not long programming/full-context/voice/energy qualification.",
+      "BF16 runs with no new swap in these controls; no broad fit guarantee or coding-quality verdict.",
+      "Process RSS/charged overlap and do not equal whole-system memory. No matched repeated speed improvement or default change."
+    ]
   }
 }
