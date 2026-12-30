@@ -228,3 +228,344 @@ Completed categories archived 2026-12-29; historical task IDs 146–153 are pres
 - Removed the unqualified 30-minute Ollama residency override while retaining the configured Gemma model and chat context settings. Updated the local benchmark to record streaming first-token time and per-workload medians. Verified 20 focused tests and a separate 21-test web/task group; the full suite's GUI window test aborted in this execution environment. Recorded the exact result and next action in AGENT_CHECKPOINT.md.
 - Prevented the Tk GUI regression test from aborting the full suite inside the Codex seatbelt sandbox; it now skips there and passes when run with GUI access. Full discovery completes without SIGABRT and exposes one separate PDF test fixture error involving a missing `book.pdf`.
 - Added Google DeepMind's Gemma repository as a reference and compared its MCP handler with the app's local handler. Both discovered and called a test tool; the app rejected invalid and unknown calls before MCP execution. Repaired malformed JSON handling and complete responses for excess model tool calls; 23 focused tests and both MCP schema checks passed.
+
+## Completed entries archived 30 December 2026
+
+Owner-requested cleanup moves 80 verified closed entries out of the 145-item active queue. The 65 unfinished entries stay in local TODO.md and are renumbered. Original task IDs below are historical; entries are flattened for lookup. Existing evidence, failed trials and unfinished broader qualification are preserved. This replaces the earlier whole-category-only archival workflow.
+
+### Project workflow
+
+<a id="todo-2026-12-30-1"></a>
+
+1. [x] **1.** Project workflow: numbered checkboxes, closed/total announcements, whole-category archival, TODO/checkpoint updates before each short scoped commit and authorised push. See [SKILLS.md](SKILLS.md).
+
+<a id="todo-2026-12-30-2"></a>
+
+2. [x] **2.** Gemma4Good: assessed14 linked projects and placed useful ideas at relevant priorities. See the [source register](docs/SOURCE_ASSESSMENTS.md).
+
+<a id="todo-2026-12-30-3"></a>
+
+3. [x] **3.** AI Edge Gallery/Decision Maker compatibility assessment and [24-case routing fixture](benchmarks/decision-maker-cases.json) prepared. Actual comparison completed/rejected in11 below.
+
+<a id="todo-2026-12-30-4"></a>
+
+4. [x] **4.** Assessed Gemma QAT, model card, prompt formatting and June3 12B guide; recorded useful leads and limits in [source register](docs/SOURCE_ASSESSMENTS.md#gemma-qat-model-card-prompt-formatting-and-12b-guide--2026-12-20). Model trials remain open below.
+
+<a id="todo-2026-12-30-5"></a>
+
+5. [x] **5.** Assessed owner-pasted AlphaSignal article plus primary Inkling/Dory docs; original web page/FermiSense primary inaccessible. Corrected Nanbeige fallback to adjacent reference; Dory P2 candidate, Inkling/FermiSense P3, no runtime trial. Flagged accuracy/error arithmetic and model-specific memory/backend limits. See [source register](docs/SOURCE_ASSESSMENTS.md#alphasignal-looped-transformers--2026-12-20).
+
+
+### 0. Owner-prioritised experiments — before the existing module queue
+
+<a id="todo-2026-12-30-6"></a>
+
+6. [x] **6.** **P1: Dory 2.0 explicit coding/long-task proposal path complete on all three available Macs.** Owner-selected version 2, four loops/thinking off, bounded 4K/2048 output and independent host validation; daily Native/LiteRT/E2B routing unchanged. M5 comparison, Small/Intel resource trials and actual deployed proposals/repairs verified. Small/Intel each repair the first exact-type error on proposal 2 and pass ten checks; all original states/settings/owned cleanup restored. M5 actual SDK → Dory → same SDK restoration passes. Quality-release gates still fail, original errors/rollback assets retained; Intel calendar-latency claims remain unqualified and task 94 carries clock reconciliation. No automatic browser routing or archived overnight replay. README fit-status sentence corrected on 2026-12-29 against the completed Q5 Small/Intel trials; separate BF16 138–140 remains pending.
+
+<a id="todo-2026-12-30-7"></a>
+
+7. [x] **7.** M5/24 GiB comparison/adoption complete, verified 2026-12-27. Official BF16/runtime pinned, native build and guarded Q5 conversion verified. Two blocks/version: Dory 2 final coding 10/12 versus 6/12, both seeded repairs 6/6; matched repair median 12.70 versus 39.18 s, peak RSS 3.31 versus 4.11 GiB. Separate first-pass/held-out scores and one paired arithmetic regression retained; automatic quality gate failed, owner explicitly selects 2 for guarded proposals anyway. Interrupted ABBA preserves original work and harness failures without replay. Stop/recovery/cleanup, zero new swap within blocks, original Native state and private settings pass. Current Dory job produces a chart-helper function in 8.63 s; all 11 independent sandbox checks pass. Full 718 Python tests/11 skips, 31 Node checks and MCP schemas pass; original sandbox-only socket failures retained. No BF16 inference, physical voice, energy or peer qualification claimed. See benchmarks/dory-version-m5-summary.json and living report.
+
+<a id="todo-2026-12-30-8"></a>
+
+8. [x] **8.** Small/8 GiB resource trial complete: corrected-source Dory 2 Q5/4 loops/4K passes 5/6 coding, 24/30 exact text, 2.75 GiB peak server RSS, Stop idle 306 ms, no new inference swap. Original pre-inference checksum-allocation guard retained separately; fixed bounded hash passes on Small. Original E2B active/healthy, private settings and cleanup verified. Public summary benchmarks/dory2-small-summary.json. Destination source 1e061bd and explicit guarded proposal command verified. First proposal fails exact-type subclass checks; second proposal repairs the public failures and passes all ten independent sandbox checks. Reference-qualified oracle correction and original failed fixture are preserved. Normal E2B/settings restored after both requests. No paired speed baseline or quality-release claim.
+
+<a id="todo-2026-12-30-9"></a>
+
+9. [x] **9.** Intel CPU comparison and deployed proposal path complete. Dory 1 → 2 coding 3/6 → 5/6, exact text 14/30 → 25/30, peak server RSS 4.24 → 3.68 GiB; Stop/recovery and no new inference swap verified. First deployed function fails exact-type subclasses; proposal 2 repairs public failures and passes ten independent checks. Awake lease deployed; original inactive model state/settings and all owned cleanup preserved. Source-bound SSH-recovered results retained without replay. Native/client clocks disagree on baseline and command jobs, so raw active timings are preserved but no calendar speedup is qualified; graph marks the gap and task 94 carries reconciliation. No automatic browser dispatch or broad release.
+
+<a id="todo-2026-12-30-10"></a>
+
+10. [x] **10.** **README performance-over-time graphs complete, verified 2026-12-27.** Owner's line-graph revision replaces stacked bars. Six panels use seconds over implementation steps, separate fixed workloads and comparison dates. Versioned source-bound data, strict loader, deterministic SVG generator and accessible evidence table are linked from the simplified goal-led README. Twelve focused tests and full 730 Python methods/11 skips pass; two renders are byte-identical and preview is inspected. No fabricated cumulative curve, monotonicity, full-answer timing or missing-machine gain. Dory advice informs one caption clarification; host checks decide. See benchmarks/performance-history-v1.json, performance-history-table.md and docs/images/performance-history.svg.
+
+<a id="todo-2026-12-30-11"></a>
+
+11. [x] **11.** M5 histories reconciled: fixed short replies 3.378→2.325 s; ten matched correct Native/LiteRT coding outcomes 54.62→36.56 s; six correct Dory repairs/version 39.177→12.704 s. Distinct workloads/aggregations stay separate, with all correctness/quality caveats retained. MTP first-token regression 0.717→0.855 s remains visible as a component.
+
+<a id="todo-2026-12-30-12"></a>
+
+12. [x] **12.** Small source reconciliation complete: no qualified paired answer-time baseline found; LiteRT resource rejection is retained. Chart shows an explicit unqualified gap, not zero or another Mac's gain. This closes documentation only, not pending Dory 2 fit or any new hardware/voice qualification.
+
+<a id="todo-2026-12-30-13"></a>
+
+13. [x] **13.** Intel retained build comparison reconciled: 32-token derived generation ranges 4.025–4.061→2.067–2.149 s, excluding prompt/app time. Range bounds are not fabricated medians/CI/full answers. Source conditions and unsupported LiteRT outcome retained in living report. No new CPU, voice, model or energy test claimed.
+
+<a id="todo-2026-12-30-15"></a>
+
+15. [x] **15.** **Move manual installation out of README.** Verified 2026-12-26: docs/INSTALL.md preserves all 16 installation headings and 31 command/code blocks, with relative documentation links relocated. README links to the full guide, profile start/switch, sign-in and SSH tunnel instructions. All 29 local file/heading links pass. No installer, authentication, SSH policy or runtime behaviour changed. Original block hash and move/link receipts retained privately.
+
+<a id="todo-2026-12-30-16"></a>
+
+16. [x] **16.** **oMLX comparison/disposition complete, 2026-12-28: keep Native conversation and LiteRT work.** Pinned 0.8.5/318f6c6 and compatible MLX model/template are installed only in the isolated M5 trial. Earlier repeated text/coding/cache/tool comparisons and new real frontend/Kokoro/Stop/recovery/resource arms are recorded. oMLX/LiteRT whole-app arms pass; Native's fresh long reply hits the unchanged global swap guard after two controls and is retained as incomplete, without retry. This is completion of the bounded comparison with an unchanged-routing decision, not a universal quality/energy or whole-pipeline release. Small's current-policy resource refusal and Intel's unsupported architecture are closed outcomes below. Physical output/full-host power and broader release remain with their existing tasks. See benchmarks/omlx-whole-app-summary.json, omlx-m5-comparison-summary.json and living report. No new defaults, model changes or performance-graph improvement point.
+
+<a id="todo-2026-12-30-17"></a>
+
+17. [x] **17.** M5/24 GiB oMLX component and whole-app comparison complete. Earlier correct synthetic code means Native 13.18 / LiteRT 6.73 / oMLX 22.85 s, distinct quantised packages/interruptions retained. Same-source frontend first/repeat/recovery speech: oMLX 13.620/0.861/2.415 s; LiteRT 4.727/2.446/3.886 s; Native 4.966/0.729 s then swap-guard failure. oMLX active Stop/observed idle 0.020/0.135 s; LiteRT 0.010/27.551 s. No late playback, cleanup and exact original Native/settings restoration pass on completed arms, no new swap there. Owned tree charged peaks 11.03 GiB oMLX / 5.14 GiB LiteRT are overlapping process views, not controlled total-memory savings; Native partial remains unqualified. Source-bound CPU/IO/process-energy counters and cache size retained, with readiness/load-window and single-pass limits. Kernel process energy is not whole-host power; broader quality/physical-audio/resource gates remain separate. Existing 818 Python methods (11 skips) and all 12 JavaScript files cover unchanged production code. Parent 16 closes as comparison/disposition; no adoption. Item 21 may use the same local model for actual harness tooling.
+
+<a id="todo-2026-12-30-18"></a>
+
+18. [x] **18.** Small / 8 GiB resource-policy trial complete with rejection under the current desktop load. Owner-authorised cleanup resolves disk fit; pinned oMLX 0.8.5 / 107 packages and MLX E2B 4-bit install and verify. Balanced memory policy refuses the estimated 3.47 GB model with a 1.21 GB dynamic ceiling (HTTP 507) before loading or any answer. No external swap-guard stop, no baseline/voice/Stop attempt or unchanged retry. Own Native E2B/settings restored; rejected weights, oMLX/source and unused E4B environment removed, about 20.69 GB free. No universal 8 GB incompatibility or quality/performance pass. Keep Native; see benchmarks/omlx-small-summary.json. Broader adoption remains under parent 16.
+
+<a id="todo-2026-12-30-19"></a>
+
+19. [x] **19.** Intel — document Apple Silicon/MLX applicability from pinned requirements; retain its Native CPU baseline. Record unsupported rather than run or extrapolate an ARM-only engine. Verified 2026-12-26: pinned README/requirements require Apple Silicon; actual Intel is x86_64/32 GiB. Unsupported engine disposition complete, current Native CPU retained and model remains inactive.
+
+<a id="todo-2026-12-30-20"></a>
+
+20. [x] **20.** **P1 / do now: AI-DLC gap review and selective adoption.** Compare primary pinned workflow/state/approval/recovery/validation documentation against existing skills, checkpoints, journals and tests. Adopt useful missing practices with verification; retain autonomous work within approved scope, existing permission boundaries and one authoritative task list. No duplicate workflow engine or repeated approval for routine work. Verified 2026-12-26: five primary documents pinned at fd5b2c1; coverage matrix and selective handoff/source-inventory/change-impact/freshness rules adopted in SKILLS.md. Bounded SDK Gemma self-review 10.049 s, zero new swap, Native restored. Policy-only adoption, no framework or runtime-enforcement claim. See source register/checkpoint.
+
+<a id="todo-2026-12-30-21"></a>
+
+21. [x] **21.** **P1 / after gap review: open-source Codex harness API/tool and resource trial.** Use pinned installed/source provenance, isolated configuration and disposable synthetic workspace; no cloud inference, private credential reuse, project writes or automatic fallback. Verify actual local provider wire protocol, streaming, tool arguments/execution/errors, MCP where supported, cancellation/recovery and owned cleanup. Measure harness plus complete model resource costs separately, total latency/CPU/RAM/available/swap, and preserve failures. A tool-free answer or scripted transport fake cannot qualify agentic coding. Trial 2026-12-26: installed Codex/Native Responses returns 200 and executes four real shell calls; 256 MiB swap guard stops after 21.723 s (411.50 MiB sampled growth), before repair. Native/INI restored/preserved; retained original partial evidence. App-server discovers genuine read-only MCP metadata; model-based MCP/cancellation/repair remain unqualified. LiteRT actual no-inference Handler contract returns Responses 404. Keep Helper; no same-load inference retry. See living report/checkpoint. Follow-up 2026-12-27: actual isolated zero-inference request capture confirms Responses plus namespace tools and thinking none. Current LiteRT has neither Responses nor namespace/history translation; no tool-free or tool-omitting compatibility claim. See benchmarks/harness-contract-summary.json. Completed bounded comparison 2026-12-28: installed Codex/oMLX genuinely executes MCP/read/failing-test/repair/passing-test plus observed cancellation/READY recovery. Final five independent checks pass after two malformed writes and the retained original 180-second failure; one remaining writing attempt succeeds in an extended 109.342-second continuation. Guard/cleanup/exact original Native restoration/private settings pass. Keep Helper; no first-pass, two-minute, broad coding or source-build equivalence claim. See benchmarks/harness-agentic-summary.json. Component experiment/disposition complete, not universal provider adoption.
+
+<a id="todo-2026-12-30-25"></a>
+
+25. [x] **25.** **First: run initial Google LiteRT speed/memory trials.** Current12B/26B GGUF rejected by LiteRT; owner then authorised separate E2B/12B/26B artifacts. E2B ANE with MTP improves document time but costs memory/startup.12B Metal/MTP generation3.37s versus native/MTP8.48s, with higher charged footprint and less observed host headroom.26B native/default-LiteRT/INT8-LiteRT all hit the swap guard under this24GiB desktop load. Fixed English text trials, pinned/hash-verified artifacts, raw counters/failures retained in the [report](benchmarks/checker-base-results.md#litert-versus-installed-model-equivalents--2026-12-19). Production unchanged. Full adoption qualification remains below.
+
+<a id="todo-2026-12-30-26"></a>
+
+26. [x] **26.** **Second: run initial Intelligent UI prototype tests.** Standalone Original/Revised/Diff card passes real-Chrome source reconstruction, word boundaries, focus/selection/update/reload, partial/stale/malformed/oversize events, Stop, literal text and keyboard checks.32 real E2B/12B responses; all16 card specs are strict JSON with exact copied or app-bound sources and render correctly. Compact12B card2.60s versus full4.20s and equally compact text1.74s.100-card render/layout3.8vs1.4ms; JS-only heap67,600vs3,380bytes, native DOM/GPU excluded. [Preview](benchmarks/intelligent_review.html), [report](benchmarks/checker-base-results.md#intelligent-ui-document-comparison--2026-12-19). Live app unchanged; any integration still needs full-app stream/history/voice/screen-reader/8GB qualification.
+
+<a id="todo-2026-12-30-27"></a>
+
+27. [x] **27.** **Kokoro keep-warm comparison on this24GB Mac.** Three matched trials:~470MiB idle RSS; short WAV after idle144ms retained versus1557ms reloaded. Stop/recovery/cleanup pass, no new swap observed. App policy unchanged; integration and smaller-Mac qualification remain separate. [Evidence and limits](benchmarks/checker-base-results.md#kokoro-kept-warm-between-replies--2026-12-20).
+
+<a id="todo-2026-12-30-28"></a>
+
+28. [x] **28.** **Unified installation-generated gemma.ini**, Completed:329 Python tests(one skip), six browser checks, installer matrix/syntax and unchanged12B live smoke9.2s pass. All installer types share atomic hardware/config generation; the current private INI uses the M5/24 GiB medium 12B profile and Bella at 1.1× (updated on 2026-12-22). See [evidence](benchmarks/checker-base-results.md#unified-installation-configuration--2026-12-20). Probe system model/CPU/RAM during every installer type; store selected models, locations and install parameters in one ignored active INI. Share typed configuration across runtime/model catalogue, chat, speech and diagnostics; keep architecture package-manager bootstraps thin. Preserve installed model/voice/profile, explicit overrides and legacy-profile migration. Use stdlib parsing/atomic writes, a portable tracked template, validation, all-profile/core-only/Intel installer checks and a local smoke. The16GB warm rule reads this configuration; other-computer qualification can follow owner retesting.
+
+<a id="todo-2026-12-30-29"></a>
+
+29. [x] **29.** **Keep Kokoro warm on systems with16GB+ RAM.** Shared INI auto policy for all installer types; below/unknown releases after reply. Exclusive web/CLI leases preserve within-reply reuse, voice/speed identity, cancellation ownership, Stop/failure discard and idle FLUX handoff. Non-preemptive ONNX discards after active call returns.342 Python(one skip)/6browser checks pass; actual24GiB/M5 smoke reuses PID, repeated short WAV106.55ms, Stop5.37ms and fresh recovery1470ms,2workers fully reaped/no new swap. [Evidence and limits](benchmarks/checker-base-results.md#installed16gib-kokoro-retention-rule--2026-12-20). Physical16GiB/Intel/whole-app qualification stays open below for owner retesting; no model downloads.
+
+<a id="todo-2026-12-30-30"></a>
+
+30. [x] **30.** **Decision Maker routing comparison complete; tested zero-shot setup rejected.** Three fresh frozen270M CPU trials4/12clearheld-out correct at33–34ms; current query router11/12 with benchmark64token cap. Conservative fullquery fallback1.124s versus1.028s baseline, additional~564MiB idleRSS; no adoption. Browseoff/processStop/cleanup tested; overflow/truncation unqualified. Initial unbounded route and first coexistence failures preserved; corrected partial-result persistence and repeat coexistence passed/no new swap.345Python(one skip) checks pass. No production config/model/voice changes; broader training/calibration/Intel/8GiB trials not required for this rejection. [Evidence](benchmarks/checker-base-results.md#decision-maker-routing-comparison--2026-12-20).
+
+<a id="todo-2026-12-30-31"></a>
+
+31. [x] **31.** **Official QAT12B comparison complete; initially retained Q5, superseded by owner-approved adoption13.** Three fresh processes per stack, matched QAT assistant/projector. QAT median long-context41.78s vs55.69s, OCR4009ms vs5498ms; peak serverRSS8.51vs9.81GiB, charged1.71vs1.73GiB. Strict3/33 and fenced-content diagnostic30/33 for both stacks; no broad quality equivalence or adoption. Stop/recovery/vision switches and one speech-overlap smoke per stack pass/no new swap.349Python(one skip) checks pass. Initial converter/tokenizer failure preserved and corrected only in isolatedenv. [Evidence](benchmarks/checker-base-results.md#official-qat12b-comparison--2026-12-20). Physical acceptance remains under machine checklists.
+
+<a id="todo-2026-12-30-32"></a>
+
+32. [x] **32.** **Owner-approved QAT12B adoption and test preparation.** Select the measured official QAT target, matching converted Q4 draft and projector for medium12B; reproducible pinned install-time preparation for ARM/core/Intel, preservation of existing custom/legacy choices and Q5 rollback. Verify current Mac loading/Stop/switch and regression tests; prepare other-machine checks for the RAG/VM session, leaving local8GB/Intel fit and timing pending. Current M5 smoke6.9s and352Python(one skip) checks pass; Q5 backup/assets retained. No automatic12B selection on small machines.
+
+<a id="todo-2026-12-30-33"></a>
+
+33. [x] **33.** P1 hybrid Gemma helper pilot qualified. Read-only bounded cited document answers/excerpt reviews over local/SSH MCP, selected llama.cpp model and existing SQLiteFTS/INI; Codex remains primary. All required15–20 machine/shared checks pass, all six directed peer model routes verified, three destination-local models retained. Budget/evidence/staleness/Stop/busy/timeout/disconnect/voice/cleanup checked; no automatic fallback or model loading. Direct tiny-source baseline202characters/0.86ms versus lookup1.83s/repeat0.70s and~1.1K structured-result characters: no quota/cost or universal speed saving claimed. Larger-task quality, fully local Responses/IDE and embeddings remain separate scopes.385Python(one skip)/MCP checks pass; private connection data ignored. See living report and source assessment.
+
+<a id="todo-2026-12-30-34"></a>
+
+34. [x] **34.** M5/24GiB — synthetic cited lookup/review pilot with current12B; cold/warm timing, context budget, Stop, busy voice/model and memory/swap. Include SSH host readiness and tested remote-connection recipe; initial lookup/review/conflict/missing/oversize MCP gates pass; host/model cleanup/no new swap. Explicit MCP Stop→native idle2544ms, recovery and Kokoro overlap/cleanup pass in helper-controls-notified.json; initial SDK-task-only trials were invalid Stop delivery and are retained. Owner confirms real small→M5 SSH, registry, CLI MCP and Codex review pass; actual Codex review1.42s returns4. M5 host qualification complete; multi-machine cooperation remains18–20.
+
+<a id="todo-2026-12-30-35"></a>
+
+35. [x] **35.** Small/8GB Mac — installed E2B Q4_K_M/GPU/8K, original512 batches, Bella/MLX fully qualified for bounded helper tasks. After owner closed VS Code: cold ready2.48s; cited lookup/review five gates7.33s, Stop/recovery/voice/cleanup/auto-release controls7.33s; native idle1.736s, unchanged PID/no observed swap growth. Earlier owner local Stop/switch pass15.1s retained. Initial GPU and CPU warm-ups hit unchanged256MiB swap guard; temporary batch128 passed but desktop load changed, so retained original512 without a causal batch-speed claim or production INI change. Reverse authentication and incoming/outgoing model reviews pass, all six directed peer routes verified. Installer reuses private facts; SSH directions/keys stay local. See living report for sampled memory and limits; QAT E2B is separate follow-up.
+
+<a id="todo-2026-12-30-36"></a>
+
+36. [x] **36.** Intel Mac — native CPU/helper compatibility, latency, memory, Stop and ONNX overlap; explicit unsupported outcome if needed; same optional installer/README SSH/INI rollout prepared; helper_check.py --exercise and runtime_smoke.py rollout commands documented; Actual x86_64/32GiB, E2B Q4_K_M/8K CPU and Bella/ONNX pass local cited lookup/review10.50s and controls10.16s: Stop→native idle1.615s, recovery, valid concurrent speech/disposal and32GiB auto retention; unchanged model PID/no observed swap growth. Sampled modelRSS4.35GiB/charged1.34GiB; ONNX client peak716.6MiB (overlapping views, not whole-app memory). Initial MLX-only benchmark assumption failed after valid ONNX audio; corrected accounting/cleanup and rerun passed. Reverse trust/auth and all six SSH directions pass; Intel contributes its own model in real cross-machine reviews. Shared-client20 still separately pending.
+
+<a id="todo-2026-12-30-37"></a>
+
+37. [x] **37.** Three-computer cooperation and shared M5 host qualified. Explicit read-only per-peer delegation preserves each installed model; all six directed SSH and model-review routes pass. Both physical clients pass13 cited-answer/overlap/queued+active Stop/disconnect/reconnect/5s timeout/voice/actual host restart/recovery gates (small40.90s, final38.11s; Intel40.42s); M5 old model exits before replacement, existing MCP client recovers. No raw-model LAN listener or automatic fallback. Final physical harness and385Python(one skip)/MCP schemas pass; failures retained, sampled memory/limits in living report. Private canonical directories contain three computers; duplicate aliases pruned with backup. Presence distinguishes reachable from model-ready; test-owned services expire, and laptops/desktop remain intermittent. Private destinations/keys/trust/results stay ignored. Owner layout revision: saved connections now sit in the left sidebar between Runs on your Mac and Open WebUI, with fixed-height name/status rows retained while unavailable. API/JS/Chrome checks pass; live Intel GUI status inspection follows rollout. See saved-connections-summary.json.
+
+<a id="todo-2026-12-30-38"></a>
+
+38. [x] **38.** Small/8GB physical shared client qualified:13 SSH/cited-answer/overlap/Stop/disconnect/5s timeout/reconnect/local-voice/actual host-restart/checker gates pass40.90s, final harness38.11s. Initial thin-client trial loads no local chat weights; end clientRSS38.1MiB and separate MLX childRSS237.5MiB, overlapping footprint views detailed in report; swap endpoints decrease, not a continuous paging claim. Voice releases after reply. Incoming small-model delegation also passes after separate16 qualification; no model/default change. Connection/key/config/raw results remain private ignored.
+
+<a id="todo-2026-12-30-39"></a>
+
+39. [x] **39.** Intel physical shared client qualified:13 actual SSH/cited-answer/overlap/Stop/disconnect/5s timeout/reconnect/local ONNX voice/host restart/checker gates pass40.42s. Queue1.23s; surviving reply3.28s includes inference. In-process ONNX client endRSS665.1MiB; overlapping footprint and swap endpoint limits in report.32GiB retains speech after reply, explicit cleanup releases engine. Bidirectional contribution of Intel own E2B/CPU model also verified, installed/default choices unchanged. Private connection/key/raw results ignored. Give owner heads-up before additional Intel inference while video plays.
+
+<a id="todo-2026-12-30-40"></a>
+
+40. [x] **40.** Official E2B QAT comparison complete on Small and Intel; owner rejects adoption on both. Children22/23 retain measured CPU/wall/RSS/charged/swap/quality results and variability limits. Three fresh native processes/build, matched8K/backend/default512/voice, pinned/hash-verified target/projector, unchanged memory guard and explicit200-row context variant. Both original E2B services restored; unused candidate staging assets removed from peers (~4.04GiB each), code/provenance/evidence preserved. Extra Intel check cancelled before execution; no more Intel/Small QAT tests in this scope. Earlier approved M5 medium/QAT12B choice unchanged.388Python(one skip)/MCP checks pass; no production profile/voice modification.
+
+<a id="todo-2026-12-30-41"></a>
+
+41. [x] **41.** Small/8GiB E2B QAT comparison complete:three fresh native trials/build, GPU/8K/default512/Bella unchanged. Keep installed Q4_K_M: QAT peakRSS3.31vs3.13GiB, overlapping charged~1.270GiB both, max host swap growth39.9vs0MiB. Arithmetic wall726vs792ms/CPU0.226vs0.240s; CPU gain varies by task. Strict3/33both; fenced-content24/33QAT vs27/33installed due uppercase OCR keys. Shared exact-tool/truncated-context failures retained; no adoption workaround. Stop/vision/Kokoro cleanup/release pass, no guard breach; original E2B service restored. Public provenance/summary code tracked, raw results private ignored.388Python(one skip) checks pass.
+
+<a id="todo-2026-12-30-42"></a>
+
+42. [x] **42.** Intel E2B QAT comparison complete; owner rejects QAT here too. Three fresh CPU/8K/Bella-ONNX trials/build; strict3/33/content27/33both, controls/vision/voice cleanup pass/no swap growth. RSS5.35→5.48GiB while overlapping charged2.278→2.207GiB. Arithmetic wall1.25→2.46s/CPU7.05→12.84s medians have broad overlapping ranges and workload/order variation; no clean causal speed/CPU claim. Original E2B service restored. Proposed focused follow-up cancelled before execution; no more Intel QAT trials/adoption in scope. Rejected staging assets removed from both peers (~4.04GiB each), code/provenance/evidence retained. Heads-up requirement continues for other Intel model tests.
+
+<a id="todo-2026-12-30-43"></a>
+
+43. [x] **43.** **Gemma4 template/transport qualification complete; bounded image-budget limitation retained.** Fixed explicit/canonical tool-result identity after real same-function swap reproducer, active-turn reasoning/history boundaries, legacy images-first and typed-text runtime selection. Native prompt/result gates pass; M5 image content4/4 but strict JSON0/4 due fences, no swap growth, selected text service restored. Installed sampling already matches guidance; retain deterministic helper override,8K/16K and model image defaults. Dynamic-resolution image caps not established for12B encoder-free patches; broader resolution/budget sweep unqualified, no speed/general-quality claim.396Python tests(one skip) pass. [Evidence](benchmarks/checker-base-results.md#gemma-template-and-transport-qualification24--2026-12-21).
+
+<a id="todo-2026-12-30-44"></a>
+
+44. [x] **44.** **Q5 Dory experiment complete on all three available computers; defaults retained.** Children26–28 record M5 repeated loop/cache comparisons, Small guard-limited rejection and Intel first matrix. More loops add CPU work and per-loop KV residency; last-loop contains cache growth. No universal quality/speed gain or whole-app/energy qualification. Intel1loop is a provisional arithmetic candidate, with matched-output repeats required before routing. Source/template supports1–4loops; loop/cache changes require reload, not a per-request toggle. One model resident, installed voices/RAM retention preserved and original services restored. Shared tool-exactness failure and Small baseline guard retained. BF16/4loop executable programming work is separate120–122; larger hardware unavailable stays pending. [Evidence](benchmarks/checker-base-results.md).
+
+<a id="todo-2026-12-30-45"></a>
+
+45. [x] **45.** M5 Q5 Dory comparison complete:three fresh processes per seven settings/189primary cases, Stop/recovery/Kokoro/switch gates pass, no swap growth. Keep installed12B; Dory1 strict/content21/27, Dory2/4both24/27 versus Gemma3/27strict and24/27fenced-content. Dory2last-loop RSS4.25GiB/charged0.79GiB versus installed8.39/1.69, but4K versus16K contexts and greater native CPU work; source-copy6.15s versus2.39s. Four loops give no additional correctness here. Separate selected-model restoration3.084s. No model/default change; whole-app/energy/general programming quality unqualified. See public dory-m5-summary.json and living report.
+
+<a id="todo-2026-12-30-46"></a>
+
+46. [x] **46.** Small/8GiB Q5 trial complete with resource rejection; retain E2B. Native ARM build/asset verification pass. Baseline9answers and Stop/MLX release checks finish, but late259.3MiB swap growth invalidates baseline; Dory1/per-loop startup then hits300.7MiB growth before an answer. No valid candidate latency/quality or higher-loop test, no universal8GiB incompatibility claim. Both guard failures preserved; fixed runner now aborts on late guard instead of continuing. Original E2B restored/ready3.670s; voice/default unchanged. Retry requires clean baseline/headroom. See dory-small-summary.json and living report.
+
+<a id="todo-2026-12-30-47"></a>
+
+47. [x] **47.** Intel Q5 comparison complete:one fresh native CPU process per seven settings/63cases, no swap growth. Dory allsettings content8/9 versus E2B7/9, with shared exact tool-note failure; more loops no added correctness. One-loop arithmetic1.79–1.89s versus E2B2.53s, but source-copy8.55–8.76s versus6.37s;4loops much slower. Last-loop RSS~4.35GiB/charged~0.72GiB, overlapping views at4K versus E2B8K. Stop/recovery/ONNX/32GiB retention pass; original E2B restored3.628s. Owner agrees E2B default and1loop arithmetic candidate; repeat needed before automatic routing/adoption. See dory-intel-summary.json and report.
+
+<a id="todo-2026-12-30-48"></a>
+
+48. [x] **48.** **Adoption assessment complete, 2026-12-29: keep Native conversation/default and LiteRT file, bookkeeping and coding work on M5.** Owner accepts this limited-use verdict and authorises continuing with 63. Broader default adoption remains unqualified; this is a completed decision, not a claim that every historical quality/release gate passed. Small/Intel retain Native; fresh install defaults remain Native. Explicit JSON/source checks pass 20/20 HTTP cases including 15,872-token input; original fences were formatting failures, not demonstrated source-loss. Final exact tool instruction passes the original punctuation case plus 30 fresh held-out cases on each installed M5 engine; no output rewriting or tool execution. Both complete frontend/Kokoro/active Stop/recovery arms pass at 9.53 GiB released availability with no ending swap growth and exact original model/settings restoration. Owner accepts using available RAM; the earlier 12 GiB prerequisite was precautionary, not a proven minimum. Successful owner-local power capture has 88 validated samples: estimated CPU/GPU/ANE mean 10.71 W Native versus 12.09 W LiteRT; covered intervals contain 216.15/647.31 J over different durations. LiteRT observed idle after Stop takes 26.73 s here, despite prompt visible Stop. One fixed-order block each; no universal speed, controlled total-RAM saving, per-answer energy or whole-system/wall-plug claim. Preserve earlier semantic/formatting/guard failures and v3 sampler timeout; physical audio/device and wider cancellation/network acceptance remain with existing 63/71. Password-echo report prompts separate no-echo terminal authentication, exact state restoration and non-interactive sampler; synthetic PTY tests use no real password. Current 880 Python methods pass with 11 default skips; unchanged JS retains 31 passing tests. Evidence: benchmarks/litert-json-repair-summary.json, litert-tool-fidelity-summary.json, whole-app-memory-tradeoff.json, whole-app-power-summary.json and living report. Prior item wording retained privately; no failed experiment relabelled as passed.
+
+<a id="todo-2026-12-30-49"></a>
+
+49. [x] **49.** M5/24GiB qualification complete, native default retained. Real Chrome/actual app handlers and assets pass11checks: streaming/history/text-image uploads/Stop+idle/recovery/Kokoro WAV/browser decode/chart data-rendering. App-owned tool transport and SDK→native→SDK roundtrip pass; original native service restored2.315s,no new swap/guard.16Knear-capacity receipt passes. Matched common cases strict1/11/content10/11both; exact tool-note failure remains shared. SDK19–63%less wait on sampled component cases but less host memory headroom(2.76GBvs5.27GBminimum); no automatic adoption.436Python tests(three skips)/sixNodechecks pass. Energy/security qualification separate. Evidence: benchmarks/litert-m5-summary.json and living report. Commit/push then Kokoro says "step 30 completed" once.
+
+<a id="todo-2026-12-30-50"></a>
+
+50. [x] **50.** Small/8GiB LiteRT qualification complete with resource rejection; retain E2B/llama.cpp. Unchanged native8K baseline completes11cases/Stop/recovery/vision/Kokoro cleanup within guard(+78.5MiB swap). Core AI8K SDK initialises297.584s and records14answer rows before signal15/outer guard at329.776s(+354.4MiB swap, minimum host available0.798GB). Correction: earlier checkpoint claimed zero answers; preserve partial strict1/14/content12/14 diagnostics, including failed long-context receipt, without claiming a resource-qualified speed/quality comparison. SDK Stop/voice/app/energy unfinished; no retry or guard relaxation. Native selected service restored3.604s; own helper review correct881ms. Evidence: benchmarks/litert-small-summary.json and living report; parent29adoption gates remain open.
+
+<a id="todo-2026-12-30-51"></a>
+
+51. [x] **51.** Intel Mac support qualified with an unsupported outcome: Core i5-9600K/x86_64/macOS15.8.3,32GiB; pinned API0.21.0.dev20261217 has only an arm64 macOS wheel. Google Intel NPU requires Windows11/Core Ultra2or3; Apple route requires Apple Silicon/macOS27+. Retain E2B/llama.cpp CPU; no package/model test or video interruption. Native CPU/source-build alternatives unqualified, not universal incompatibility. Sanitised evidence: benchmarks/litert-intel-support.json; parent29andother hardware gates remain open.
+
+
+### 1. Performance refactoring — partly complete
+
+<a id="todo-2026-12-30-52"></a>
+
+52. [x] **52.** Native C++ Whisper base checker.
+
+<a id="todo-2026-12-30-53"></a>
+
+53. [x] **53.** Native C++ Whisper small, including wake confidence.
+
+<a id="todo-2026-12-30-54"></a>
+
+54. [x] **54.** C PCM conversion.
+
+<a id="todo-2026-12-30-55"></a>
+
+55. [x] **55.** DOCX/image extraction assessment and selected memory improvement.
+
+<a id="todo-2026-12-30-56"></a>
+
+56. [x] **56.** Browser transport/search/filtering assessment and fixes.
+
+<a id="todo-2026-12-30-57"></a>
+
+57. [x] **57.** Kokoro closed-engine/exit-hook cleanup.
+
+<a id="todo-2026-12-30-58"></a>
+
+58. [x] **58.** The owner verified the actual words in the saved 36.54-second English clip on 2026-12-22 and heard no stuttering. Keep the verified wording and the pronunciation note about three/free; do not silently substitute the intended script. The reference stays private. A fresh Apple/native Whisper replay used it only for scoring. Display-equivalent scores: Apple 2/94 edits; Whisper 8/94. Literal and original-format scores remain in [the evidence](benchmarks/owner-verified-asr-summary.json), and historical reports are unchanged. This is one verified clip, not general ASR accuracy or hardware qualification.
+
+<a id="todo-2026-12-30-59"></a>
+
+59. [x] **59.** The bounded English microphone/review batches on M5, Small and Intel are complete with findings (items 42–44). The owner verified the saved spoken reference, explicit corrections and empty-input containment; recognition, response-format and spoken-currency defects remain recorded under 53 and 93. All three running web services are now refreshed and their current settings/templates checked. This closes the agreed manual batches, not general ASR accuracy, action execution or whole-app/energy qualification.
+
+<a id="todo-2026-12-30-60"></a>
+
+60. [x] **60.** M5/24 GiB manual batch completed on 2026-12-22. Apple preserved Nora, 17/not 70 and closed/not open in the final test; the selected wording reached Gemma. User editing 13 to 17 took priority over the checker. Silence and non-speech background noise left an empty draft with the re-record/type message after the review repair. The owner liked the voice and perceived it as fast; no latency measurement is claimed. Preserve the thirty/forty accent ambiguity, checker errors and empty-Apple tradeoff. Unsupported action claims remain under 93. See the living benchmark report.
+
+<a id="todo-2026-12-30-61"></a>
+
+61. [x] **61.** Small/8 GiB manual batch completed with findings on 2026-12-22. The initial recording blocker was HTTP 401; signing in resolved it. Apple misheard Nora as “No, I” or Laura and euros as “year olds”; the checker also garbled the name. Explicit name and amount edits reached the reply. The model echoed the test preamble or “Repeat only”, so output formatting failed. The owner reported quick speech. Final silence/noise checks kept the draft empty with the re-record message. This validates correction delivery and containment, not general ASR accuracy. Source, helpers and FFmpeg are installed; private settings were preserved. Model-format and spoken-currency follow-ups remain under 93 and 53.
+
+<a id="todo-2026-12-30-62"></a>
+
+62. [x] **62.** Intel manual batch completed with findings on 2026-12-22. Native Whisper small is primary, so no Apple/checker comparison line is expected. It misheard 70 as 17 and “Nora paid thirteen euros” as “Bora paid 14 euros”. The edited reply text was correct, voice sounded good/quick, and silence/noise left the draft empty. Spoken “euros 17” remains a formatting issue under 53. The stale December 20 web process has been replaced; current login protection, 1.1× default and bottom-right server-card rendering are checked. The original model process and private settings were preserved; no reinstall/rebuild. Keep recognition and output defects visible. Owner feedback predates the new speed; general accuracy, energy and complete UI/security qualification remain separate.
+
+<a id="todo-2026-12-30-67"></a>
+
+67. [x] **67.** **P1: bounded orchestration/playback and installation comparison complete.** Current installed-system checks on all three Macs are complete under 68–70: full/core INI/custom-field/hardware/native-record matrices, cold/warm/release/ONNX controls, actual normal/Stop/forced browser ownership and fresh staged native/alias builds. Signed Apple speech rebuild publication now preserves working helpers on compile/sign/verify/publication/interruption failure, retaining a recovery copy if rollback fails. Six regressions/full 488-test Python suite pass (three skips). Intel's first forced-stop fixture loses a prior Chrome process after owned cleanup passes; its role/cause is unknown. Unchanged repeat passes with all prior Chrome identities preserved; keep the original failure, no cleanup defect claimed or test weakened. Live native files/manifest/INI/app metadata and model PIDs remain unchanged, no ending swap growth during staged builds. **Disposition:** retain per-chat browser loading and existing waits. Fresh Python dependencies and broader lifecycle/provider observations are complete below; public-provider availability is an outcome, not assumed success. Pristine OS/package-manager installation is outside this bounded comparison. Preserve existing per-chat loading and compare languages only at measured bottlenecks; native compilation remains installation-only. The original chat/ASR/TTS/image-handoff and whole-workflow summaries retain their failed/open resource gates; component passes do not override them. See browser-installation-summary.json and the living report. Initial M5-only real provider task passes: current native 12B reads a public Python documentation page in production Chrome, returns the right function with independently checked short evidence in 27.04 s, no planner actions, protected files/model PID unchanged and no ending swap increase. Four validation methods/full 492 Python tests pass (three skips). This is one source/task, not search ranking, browser reuse, whole-app energy or other-machine qualification; keep current settings. Generated successful staging native/build/dist copies are now removed on all three Macs after archiving receipts and app metadata; original results/logs and all live state/model PIDs are preserved. Follow-up 2026-12-28: owner Intel screenshot exposes Chrome Apple Events -1743 blocking launcher. Repair only that denied tab-inspection path with ordinary macOS URL opening; preserve successful reuse, unrelated errors, URL-open failures and process ownership. Three new regressions fail before repair; all ten launcher methods/full 829 Python methods (11 skips) pass after. No OS permission change; possible extra tab documented. Source rollout and clean dependency checks follow; parent remains open. Follow-up 2026-12-29: eleven fresh dependency groups pass across M5/Small/Intel after retained failures. ARM app/voice/image/browser resolve, install, pip-check and import cleanly. Intel NumPy 1 app, NumPy 2 ONNX and browser pass separately; original combined conflict and omitted-CMake-PATH test failure retained. CPU speech uses an optional isolated worker with strict protocol, ownership, warm/Stop/recovery and legacy compatibility. Original unseeded PCM gate fails; separate test-only same-seed control is byte-identical across four pairs under the original comparison rule. No production seed change, physical listening, energy or speedup claim. All temporary environments/candidate duplicates removed; current live voice unchanged. Full 842 Python methods/11 skips and 42 final targeted checks pass. See benchmarks/fresh-dependency-summary.json and benchmarks/onnx-isolation-summary.json. Physical whole-workflow resource/energy gates remain under 63/71; this comparison does not certify every fresh machine or upstream provider. Final 2026-12-29: real Chrome normal/15-second timeout/forced exit passes on all three Macs with exact main-browser baselines, verified new debug listener, zero owned groups/profiles left and zero new swap in corrected controls. Initial diagnostic main-versus-renderer oracle failure and absent baseline remain unattributed; four reference tests qualify the corrected classifier, no historical pass fabricated. Google exposes an explicit challenge on M5, Qwant temporary unavailability, and all initial public probes return no results; retain profile policy/waits with those outcomes. Full 852 Python methods/11 skips, 53 focused methods and existing JS extraction checks pass. See benchmarks/search-lifecycle-summary.json. This closes bounded component/dependency/provider comparison and disposition, not positive universal provider availability or the open whole-app/voice gates.
+
+<a id="todo-2026-12-30-68"></a>
+
+68. [x] **68.** M5/24 GiB bounded installed-system qualification completed: full/core INI/custom-field/hardware/permissions matrix, six installed native records, actual normal/Stop/forced browser ownership and existing chat/speech/image controls pass. Four locally rebuilt native components and fresh alias metadata/icon checks pass in 43.07 s; signed staged Apple replacement in 1.91 s. Live native/manifest/INI/app metadata and model PID unchanged; no ending swap increase. Six build failure/recovery regressions and full 488-test Python suite pass (three skips). This closes current-environment component checks, not clean dependency installation, whole-app energy or every provider. See browser-installation-summary.json. Fresh Python dependency follow-up 2026-12-29: all four app/voice/image/browser environments pass resolver/install-version reconciliation, pip check and imports; removed after recording receipts, model/settings preserved. This qualifies dependencies, not full OS/package-manager/model preparation. See fresh-dependency-summary.json.
+
+<a id="todo-2026-12-30-69"></a>
+
+69. [x] **69.** Small/8 GiB bounded installed-system qualification completed: full/core small-profile INI/custom fields/hardware/permissions matrix and five installed native records pass. Existing cold/warm/release-after-reply controls remain under 16/31/45. Actual normal/Stop/forced browser ownership passes, with no owned processes/profiles left or prior Chrome exits. Four local native rebuilds and fresh alias metadata/icon checks pass in 11.53 s. Live INI/native files/app metadata/model PID preserved, model ready and no ending swap increase. This closes installed component checks; the separate real-frontend whole-workflow swap rejection under 45 remains failed/open. No clean-dependency or whole-app energy pass claimed. Fresh Python dependency follow-up 2026-12-29: all four app/voice/image/browser environments pass resolver/install-version reconciliation, pip check and imports; removed after recording receipts, model/settings preserved. This qualifies dependencies, not full OS/package-manager/model preparation. See fresh-dependency-summary.json.
+
+<a id="todo-2026-12-30-70"></a>
+
+70. [x] **70.** Intel installed-system configuration and real ONNX controls pass on 2026-12-23. INI/schema/hardware/selected assets, mode 600 and four native artifact records validate without changes. Actual ONNX Stop suppresses cancelled audio and discards a queued sentence; disposal waits safely, a new lease blocks until release, fresh WAV recovery passes and Intel's own E2B answers READY during the unfinished speech job. Original model process/settings preserved; swap grows 20.75 MiB under the guard. Native synthesis remains non-preemptive: Stop returns in 0.044 ms, but waiter cleanup takes about 21 s. This closes the bounded current-install checks, not clean installer variants, audible pronunciation, whole-app or energy acceptance. See intel-onnx-controls-summary.json and the living report.
+
+
+### 2. Voice and room participation — following performance work
+
+<a id="todo-2026-12-30-79"></a>
+
+79. [x] **79.** Manual transcript check: Nora, thirteen euros, not thirty preserved.
+
+<a id="todo-2026-12-30-80"></a>
+
+80. [x] **80.** Manual Stop check: speech stops without restarting.
+
+<a id="todo-2026-12-30-81"></a>
+
+81. [x] **81.** Manual background-check test: typed draft preserved.
+
+<a id="todo-2026-12-30-84"></a>
+
+84. [x] **84.** **Small transcription-review workflow complete, owner-verified 2026-12-28.** Normal recording stops automatically; deliberately retained test recordings use manual Stop. Compact checker differences remain visible without silently replacing Apple. Period/comma recitation fixes (0e2c85c / 4d7a2ac) omit the instruction and checker evidence from displayed/spoken readback. Owner confirms primary/unchanged-text selection, edited draft submission/display, good/fast speech, and immediate Send with a late check causing no interruption, noticeable delay or text/reply change. Exact edited-draft bytes and a separately verified acoustic match were not captured; no numerical latency or general ASR accuracy score follows. Full 818 Python methods (11 skips), all 12 JavaScript files and 25 targeted methods per Mac pass; deployed web/source preserves model PIDs, settings and authentication. See benchmarks/readback-evidence-summary.json and historical checkpoint/raw receipts. Parent 82 remains open for M5/Intel; recognition errors and whole-pipeline measurements remain under 76–79 / 87–94.
+
+
+### Answer quality and diagnostics
+
+<a id="todo-2026-12-30-111"></a>
+
+111. [x] **111.** **P1: typed, deterministic tool orchestration and evidence receipts — verified 2026-12-23.** Existing Excel/document/job paths retained; calculations, permissions and file assembly stay in code. Strict independent JSON/schema validation bounds arguments, batches and retries. Private durable pending/verified journals bind request/argument/source/output hashes, block replay/uncertain automatic retries and retain Stop/crash/partial outputs. Task completion distinguishes processing from verified action evidence; generated write confirmations are app-owned. Document source/page/excerpt IDs and versioned links reject same-stat stale evidence and mid-inference changes. Reported Nora/calendar/reminder, speech revision, duplicate updates and false-undo follow-ups are covered without real user actions. Generated chat/read-only Excel sentences screen common English action claims before display/speech; this conservative lexical check can miss unfamiliar wording or reject quoted examples and is not universal semantic verification. EasyTool/TaskBench primary sources assessed without a new framework/cloud/dataset. Full 575 Python tests (three optional skips), 15 Node checks and MCP schemas pass. All three native models pass actual synthetic create/preview/edit and two-revision source grounding; peer critical suites each pass 104 checks. Guards pass with zero ending swap growth, settings/PIDs preserved, and verified web-only rollout on all three retains login/API protection. See [checkpoint](AGENT_CHECKPOINT.md), [results](benchmarks/checker-base-results.md) and source register. Hash-all-search disk cost and private extraction snapshot cleanup after forced termination remain documented limits. The answer-quality category stays here while its other tasks remain open.
+
+<a id="todo-2026-12-30-112"></a>
+
+112. [x] **112.** M5/24 GiB — full critical schema/receipt/stale-evidence/deterministic SUM/bounded-retry cases pass. Own native medium model creates/edits exact synthetic cells in 24.71/26.02 s, with source preservation and verified persisted receipts. Grounded S1/page 7 answers track same-stat 17-to-70 revision in 3.44/2.20 s. Native CPU/RSS/charged metrics recorded; guard passes, zero ending swap growth. Web rollout, private settings and original model PID/readiness verified.
+
+<a id="todo-2026-12-30-113"></a>
+
+113. [x] **113.** Small/8 GB — 104 critical checks pass with malformed/missing/partial/Stop and stale-source cases. Own E2B GPU model creates/edits in 6.62/10.44 s; grounded current amount/citation passes both same-stat revisions in 0.78/0.69 s. Host-reopened values, source preservation and journal/task states agree. Resource views recorded without claiming total GPU memory; guard passes, zero ending swap growth. Web rollout, private settings and native PID/readiness preserved.
+
+<a id="todo-2026-12-30-114"></a>
+
+114. [x] **114.** Intel — 104 critical checks pass, including transport failure, cancellation and partial-result recovery. Own E2B CPU model creates/edits in 33.96/32.22 s (165.00/157.38 CPU s across cores); grounded amount/citation tracks both same-stat revisions in 1.63/1.48 s. Independent output/source/journal checks pass; native memory views recorded, guard passes and zero ending swap growth. Web rollout, private settings and original native PID/readiness verified.
+
+<a id="todo-2026-12-30-115"></a>
+
+115. [x] **115.** **P1: coding validation and repair harness version two complete — verified 2026-12-23.** Separate successor preserves archived overnight119 code, fixtures and scores byte-for-byte. Three explicit contracts have 26 public and 18 fresh held-out checks covering malformed/missing inputs, exact types, unknown fields/sections, duplicate IDs, content types, prefix/order/boundaries, non-mutation and nested output/input aliases. Real macOS sandbox preflight verifies trusted references and three deliberately defective seeds. At most three proposals, concrete public expected/actual repair feedback and retained artifacts; first/final held-out scores run only after generation ends. Implementation, seeded repair, incomplete, exhausted and held-out-failed outcomes stay separate. Private qualified-v3 fixture/dependency hashes freeze before inference and reject drift, duplicate/non-finite manifest data, symlinks and public modes. Real scoring refuses test-double preflight. Reproduced NaN diagnostic serialization defect repaired and regression checked, with original evidence retained. Full 587 Python tests (four optional skips) and separate real-sandbox twelve-method run pass, including seeded control trajectories, CPU/output limits and alias/type checks. No new model coding score or application edits are claimed. See checkpoint, living report and README; item 98 is the separate native/LiteRT thinking-off trial.
+
+<a id="todo-2026-12-30-116"></a>
+
+116. [x] **116.** **P1: thinking-off Native versus LiteRT coding comparison completed — verified 2026-12-24.** M5 12B stacks use qualified-v5, 16K context and identical sampler/response/task/proposal budgets. Two blocks each score 5/6 (10/12 total); first implementation 4/6, first seeded repair 4/6, final repair 6/6 for both. Matched correct tasks average Native 54.62 s versus LiteRT 36.56 s, 33.07% less time; measured server CPU 3.531 versus 0.413 s, excluding GPU work/energy. Whole-host available memory overlaps; no whole-system memory saving established. All completed blocks have zero ending swap growth. Native context implementation times out; LiteRT first proposals fail checks and 11,394-byte repair prompts exceed the unchanged collector cap. Original startup failure and manual recovery remain intact. Continuation enables SDK ring buffers, preserves Native block 0 without replay and records interrupted counterbalancing/different swap baselines. Controller confirms cleanup, original Native restoration and private settings preserved. 609 Python tests (eleven skips), seven real observer and fifteen focused checks pass. Seven archived fixture/score hashes unchanged. Production defaults unchanged; this does not qualify Small/Intel. See living report and checkpoint; raw attempts/resources/reconciliation stay private.
+
+<a id="todo-2026-12-30-121"></a>
+
+121. [x] **121.** **P2: fixed pretrial quality release contract complete — verified 2026-12-24.** Versioned benchmarks/quality-release-gates.json defines 100% format compliance, zero critical errors, utility at least 95%, raw/normalised micro-WER at most 20%/15%, paired WER increase at most one percentage point, no paired utility loss and zero newly unsupported claims with context or speech on silence. At least 30 frozen English cases, two disjoint held-out speech speakers and names/numbers/negation/silence/adversarial coverage; hashes bind references, scorers, models, prompts, budgets and provenance before trials. SKILLS.md/README require this contract for future experiments, preserve every regression and block missing/incomplete/unqualified results. Static JSON/type/category/provenance checks plus five boundary calculations pass. This defines future gates only: no corpus collected, no model qualified/tuned and no runtime enforcement claimed.
+
+<a id="todo-2026-12-30-125"></a>
+
+125. [x] **125.** Intel Mac — compatibility gate completed with unsupported-platform outcome, verified 2026-12-24. Current Splash documentation specifies Apple Silicon, excluding this x86_64 computer. No runtime/model installed, inference run or speed/memory claim. Keep the existing native E2B CPU backend. Sources and limits recorded in docs/SOURCE_ASSESSMENTS.md; parent 104 and Apple-machine tasks stay open.
+
+<a id="todo-2026-12-30-126"></a>
+
+126. [x] **126.** **P1: optional personal context files complete.** Generic about-me, writing-style and company examples/skill and README fill-in instructions are tracked; editable private copies are ignored. Shared INI defaults disabled, bounded 1,000-character files, relevant writing/company scope, missing/comment-only files optional, oversized/symlink inputs rejected. ARM full/core and Intel seed starters without replacing edits. Nine new methods, 20 configuration combinations and full 527 Python tests pass (three skips); all three Macs pass child checks and verified web-only rollout. No model training, universal memory, tool-permission or speed/quality claim. Owner may fill files and enable later. Existing private writing guide remains private. Evidence: checkpoint and living report; d7c66fe deployed.
+
+<a id="todo-2026-12-30-127"></a>
+
+127. [x] **127.** M5 — prepare ignored private starters without overwriting edits; verify disabled/missing/oversize/scope/installer/normal-chat checks and preserved configuration/model process. Verified 2026-12-23: 31 focused tests pass, actual starter preparation repeated without replacing edits, mode 600/default-disabled/private hashes/model PID preserved; authenticated web boundary retained after restart. No inference or owner-data edit.
+
+<a id="todo-2026-12-30-128"></a>
+
+128. [x] **128.** Small Mac — same functional checks and private starter preparation; no model inference or new assets, defaults stay disabled. Verified 2026-12-23: 31 focused tests pass, actual starter preparation repeated without replacing edits, mode 600/default-disabled/private hashes/model PID preserved; authenticated web boundary retained after restart. No inference or owner-data edit.
+
+<a id="todo-2026-12-30-129"></a>
+
+129. [x] **129.** Intel Mac — same functional checks and private starter preparation; preserve configuration/model process and desktop use. Verified 2026-12-23: 31 focused tests pass, actual starter preparation repeated without replacing edits, mode 600/default-disabled/private hashes/model PID preserved; authenticated web boundary retained after restart. No inference or owner-data edit.
+
+
+### Browser security — owner priority after model trials/documentation
+
+<a id="todo-2026-12-30-136"></a>
+
+136. [x] **136.** Small local login/API protection verified 2026-12-23: deployed production anonymous API denial/login form, configured --install preservation, 11 synthetic policy/setup regressions and real-Chrome synthetic login (2.17 s) pass. Guard exit 0/no stop/no ending swap growth; parent-owned profile removed, private hashes/model PID preserved, no extra model load, owner credentials/session/profile or desktop audio used. Full tunnel/app workflows stay under 116/117.
+
+<a id="todo-2026-12-30-137"></a>
+
+137. [x] **137.** Intel local login/API protection verified 2026-12-23: deployed production anonymous API denial/login form, configured --install preservation, 11 synthetic policy/setup regressions and real-Chrome synthetic login (2.28 s) pass. Guard exit 0/no stop/no ending swap growth; parent-owned profile removed, private hashes/model PID preserved, no extra model load, owner credentials/session/profile or desktop audio used. Full tunnel/app workflows stay under 116/117.
