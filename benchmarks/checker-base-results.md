@@ -289,6 +289,20 @@ One version-1 case expects source `S2`, but its instruction does not explicitly 
 
 Intel's swap guard stops the group after 6.05 s before any answer. Its original cleanup receipt reports PermissionError/uncertain cleanup, so the controller correctly starts no replacement model. Separate read-only checks prove the trial server PID absent, no model/trial worker present twice, and the original inactive endpoint unchanged; original receipts remain untouched. No retry or relaxed guard follows. M5/Small original active backends/settings are restored. This small component diagnostic does not satisfy complex-workbook, full held-out corpus or speech-speaker release gates, and changes no routing or model defaults.
 
+### Intel continuation with improved headroom — 30 December 2026
+
+A fresh Intel-only fixture-version-2 trial completes all six cases after a materially improved baseline: at least 16 GiB available and ten seconds of stable swap are required before loading the same installed E2B CPU/8K model. Independent source/Decimal checks validate all six new references before inference. Only structural feedback reaches the single revision. The original failed run and its cleanup warning remain unchanged; new values and the clarified source-label instruction prevent a matched replacement or cross-machine score claim.
+
+| Current Intel diagnostic | First pass | After one revision |
+| --- | ---: | ---: |
+| Exact JSON outcomes | 0/6 | 1/6 |
+| Fence-tolerant exact content/type outcomes | 4/6 | 5/6 |
+| Cumulative inference-server CPU work | 150.30 CPU s | 289.86 CPU s |
+
+The improvement is an object-versus-array/fence format repair in the approved-source case. Five replies still contain fences, and the sum/discount remains wrong. This is not a new reasoning or dependable arithmetic result. Recorded native-clock response means are 6.479 s first pass and 10.679 s including revision, but one request fails clock agreement; these counters are **not qualified calendar waits or speed claims**. Per-response native token counters are retained; client usage objects are unavailable rather than invented.
+
+The guard completes without a stop or ending swap growth. Minimum host availability is 15.61 GiB; overlapping owned-tree peaks are 4.34 GiB RSS and 1.30 GiB charged footprint. Stream cancellation and READY recovery pass; the 0.309 ms client-return counter excludes backend settlement and acoustic playback. Owned cleanup, private settings and the original inactive model state all pass. No microphone, speaker or full-workbook trial occurs. **Keep single-pass policy and independent deterministic arithmetic/source checks**; 107/110 stay open for broader held-out document/workbook acceptance. No README speed point or default change follows. [Source-bound follow-up, prior failures and per-case counters](source-revision-summary.json).
+
 ## Cross-machine elapsed-clock diagnostics — 2026-12-27
 
 Model-free checks on M5, Small and Intel record Python's mach_absolute_time counter, clock_gettime(CLOCK_MONOTONIC) used by the pinned ggml source, and realtime together. All three agree during the sampled idle and brief CPU intervals; see [the source-bound receipt](clock-probe-summary.json) and [probe/validation](clock_probe.py). These current checks do not recover the old Intel Dory response intervals or establish their cause. The historical nine Native/client timing gaps remain unqualified; no old graph point is restored.
