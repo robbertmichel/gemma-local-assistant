@@ -1,5 +1,14 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Remote owner checks and currency speech repair — 31 December 2026
+
+Small and Intel pass owner-observed remote sign-in, spoken replies on the client with M5 silent, and Stop followed by a fresh spoken reply. The temporary loopback SSH tunnels were restored after ending; that restoration is not an owner-observed deliberate reconnect test. No passwords were reset or collected.
+
+On Small's remote page, the prepared synthetic PDF opens Original/Revised/Diff with the expected CEDAR-24 / EUR 41.00. The owner confirms read-only Original, arrow-key view switching, an unsaved Revised draft surviving view changes, the addition appearing in Diff with Save disabled, and Escape returning focus. After approving the two flagged table pages, LiteRT returns the correct page-one reference and total. The initial request was correctly blocked pending review; the host instructions omitted this prerequisite, and the short popup was hard to read. A section-reading label is deliberately retained in the visible UI; this does not establish that it was spoken. Bar/Line/Data charts work and retain Apples 17 / Pears 24. Screen-reader, Intel PDF/chart GUI, deliberate reconnect/logout and complete installation variants remain unverified; no broad task is closed.
+
+The owner hears ISO `EUR` as separate letters. Speech normalization previously handled only the euro symbol. A narrow repair expands unambiguous uppercase `EUR` prefixes using the existing euro amount rules, while leaving displayed/model text, suffix notation, ambiguous grouped numbers and ranges unchanged. A split-token browser speech test preserves the exact visible answer and produces `41 euros` for speech. The original failing regression is retained privately; 25 focused Python and nine PDF/chart Node checks pass. The fix is prepared in source, not loaded into the ongoing owner session: live rollout and audible confirmation remain pending. No new performance or memory claim follows from these physical checks.
+
+
 ## Paired owner voice checks — 30 December 2026
 
 One utterance is recorded on all three Macs. Automatic stopping passes on all three. M5 captures the intended EUR 17/not 70 sentence; the owner reports Intel matches it. Small merges that amount correction into EUR 170, while its compact checker retains 17 euros not 70 among other word errors. This is a useful disagreement warning, not full checker accuracy or an ASR quality pass.

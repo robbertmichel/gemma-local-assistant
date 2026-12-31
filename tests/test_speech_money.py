@@ -11,6 +11,25 @@ from web.chat import SpeechQueue, _reply
 
 
 class SpeechMoneyTests(unittest.TestCase):
+    def test_iso_euro_prefix_is_spoken_as_currency(self):
+        cases = {
+            'Total: EUR 41.00': 'Total: 41 euros',
+            'EUR 1.01': '1 euro and 1 cent',
+            'EUR 0,50': '0 euros and 50 cents',
+            'EUR\u00a017.50': '17 euros and 50 cents',
+            '-EUR 17': 'minus 17 euros',
+            'EUR -17.5': 'minus 17 euros and 50 cents',
+            '(EUR 35.00).': '(35 euros).',
+        }
+        for source, expected in cases.items():
+            with self.subTest(source=source):
+                self.assertEqual(prepare_for_speech(source), expected)
+        for source in ('EUR 1,234.56', 'EUR 17kg', 'EUR 17.501',
+                       'EUR 17 - EUR 20', 'EUR 17–€20', '€17–EUR 20',
+                       '-EUR -17', 'NEUR 17', 'EUR/USD 17', 'EUR １７'):
+            with self.subTest(source=source):
+                self.assertEqual(prepare_for_speech(source), source)
+
     def test_explicit_euro_amounts_in_english_speech_order(self):
         cases = {
             'Nora paid €17, not €70.': 'Nora paid 17 euros, not 70 euros.',
@@ -65,3 +84,21 @@ class SpeechMoneyTests(unittest.TestCase):
         self.assertEqual(answer, displayed)
         self.assertEqual(''.join(event['text'] for event in events), displayed)
         factory.return_value.speak.assert_called_once_with('Nora paid 17 euros and 50 cents, not 70 euros.')
+
+    def test_streamed_iso_currency_changes_speech_not_answer(self):
+        displayed = 'Reference: CEDAR-24. Total: EUR 41.00.'
+        events = []
+        chunks = iter({'message': {'content': value}}
+                      for value in ('Reference: CEDAR-24. Total: E', 'UR ', '41.', '00.'))
+        with (patch('web.chat.ollama.chat', return_value=chunks),
+              patch('voice.retention.acquire_voice') as factory):
+            speech = SpeechQueue('af_bella', True, 1.1)
+            try:
+                answer = _reply([{'role': 'user', 'content': 'Give the total'}],
+                                events.append, speech)
+            finally:
+                speech.close()
+        self.assertEqual(answer, displayed)
+        self.assertEqual(''.join(event['text'] for event in events), displayed)
+        spoken = ' '.join(call.args[0] for call in factory.return_value.speak.call_args_list)
+        self.assertEqual(spoken, 'Reference: CEDAR-24. Total: 41 euros.')

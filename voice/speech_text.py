@@ -6,8 +6,9 @@ import re
 _END = re.compile(r"[.!?]+[\"'”’)*_]*(?=\s)")
 _ABBREVIATIONS = {"mr.", "mrs.", "ms.", "dr.", "prof.", "sr.", "jr.", "vs.", "etc.", "e.g.", "i.e."}
 _EARLY_BREAK = re.compile(r"[,;:]\s+|\s+[—–]\s+")
+_EURO_MARKER = r"(?:€|EUR[ \t\u00a0\u202f]+)"
 _EUROS = re.compile(
-    r"(?<![\w€$£.,+\-−])(?P<sign>[+\-−]?)€[ \t\u00a0\u202f]*"
+    r"(?<![\w€$£.,+\-−])(?P<sign>[+\-−]?)" + _EURO_MARKER + r"[ \t\u00a0\u202f]*"
     r"(?P<inner>[+\-−]?)(?P<whole>[0-9]{1,15})"
     r"(?:[.,](?P<cents>[0-9]{1,2}))?(?![\w€$£]|[.,][0-9])")
 
@@ -17,8 +18,8 @@ def _spoken_euros(text: str) -> str:
     def replace(match):
         sign, inner = match['sign'], match['inner']
         before, after = text[:match.start()].rstrip(), text[match.end():].lstrip()
-        amount_before = r"€[ \t]*[+\-−]?[0-9][0-9.,]*[ \t]*"
-        if (sign and inner or re.match(r"[-–—][ \t]*€", after)
+        amount_before = _EURO_MARKER + r"[ \t\u00a0\u202f]*[+\-−]?[0-9][0-9.,]*[ \t]*"
+        if (sign and inner or re.match(r"[-–—][ \t]*" + _EURO_MARKER, after)
                 or re.search(amount_before + r"[-–—]$", before)
                 or sign and re.search(amount_before + r"$", before)):
             return match[0]
