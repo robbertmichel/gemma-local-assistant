@@ -1,5 +1,20 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Medium on-demand worker pilot — 31 December 2026
+
+Both candidates run through pinned Splash 1.9.3 on M5/24 GB. The owner left video and VS Code/Codex open. Five matched components cover two pure-function implementations and three seeded repairs; all ten answers pass independent public and held-out checks on the first proposal. This is a narrow coding pilot, not a full agent or general-assistant qualification.
+
+| Candidate | First / final correct | Median task | Startup to ready API | Peak tree charged memory used | Minimum whole-Mac memory available | New swap |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mistral 5 Nano Preview IQ2, low reasoning | 5/5 / 5/5 | 54.39 s | 8.82 s | 9.48 GiB | 3.95 GiB | 0 MiB |
+| **Qwen4-35B-A3B Q4, thinking off — pilot leader** | 5/5 / 5/5 | 12.97 s | 7.79 s | 8.83 GiB | 4.53 GiB | 0 MiB |
+
+Both use 9 GiB Metal budgets, 8K context, 4,096 output-token/600-second task ceilings, default adaptive drafting and at most three public proposals. Task time starts after READY and includes generation/checking; startup excludes installation and full checksum verification. Mistral cannot fully disable reasoning. Background load is owner-reported, not controlled; fixed order and one sample per component limit timing conclusions. Charged memory, RSS and Metal allocations overlap and must not be added; available means remaining RAM. Logical expert/table reads are retained separately in the [source-bound summary](splash-medium-summary.json). Both request Stop/recovery and owned cleanup pass; exact original LiteRT/16K identity and private settings are restored between candidates. No physical voice or whole-host energy qualification is claimed.
+
+Retain setup failures: 8 GiB is below Nano's measured 8.56 GiB startup minimum in the initial fixed-draft configuration; an extra 2 GiB planning reserve deferred a later run without loading. The owner removed that reserve. Vendor-auto allocation then triggered the unchanged 256 MiB swap-growth guard during startup, with clean cleanup/restoration and no coding answer. The measured 9 GiB configuration completes successfully. A host controller restoration-lock sequencing defect was repaired; these setup diagnostics are not coding failures.
+
+The owner wants **one programmer model**, not three permanent workers. Keep current routing unchanged while comparing harder coding/repairs, strict JSON/tool use, conversation and action honesty, documents/bookkeeping, images, cold/warm/context behaviour, CPU/memory and cancellation against Dory 2 and both installed Gemma paths. A possible M5 main-assistant replacement is a separate, broader decision. Existing Dory/Gemma timings use different context/output budgets and background conditions; do not present them as a matched speed gain or full release pass.
+
 ## Dory coding comparison and local repair feedback — 31 December 2026
 
 Five matched tasks per stack cover configuration overlay repair, ordered tool results and context budgeting: two implementations and three seeded repairs. Public failures may drive up to three proposals; held-out checks never enter feedback. All use thinking off, a 600-second task/response ceiling and 6,144 output tokens, plus the same 10,000-byte prompt/12,000-character output caps. Dory uses four loops/4K context; installed Gemma uses its 16K LiteRT work stack. This compares the installed stacks, not isolated backend causality.

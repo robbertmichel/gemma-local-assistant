@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "machine": "M5 Apple Silicon / 24 GB / Medium",
+  "runtime_version": "1.9.3",
+  "context": 8192,
+  "output_tokens": 4096,
+  "task_seconds": 600,
+  "max_proposals": 3,
+  "video_concurrent_owner_reported": true,
+  "thinking_policies": {
+    "mistral": "low, cannot fully disable",
+    "qwen": "none"
+  },
+  "models": [
+    {
+      "name": "mistral",
+      "status": "complete",
+      "error_type": null,
+      "load_seconds": 8.817193540977314,
+      "model": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF:UD-IQ2_XXS",
+      "reasoning_effort": "low",
+      "memory_cap_bytes": 9663676416,
+      "tasks": [
+        {
+          "id": "config-v2",
+          "arm": "seeded_repair",
+          "attempts": 1,
+          "elapsed_seconds": 22.713391666067764,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 11.242607666666665,
+          "reasoning_characters": 1773
+        },
+        {
+          "id": "tools-v2",
+          "arm": "implementation",
+          "attempts": 1,
+          "elapsed_seconds": 54.39326229202561,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 30.472379333333325,
+          "reasoning_characters": 3926
+        },
+        {
+          "id": "tools-v2",
+          "arm": "seeded_repair",
+          "attempts": 1,
+          "elapsed_seconds": 32.848685750039294,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 17.393234500000013,
+          "reasoning_characters": 2318
+        },
+        {
+          "id": "context-v2",
+          "arm": "implementation",
+          "attempts": 1,
+          "elapsed_seconds": 88.14029462495819,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 54.97366058333331,
+          "reasoning_characters": 7394
+        },
+        {
+          "id": "context-v2",
+          "arm": "seeded_repair",
+          "attempts": 1,
+          "elapsed_seconds": 59.96617291588336,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 43.35660408333335,
+          "reasoning_characters": 4721
+        }
+      ],
+      "first_correct": 5,
+      "final_correct": 5,
+      "planned_tasks": 5,
+      "completed_tasks": 5,
+      "median_task_seconds": 54.39326229202561,
+      "longest_task_seconds": 88.14029462495819,
+      "resources": {
+        "whole_host_min_available": 4238082048,
+        "sampled_process_tree_peak_rss_bytes": 2114519040,
+        "sampled_process_tree_peak_physical_bytes": 10183170960,
+        "host_swap_start_bytes": 2238906368,
+        "host_swap_end_bytes": 2238906368,
+        "stop_reason": null,
+        "cleanup_confirmed": true
+      },
+      "controller_sha256": "2cfb83dcf3b4ae7019adf277a5cbee560c2c4fc71215c991f6b62ce29a312c8e",
+      "stop_settled": true,
+      "recovery_complete": true,
+      "initial_runtime_metrics": {
+        "memory_actual": {
+          "allocated_bytes": 8847767568,
+          "current_bytes": 8849784832,
+          "peak_bytes": 8849784832
+        },
+        "memory_pressure": "normal",
+        "thermal_state": "nominal",
+        "streamed_experts": {
+          "cap_bytes": 4205918224,
+          "floor_bytes": 4194514960,
+          "resident": 2120,
+          "experts": 14336,
+          "prefill": {
+            "read_bytes": 3684384768,
+            "read": 1281,
+            "routed": 1297,
+            "loads": 30,
+            "hit_rate": 0.01233616037
+          },
+          "decode": {
+            "read_bytes": 1485881344,
+            "read": 892,
+            "routed": 1091,
+            "loads": 28,
+            "hit_rate": 0.1824014665
+          }
+        },
+        "streamed_table": {
+          "table_bytes": 452984832,
+          "read_bytes": 3545856,
+          "cache_bytes": 7937728,
+          "prefill": {
+            "hit_rate": 0.0004880429478
+          },
+          "decode": {
+            "hit_rate": 0.8
+          }
+        }
+      },
+      "final_runtime_metrics": {
+        "memory_actual": {
+          "allocated_bytes": 8850389008,
+          "current_bytes": 8852406272,
+          "peak_bytes": 8852406272
+        },
+        "memory_pressure": "normal",
+        "thermal_state": "fair",
+        "streamed_experts": {
+          "cap_bytes": 4205918224,
+          "floor_bytes": 4194514960,
+          "resident": 2112,
+          "experts": 14336,
+          "prefill": {
+            "read_bytes": 81747918848,
+            "read": 47948,
+            "routed": 55511,
+            "loads": 254,
+            "hit_rate": 0.1362432671
+          },
+          "decode": {
+            "read_bytes": 961404878848,
+            "read": 578833,
+            "routed": 1353936,
+            "loads": 67088,
+            "hit_rate": 0.5724812694
+          }
+        },
+        "streamed_table": {
+          "table_bytes": 452984832,
+          "read_bytes": 5071680,
+          "cache_bytes": 7937728,
+          "prefill": {
+            "hit_rate": 0.2648292391
+          },
+          "decode": {
+            "hit_rate": 0.9581520793
+          }
+        }
+      }
+    },
+    {
+      "name": "qwen",
+      "status": "complete",
+      "error_type": null,
+      "load_seconds": 7.78937541693449,
+      "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+      "reasoning_effort": "none",
+      "memory_cap_bytes": 9663676416,
+      "tasks": [
+        {
+          "id": "config-v2",
+          "arm": "seeded_repair",
+          "attempts": 1,
+          "elapsed_seconds": 10.35628804191947,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 4.978434833333333,
+          "reasoning_characters": 0
+        },
+        {
+          "id": "tools-v2",
+          "arm": "implementation",
+          "attempts": 1,
+          "elapsed_seconds": 20.36085162498057,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 11.605975541666666,
+          "reasoning_characters": 0
+        },
+        {
+          "id": "tools-v2",
+          "arm": "seeded_repair",
+          "attempts": 1,
+          "elapsed_seconds": 12.088820707984269,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 5.7011130833333326,
+          "reasoning_characters": 0
+        },
+        {
+          "id": "context-v2",
+          "arm": "implementation",
+          "attempts": 1,
+          "elapsed_seconds": 21.511597375152633,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 12.729612291666662,
+          "reasoning_characters": 0
+        },
+        {
+          "id": "context-v2",
+          "arm": "seeded_repair",
+          "attempts": 1,
+          "elapsed_seconds": 12.97264925017953,
+          "first_correct": true,
+          "final_correct": true,
+          "generation_cpu_core_seconds": 6.750500500000008,
+          "reasoning_characters": 0
+        }
+      ],
+      "first_correct": 5,
+      "final_correct": 5,
+      "planned_tasks": 5,
+      "completed_tasks": 5,
+      "median_task_seconds": 12.97264925017953,
+      "longest_task_seconds": 21.511597375152633,
+      "resources": {
+        "whole_host_min_available": 4865490944,
+        "sampled_process_tree_peak_rss_bytes": 2445148160,
+        "sampled_process_tree_peak_physical_bytes": 9478019888,
+        "host_swap_start_bytes": 2238906368,
+        "host_swap_end_bytes": 2238906368,
+        "stop_reason": null,
+        "cleanup_confirmed": true
+      },
+      "controller_sha256": "eba6860bf2347a89994d8f79e09c01c8f5a2ef54d885ec010ca7375120d5bb63",
+      "stop_settled": true,
+      "recovery_complete": true,
+      "initial_runtime_metrics": {
+        "memory_actual": {
+          "allocated_bytes": 8565564432,
+          "current_bytes": 8567308288,
+          "peak_bytes": 8567308288
+        },
+        "memory_pressure": "normal",
+        "thermal_state": "fair",
+        "streamed_experts": {
+          "cap_bytes": 4375684112,
+          "floor_bytes": 3806471184,
+          "resident": 1786,
+          "experts": 10240,
+          "prefill": {
+            "read_bytes": 4885069824,
+            "read": 1843,
+            "routed": 2930,
+            "loads": 124,
+            "hit_rate": 0.3709897611
+          },
+          "decode": {
+            "read_bytes": 1813676032,
+            "read": 859,
+            "routed": 1605,
+            "loads": 80,
+            "hit_rate": 0.4647975078
+          }
+        },
+        "streamed_table": {
+          "table_bytes": 11520258048,
+          "read_bytes": 2371176,
+          "cache_bytes": 199903560,
+          "prefill": {
+            "hit_rate": 0.0009745104608
+          },
+          "decode": {
+            "hit_rate": 0.2222222222
+          }
+        }
+      },
+      "final_runtime_metrics": {
+        "memory_actual": {
+          "allocated_bytes": 8648401936,
+          "current_bytes": 8650145792,
+          "peak_bytes": 8650145792
+        },
+        "memory_pressure": "normal",
+        "thermal_state": "fair",
+        "streamed_experts": {
+          "cap_bytes": 4375684112,
+          "floor_bytes": 3806471184,
+          "resident": 1915,
+          "experts": 10240,
+          "prefill": {
+            "read_bytes": 88061362176,
+            "read": 41694,
+            "routed": 50740,
+            "loads": 444,
+            "hit_rate": 0.1782814348
+          },
+          "decode": {
+            "read_bytes": 307486769152,
+            "read": 145132,
+            "routed": 340661,
+            "loads": 14120,
+            "hit_rate": 0.57396943
+          }
+        },
+        "streamed_table": {
+          "table_bytes": 11520258048,
+          "read_bytes": 4498704,
+          "cache_bytes": 199903560,
+          "prefill": {
+            "hit_rate": 0.2555076595
+          },
+          "decode": {
+            "hit_rate": 0.775752394
+          }
+        }
+      }
+    }
+  ],
+  "source_hashes": {
+    "benchmarks/splash_coding.py": "3cfecf81d96e8c1489ae90007c2ca31f2d061a1e1e92515f39013de1d5c949ae",
+    "benchmarks/splash_worker.py": "781a19862c445e16614e878953abfcf8c372a21df768ba9bdd5b8c720f108fd3",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/coding_trial_v2.py": "1d60ed730b2d14ad318784c3122813fb50561a9334f251e721e0cd154b2dc7a7",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c"
+  },
+  "fixture_hashes": {
+    "public.json": "462f31b4b93c0cf53684060366be087c413a4fdce3ecdb27335e9e147be6b09a",
+    "heldout.json": "59fb260c9fbf4d5893840e3547d8b3be320acb27a4d542b08dd3150da8095639",
+    "references.json": "75ba8915ce803673a94c34e98487c0144603c4f08a7ff1db94ede8e29139588e",
+    "seeds.json": "1a0e87ae4529f6b2064637ac9300ca67c684515ff4a31e1536bd4d1f61713cd6",
+    "preflight.json": "113eb5ebeadf89074f53e80ac21982a6296db9c5ad54bf9594ed383b23c7221c"
+  },
+  "restored_original_state": true,
+  "private_settings_preserved": true,
+  "limits": "Single run per model at 9 GiB Metal budget, zero added admission reserve; exact original model restored between Mistral and Qwen; adaptive draft verification can vary seeded outputs; concurrent owner video not controlled. Different weights and reasoning policies. Historical Dory/Gemma results are not a matched speed comparison. RSS/charged/Metal views overlap and must not be added; host availability means remaining memory. No physical voice, whole-host energy, full-repository tool use or daily adoption qualification.",
+  "setup_diagnostics": [
+    {
+      "stage": "fixed_draft_8_GiB",
+      "status": "startup_budget_refused",
+      "minimum_metal_bytes": 9192625872,
+      "budget_bytes": 8589934592,
+      "coding_proposals": 0
+    },
+    {
+      "stage": "8.75_GiB_plus_2_GiB_reserve",
+      "status": "admission_deferred",
+      "released_available_range_GiB": [
+        10.06,
+        10.24
+      ],
+      "coding_proposals": 0
+    },
+    {
+      "stage": "vendor_auto_no_added_reserve",
+      "status": "swap_guard_stopped_during_startup",
+      "elapsed_seconds": 3.9818187919445336,
+      "new_swap_bytes": 290062336,
+      "peak_tree_charged_bytes": 13121131200,
+      "cleanup_confirmed": true,
+      "original_restored": true,
+      "coding_proposals": 0
+    }
+  ],
+  "selection": "Qwen is the narrow pilot leader; one programmer winner and possible M5 main-assistant replacement remain pending broader comparison."
+}

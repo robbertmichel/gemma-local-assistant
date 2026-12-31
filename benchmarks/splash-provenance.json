@@ -1,0 +1,69 @@
+{
+  "runtime": {
+    "repository": "https://github.com/incoai/splash",
+    "revision": "0f6074d4fb75d46f692ba410fe993916ae7b6cec",
+    "version": "1.9.3",
+    "vendor_archive_sha256": "d6af21edb269290b286c270b1e5f9e866561f49c56eb65f7e15e3ed6d1b19756",
+    "local_native_build": false
+  },
+  "models": [
+    {
+      "name": "mistral-5-nano-preview",
+      "weights": {
+        "repository": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+        "revision": "230bd63684ec5070de38c6feecec8ce2767de429",
+        "files": [
+          {
+            "file": "NemoChonk-Nano-95B-A7B-Preview-UD-IQ2_XXS.gguf",
+            "bytes": 26760020512,
+            "sha256": "72a642e0b534291b6af359d08813d31d674d33cd0c5312ee035c0dc081b55839"
+          }
+        ]
+      },
+      "draft": {
+        "repository": "tlwu/NemoChonk-Nano-95B-A7B-DFlash2",
+        "revision": "9ab9d4aa5aa89e631f4f2e8b640e96e03943abd6",
+        "files": [
+          {
+            "file": "model.safetensors",
+            "bytes": 1119685744,
+            "sha256": "928390b772c95b052c76b27d497ac7e5ba568f4556c11dc439517a38f58bcf53"
+          }
+        ]
+      },
+      "reasoning_effort": "low"
+    },
+    {
+      "name": "qwen4-35b-a3b",
+      "weights": {
+        "repository": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
+        "files": [
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+            "bytes": 23664328800,
+            "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+          },
+          {
+            "file": "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+            "bytes": 11520258240,
+            "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+          }
+        ]
+      },
+      "draft": {
+        "repository": "incoai/Qwen4-35B-A3B-DFlash2",
+        "revision": "c57d1bbcaafd9d1f76926faeec721d46328d4272",
+        "files": [
+          {
+            "file": "model.safetensors",
+            "bytes": 790326328,
+            "sha256": "9b707b7f542bedc150929ccaa303f1d9a86214d9ea8dabdb24f09189373881a1"
+          }
+        ]
+      },
+      "reasoning_effort": "none"
+    }
+  ],
+  "limits": "Pinned experimental candidates, not an installed default or quality qualification. Medium is 24 GB; Large starts at 32 GB. Video playback is owner-reported concurrent use."
+}
