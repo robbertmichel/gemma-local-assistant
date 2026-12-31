@@ -619,6 +619,8 @@ Splash lists Apple Silicon support, speculative drafting, prefix reuse, memory/c
 
 The standalone runtime's smaller-model tests include 24 GB configurations. Its Qwen4 Q4 claim is narrower: checked under a 24 GB budget on an M5 Max, without a measured native 24 GB throughput result. Do not equate that with our 24 GB Mac running chat, Apple speech, Whisper checking and Kokoro together. Interesting future candidate, not an 8 GB or Intel solution established here.
 
+**Pinned compatibility recheck, 2026-12-31:** [registry](https://github.com/incoai/splash/blob/0f6074d4fb75d46f692ba410fe993916ae7b6cec/install/families.py) and [README](https://github.com/incoai/splash/blob/0f6074d4fb75d46f692ba410fe993916ae7b6cec/README.md) still establish no Gemma or Dory family path. The desktop guidance remains Apple Silicon M3+; its 16/24 GB examples use other models. Keep tasks 49–51 blocked on compatible selected weights rather than present a new performance result. Source bytes and hashes are retained privately; no external code, runtime or weights were executed/downloaded beyond those two small text sources. This is a pinned compatibility check, not a binary or M1 fit qualification.
+
 ### Not useful now: copying the article's deployment or headline settings
 
 **Rechecked 2026-12-24 (TODO 104–107):** the [served-family registry](https://github.com/incoai/splash/blob/main/install/families.py) still has no Gemma family. GGUF support does not by itself make our existing Gemma 4 targets compatible. The [current README](https://github.com/incoai/splash) describes an Apple Silicon runtime and an M3-or-newer desktop app; Intel therefore fails the published platform prerequisite. The app requirement alone does not establish the CLI's M1 support or an 8 GB fit.
