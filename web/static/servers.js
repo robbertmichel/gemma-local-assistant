@@ -5,6 +5,9 @@
   const refresh=document.getElementById('refreshServers');
   if (!list || !status) return;
   let busy=false, previous='';
+  function setStatus(message) {
+    if (status.textContent!==message) status.textContent=message;
+  }
   const failures={network_blocked:'Network access blocked',network_unreachable:'Network unavailable',ssh_auth:'SSH sign-in needed',
     ssh_trust:'SSH trust needed',address_unavailable:'Address unavailable',ssh_unavailable:'SSH unavailable',
     helper_unavailable:'Helper unavailable',invalid_response:'Status unavailable',timeout:'Unavailable',
@@ -50,15 +53,15 @@
         render(rows);
         previous=signature;
       }
-      status.textContent=data.error ? 'Server checks unavailable.' : data.checking ? 'Checking available servers…' :
+      setStatus(data.error ? 'Server checks unavailable.' : data.checking ? 'Checking available servers…' :
         data.unavailable ? `${data.unavailable} saved connection(s) unavailable or awaiting SSH setup.` :
-        rows.length ? 'Available now. Other computers may be asleep or disconnected.' : 'No servers available now.';
+        rows.length ? 'Available now. Other computers may be asleep or disconnected.' : 'No servers available now.');
     } catch (_) {
       for (const item of list.children) {
         item.querySelector('small').textContent='Check unavailable';item.querySelector('small').title='';
       }
       previous='';
-      status.textContent='Server checks unavailable. Chat remains available.';
+      setStatus('Server checks unavailable. Chat remains available.');
     } finally {clearTimeout(timeout);busy=false;}
   }
   refresh?.addEventListener('click',()=>update(true));

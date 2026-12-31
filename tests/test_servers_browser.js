@@ -4,7 +4,9 @@ const fs=require('node:fs');
 const vm=require('node:vm');
 const test=require('node:test');
 class Element {
-  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this.textContent='';}
+  constructor(tag){this.tag=tag;this.children=[];this.dataset={};this._textContent='';this.textWrites=0;}
+  get textContent(){return this._textContent;}
+  set textContent(value){this._textContent=value;this.textWrites++;}
   append(...nodes){for(const node of nodes){node.remove();node.parent=this;this.children.push(node);}}
   remove(){if(this.parent){const rows=this.parent.children;rows.splice(rows.indexOf(this),1);this.parent=null;}}
   querySelector(tag){return this.children.find(node=>node.tag===tag);}
@@ -54,4 +56,18 @@ test('labels stay literal and only deleted saved connections remove rows',async(
   await update({servers:next});
   assert.equal(list.children[1].querySelector('strong').textContent,next[1].label);
   await update({servers:next.slice(0,2)});assert.equal(list.children.length,2);
+});
+test('background server summary remains readable without live announcements or unchanged writes',async()=>{
+  const {status,update}=await fixture(),initialWrites=status.textWrites;
+  assert.ok(status.textContent.startsWith('Available now.'));
+  await update({servers:rows()});await update({servers:rows()});
+  assert.equal(status.textWrites,initialWrites);
+  await update({},true);
+  assert.equal(status.textContent,'Server checks unavailable. Chat remains available.');
+  const failedWrites=status.textWrites;
+  await update({},true);assert.equal(status.textWrites,failedWrites);
+  await update({servers:rows()});assert.ok(status.textContent.startsWith('Available now.'));
+  const tag=fs.readFileSync('web/static/index.html','utf8').match(/<p\b[^>]*\bid="serverStatus"[^>]*>/)?.[0];
+  assert.ok(tag);assert.match(tag,/aria-live="off"/);
+  assert.doesNotMatch(tag,/role="(?:status|alert)"|aria-hidden="true"/);
 });

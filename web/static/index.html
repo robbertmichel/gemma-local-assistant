@@ -18,7 +18,7 @@
   <script src="/assets/recording_pause.js?v=1" defer></script>
   <script src="/assets/access.js?v=1" defer></script>
   <script src="/assets/app.js?v=54" defer></script>
-  <script src="/assets/servers.js?v=4" defer></script>
+  <script src="/assets/servers.js?v=5" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -45,7 +45,7 @@
         <ul id="serverList" class="server-list" aria-label="Saved Gemma connections">
           {% for server in saved_servers %}<li data-server-id="{{ server.id }}"><strong>{{ server.label }}</strong><small>Checking…</small></li>{% endfor %}
         </ul>
-        <p id="serverStatus" class="server-summary" role="status">Checking saved connections…</p>
+        <p id="serverStatus" class="server-summary" aria-live="off">Checking saved connections…</p>
       </section>
       <button id="openWebUI" class="sidebar-link" type="button">↗ &nbsp;Open WebUI</button>
       <form method="post" action="/logout">
