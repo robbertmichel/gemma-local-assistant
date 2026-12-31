@@ -138,7 +138,8 @@ def _chapter_text(title: str, abbreviations: dict, regulations: dict,
 
 def extract_reference_lists(path: str, question: str, model: str,
                             emit: Callable[[dict], None], allow_web: bool = False) -> str:
-    location, checkpoint = open_checkpoint(path, question, "references")
+    overrides = reviewed_page_text(path)
+    location, checkpoint = open_checkpoint(path, question, "references", page_overrides=overrides)
     saved = checkpoint["chapters"]
     answer = "".join(item["block"] for item in saved)
     if saved:
@@ -148,7 +149,6 @@ def extract_reference_lists(path: str, question: str, model: str,
     if checkpoint["complete"]:
         return answer
     emit({"type": "status", "text": "Checking PDF table review"})
-    overrides = reviewed_page_text(path)
     chapter = None
     chapter_index = -1
     completed = len(saved)

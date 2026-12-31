@@ -50,7 +50,8 @@ def discuss_pdf(path: str, question: str, model_name: str,
     summarise = bool(re.search(r"\b(summarise|summarize|summary|overview|recap)\b",
                                question, re.I)) and not re.search(r"\b(no need to summarize|do not summarize|don't summarize)\b", question, re.I)
     announce = progress or (lambda message: print(f"\n[{message}]", flush=True))
-    location, checkpoint = open_checkpoint(path, question, "discussion")
+    overrides = reviewed_page_text(path)
+    location, checkpoint = open_checkpoint(path, question, "discussion", page_overrides=overrides)
     saved = checkpoint["chapters"]
     completed = len(saved)
     if saved:
@@ -65,7 +66,6 @@ def discuss_pdf(path: str, question: str, model_name: str,
         return checkpoint.get("final", "")
     notes: list[str] = list(saved[-1]["notes"]) if saved else []
     announce("Checking PDF table reading order...")
-    overrides = reviewed_page_text(path)
     figures = FigureDescriptions(path, model_name)
     last_saved_page = saved[-1].get("last_page", 0) if saved else 0
     figure_notes = lambda page: [] if page <= last_saved_page else figures.for_page(page)

@@ -1,5 +1,12 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## PDF answers follow approved table narration — 31 December 2026
+
+A deterministic source review found that a completed PDF discussion/reference checkpoint could return before checking current table approval. Its identity also omitted approved narration, so editing that narration could reuse an old answer. Both paths now check the review gate first. Checkpoints include a canonical digest of exact page overrides alongside PDF content, question and mode. Identical reviewed copies still reuse results across clients; changed narration gets a distinct entry, while old cache files remain intact. Newly review-bound requests miss legacy entries once rather than replaying unverified narration.
+
+Regression evidence retains both pre-fix gate failures and the missing narration-bound API. Eighteen focused checkpoint/resume/reference/section/export/library checks pass, covering stable reuse, changed narration, order-independent override maps, malformed page/text types, read-only gate precedence and chapter resume. No model or owner password is used. This is a cache correctness repair, not a measured model-quality/speed improvement; no README graph point follows. Source is prepared while the separate Dory trial runs; running-app rollout waits until its exact runtime restoration.
+
+
 ## Remote owner checks and currency speech repair — 31 December 2026
 
 Small and Intel pass owner-observed remote sign-in, spoken replies on the client with M5 silent, and Stop followed by a fresh spoken reply. The temporary loopback SSH tunnels were restored after ending; that restoration is not an owner-observed deliberate reconnect test. No passwords were reset or collected.

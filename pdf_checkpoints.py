@@ -20,24 +20,37 @@ def _file_hash(path: str) -> str:
     return digest.hexdigest()
 
 
-def _location(file_hash: str, question: str, mode: str) -> Path:
-    task_hash = hashlib.sha256((mode + "\n" + question.strip().casefold()).encode()).hexdigest()
+def _location(file_hash: str, question: str, mode: str, review_hash: str | None = None) -> Path:
+    identity = mode + "\n" + question.strip().casefold()
+    if review_hash is not None:
+        identity += "\nreview:" + review_hash
+    task_hash = hashlib.sha256(identity.encode()).hexdigest()
     return ROOT / f"{file_hash}-{task_hash}.json"
 
 
-def open_checkpoint(path: str, question: str, mode: str) -> tuple[Path, dict]:
+def open_checkpoint(path: str, question: str, mode: str, *,
+                    page_overrides: dict[int, str] | None = None) -> tuple[Path, dict]:
     if mode not in MODES:
         raise ValueError("Unknown PDF task mode")
+    review_hash = None
+    if page_overrides is not None:
+        if (type(page_overrides) is not dict or any(type(page) is not int or page < 1
+                or type(text) is not str for page, text in page_overrides.items())):
+            raise ValueError('Invalid approved page narration')
+        canonical = json.dumps(page_overrides, sort_keys=True, ensure_ascii=False)
+        review_hash = hashlib.sha256(canonical.encode()).hexdigest()
     source = str(Path(path).expanduser().resolve(strict=True))
     file_hash = _file_hash(source)
-    location = _location(file_hash, question, mode)
+    location = _location(file_hash, question, mode, review_hash)
     with _lock:
         if location.exists():
             saved = json.loads(location.read_text())
-            if saved.get("file_hash") == file_hash and saved.get("question") == question:
+            if (saved.get("file_hash") == file_hash and saved.get("question") == question
+                    and saved.get('review_hash') == review_hash):
                 saved["source"] = source
                 return location, saved
         return location, {"source": source, "file_hash": file_hash,
+                          "review_hash": review_hash,
                           "question": question, "mode": mode, "chapters": [],
                           "complete": False, "updated": ""}
 
