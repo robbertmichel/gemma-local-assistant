@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "date": "2026-12-31",
+  "machine": "M5 Apple Silicon / 24 GiB",
+  "scope": "Five matched pure-function implementation/seeded-repair tasks per Q5 last_loop, Q5 per_loop and Gemma LiteRT. Interrupted resource-tier continuation; four exact earlier results inherited without replay.",
+  "thinking": false,
+  "max_tokens": 6144,
+  "task_budget_seconds": 600,
+  "response_budget_seconds": 600,
+  "proposal_limit": 3,
+  "prompt_byte_cap": 10000,
+  "output_character_cap": 12000,
+  "implementation_tasks": 2,
+  "seeded_repair_tasks": 3,
+  "models": {
+    "q5": {
+      "bytes": 3031298784,
+      "sha256": "18ec7f2e71ec30d9d1bb609d16ab75c12ebafd6b83188a6ec506d21669d44d0c",
+      "file": "Dory2.0-4B-Q5_K_M.gguf"
+    },
+    "litert": {
+      "bytes": 6410108448,
+      "sha256": "c5906aebced63602be5e2681b7df34a44eee222c9143fd7d296a6aa75967cf7d",
+      "file": "gemma-4-12B-it-gpu.litertlm"
+    },
+    "bf16": {
+      "bytes": 8243634912,
+      "sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+      "file": "NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf"
+    }
+  },
+  "results": [
+    {
+      "variant": "q5-last_loop",
+      "compared_tasks": 5,
+      "first_implementation_correct": 1,
+      "final_implementation_correct": 2,
+      "first_repair_correct": 3,
+      "final_repair_correct": 3,
+      "final_correct": 5,
+      "incomplete": 0,
+      "median_task_seconds": 54.03678745799698,
+      "peak_server_rss_bytes": 3572039680,
+      "peak_server_charged_bytes": 509595176,
+      "whole_host_min_available_bytes": 8662892544,
+      "peak_new_host_swap_bytes": 0,
+      "generation_server_cpu_seconds": 32.986448708333334,
+      "longest_task_seconds": 253.1057311249897,
+      "tasks_within_120_seconds": 4,
+      "tasks_within_300_seconds": 5,
+      "sampled_process_tree_peak_rss_bytes": 3648634880,
+      "sampled_process_tree_peak_charged_bytes": 561697448
+    },
+    {
+      "variant": "q5-per_loop",
+      "compared_tasks": 5,
+      "first_implementation_correct": 1,
+      "final_implementation_correct": 1,
+      "first_repair_correct": 3,
+      "final_repair_correct": 3,
+      "final_correct": 4,
+      "incomplete": 0,
+      "median_task_seconds": 52.33707037498243,
+      "peak_server_rss_bytes": 3728293888,
+      "peak_server_charged_bytes": 677662272,
+      "whole_host_min_available_bytes": 8092516352,
+      "peak_new_host_swap_bytes": 0,
+      "generation_server_cpu_seconds": 29.266915625,
+      "longest_task_seconds": 198.19744241703302,
+      "tasks_within_120_seconds": 4,
+      "tasks_within_300_seconds": 5,
+      "sampled_process_tree_peak_rss_bytes": 3805773824,
+      "sampled_process_tree_peak_charged_bytes": 723095752
+    },
+    {
+      "variant": "litert",
+      "compared_tasks": 5,
+      "first_implementation_correct": 1,
+      "final_implementation_correct": 1,
+      "first_repair_correct": 2,
+      "final_repair_correct": 2,
+      "final_correct": 3,
+      "incomplete": 0,
+      "median_task_seconds": 23.490868041059002,
+      "peak_server_rss_bytes": 796917760,
+      "peak_server_charged_bytes": 2786267288,
+      "whole_host_min_available_bytes": 5562466304,
+      "peak_new_host_swap_bytes": 0,
+      "generation_server_cpu_seconds": 4.587075083333334,
+      "longest_task_seconds": 75.85780287487432,
+      "tasks_within_120_seconds": 5,
+      "tasks_within_300_seconds": 5,
+      "sampled_process_tree_peak_rss_bytes": 873857024,
+      "sampled_process_tree_peak_charged_bytes": 2830717728
+    }
+  ],
+  "task_results": [
+    {
+      "variant": "q5-last_loop",
+      "identifier": "config-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 52.189451625104994
+    },
+    {
+      "variant": "q5-per_loop",
+      "identifier": "config-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 52.33707037498243
+    },
+    {
+      "variant": "litert",
+      "identifier": "config-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 20.206601333105937
+    },
+    {
+      "variant": "q5-per_loop",
+      "identifier": "tools-v2",
+      "arm": "implementation",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 75.00633483286947
+    },
+    {
+      "variant": "litert",
+      "identifier": "tools-v2",
+      "arm": "implementation",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 19.857958083041012
+    },
+    {
+      "variant": "q5-last_loop",
+      "identifier": "tools-v2",
+      "arm": "implementation",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 59.08016599994153
+    },
+    {
+      "variant": "q5-per_loop",
+      "identifier": "tools-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 48.471925457939506
+    },
+    {
+      "variant": "litert",
+      "identifier": "tools-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 23.490868041059002
+    },
+    {
+      "variant": "q5-last_loop",
+      "identifier": "tools-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 54.03678745799698
+    },
+    {
+      "variant": "litert",
+      "identifier": "context-v2",
+      "arm": "implementation",
+      "outcome": "heldout_failed",
+      "passed": false,
+      "first_correct": false,
+      "attempts": 3,
+      "elapsed_seconds": 71.41848608292639
+    },
+    {
+      "variant": "q5-last_loop",
+      "identifier": "context-v2",
+      "arm": "implementation",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": false,
+      "attempts": 3,
+      "elapsed_seconds": 253.1057311249897
+    },
+    {
+      "variant": "q5-per_loop",
+      "identifier": "context-v2",
+      "arm": "implementation",
+      "outcome": "exhausted",
+      "passed": false,
+      "first_correct": false,
+      "attempts": 3,
+      "elapsed_seconds": 198.19744241703302
+    },
+    {
+      "variant": "litert",
+      "identifier": "context-v2",
+      "arm": "seeded_repair",
+      "outcome": "exhausted",
+      "passed": false,
+      "first_correct": false,
+      "attempts": 3,
+      "elapsed_seconds": 75.85780287487432
+    },
+    {
+      "variant": "q5-last_loop",
+      "identifier": "context-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 49.29579787491821
+    },
+    {
+      "variant": "q5-per_loop",
+      "identifier": "context-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "passed": true,
+      "first_correct": true,
+      "attempts": 1,
+      "elapsed_seconds": 50.5567095419392
+    }
+  ],
+  "bf16_partial": [
+    {
+      "variant": "bf16-last_loop",
+      "id": "config-v2",
+      "arm": "seeded_repair",
+      "outcome": "passed",
+      "attempts": 2,
+      "elapsed_seconds": 174.30033320793882,
+      "peak_new_host_swap_bytes": 0
+    },
+    {
+      "variant": "bf16-per_loop",
+      "id": "config-v2",
+      "arm": "seeded_repair",
+      "outcome": "incomplete",
+      "attempts": 1,
+      "elapsed_seconds": 599.5065536249895,
+      "peak_new_host_swap_bytes": 0
+    },
+    {
+      "variant": "bf16-last_loop",
+      "id": "tools-v2",
+      "arm": "implementation",
+      "outcome": "exhausted",
+      "attempts": 3,
+      "elapsed_seconds": 357.0806633750908,
+      "peak_new_host_swap_bytes": 0
+    }
+  ],
+  "bf16_status": "7 unattempted components deferred: unchanged 9.677 GiB planning floor, best settling-window availability 9.650 GiB. Not a measured OOM or swap failure.",
+  "original_configuration_implementation": "Three v1 proposals rejected by an undisclosed repr restriction; retained as harness diagnostic and excluded for all stacks. No fourth attempt. Later tasks disclose the existing sandbox policy; checker unchanged.",
+  "validation": {
+    "status": "verified",
+    "heldout_first_final_rechecks": 30,
+    "source_hashes": {
+      "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+      "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+      "benchmarks/dory_version_trial.py": "997343b361fc7e3d2b7079632b3fc9a23eb58ef2c74fbd3536eb213ee1590899",
+      "benchmarks/dory_trial.py": "9671742946abe127086c8ad4c413c3625d65a43f5fa2456ee1808a8420d67750",
+      "benchmarks/coding_bundle_v2.py": "c8270a3b3b5df25d459e6f86e3ee318cf108e564f83677c481d5fb08c6c0d2ee",
+      "benchmarks/coding_cases_v2.py": "8248ab5963313e73dc59553f961e842bcba74f1a2cea505ea631f40b91feb850",
+      "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+      "benchmarks/coding_trial_v2.py": "1d60ed730b2d14ad318784c3122813fb50561a9334f251e721e0cd154b2dc7a7",
+      "benchmarks/coding_generation_v2.py": "16232ce39941ed7a05df94f26f10508a612aec672aad26da873dac6ecb794df4",
+      "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+      "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+      "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+      "benchmarks/litert_guard.py": "c30ac7c2d141d6b6b5b6e7337fcab97029f2fa7c18c9f2b08812693d89bca5c6",
+      "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+      "model_integrity.py": "f4cd87843a62ebe7add0a5e5bfd7a6bcb4d7dce3ac8d795afea5413ffc90567a",
+      "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+      "overnight_coding.py": "978b7af3afe0c7e0133399587500c9f842fc630784c5667c946bec0d79de74b2",
+      "tests/coding_v2_references.py": "2363fa55677fdd4667270d545947a49357fe01f6ac6e993140f3f3eb1ef80b3e"
+    },
+    "fixture_hashes": {
+      "public.json": "462f31b4b93c0cf53684060366be087c413a4fdce3ecdb27335e9e147be6b09a",
+      "heldout.json": "7272f6b4a8e4c00d59118b5c76e358bab6cd5da1b388eea1d0cb7279d47fc67c",
+      "references.json": "75ba8915ce803673a94c34e98487c0144603c4f08a7ff1db94ede8e29139588e",
+      "seeds.json": "1a0e87ae4529f6b2064637ac9300ca67c684515ff4a31e1536bd4d1f61713cd6",
+      "preflight.json": "912cf030a59fa7049503173de2c288eeb7ccbed9c6dddce416570e6511c2c60d"
+    },
+    "reconciliation_sha256": "65e948155a7531ec8caa35372f6c21d3939afb210c18192ee6f5e3f15a06e249",
+    "original_runtime_restored": true,
+    "private_settings_preserved": true
+  },
+  "decision": "Retain the already selected Dory 2 Q5 last_loop for explicit validated coding proposals. No browser routing/default, precision or version switch. BF16 is not fully qualified.",
+  "limits": [
+    "Five small related tasks, not a general coding benchmark or release corpus.",
+    "Q5 last_loop needs three public proposals and 253 seconds on context implementation; not every fix meets the preferred two-minute target.",
+    "Median task times include wrong answers; compare correctness alongside speed. Startup/load is separate.",
+    "RAM available is whole-Mac memory remaining. RSS/charged process/tree views overlap and must not be added or called exclusive model RAM.",
+    "CPU is measured generation server-process core-seconds, not whole-Mac CPU, client verification or energy.",
+    "Different models, quantizations, 4K Dory/16K Gemma context and GPU stacks; no isolated backend causality.",
+    "No physical Dory voice or energy/full-context/whole-repository qualification."
+  ],
+  "dory_loops": 4,
+  "contexts": {
+    "dory": 4096,
+    "litert": 16384
+  },
+  "runtime_provenance": {
+    "scope": "Captured during continuation; SDK versions match pinned provenance. Native executable hash records installed bytes, not source-build equivalence.",
+    "sdk_packages": {
+      "litert-lm-nightly": "0.21.0.dev20261217",
+      "coreai-core": "1.0.0",
+      "litert-lm-api-nightly": "0.21.0.dev20261217"
+    },
+    "sdk_provenance_sha256": "12b4e442d33f37fa31add83ec0718b13e0ae5c0b71f936ca0ac4d2fba766868d",
+    "native_executable": "llama-server",
+    "native_executable_sha256": "0ecef89155a0e4a012054f0f3bf123be6e64f14d2fe58202ab5296c14419da73",
+    "capture_after_completed_components": 6
+  }
+}

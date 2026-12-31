@@ -1,5 +1,34 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Dory coding comparison and local repair feedback — 31 December 2026
+
+Five matched tasks per stack cover configuration overlay repair, ordered tool results and context budgeting: two implementations and three seeded repairs. Public failures may drive up to three proposals; held-out checks never enter feedback. All use thinking off, a 600-second task/response ceiling and 6,144 output tokens, plus the same 10,000-byte prompt/12,000-character output caps. Dory uses four loops/4K context; installed Gemma uses its 16K LiteRT work stack. This compares the installed stacks, not isolated backend causality.
+
+| Stack | First correct / 5 | Final correct / 5 | Median task | Longest task |
+| --- | ---: | ---: | ---: | ---: |
+| **Dory 2 Q5 / last-loop (retained)** | 4/5 | 5/5 | 54.0 s | 253.1 s |
+| Dory 2 Q5 / per-loop | 4/5 | 4/5 | 52.3 s | 198.2 s |
+| Gemma 12B / LiteRT | 3/5 | 3/5 | 23.5 s | 75.9 s |
+
+Task times start after READY and include allowed public repair/verification; startup is separate. Medians include wrong answers, so speed must be read alongside correctness. Q5 last-loop repairs the context implementation on proposal three, taking 253.1 seconds: within the preferred five-minute larger-job target, above the two-minute small-fix target. Q5 per-loop fails that implementation after three public proposals. LiteRT passes its public checks but fails a held-out implementation check; its seeded context repair also exhausts three proposals. Both stacks solve the other tasks.
+
+| Stack | Minimum whole-Mac RAM **available** | Generation server CPU, all five tasks | Peak new host swap |
+| --- | ---: | ---: | ---: |
+| **Dory 2 Q5 / last-loop (retained)** | 8.07 GiB | 32.99 core-seconds | 0 MiB |
+| Dory 2 Q5 / per-loop | 7.54 GiB | 29.27 core-seconds | 0 MiB |
+| Gemma 12B / LiteRT | 5.18 GiB | 4.59 core-seconds | 0 MiB |
+
+Available means memory remaining, not model RAM consumed. Windows include background app/OS activity; these minima are not exclusive model allocations or a causal memory-saving estimate. CPU covers measured generation server-process windows, excluding the client, verification and whole-Mac energy. Detailed server/tree RSS and charged views are in the JSON; they overlap and must not be added. All completed matched components have clean guards/cleanup and zero sampled new host swap.
+
+BF16 remains partial: last-loop configuration repair passes in 174.3 seconds, per-loop configuration repair reaches the ten-minute response limit, and last-loop tool ordering stays wrong after three complete proposals. Seven further BF16 components were not attempted: the unchanged 9.677 GiB admission floor exceeded the best 9.650 GiB reading during the settling window. This is a conservative planning deferral, not an observed OOM/swap failure. No reserve relaxation or exhausted-task replay.
+
+The first configuration implementation diagnostic is excluded across all stacks: its three proposals used repr, which the existing sandbox disallows but the initial prompt did not disclose. Later tasks explicitly state the unchanged whitelist. The original source/output/failed attempts remain hash-bound; no fourth proposal was given. The matched smaller-stack continuation inherits four exact earlier results and adds eleven, with fresh worker processes and interrupted chronology. Thirty independent first/final held-out rechecks reconcile all 15 score records. Original LiteRT identity/private settings restore successfully.
+
+**Keep the already selected Dory 2 Q5 last-loop for explicit validated coding proposals.** This is promising small-function evidence, not general repository, arithmetic, full-context, voice or energy qualification. No browser backend/default/version change. [Source-bound results and limits](dory-coding-m5-summary.json).
+
+A separate real Helper repair used Gemma LiteRT with its existing 512-token cap. Proposal one passed 5/9 punctuation checks; proposal two hit the output limit; proposal three passed 8/9 but treated an internal decimal point as terminal punctuation. The host then added the missing regex end anchor; this is a host correction, not an autonomous Gemma success. All nine actual error-branch cases now pass, preserving literal error text, retry drafts, terminal punctuation and blank fallback. Every attempt is retained privately; model/settings and idle state remain intact. Full validation: 905 Python methods pass with 11 default skips, and all 41 Node checks pass. Runtime rollout follows the scoped commits.
+
+
 ## PDF answers follow approved table narration — 31 December 2026
 
 A deterministic source review found that a completed PDF discussion/reference checkpoint could return before checking current table approval. Its identity also omitted approved narration, so editing that narration could reuse an old answer. Both paths now check the review gate first. Checkpoints include a canonical digest of exact page overrides alongside PDF content, question and mode. Identical reviewed copies still reuse results across clients; changed narration gets a distinct entry, while old cache files remain intact. Newly review-bound requests miss legacy entries once rather than replaying unverified narration.

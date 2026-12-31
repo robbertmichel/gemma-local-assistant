@@ -17,7 +17,8 @@
     "Model output is an unverified proposal until host checks pass",
     "M5, Small and Intel complete resource trials; exact-format/arithmetic failures remain; no automatic browser dispatch",
     "Dory 1.0 archived scores/provenance remain; owner removed unused version 1 weights on Small. Dory 2 and its shared template are preserved.",
-    "Intel native/client clocks disagree; retained active times do not establish calendar-wait improvements"
+    "Intel native/client clocks disagree; retained active times do not establish calendar-wait improvements",
+    "M5 matched small coding trial: Q5 last_loop 5/5 after public repairs, including a 253-second case; per_loop 4/5 and Gemma LiteRT 3/5. BF16 comparison remains partial. This does not qualify whole-repository work, arithmetic, voice or energy."
   ],
-  "evidence": "benchmarks/dory-version-m5-summary.json; benchmarks/dory2-small-summary.json; benchmarks/dory2-intel-summary.json; benchmarks/dory-backend-restore-summary.json"
+  "evidence": "benchmarks/dory-version-m5-summary.json; benchmarks/dory2-small-summary.json; benchmarks/dory2-intel-summary.json; benchmarks/dory-backend-restore-summary.json; benchmarks/dory-coding-m5-summary.json"
 }

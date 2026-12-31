@@ -470,7 +470,8 @@ async function sendChat(event, continuation=null) {
     const reason=/network|fetch|connection|closed/i.test(error.message) ? 'Connection interrupted' : 'Request stopped';
     reply.content.innerHTML=formatText(visible || 'I couldn’t finish that request.');
     status.classList.remove('working-status');
-    status.textContent=`${reason}: ${error.message}. Your message is ready to retry.`;
+    const trimmed = error.message.trim() || 'Unknown error';
+    status.textContent = `${reason}: ${trimmed}${!/[.!?…]$/.test(trimmed) ? '.' : ''} Your message is ready to retry.`;
     if (!$('prompt').value.trim()) $('prompt').value=prompt;
     toast(`${reason}: ${error.message}`,true);
   }
