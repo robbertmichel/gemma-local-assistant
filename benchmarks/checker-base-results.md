@@ -1,5 +1,28 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Qwen packaged versus local C++/Metal build — 2 January 2027
+
+Xcode 27.3 / Apple Clang 21 and Metal 32023.928 compile the pinned Splash 1.9.3 source revision into a separate engine and both Metal libraries. The SDK-qualified Metal command selects a nonworking stub; resolving the installed compiler/linker directly fixes the build. No global developer setting, model weights, runtime source or Python API modules changed. Actual engine command/hash and runtime status are verified on each run; the packaged runtime remains available.
+
+Three strict existing tasks, twice per build, run in alternating/reversed order with thinking low, 16K context, 9 GiB Metal, 6,144 output tokens, 600 seconds and at most three public-only proposals. Compilation finishes before inference. Hidden checks run only after all twelve jobs. Every first answer passes both partitions, including the seeded two-file repair; no repair/truncation is needed in this comparison. This small repeated sample does not replace the broader coding-quality gates.
+
+| Measure | Packaged | Locally compiled |
+| --- | ---: | ---: |
+| First/final correct | 6/6 | 6/6 |
+| Median usable task, including public checks | 35.84 s | 37.38 s |
+| Mean usable task | 38.84 s | 39.73 s |
+| Median reported generation interval rate | 24.75 tokens/s | 24.82 tokens/s |
+| Median model load | 3.81 s | 3.77 s |
+| Median task CPU core seconds, excluding GPU | 23.82 | 22.85 |
+| Peak worker RSS | 2.46 GiB | 2.46 GiB |
+| Peak worker charged view | 9.06 GiB | 9.05 GiB |
+| Accepted / drafted tokens | 3,830 / 4,678 | 3,991 / 4,827 |
+| New host swap | 0 | 0 |
+
+**Keep the packaged runtime.** The same-version local build gives no meaningful measured throughput gain and slightly longer median answer time. It generates 5,694 versus 5,493 completion tokens; adaptive verification can alter greedy/seeded paths, so the latency difference is not isolated compiler causality. Both builds accept over 81% of drafted tokens, but acceptance alone cannot establish speculation's benefit. This pinned Splash exposes auto/all verification, not a supported speculation-off control; neither mode means draft disabled. A later policy test must use those controls honestly rather than copy llama.cpp flags.
+
+All twelve workers clean up and restore exact previous Gemma identity/private settings with no guard stop. Active cancellation of the local engine after reasoning begins withholds output, confirms owned cleanup in 0.64 seconds and restores the original LiteRT backend in 6.27 seconds including cleanup. Both clients are source-synchronized and pass 38 synthetic Python methods each with settings/model PIDs unchanged and no client inference. Physical voice/Finder-app behaviour, energy, per-process Python CPU attribution and whole-host remaining-memory samples are not qualified here. Reported rate is a lifecycle interval excluding the first emission, not pure Metal kernel time; overlapping RSS/charged metrics are not memory remaining. [Source-bound measurements](qwen-local-build-m5-summary.json), [MTP assessment](../docs/SOURCE_ASSESSMENTS.md#mtp-slowdowns-and-local-metal-builds--assessed-2027-01-02).
+
 ## Qwen thinking-low adoption — 2 January 2027
 
 Explicit proposal jobs now carry a saved `none` or `low` mode through the launcher, streamed request, validated receipt and browser panel. New installation defaults select low; the M5 private setting was explicitly saved. Legacy receipts/jobs remain off, and changing the default cannot change an already submitted task. Context, 4,096-token app output budget, 600-second response limit, 9 GiB Metal cap and swap/restoration guards remain unchanged. Gemma conversation and file routing are unchanged.
@@ -8,7 +31,7 @@ All 1,008 Python methods pass (fifteen optional skips), 47 Node checks and the i
 
 Actual M5 proposal one observes 1,046 reasoning characters and completes generation in 32.99 seconds, but adds Markdown and notes that the strict code parser rejects. Public-only formatting feedback yields proposal two: 418 reasoning characters, 17.72 seconds generation, public and held-out sandbox checks pass. Both owned workers clean up, restore the exact original LiteRT identity and preserve private settings with zero new swap. Two of three allowed proposals are spent; the first failure remains evidence. This verifies the mode/receipt path and one bounded repair, not a broader coding quality release. Proposed code is never applied to production. Physical owner/browser interaction, voice, active-engine cancellation latency, energy and Large hardware qualification remain separate. Existing long-lived handlers need normal app/helper restart and browser reload. [Source-bound summary](programmer-thinking-adoption-summary.json).
 
-The same-revision local Splash C++/Metal build now succeeds with Xcode 27.3. SDK-selected `metal` points at a nonworking stub; direct installed compiler/linker paths build both shader libraries. Packaged and isolated local engines are being compared with identical thinking-low/DFlash2 policy, independent of the later speculation controls. Compilation success alone establishes no inference speed gain. [MTP source assessment](../docs/SOURCE_ASSESSMENTS.md#mtp-slowdowns-and-local-metal-builds--assessed-2027-01-02).
+The same-revision local Splash C++/Metal build succeeds with Xcode 27.3. The completed matched comparison above retains the packaged engine: no meaningful speed gain. The later speculation-policy controls remain separate. [MTP source assessment](../docs/SOURCE_ASSESSMENTS.md#mtp-slowdowns-and-local-metal-builds--assessed-2027-01-02).
 
 
 
