@@ -144,10 +144,6 @@ printf '%s\n' 'Detecting hardware and writing unified gemma.ini...'
 .venv-app/bin/python configure_install.py --profile "$model_profile" --full-install --check-runtime
 printf '%s\n' 'Preparing private browser sign-in; existing credentials are preserved.'
 .venv-app/bin/python configure_web_access.py --install
-if [[ "${GEMMA_BUILD_DORY:-0}" == 1 ]]; then
-  printf '%s\n' 'Building the optional pinned Dory CPU experiment on this Mac; no model is selected.'
-  .venv-app/bin/python -m native_build --dory-experiment
-fi
 printf '%s\n' 'Compiling the selected PCM audio converter for this Mac...'
 .venv-app/bin/python -m native_build --pcm-backend c
 

@@ -2,7 +2,7 @@
 
 Historical record of the initial CLI refactor and runtime repairs, retained on 30 December 2026. The architecture, completion claims and edit-size guidance below describe that earlier scope.
 
-For the current system, see [README.md](README.md), verified completed work in [DONE.md](DONE.md), active session evidence in [AGENT_CHECKPOINT.md](AGENT_CHECKPOINT.md), and current working rules in [SKILLS.md](SKILLS.md). The numbered unfinished work queue is maintained locally in `TODO.md`. Current development includes three-Mac cooperation, unified INI configuration, Native/LiteRT task routing, explicit Dory 2 proposals and browser access protection.
+For the current system, see [README.md](README.md), verified completed work in [DONE.md](DONE.md), active session evidence in [AGENT_CHECKPOINT.md](AGENT_CHECKPOINT.md), and current working rules in [SKILLS.md](SKILLS.md). The numbered unfinished work queue is maintained locally in `TODO.md`. Current development includes three-Mac cooperation, unified INI configuration, Native/LiteRT task routing, the selected Qwen programmer rollout and browser access protection. Dory and Mistral are retired worker candidates; their results remain historical evidence.
 
 Recorded status on 13 December 2026: the working voice assistant and runtime fixes are complete. The CLI conversation, document dispatch, and streaming orchestration live in `cli_runtime.py`; `assistant.py` remains the entry point and shared model configuration.
 

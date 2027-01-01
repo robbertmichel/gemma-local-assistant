@@ -162,7 +162,7 @@ The separate [real-model trial](../benchmarks/tunnel-live-summary.json) passed l
 
 ### Can I leave the coding comparison running overnight?
 
-This is the archived item 119 experiment, retained to reproduce its original scores. New coding comparisons use the version-two checks below with thinking off. Do not start the archived run automatically. It compares the installed 16K Gemma model with Dory 1.0-4B BF16 at four loops, using the verified BF16 files and locally compiled runtime already staged on the development Mac. Its original plan can still be inspected:
+This is the archived item 119 experiment, retained to reproduce its original scores. New coding comparisons use the version-two checks below with thinking off. Do not start the archived run automatically. It compared the 16K Gemma model with Dory 1.0-4B BF16 at four loops. Dory weights and experimental runtimes have since been retired; replay requires restoring the matching pinned assets and source. Its original plan can still be inspected:
 
 ```bash
 .venv-app/bin/python overnight_coding.py
@@ -204,19 +204,11 @@ The focused comparison now enables LiteRT's optional local-attention ring-buffer
 
 ### Coding and longer-task proposals
 
-We now use **Dory 2.0** for Dory coding and longer-task proposals. On the M5, it completed 10/12 coding outcomes against version 1's 6/12. The repairs both versions got right took a median 12.7 seconds with version 2, compared with 39.2 seconds. It also used less measured server memory. It still made an arithmetic mistake, so adopting it doesn't remove the need to check its work. See the [comparison and remaining failures](../benchmarks/checker-base-results.md#dory-20-versus-10-on-m5--2026-12-27).
+**Qwen4-35B-A3B Q4** is selected as the single programmer and longer-source worker for Medium and Large. On the M5, the guarded Splash trials pass tested 16K source controls with thinking off and a 9 GiB Metal cap. That cap is separate from total process and host memory. Large settings still require their own measured qualification.
 
-Small and Intel also complete a Dory 2 resource trial. Small finishes 5/6 coding cases; Intel improves from 3/6 with Dory 1 to 5/6 with Dory 2. Both deployed commands repair an exact-type error after public feedback and pass ten independent checks. Intel's active repair medians are retained, but its timing counters disagree, so they don't establish a calendar-time gain. These are portability pilots, with exact-text and arithmetic errors retained. They qualify the guarded proposal path, not automatic browser dispatch or a general quality release. See the [Small](../benchmarks/dory2-small-summary.json) and [Intel](../benchmarks/dory2-intel-summary.json) records.
+Application, voice and remote-worker integration is pending. Until that is ready, the standard M5 app keeps Native conversation and its configured LiteRT file/coding/bookkeeping backend; Small and Intel keep their own Native models. No extra Qwen weights are installed on those two machines. A model proposal remains unverified until host tests and source/arithmetic reconciliation pass, with failures retained and at most three proposals per bounded task.
 
-For a prepared M5, Small or Intel installation, put the task in a local text file and run:
-
-```bash
-.venv-app/bin/python dory_work.py --prompt-file "Gemma Files/coding-task.txt" --response-seconds 600
-```
-
-The command uses the [current Dory selection](../benchmarks/dory-current.json), thinking off and four loops. It temporarily releases the normal model, keeps the Mac awake while one guarded worker runs, saves the proposal privately under `.native-runtime/dory2/jobs/`, then restores the previous model state. Keep a laptop's lid open. There is no automatic replay or code application. Host tests and reconciliation must pass before accepting a proposal; use at most three proposals for a bounded task and keep the failures.
-
-This path currently uses a 4K context and at most 2,048 output tokens; a longer time allowance doesn't give it more context. Small and Intel use their matching verified resource receipts and destination observers; failed or missing evidence blocks the task before switching. The browser's Native/LiteRT routing remains separate, and the original overnight/Dory 1 runners remain unchanged for reproducibility. [Native build preparation](INSTALL.md#how-do-i-prepare-the-optional-dory-2-worker) is optional.
+Dory and Mistral are retired candidates, and the Dory BF16 follow-up is cancelled. Their [comparison results](../benchmarks/checker-base-results.md) and benchmark source remain historical evidence. The former `dory_work.py` command and optional installer hooks are recoverable from Git revision `2698a37`; they are no longer part of the current installation. Replaying a historical trial needs its pinned assets and compatible source, rather than a current live-worker claim.
 
 You can try the six local view commands by opening [the visual controls trial](../benchmarks/visual_controls.html) in Chrome. Type “show original”, “show revised”, “show diff”, “show bar chart”, “show line chart” or “show chart data”. You can also paste a confirmed microphone transcript. The page uses the existing review and chart renderers, with buttons and a data table as fallbacks. It makes no model calls. Microphone capture is not connected on this trial page; independent screen-reader use still needs testing.
 

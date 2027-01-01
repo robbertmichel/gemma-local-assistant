@@ -72,7 +72,7 @@ flowchart TD
     A -. "Selected helper over SSH" .-> M["Another reachable Mac · Its own Gemma and documents"]
 ```
 
-The guarded worker trials release the normal model temporarily and restore it afterwards. Small and Intel keep their fitting Native models; Qwen is not automatically downloaded onto them. Its Medium and Large rollout must preserve that independence and the shared SSH workflow. Earlier Dory and Mistral measurements remain in the benchmark history, rather than define additional permanent programmer workers.
+The guarded worker trials release the normal model temporarily and restore it afterwards. Small and Intel keep their fitting Native models; Qwen is not automatically downloaded onto them. Its Medium and Large rollout must preserve that independence and the shared SSH workflow. Dory and Mistral are retired worker candidates. Their measurements remain in the benchmark history; current installations need only their selected models and speech components. [Worker status and setup](docs/REFERENCE.md#coding-and-longer-task-proposals) distinguish the working app from the remaining Qwen integration.
 
 <a id="install"></a>
 <a id="verification-on-the-8-gb-m1"></a>

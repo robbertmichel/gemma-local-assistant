@@ -6,11 +6,25 @@
 
 
 
+## Model retirement — 1 January 2027
+
+The owner selects Qwen for the Medium/Large programmer role and cancels Dory BF16. Recovery revision `2698a37` was committed and pushed before any removal. Retired Mistral/Dory weights, experimental builds, oMLX/E4B trial environments and superseded M5 model copies were removed after checking configuration and live open files. The live Dory command, its six specific tests and optional installer/native-build hooks are retired; historical benchmark source, scores, failures and model provenance remain.
+
+| Computer | Observed increase in free disk space |
+| --- | ---: |
+| M5 | About 86.22 GiB |
+| Intel | About 6.86 GiB |
+| Small | About 3.50 GiB |
+
+These are filesystem free-space differences during cleanup, not running-memory savings or exact unique file allocation. The M5 dependency manifest protects 22 paths, including the selected Native target/projector/draft, LiteRT, Qwen target/draft/projector, speech assets and Large Gemma files. Their inode/size/modification signatures remain unchanged. Private configuration hashes and peer model processes are preserved; the existing M5 LiteRT service remains healthy, and Splash lists only Qwen. No new inference or physical voice qualification is inferred.
+
+All 965 remaining Python tests complete successfully with 15 optional skips. Two local-socket checks were blocked in the first sandbox run and pass unchanged with socket access. Installer shell syntax, Native build help, seven protected baseline/owner-file hashes and the renumbered TODO/actual Mermaid render pass. Private deletion manifests and receipts stay under `.native-runtime/cleanup-20270101/`. Qwen application/remote rollout and separate Large hardware qualification remain open.
+
 ## Programmer recommendation and final controls — 1 January 2027
 
-**Recommend Qwen4-35B-A3B Q4 through Splash as the single M5 programmer/long-source worker candidate, with thinking off, tested 16K context and a 9 GiB Metal cap.** Keep mandatory host validation and bounded local repairs. This is a recommendation for the worker role; normal Gemma conversation/file routing is unchanged until application/remote integration and the bundled owner check are ready. No main-assistant replacement is qualified yet.
+**The owner selects Qwen4-35B-A3B Q4 through Splash as the single Medium/Large programmer family.** M5 controls use thinking off, tested 16K context and a 9 GiB Metal cap; Large settings remain unqualified. Keep mandatory host validation and bounded local repairs. Normal Gemma conversation/file routing is unchanged until application/remote integration and the bundled owner check are ready. No main-assistant replacement is qualified yet.
 
-Mistral is the stronger first-pass coder in this small sample and leads the natural-reply/tool checks. Qwen reaches the same final correctness after permitted repairs, answers much faster, supports the thinking-off harness policy and completes the visual workload within the smaller tested budget. Mistral remains a credible quality-first alternative, rather than a second permanent programmer. Dory 2 Q5/four-loop/last-loop is included; its BF16 Large comparison remains separate and unqualified.
+Mistral is the stronger first-pass coder in this small sample and leads the natural-reply/tool checks. Qwen reaches the same final correctness after permitted repairs, answers much faster, supports the thinking-off harness policy and completes the visual workload within the smaller tested budget. The owner retires Mistral and Dory as workers; their scores remain evidence. Dory 2 Q5/four-loop/last-loop is included in this comparison. Its separate BF16 follow-up is cancelled, not failed. Pre-removal source is preserved in pushed revision `2698a37`.
 
 | Shortlisted worker | Harder tasks: first / final | Two fresh capacity tasks: first / final | Capacity task times including checks/repairs |
 | --- | ---: | ---: | --- |

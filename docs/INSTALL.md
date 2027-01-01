@@ -6,17 +6,13 @@ Run the commands below from the project checkout, unless a step says otherwise. 
 
 ## Install
 
-### How do I prepare the optional Dory 2 worker?
+### Which models are installed?
 
-Dory is an optional coding/long-task worker, separate from the standard Gemma installation. The M5 development installation already has its verified Q5 model, native runtime and isolated resource observer. Small and Intel are still awaiting their own Dory 2 qualification; copying the M5 binary does not qualify them.
+The standard installer prepares the selected Gemma profile and speech components. Small and Intel keep their fitting Native models. Medium uses Gemma 12B, with the configured LiteRT work backend on the tested M5.
 
-To compile the pinned server and quantizer on a destination Mac:
+Qwen4-35B-A3B Q4 through Splash is the selected programmer/long-source worker for Medium and Large. Its application and remote-worker rollout is still being qualified; the general installer does not yet prepare it. Large also retains the Gemma 26B baseline and needs its own Apple Silicon hardware qualification. See the [current worker status](REFERENCE.md#coding-and-longer-task-proposals).
 
-```bash
-.venv-app/bin/python native_build.py --dory2-experiment
-```
-
-This does not download weights or change the selected Gemma model. The [Dory 2 provenance](../benchmarks/dory2-provenance.json) identifies the official BF16 download, source revision, hashes and locally produced Q5 model. The prepared worker expects `Dory2.0-4B-Q5_K_M.gguf` in ignored `.native-runtime/dory2/assets/`, and the existing isolated observer at `.native-runtime/litert-qualification/venv/bin/python`. Model preparation and observer setup are development prerequisites, not yet part of the general installer. Do not copy private task files or machine configuration to GitHub. See [running a Dory job](REFERENCE.md#coding-and-longer-task-proposals) and the [measured limits](../benchmarks/checker-base-results.md#dory-20-versus-10-on-m5--2026-12-27).
+Dory and Mistral are retired worker candidates. The Dory BF16 test is cancelled. Do not download their weights or build their experimental runtimes for a current installation. Historical trial source and measurements remain in `benchmarks/`; the former live command and installer hooks are recoverable from Git revision `2698a37`.
 
 Apple Silicon uses [Homebrew](https://brew.sh/) and `install_arm.sh`. Intel Macs use [MacPorts](https://www.macports.org/install.php) and `Install_intel.sh`; see the Intel instructions below. Run either installer from this checkout.
 
