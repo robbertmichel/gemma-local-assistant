@@ -26,6 +26,8 @@ These are tested setups, not a promise that every feature has passed every check
 
 Each Mac keeps its own model and documents. The helper tools can ask another registered Mac to search its documents or review an excerpt, using that computer's model. We've checked all six connection directions between the three machines.
 
+For a larger coding job, Small or Intel can explicitly ask the M5's Qwen worker. Both routes have been tested while keeping each client's own Gemma model and files in place. The returned code still needs host tests; the worker doesn't apply it.
+
 Saved connections show whether a computer is reachable and whether its model is ready. A laptop can be asleep or away; it doesn't have to be permanently available. You can use one Mac on its own, then add the others when useful.
 
 Connections use SSH. The web page stays local, with a browser password; remote browser access goes through an SSH tunnel. The [installation guide](docs/INSTALL.md) explains Remote Login, key setup and registering the computers. Full Disk Access is not needed. Private addresses, keys, passwords and machine settings stay out of GitHub.

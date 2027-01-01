@@ -41,6 +41,8 @@ class ProgrammerReceiptsTest(unittest.TestCase):
                 receipt(row,'a'*32)
         for key,value in [('guard_stop_reason','swap'),('host_swap_peak',256*1024**2+1),
                           ('host_swap_after',256*1024**2+1),('peak_tree_rss_bytes',True),
+                          ('peak_tree_rss_bytes',0.5),('host_swap_before',0.),
+                          ('peak_tree_charged_bytes',200.),
                           ('sampled_tree_cpu_seconds',float('inf')),('unknown',1)]:
             row=example(); row['resources'][key]=value
             with self.subTest(resource=key),self.assertRaises(ValueError):
@@ -51,3 +53,9 @@ class ProgrammerReceiptsTest(unittest.TestCase):
             row=example();row['status']=status
             with self.assertRaises(ValueError):receipt(row,'a'*32)
             del row['proposal'];self.assertEqual(receipt(row,'a'*32)['status'],status)
+
+    def test_integer_metrics_remain_exact_in_failed_receipts(self):
+        for key in ('input_tokens','context','metal_budget_bytes'):
+            row=example();row['status']='failed';del row['proposal'];row[key]=float(row[key])
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                receipt(row,'a'*32)

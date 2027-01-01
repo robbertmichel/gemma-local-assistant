@@ -10,7 +10,7 @@ import tempfile
 from uuid import uuid4
 
 from programmer_config import ROOT, settings
-from programmer_receipts import receipt
+from programmer_receipts import receipt, state
 
 STORE = ROOT/'.native-runtime/programmer'
 
@@ -73,10 +73,11 @@ def status(identifier):
     path = directory(identifier)
     if (path/'result.json').exists():
         return receipt(read(path/'result.json'), identifier)
-    row = read(path/'state.json')
+    row = state(read(path/'state.json'), identifier)
     if (path/'process.json').exists():
-        pid = read(path/'process.json')['pid']
-        if type(pid) is not int or pid <= 0:
+        process_record = read(path/'process.json')
+        pid = process_record.get('pid')
+        if set(process_record) != {'pid'} or type(pid) is not int or pid <= 0:
             raise ValueError('Invalid job process identity')
         process = subprocess.run(['/bin/ps', '-p', str(pid), '-o', 'args='], capture_output=True, text=True)
         if process.returncode or 'programmer_work.py' not in process.stdout or identifier not in process.stdout:

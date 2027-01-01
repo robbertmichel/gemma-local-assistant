@@ -127,3 +127,22 @@ class ProgrammerJobsTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     configure_programmer.configure(path, True)
             self.assertEqual(path.read_bytes(), before)
+
+    def test_progress_cannot_expose_a_proposal_or_impersonate_a_final_receipt(self):
+        with tempfile.TemporaryDirectory() as temp:
+            store=Path(temp);identifier='a'*32;path=store/identifier;path.mkdir(mode=0o700)
+            original=dict(job_id=identifier,status='generating',model='Qwen4')
+            corrupt=[dict(original,proposal='unverified code'),dict(original,status='unverified_proposal'),
+                     dict(original,job_id='b'*32),dict(original,status=True),dict(original,model=' '),
+                     dict(original,model='Qwen\nother'),dict(original,model=True),
+                     dict(job_id=identifier,status='failed',error_type='UnknownFailure')]
+            with patch.object(jobs,'STORE',store):
+                for row in corrupt:
+                    jobs.atomic(path/'state.json',row)
+                    with self.subTest(row=row),self.assertRaises(ValueError):
+                        jobs.status(identifier)
+                jobs.atomic(path/'state.json',original)
+                self.assertEqual(jobs.status(identifier),original)
+                jobs.atomic(path/'process.json',dict(pid=1,unexpected=True))
+                with self.assertRaises(ValueError):
+                    jobs.status(identifier)

@@ -27,9 +27,11 @@ def receipt(row, identifier):
     for key in ('thinking', 'code_applied', 'tests_executed'):
         if key in row and type(row[key]) is not bool:
             raise ValueError('Invalid proposal action flag')
-    for key in ('elapsed_seconds', 'load_seconds', 'generation_seconds', 'input_tokens',
-                'context', 'metal_budget_bytes'):
+    for key in ('elapsed_seconds', 'load_seconds', 'generation_seconds'):
         if key in row and (type(row[key]) not in (int, float) or not 0 <= row[key] <= 2**63 or not math.isfinite(row[key])):
+            raise ValueError('Invalid job metric')
+    for key in ('input_tokens', 'context', 'metal_budget_bytes'):
+        if key in row and (type(row[key]) is not int or not 0 <= row[key] <= 2**63):
             raise ValueError('Invalid job metric')
     if 'elapsed_seconds' not in row:
         raise ValueError('Missing job elapsed time')
@@ -38,7 +40,10 @@ def receipt(row, identifier):
         raise ValueError('Invalid resource receipt fields')
     for key in METRICS & resources.keys():
         value = resources[key]
-        if type(value) not in (int, float) or not 0 <= value <= 2**63 or not math.isfinite(value):
+        if key == 'sampled_tree_cpu_seconds':
+            if type(value) not in (int, float) or not 0 <= value <= 2**63 or not math.isfinite(value):
+                raise ValueError('Invalid resource receipt value')
+        elif type(value) is not int or not 0 <= value <= 2**63:
             raise ValueError('Invalid resource receipt value')
     if resources.get('guard_stop_reason') is not None and type(resources['guard_stop_reason']) is not str:
         raise ValueError('Invalid resource guard reason')
@@ -62,3 +67,44 @@ def receipt(row, identifier):
             or max(resources['host_swap_peak'], resources['host_swap_after'])-resources['host_swap_before'] > 256*1024**2):
         raise ValueError('Unverified proposal lacks a complete valid execution receipt')
     return row
+
+
+def state(row, identifier):
+    """Validate a state.json row and return an independent shallow copy."""
+    if type(row) is not dict:
+        raise ValueError('State must be a dict')
+    if type(identifier) is not str or len(identifier) != 32:
+        raise ValueError('Invalid identifier')
+    for ch in identifier:
+        if not (('0' <= ch <= '9') or ('a' <= ch <= 'f')):
+            raise ValueError('Invalid identifier')
+    job_id = row.get('job_id')
+    if type(job_id) is not str or len(job_id) != 32:
+        raise ValueError('Invalid job_id')
+    for ch in job_id:
+        if not (('0' <= ch <= '9') or ('a' <= ch <= 'f')):
+            raise ValueError('Invalid job_id')
+    if job_id != identifier:
+        raise ValueError('job_id does not match identifier')
+    status = row.get('status')
+    if type(status) is not str:
+        raise ValueError('Invalid status')
+    active = ('submitted', 'verifying_assets', 'waiting_for_model',
+              'loading', 'generating', 'restoring')
+    if status in active:
+        if set(row.keys()) != {'job_id', 'status', 'model'}:
+            raise ValueError('Unexpected keys for active state')
+        model = row['model']
+        if type(model) is not str or not model.strip() or len(model) > 200:
+            raise ValueError('Invalid model')
+        for ch in model:
+            if ch == '\0' or ch == '\n' or ch == '\r':
+                raise ValueError('Invalid model')
+    elif status == 'failed':
+        if set(row.keys()) != {'job_id', 'status', 'error_type'}:
+            raise ValueError('Unexpected keys for failed state')
+        if row['error_type'] != 'LaunchFailed':
+            raise ValueError('Invalid error_type')
+    else:
+        raise ValueError('Unknown status')
+    return dict(row)

@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "status": "bounded_remote_controls_and_repairs_passed",
+  "base_commit": "f03c651",
+  "routes": [
+    {
+      "caller": "Intel",
+      "worker_host": "M5",
+      "status": "passed",
+      "caller_elapsed_seconds": 45.753,
+      "caller_model_process_preserved": true,
+      "caller_private_settings_preserved": true,
+      "local_weights_unchanged": true,
+      "local_programmer_disabled": true,
+      "worker_cleanup_confirmed": true,
+      "worker_original_state_restored": true,
+      "worker_private_settings_preserved": true
+    },
+    {
+      "caller": "Small",
+      "worker_host": "M5",
+      "status": "passed",
+      "caller_elapsed_seconds": 44.524,
+      "caller_model_process_preserved": true,
+      "caller_private_settings_preserved": true,
+      "local_weights_unchanged": true,
+      "local_programmer_disabled": true,
+      "worker_cleanup_confirmed": true,
+      "worker_original_state_restored": true,
+      "worker_private_settings_preserved": true
+    }
+  ],
+  "remote_cancel": {
+    "caller": "Small",
+    "worker_host": "M5",
+    "status": "passed",
+    "phase_before_cancel": "generating",
+    "final_status": "cancelled",
+    "proposal_withheld": true,
+    "cancel_to_final_seconds": 10.326,
+    "caller_model_process_preserved": true,
+    "caller_private_settings_preserved": true,
+    "worker_cleanup_confirmed": true,
+    "worker_original_state_restored": true,
+    "worker_private_settings_preserved": true,
+    "cancel_flag_confirmed": true,
+    "resource_guard_triggered": false
+  },
+  "advisory_review": {
+    "initial_suggestions": 2,
+    "host_reproduced": 0,
+    "applied": 0,
+    "rejected_reasons": [
+      "Model identity metadata is not model proposal content.",
+      "type(True) is bool; the existing exact-type check already rejects booleans."
+    ]
+  },
+  "host_guided_repairs": {
+    "host_reproduced_defects": [
+      "Fractional byte counts were accepted.",
+      "Malformed progress could impersonate a final result without a valid receipt."
+    ],
+    "numeric_fix": {
+      "model_proposals_including_initial_review": 2,
+      "authorship": "Qwen patch; host mapped its filename and ran regressions."
+    },
+    "state_fix": {
+      "model_proposals_including_initial_review": 3,
+      "second_proposal_public_checks": {
+        "passed": 9,
+        "total": 10
+      },
+      "final_public_checks": {
+        "passed": 10,
+        "total": 10
+      },
+      "final_independent_checks": {
+        "passed": 34,
+        "total": 34
+      },
+      "applied_function_sha256": "afd3c6b22965a589006224e8b09b9416d758da918faa22dc8b2b86ed2a247ad4",
+      "authorship": "Qwen final function applied unchanged; host added state/process integration."
+    },
+    "feedback": "Concrete public failure feedback only; independent checks were not sent to the model."
+  },
+  "tests": {
+    "methods": 985,
+    "optional_skips": 15,
+    "result": "passed"
+  },
+  "source_hashes": {
+    "programmer_jobs.py": "ac3306a7c9240f56185cbf69507c0b5b4ffe483c8adf16a1bb8e2c4cee4bee5f",
+    "programmer_receipts.py": "0aa214b9fb5ab31ab2104b2ae840dad631b26b3dac812f54efcebced239c0dcd",
+    "tests/test_programmer_jobs.py": "5a66a4af2684d526e9ebd1196b423b29a8c5b919a6fb0a64602b58365f69ca7d",
+    "tests/test_programmer_receipts.py": "32a1ac201e37ef2f860439ee4bba9a0e3a39ee195e5296d2d7b63687e54cb081"
+  },
+  "limitations": [
+    "SSH/stdio helper routes, not physical client-app/browser or audio qualification.",
+    "Initial reviews were false positives; targeted repairs passed only after host feedback and independent checks.",
+    "Cancellation time includes repeated SSH sessions, polling and model restoration; it is not engine Stop latency.",
+    "No model weights installed on callers; Small/Intel retain their own models.",
+    "No additional model quality score, cloud-token saving measurement, whole-host energy or Large qualification."
+  ]
+}

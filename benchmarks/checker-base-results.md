@@ -6,6 +6,16 @@
 
 
 
+## Qwen jobs from Small and Intel; validated repairs — 1 January 2027
+
+Both clients now submit/poll M5 Qwen jobs through the actual registered SSH/stdio helper route. Each retains its own Gemma process, private settings and local model files; local Qwen stays disabled. Small also cancels a real generation-phase job remotely: no proposal is returned, the cancellation flag is confirmed, no resource guard confounds it, and original M5 LiteRT is restored. The roughly 10.33-second cancel-to-final interval includes SSH reconnections, polling and restoration; it is not engine Stop latency or speech cancellation latency.
+
+The jobs did useful source review, but both initial suggestions were false positives. A model identity label is not proposal content, and `type(True)` is `bool`, so the existing exact-type check already rejected booleans. Host reproductions rejected both suggestions; neither was applied.
+
+Separate host checks reproduced two actual gaps: fractional byte counts passed the receipt validator, and malformed progress could impersonate a final result without a valid receipt. Given those public failures, Qwen supplied the numeric-loop repair and a pure state validator. The first state-function proposal passed 9/10 public checks; after the whitespace failure was returned, its final function passed 10/10 public and 34/34 independent sandbox checks and was applied unchanged. Host code connects it to status reads and rejects unknown process-metadata fields. Numeric validation keeps counts as exact integers and time as finite integer/float values, rejecting booleans in either case.
+
+This is host-guided repair, not independent model bug discovery or a new general coding score. Limits remain three proposals per bounded task, with failures retained. All 985 Python tests pass (fifteen optional skips); earlier red regressions and rejected advice remain. [Route, repair and source evidence](programmer-remote-summary.json). The local five-case controls below remain bound to their original source; subsequent receipt validation is recorded separately here. Browser/voice/whole-app qualification and Large hardware remain open.
+
 ## Explicit Qwen proposal jobs — 1 January 2027
 
 The prepared M5 now has opt-in `[programmer]` settings, private asynchronous CLI/MCP jobs and registered-peer delegation. Each explicit job owns one loopback/offline Splash worker, uses thinking off with tested 16K/9 GiB Metal settings, and restores the backend that was actually resident. The browser's Native/LiteRT policy is unchanged. Disabled/unsupported destinations decline local submission; Large qualification stays open. Model output is a proposal, with no automatic project edits or execution. Stored receipts reject malformed fields/types, failed cleanup/restoration, unexpected reasoning/tools, output overflow and swap-guard inconsistencies before exposing a completed answer.
