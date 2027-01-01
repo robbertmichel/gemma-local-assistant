@@ -2,6 +2,21 @@
 
 Completed categories archived 2026-12-29; historical task IDs 146–153 are preserved below. Their failures and pending broader gates remain in the linked evidence and active TODO categories.
 
+
+## Completed bounded checks — archived 1 January 2027
+
+These eight checked records correspond exactly to the green historical nodes in the TODO dependency diagram. They record only the named verified portions. Their unfinished parent requirements stay in the active queue; a completed test run can retain failures and is not a full release qualification.
+
+- [x] **B1 — Matched coding matrix completed.** Dory 2 Q5 last-loop/per-loop versus LiteRT: five tasks per stack, bounded public repairs and held-out verification; failures retained. BF16 and wider qualification remain open. [Evidence](benchmarks/checker-base-results.md#dory-coding-comparison-and-local-repair-feedback--31-december-2026).
+- [x] **B2 — M5 Splash pilot tests completed.** Mistral and Qwen each pass five public/held-out components plus Stop, guards and exact restoration. This is the pilot only; current broader comparison 68–72 remains open. [Evidence](benchmarks/splash-medium-summary.json).
+- [x] **B3 — Human-check preparation development completed.** Capture procedures, synthetic PDF/chart fixtures and remote test setup were prepared and used in the owner sessions. Remaining installation variants and resource qualification are separate. [Evidence](benchmarks/checker-base-results.md#remote-owner-checks-and-currency-speech-repair--31-december-2026).
+- [x] **B4 — Three-Mac core voice checks passed.** Shared utterance, deliberate edit, automatic stopping, Stop/Record and fresh-reply isolation observed on all three Macs. Full held-out ASR accuracy and timed resource gates remain open. [Evidence](benchmarks/checker-base-results.md#paired-owner-voice-checks--30-december-2026).
+- [x] **B5 — Two-client remote core checks passed.** Owner verifies remote speech/client-only playback, files, deliberate tunnel loss/recovery, sign-out and sign-in on Small and Intel. Full installation and remaining controls are separate. [Evidence](benchmarks/checker-base-results.md#remote-owner-checks-and-currency-speech-repair--31-december-2026).
+- [x] **B6 — Chart VoiceOver checks passed on all three Macs.** Bar/Line/Data values and owner screen-reader checks completed; sidebar announcement repair hearing remains separate. [Evidence](benchmarks/checker-base-results.md#remote-owner-checks-and-currency-speech-repair--31-december-2026).
+- [x] **B7 — Small remote PDF controls passed.** Owner verifies views, keyboard/focus, draft preservation and approved table values. Remaining PDF screen-reader/control coverage is open. [Evidence](benchmarks/checker-base-results.md#remote-owner-checks-and-currency-speech-repair--31-december-2026).
+- [x] **B8 — Prepared interaction repairs deployed.** Currency speech, quiet sidebar status, PDF review/cache and request feedback code deployed with source checks. This development record does not claim that every remaining physical hearing/usability check passed. [Evidence](benchmarks/checker-base-results.md#remote-owner-checks-and-currency-speech-repair--31-december-2026).
+
+
 ## Owner priority now — M5 task routing; calibration follows at the end
 
 146. [x] **146.** **P1: M5 Native conversation / LiteRT work routing.** Implemented explicit private INI policy for file, bookkeeping, coding and Helper work; deterministic task context, exclusive worker ownership, matching-worker reuse and confirmed release before switching. Stop, receipts, voice and runtime labels preserved; no silent cross-backend replay. Malformed configuration, stale status and shared INI transaction regressions pass. All three source/web deployments verified at 932a656. Full 648 Python methods pass on each (11 skips); M5/Small pass 26 Node checks, Intel Node unavailable explicitly skipped; all three pass 15 isolated Chrome checks. Original health-probe/client-lifetime failures and repairs retained in the benchmark report. Broad quality, energy and independent physical workflow gates remain open.
