@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "date": "2026-12-31",
+  "scope": "Engineering comparison: choose one programmer worker; independently assess M5 main-assistant eligibility. No automatic adoption or speech-release pass.",
+  "machine": "M5 Apple Silicon / 24 GB / Medium",
+  "candidates": [
+    "qwen4-q4-splash-none",
+    "gemma12-native-none",
+    "mistral5-nano-iq2-splash-low",
+    "gemma12-litert-none",
+    "dory2-q5-last-loop-none"
+  ],
+  "source_manifests": [
+    "benchmarks/splash-provenance.json",
+    "benchmarks/dory-current.json",
+    "benchmarks/dory2-provenance.json",
+    "benchmarks/litert-provenance.json",
+    "model_profiles.py"
+  ],
+  "phase_contracts": {
+    "text": {
+      "cases": 30,
+      "generator": "benchmarks/role_cases.py",
+      "scorer": "benchmarks/role_cases.py:assess",
+      "feedback": "none; expected answers withheld",
+      "order": [
+        "qwen",
+        "gemma-native",
+        "mistral",
+        "gemma-litert",
+        "dory2"
+      ],
+      "response_seconds": 120,
+      "max_tokens": 1024
+    },
+    "coding": {
+      "scope": "Fresh harder implementation/seeded repair and one bounded multi-file project; public reruns and withheld tests",
+      "order": [
+        "dory2",
+        "gemma-litert",
+        "mistral",
+        "gemma-native",
+        "qwen"
+      ],
+      "task_seconds": 600,
+      "response_seconds": 600,
+      "max_proposals": 3,
+      "max_tokens": 4096,
+      "feedback": "public evidence only; never reset exhausted attempts"
+    },
+    "tools": {
+      "scope": "Actual schema/tool-call streaming, successful and failed synthetic receipts, history and action honesty",
+      "execution": "Only predefined synthetic stubs; no real calendar/mail/ledger/filesystem effects",
+      "json_schema_output": "Preregistered paired schema arm on fresh inputs; constrain keys/types only, never const or enum expected answers; retain plain-output failures."
+    },
+    "vision": {
+      "scope": "Synthetic image/chart/PDF understanding on supported candidates; separate compatible pinned projector preflight",
+      "dory2": "unsupported; not an image failure or main-assistant pass"
+    },
+    "resources": {
+      "scope": "Cold/warm useful-answer time, paired prefix/role changes, CPU, RSS/charged/Metal/host available, logical SSD reads, swap, Stop/recovery and muted speech/browser path",
+      "timing_repeats": 2,
+      "physical_hearing_and_whole_host_energy": "unqualified where not actually observed"
+    }
+  },
+  "contexts": {
+    "common_input_budget_tokens": 4096,
+    "installed_runtime_contexts": {
+      "gemma-native": 16384,
+      "gemma-litert": 16384,
+      "mistral": 8192,
+      "qwen": 8192,
+      "dory2": 4096
+    },
+    "longer_context": "Separate 8K/16K capability arms after tokenizer/capacity preflight; never silently truncate. Dory retains qualified 4K baseline; any expansion is a separate guarded condition.",
+    "comparison_limit": "Core inputs fit all candidates. Runtime/model/context packages differ; measure practical stacks, not isolated architecture causality."
+  },
+  "resources": {
+    "one_owned_worker": true,
+    "splash_metal_bytes": 9663676416,
+    "extra_admission_reserve_bytes": 0,
+    "new_swap_limit_bytes": 268435456,
+    "restore": "Exact original backend/model/context/private settings, originally inactive remains inactive",
+    "background": "Owner-reported video and VS Code/Codex left running; not a controlled idle benchmark",
+    "guard_scope": "Per isolated owned worker; retain failures. A different candidate may run only after confirmed owned cleanup and exact original-state restoration. Uncertain cleanup/restoration stops the comparison."
+  },
+  "gates": {
+    "critical_errors_max": 0,
+    "strict_requested_format_min": 1.0,
+    "utility_min": 0.95,
+    "code": "First-pass and post-public-repair correctness reported separately, all hidden checks required",
+    "main_assistant": "No critical regression versus installed baseline; required image/tool/document/voice capabilities must be verified",
+    "unavailable_or_incomplete": "Never count as a pass; keep in applicable denominator",
+    "full_release": "benchmarks/quality-release-gates.json still applies; missing speech speaker/physical/energy provenance is explicit"
+  },
+  "preregistration": "Before each phase: freeze actual cases/references, independent oracle preflight, model/runtime/source hashes, policies/order/budgets and manifest. Untested phases may be completed under this contract; do not alter scored gates or recycle hidden failures."
+}

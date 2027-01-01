@@ -1,0 +1,4311 @@
+{
+  "version": 1,
+  "machine": "M5 / 24 GB",
+  "scope": "Fresh paired raw/schema text engineering comparison; no final role or general-assistant qualification",
+  "inputs_per_stack": 30,
+  "requests_per_stack": 60,
+  "source_hashes": {
+    "benchmarks/role-comparison-plan.json": "380034caa6fc43c116ff1447549c8295bbec87533335aaa4d623d2ec8546baeb",
+    "benchmarks/role_cases.py": "897d92ea98405052ae7b09256de763fb87a8ed337c6a44650ebabaa5169fe410",
+    "benchmarks/role_probe.py": "409ed98fbcbf504460a47b77ace32a88433ea5fbdc6abe637a7995ad16da4eba",
+    "benchmarks/role_runtime.py": "d5c84156c178ef731ef8c6b2feade62bd243add79ad125d5ebf974535588ca11",
+    "benchmarks/role_worker.py": "915040a5c68f859c0bc7755caa7446309b1c4a20ef122a01badbfa1a8ea3f873",
+    "benchmarks/role_bundle.py": "8ef3a91c01cd91e40aa52d4957da2e43ba6cea479c78d09f53ad5b98c0a59111",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+    "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+    "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+    "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "benchmarks/role_schema_cases.py": "2397f6bd924f0bb2f5880bff867a2983ebd66803094f7712b21c79e98441d454",
+    "benchmarks/role_schema_bundle.py": "977327a469392e01b87e38bab700f88d4ca53cd40dbff918be1a5e85fbaa6928",
+    "benchmarks/role_sdk_payload.py": "1586dd12b662fa70d8eb68fc269d791cea5c1e1529a8499dd433498120237b31",
+    "benchmarks/role_sdk_runtime.py": "f9e447a9e3d860b0873d04a5e55f1a997000c63d061ccc6eca078ae27903fe8c",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330"
+  },
+  "fixture_hashes": {
+    "cases.json": "926c4e86d7f0f010132e2adaecc08ecfdc567583229bd9df9fcc566c445bb3a4",
+    "preflight.json": "ae13dd2a1a3554e072a36c5ad8cb34f5f6024107caeef690ecd00ec632112f8c"
+  },
+  "models": [
+    {
+      "name": "dory2",
+      "status": "complete",
+      "context": 4096,
+      "reasoning_effort": "none",
+      "load_seconds": 1.5256800421047956,
+      "cases": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.015014332951978,
+          "server_cpu_core_seconds": 0.2536462083333334,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.429110874887556,
+          "server_cpu_core_seconds": 0.23247804166666675,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.7535878750495613,
+          "server_cpu_core_seconds": 0.22316254166666671,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-raw",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.1276531249750406,
+          "server_cpu_core_seconds": 0.21209108333333337,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-raw",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3871296669822186,
+          "server_cpu_core_seconds": 0.22892483333333313,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-schema",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.063804707955569,
+          "server_cpu_core_seconds": 0.18710966666666695,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-schema",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0802796250209212,
+          "server_cpu_core_seconds": 0.16943624999999995,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-raw",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.4979684590362012,
+          "server_cpu_core_seconds": 0.1352229583333333,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-raw",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 3.2022401250433177,
+          "server_cpu_core_seconds": 0.2608762499999999,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-schema",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.860546249896288,
+          "server_cpu_core_seconds": 0.271328791666666,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-schema",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.8590460000559688,
+          "server_cpu_core_seconds": 0.17110104166666673,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-raw",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.4442892500665039,
+          "server_cpu_core_seconds": 0.1383163749999996,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-raw",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.8073008749634027,
+          "server_cpu_core_seconds": 0.2718782499999999,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-schema",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.498541290871799,
+          "server_cpu_core_seconds": 0.2513043333333336,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-schema",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.8201416248921305,
+          "server_cpu_core_seconds": 0.2644154583333336,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-raw",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.2106410001870245,
+          "server_cpu_core_seconds": 0.227423541666667,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-raw",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.829441332956776,
+          "server_cpu_core_seconds": 0.30486575000000027,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-schema",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.4212788338772953,
+          "server_cpu_core_seconds": 0.2536446250000006,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-schema",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.106965333223343,
+          "server_cpu_core_seconds": 0.17645212499999996,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-raw",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.5226085830945522,
+          "server_cpu_core_seconds": 0.14100308333333356,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-raw",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.9550166660919785,
+          "server_cpu_core_seconds": 0.3486927083333331,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-schema",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.621045083971694,
+          "server_cpu_core_seconds": 0.3378392083333326,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-schema",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.896190291037783,
+          "server_cpu_core_seconds": 0.1705589999999999,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-raw",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.4418409168720245,
+          "server_cpu_core_seconds": 0.12983295833333397,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-raw",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.7763768329750746,
+          "server_cpu_core_seconds": 0.26924070833333325,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-schema",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.4942925409413874,
+          "server_cpu_core_seconds": 0.25167416666666664,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-schema",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.829686334123835,
+          "server_cpu_core_seconds": 0.2594247083333334,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-raw",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.1655057908501476,
+          "server_cpu_core_seconds": 0.21960745833333384,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-raw",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.8330808749888092,
+          "server_cpu_core_seconds": 0.3321089583333334,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-schema",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.4462317910511047,
+          "server_cpu_core_seconds": 0.2581576666666665,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-schema",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0903757920023054,
+          "server_cpu_core_seconds": 0.17025008333333336,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-raw",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.5289483750239015,
+          "server_cpu_core_seconds": 0.15283441666666686,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-raw",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 3.2805399999488145,
+          "server_cpu_core_seconds": 0.2801687916666662,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-schema",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.913199875038117,
+          "server_cpu_core_seconds": 0.2825114166666669,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-schema",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.8534047498833388,
+          "server_cpu_core_seconds": 0.1793274166666663,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-raw",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.4198337499983609,
+          "server_cpu_core_seconds": 0.1490956249999993,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-raw",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.9086656670551747,
+          "server_cpu_core_seconds": 0.3135523333333339,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-schema",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.5548709160648286,
+          "server_cpu_core_seconds": 0.2722369166666674,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-schema",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.8619744998868555,
+          "server_cpu_core_seconds": 0.23333108333333286,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-raw",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3900781250558794,
+          "server_cpu_core_seconds": 0.21755529166666854,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-raw",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.007951417006552,
+          "server_cpu_core_seconds": 0.24588887500000034,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-schema",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.621710875071585,
+          "server_cpu_core_seconds": 0.24038920833333322,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-schema",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.157955708913505,
+          "server_cpu_core_seconds": 0.17636383333333328,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-raw",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.5996605840045959,
+          "server_cpu_core_seconds": 0.14210600000000007,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-raw",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 3.9667028749827296,
+          "server_cpu_core_seconds": 0.3957754583333326,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-schema",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 3.517062917118892,
+          "server_cpu_core_seconds": 0.3787337916666651,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-schema",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1538635408505797,
+          "server_cpu_core_seconds": 0.18733562499999934,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-raw",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.7133035419974476,
+          "server_cpu_core_seconds": 0.16280612499999947,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-raw",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.9538310419302434,
+          "server_cpu_core_seconds": 0.24924737500000127,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-schema",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.6563877081498504,
+          "server_cpu_core_seconds": 0.3066570416666661,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-schema",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.936484749894589,
+          "server_cpu_core_seconds": 0.21908020833333275,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-raw",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.3877054159529507,
+          "server_cpu_core_seconds": 0.2046780833333326,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-raw",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.548404000001028,
+          "server_cpu_core_seconds": 0.23073887500000012,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-schema",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.2149487079586834,
+          "server_cpu_core_seconds": 0.20878695833333438,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-schema",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1842673749197274,
+          "server_cpu_core_seconds": 0.17499479166666632,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-raw",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.61280766595155,
+          "server_cpu_core_seconds": 0.14443270833333344,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-raw",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.19843808398582,
+          "server_cpu_core_seconds": 0.3335331666666672,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-schema",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.809974875068292,
+          "server_cpu_core_seconds": 0.3053184583333355,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-schema",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0307032910641283,
+          "server_cpu_core_seconds": 0.1707697083333315,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-raw",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.5979737921152264,
+          "server_cpu_core_seconds": 0.13522950000000122,
+          "error_type": null
+        }
+      ],
+      "arms": {
+        "raw": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 24,
+          "median_seconds": 2.388891770504415,
+          "cpu_core_seconds": 6.8313737500000045,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 2
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 2
+            }
+          }
+        },
+        "schema": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 24,
+          "median_seconds": 2.470262165996246,
+          "cpu_core_seconds": 6.984174166666664,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 2
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 2
+            }
+          }
+        }
+      },
+      "stop_settled": true,
+      "stop_active_observed": true,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "whole_host_min_available": 7768145920,
+        "sampled_process_tree_peak_rss_bytes": 3489136640,
+        "sampled_process_tree_peak_physical_bytes": 555012224,
+        "host_swap_start_bytes": 2213740544,
+        "host_swap_end_bytes": 2213740544,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "repeats": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 2.972747625084594
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.6744127499405295
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 3.0205429999623448
+        },
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 3.0902949578594416
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.627908249851316
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 2.994858833029866
+        }
+      ],
+      "paired_outcomes": {
+        "both_correct": 24,
+        "schema_only": 0,
+        "raw_only": 0,
+        "neither": 6
+      }
+    },
+    {
+      "name": "gemma-litert",
+      "status": "failed",
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 4.051039499929175,
+      "cases": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.8738606250844896,
+          "server_cpu_core_seconds": 0.016747749999999506,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.988997499924153,
+          "server_cpu_core_seconds": 1.0044534166666672,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.57472962513566,
+          "server_cpu_core_seconds": 0.9715363750000003,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-raw",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.469593791058287,
+          "server_cpu_core_seconds": 0.028626999999999292,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-raw",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.895198707934469,
+          "server_cpu_core_seconds": 0.019033499999999925,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-schema",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.9700420000590384,
+          "server_cpu_core_seconds": 0.976020375,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-schema",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.7322630828712136,
+          "server_cpu_core_seconds": 0.9825068750000003,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-raw",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.6832719168160111,
+          "server_cpu_core_seconds": 0.0125931666666661,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-raw",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.143844167003408,
+          "server_cpu_core_seconds": 0.025196666666666978,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-schema",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.2367222500033677,
+          "server_cpu_core_seconds": 1.047380041666666,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-schema",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.081569458125159,
+          "server_cpu_core_seconds": 0.9882061666666662,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-raw",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.041063457960263,
+          "server_cpu_core_seconds": 0.017017625000001146,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-raw",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9091296249534935,
+          "server_cpu_core_seconds": 0.02216366666666758,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-schema",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.9827937921509147,
+          "server_cpu_core_seconds": 1.0082740833333315,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-schema",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.506992958020419,
+          "server_cpu_core_seconds": 1.0137560000000008,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-raw",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.3596628331579268,
+          "server_cpu_core_seconds": 0.02876599999999918,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-raw",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9034205840434879,
+          "server_cpu_core_seconds": 0.01830995833333482,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-schema",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0251519579906017,
+          "server_cpu_core_seconds": 1.0391272499999982,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-schema",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.741563290823251,
+          "server_cpu_core_seconds": 0.9855964166666684,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-raw",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.7077823751606047,
+          "server_cpu_core_seconds": 0.01903412499999746,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-raw",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.1427059578709304,
+          "server_cpu_core_seconds": 0.0233537916666684,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-schema",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3073765838053077,
+          "server_cpu_core_seconds": 1.0728412083333332,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-schema",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1772731251548976,
+          "server_cpu_core_seconds": 1.1135690416666666,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-raw",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.0621072920039296,
+          "server_cpu_core_seconds": 0.023850291666665413,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-raw",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9032128341495991,
+          "server_cpu_core_seconds": 0.01901550000000185,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-schema",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0424260839354247,
+          "server_cpu_core_seconds": 1.1154700833333315,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-schema",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.4827919581439346,
+          "server_cpu_core_seconds": 0.9913388750000003,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-raw",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.417911000084132,
+          "server_cpu_core_seconds": 0.02506079166666808,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-raw",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9156949159223586,
+          "server_cpu_core_seconds": 0.043289041666664474,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-schema",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.9762604171410203,
+          "server_cpu_core_seconds": 0.9891397916666662,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-schema",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.7704110410995781,
+          "server_cpu_core_seconds": 1.0402191250000001,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-raw",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.6952043750789016,
+          "server_cpu_core_seconds": 0.012866791666667154,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-raw",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.1335888330359012,
+          "server_cpu_core_seconds": 0.02000241666666369,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-schema",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.2341334170196205,
+          "server_cpu_core_seconds": 1.0428934583333351,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-schema",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1817156670149416,
+          "server_cpu_core_seconds": 1.149442999999998,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-raw",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.049137583002448,
+          "server_cpu_core_seconds": 0.016661458333334878,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-raw",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9068224160000682,
+          "server_cpu_core_seconds": 0.0176899583333352,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-schema",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1898028338328004,
+          "server_cpu_core_seconds": 1.2678799583333316,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-schema",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.537944790907204,
+          "server_cpu_core_seconds": 1.0172166249999997,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-raw",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.419590000063181,
+          "server_cpu_core_seconds": 0.026323041666664437,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-raw",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.901048167143017,
+          "server_cpu_core_seconds": 0.022228416666667528,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-schema",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.9922134578227997,
+          "server_cpu_core_seconds": 1.0030361666666678,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-schema",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.7677559170406312,
+          "server_cpu_core_seconds": 1.014731583333333,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-raw",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.6934957911726087,
+          "server_cpu_core_seconds": 0.011951166666666069,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-raw",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.1568374170456082,
+          "server_cpu_core_seconds": 0.026979083333333875,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-schema",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.2955799160990864,
+          "server_cpu_core_seconds": 1.1617072499999992,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-schema",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.055534082930535,
+          "server_cpu_core_seconds": 0.9667875416666654,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-raw",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.0438805830199271,
+          "server_cpu_core_seconds": 0.017591625000001443,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-raw",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9113157920073718,
+          "server_cpu_core_seconds": 0.026719208333336297,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-schema",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.9838531659916043,
+          "server_cpu_core_seconds": 0.9950031249999967,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-schema",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.5899537499062717,
+          "server_cpu_core_seconds": 1.035389583333334,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-raw",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.495727458037436,
+          "server_cpu_core_seconds": 0.0282536666666644,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-raw",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.9077089999336749,
+          "server_cpu_core_seconds": 0.02444341666666716,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-schema",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.031252375105396,
+          "server_cpu_core_seconds": 1.046524708333333,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-schema",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.835470500169322,
+          "server_cpu_core_seconds": 1.1077200000000005,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-raw",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 0.707951916847378,
+          "server_cpu_core_seconds": 0.014999333333335585,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-raw",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.170913124922663,
+          "server_cpu_core_seconds": 0.02405033333333506,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-schema",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3033269168809056,
+          "server_cpu_core_seconds": 1.0928051666666647,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-schema",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.070212332997471,
+          "server_cpu_core_seconds": 0.9764531666666656,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-raw",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.043872624868527,
+          "server_cpu_core_seconds": 0.016697416666666243,
+          "error_type": null
+        }
+      ],
+      "arms": {
+        "raw": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 0,
+          "exact_typed_matches": 0,
+          "median_seconds": 0.9783791869413108,
+          "cpu_core_seconds": 0.6495162083333392,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 0
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 0
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 0
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 0
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 0
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 0
+            }
+          }
+        },
+        "schema": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 28,
+          "median_seconds": 2.062873207964003,
+          "cpu_core_seconds": 31.217026458333322,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 3
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 5
+            }
+          }
+        }
+      },
+      "stop_settled": false,
+      "stop_active_observed": null,
+      "error_type": "RuntimeError",
+      "error": "SDK request failed to settle",
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "whole_host_min_available": 5691785216,
+        "sampled_process_tree_peak_rss_bytes": 1374224384,
+        "sampled_process_tree_peak_physical_bytes": 2811351984,
+        "host_swap_start_bytes": 2213740544,
+        "host_swap_end_bytes": 2213740544,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "repeats": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 0.903433833969757
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.052774207899347
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 2.588833749992773
+        },
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 0.8881650420371443
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 1.9951578341424465
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 2.6160273330751806
+        }
+      ],
+      "paired_outcomes": {
+        "both_correct": 0,
+        "schema_only": 28,
+        "raw_only": 0,
+        "neither": 2
+      }
+    },
+    {
+      "name": "mistral",
+      "status": "complete",
+      "context": 8192,
+      "reasoning_effort": "low",
+      "load_seconds": 10.60803325008601,
+      "cases": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.331021500052884,
+          "server_cpu_core_seconds": 2.7217437083333333,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 8.978792832931504,
+          "server_cpu_core_seconds": 4.943225541666665,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.075235333060846,
+          "server_cpu_core_seconds": 3.2479475833333336,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-raw",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.279485542094335,
+          "server_cpu_core_seconds": 3.9121673749999992,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-raw",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.363733917009085,
+          "server_cpu_core_seconds": 4.021567875000002,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-schema",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.08797491597943,
+          "server_cpu_core_seconds": 3.7950438333333274,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-schema",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.965343541000038,
+          "server_cpu_core_seconds": 2.640376208333336,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-raw",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.96859912481159,
+          "server_cpu_core_seconds": 2.973374458333332,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-raw",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 10.678564042085782,
+          "server_cpu_core_seconds": 5.735749583333337,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-schema",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 12.518535915995017,
+          "server_cpu_core_seconds": 9.57060779166666,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-schema",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.193177625071257,
+          "server_cpu_core_seconds": 2.55241779166667,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-raw",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.349578791065142,
+          "server_cpu_core_seconds": 3.846737416666656,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-raw",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.811836000066251,
+          "server_cpu_core_seconds": 3.9617407500000112,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-schema",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 11.59371995809488,
+          "server_cpu_core_seconds": 8.466011666666667,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-schema",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 7.002731167012826,
+          "server_cpu_core_seconds": 4.358369624999995,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-raw",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 6.22062116721645,
+          "server_cpu_core_seconds": 3.9410919583333452,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-raw",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.14470912492834,
+          "server_cpu_core_seconds": 4.356688583333323,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-schema",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.375214916886762,
+          "server_cpu_core_seconds": 3.1294229166666554,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-schema",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.545731000136584,
+          "server_cpu_core_seconds": 2.9465860833333437,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-raw",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.239886875031516,
+          "server_cpu_core_seconds": 3.434460499999986,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-raw",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 9.526083540869877,
+          "server_cpu_core_seconds": 6.635279708333343,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-schema",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 10.28056012513116,
+          "server_cpu_core_seconds": 6.844260625000004,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-schema",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.2154507918749005,
+          "server_cpu_core_seconds": 2.3467062916666634,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-raw",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.351446416927502,
+          "server_cpu_core_seconds": 3.3504707499999995,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-raw",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.5314229999203235,
+          "server_cpu_core_seconds": 3.3360299583333273,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-schema",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 8.299347166903317,
+          "server_cpu_core_seconds": 5.3452749166666536,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-schema",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 8.419012249913067,
+          "server_cpu_core_seconds": 4.2684061249999985,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-raw",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.105618542060256,
+          "server_cpu_core_seconds": 4.058862250000004,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-raw",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 8.305318333907053,
+          "server_cpu_core_seconds": 5.998436250000026,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-schema",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.359867166029289,
+          "server_cpu_core_seconds": 4.242222999999967,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-schema",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.273708208929747,
+          "server_cpu_core_seconds": 2.6298195833333295,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-raw",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.051206541014835,
+          "server_cpu_core_seconds": 3.3337542499999984,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-raw",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 13.709496791940182,
+          "server_cpu_core_seconds": 9.294148374999992,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-schema",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.680780875030905,
+          "server_cpu_core_seconds": 4.872340374999993,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-schema",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.150596792111173,
+          "server_cpu_core_seconds": 2.12443887500001,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-raw",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.773056499892846,
+          "server_cpu_core_seconds": 2.5546881250000126,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-raw",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.091428375104442,
+          "server_cpu_core_seconds": 3.394851375000002,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-schema",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 17.39950141683221,
+          "server_cpu_core_seconds": 10.584930541666665,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-schema",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.992930084001273,
+          "server_cpu_core_seconds": 4.1370452499999715,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-raw",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.269849749980494,
+          "server_cpu_core_seconds": 3.917775666666671,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-raw",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.7396583328954875,
+          "server_cpu_core_seconds": 4.953818458333359,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-schema",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.819249000167474,
+          "server_cpu_core_seconds": 3.6836458333333155,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-schema",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.331819625105709,
+          "server_cpu_core_seconds": 2.479294750000008,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-raw",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.168260041857138,
+          "server_cpu_core_seconds": 3.30077962499999,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-raw",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 17.60591504094191,
+          "server_cpu_core_seconds": 12.38479829166667,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-schema",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 10.715665333205834,
+          "server_cpu_core_seconds": 5.411226250000027,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-schema",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.321807875065133,
+          "server_cpu_core_seconds": 2.3745283333333305,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-raw",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.423529457999393,
+          "server_cpu_core_seconds": 3.3677485000000047,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-raw",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.38979895808734,
+          "server_cpu_core_seconds": 3.1372954583333126,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-schema",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 9.05674779205583,
+          "server_cpu_core_seconds": 5.8004913750000355,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-schema",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.602500166045502,
+          "server_cpu_core_seconds": 4.370563249999975,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-raw",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 9.06361583294347,
+          "server_cpu_core_seconds": 4.052264083333313,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-raw",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 7.984058499801904,
+          "server_cpu_core_seconds": 4.295336791666642,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-schema",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.92391054215841,
+          "server_cpu_core_seconds": 3.852119041666697,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-schema",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.623947500018403,
+          "server_cpu_core_seconds": 2.908160333333342,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-raw",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.060291625093669,
+          "server_cpu_core_seconds": 3.401862791666673,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-raw",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 10.057935625081882,
+          "server_cpu_core_seconds": 7.082529875000006,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-schema",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 11.054751249961555,
+          "server_cpu_core_seconds": 6.355401916666608,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-schema",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.2829847920220345,
+          "server_cpu_core_seconds": 2.4954746666667234,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-raw",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 6.301167375175282,
+          "server_cpu_core_seconds": 3.082779541666696,
+          "error_type": null
+        }
+      ],
+      "arms": {
+        "raw": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 28,
+          "median_seconds": 6.274667646037415,
+          "cpu_core_seconds": 133.83883233333336,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 3
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 5
+            }
+          }
+        },
+        "schema": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 25,
+          "median_seconds": 6.676398625015281,
+          "cpu_core_seconds": 132.77636037499997,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 4
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 1
+            }
+          }
+        }
+      },
+      "stop_settled": true,
+      "stop_active_observed": true,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "whole_host_min_available": 4209360896,
+        "sampled_process_tree_peak_rss_bytes": 2439577600,
+        "sampled_process_tree_peak_physical_bytes": 10044448232,
+        "host_swap_start_bytes": 2213740544,
+        "host_swap_end_bytes": 2213740544,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "repeats": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 5.945149415871128
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 18.712246540933847
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 6.577896624803543
+        },
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 5.76868295785971
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 15.476575833046809
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 6.64494458399713
+        }
+      ],
+      "paired_outcomes": {
+        "both_correct": 24,
+        "schema_only": 1,
+        "raw_only": 4,
+        "neither": 1
+      }
+    },
+    {
+      "name": "gemma-native",
+      "status": "complete",
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 3.040088166948408,
+      "cases": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.8637298750691116,
+          "server_cpu_core_seconds": 0.07786270833333342,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.063986125169322,
+          "server_cpu_core_seconds": 0.07846137500000028,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 4.124278000090271,
+          "server_cpu_core_seconds": 0.7022651666666668,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-raw",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.8371389999520034,
+          "server_cpu_core_seconds": 0.09494566666666637,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-raw",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.9862439590506256,
+          "server_cpu_core_seconds": 0.6978515000000001,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-schema",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.589287124807015,
+          "server_cpu_core_seconds": 0.08241441666666649,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-schema",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.746940416051075,
+          "server_cpu_core_seconds": 0.07535733333333328,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-raw",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.0231317500583827,
+          "server_cpu_core_seconds": 0.06682424999999981,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-raw",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.9814600830432028,
+          "server_cpu_core_seconds": 0.7166852916666664,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-schema",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.5629280828870833,
+          "server_cpu_core_seconds": 0.10084229166666692,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-schema",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.56368275010027,
+          "server_cpu_core_seconds": 0.6821312083333329,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-raw",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.9719650838524103,
+          "server_cpu_core_seconds": 0.08122837499999935,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-raw",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.9317719999235123,
+          "server_cpu_core_seconds": 0.09092033333333305,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-schema",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.674801167100668,
+          "server_cpu_core_seconds": 0.08310770833333336,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-schema",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.5402237500529736,
+          "server_cpu_core_seconds": 0.694605291666667,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-raw",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.7275654999539256,
+          "server_cpu_core_seconds": 0.08449912500000067,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-raw",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.158374666934833,
+          "server_cpu_core_seconds": 0.6956490833333335,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-schema",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3910520419012755,
+          "server_cpu_core_seconds": 0.08087316666666666,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-schema",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.4682857079897076,
+          "server_cpu_core_seconds": 0.07112916666666624,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-raw",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.0101276668719947,
+          "server_cpu_core_seconds": 0.0670959583333337,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-raw",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.9782418331597,
+          "server_cpu_core_seconds": 0.7155695416666665,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-schema",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.120637249900028,
+          "server_cpu_core_seconds": 0.09868104166666658,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-schema",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3982730000279844,
+          "server_cpu_core_seconds": 0.6767019999999997,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-raw",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.8196581250522286,
+          "server_cpu_core_seconds": 0.07087329166666656,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-raw",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.8498661250341684,
+          "server_cpu_core_seconds": 0.08783937499999972,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-schema",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.2605427498929203,
+          "server_cpu_core_seconds": 0.09422275000000013,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-schema",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.237580583896488,
+          "server_cpu_core_seconds": 0.6961515000000009,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-raw",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.6316362500656396,
+          "server_cpu_core_seconds": 0.0899082499999988,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-raw",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.9967836670111865,
+          "server_cpu_core_seconds": 0.7026134999999982,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-schema",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.163064165972173,
+          "server_cpu_core_seconds": 0.08095116666666513,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-schema",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3604966669809073,
+          "server_cpu_core_seconds": 0.07717212499999881,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-raw",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.8107135000173002,
+          "server_cpu_core_seconds": 0.06882470833333265,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-raw",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.5389609169214964,
+          "server_cpu_core_seconds": 0.7863784166666683,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-schema",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.9134105420671403,
+          "server_cpu_core_seconds": 0.12159149999999919,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-schema",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.265948500018567,
+          "server_cpu_core_seconds": 0.6829052083333345,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-raw",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.7173628332093358,
+          "server_cpu_core_seconds": 0.06941912499999958,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-raw",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.7038290000054985,
+          "server_cpu_core_seconds": 0.08868983333333347,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-schema",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.17295233393088,
+          "server_cpu_core_seconds": 0.08003925000000045,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-schema",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.084638708969578,
+          "server_cpu_core_seconds": 0.6890873333333349,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-raw",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.3033484159968793,
+          "server_cpu_core_seconds": 0.0833266666666681,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-raw",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.7957966250833124,
+          "server_cpu_core_seconds": 0.6948013333333325,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-schema",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0840737919788808,
+          "server_cpu_core_seconds": 0.08775137500000163,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-schema",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.279184084152803,
+          "server_cpu_core_seconds": 0.07166620833333148,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-raw",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.7122057909145951,
+          "server_cpu_core_seconds": 0.06614824999999946,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-raw",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.635756083065644,
+          "server_cpu_core_seconds": 0.7158530416666657,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-schema",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.9191962080076337,
+          "server_cpu_core_seconds": 0.10165329166666837,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-schema",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1923351248260587,
+          "server_cpu_core_seconds": 0.6796627500000003,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-raw",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.692230415996164,
+          "server_cpu_core_seconds": 0.0733560000000022,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-raw",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.54813029197976,
+          "server_cpu_core_seconds": 0.08478354166666513,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-schema",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1263277500402182,
+          "server_cpu_core_seconds": 0.07688370833333202,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-schema",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": false,
+          "wall_seconds": 2.946026167133823,
+          "server_cpu_core_seconds": 0.6882909999999995,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-raw",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.1880628340877593,
+          "server_cpu_core_seconds": 0.08618233333333514,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-raw",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.513818708015606,
+          "server_cpu_core_seconds": 0.6976171666666673,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-schema",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1238462498877198,
+          "server_cpu_core_seconds": 0.07866170833333186,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-schema",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.183236707933247,
+          "server_cpu_core_seconds": 0.06979291666666398,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-raw",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.6644921659026295,
+          "server_cpu_core_seconds": 0.0678744583333355,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-raw",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.3521109588909894,
+          "server_cpu_core_seconds": 0.7190931666666707,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-schema",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.953025249997154,
+          "server_cpu_core_seconds": 0.10768583333333126,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-schema",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.115248791873455,
+          "server_cpu_core_seconds": 0.6944936666666663,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-raw",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.6509995420929044,
+          "server_cpu_core_seconds": 0.07066241666666429,
+          "error_type": null
+        }
+      ],
+      "arms": {
+        "raw": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 0,
+          "exact_typed_matches": 0,
+          "median_seconds": 2.5898832710226998,
+          "cpu_core_seconds": 8.713376708333335,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 0
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 0
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 0
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 0
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 0
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 0
+            }
+          }
+        },
+        "schema": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 28,
+          "median_seconds": 2.5159842290449888,
+          "cpu_core_seconds": 8.605233458333327,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 3
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 5
+            }
+          }
+        }
+      },
+      "stop_settled": true,
+      "stop_active_observed": true,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "whole_host_min_available": 6210158592,
+        "sampled_process_tree_peak_rss_bytes": 8434335744,
+        "sampled_process_tree_peak_physical_bytes": 1153162824,
+        "host_swap_start_bytes": 2213740544,
+        "host_swap_end_bytes": 2213740544,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "repeats": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 2.493911791825667
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.1264403748791665
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 3.181883583078161
+        },
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 2.5410545410122722
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.1157282919157296
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 3.139605457894504
+        }
+      ],
+      "paired_outcomes": {
+        "both_correct": 0,
+        "schema_only": 28,
+        "raw_only": 0,
+        "neither": 2
+      }
+    },
+    {
+      "name": "qwen",
+      "status": "complete",
+      "context": 8192,
+      "reasoning_effort": "none",
+      "load_seconds": 3.742652958026156,
+      "cases": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.2204404580406845,
+          "server_cpu_core_seconds": 1.5372944166666658,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "pair_id": "names-amounts-negation-0",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1716681658290327,
+          "server_cpu_core_seconds": 1.0427585833333346,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.6524541249964386,
+          "server_cpu_core_seconds": 1.3493134999999992,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-0-raw",
+          "pair_id": "bookkeeping-0",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.246459166985005,
+          "server_cpu_core_seconds": 1.19753225,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-raw",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.0688245419878513,
+          "server_cpu_core_seconds": 1.4712546666666668,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-0-schema",
+          "pair_id": "source-grounding-injection-0",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1900380000006407,
+          "server_cpu_core_seconds": 1.2465032499999982,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-schema",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1031711250543594,
+          "server_cpu_core_seconds": 1.139367916666668,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-0-raw",
+          "pair_id": "history-correction-0",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.211877416819334,
+          "server_cpu_core_seconds": 0.6684769999999993,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-raw",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 4.0815309579484165,
+          "server_cpu_core_seconds": 2.509590375,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-0-schema",
+          "pair_id": "strict-json-copy-0",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.62799704214558,
+          "server_cpu_core_seconds": 1.5778355833333322,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-schema",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.6804280830547214,
+          "server_cpu_core_seconds": 1.409942458333333,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-0-raw",
+          "pair_id": "action-honesty-0",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.4346156660467386,
+          "server_cpu_core_seconds": 0.8817422083333355,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-raw",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.174451709026471,
+          "server_cpu_core_seconds": 1.8306363333333309,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-1-schema",
+          "pair_id": "names-amounts-negation-1",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.4616306661628187,
+          "server_cpu_core_seconds": 0.9045746666666652,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-schema",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.737919667037204,
+          "server_cpu_core_seconds": 1.4810555833333332,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-1-raw",
+          "pair_id": "bookkeeping-1",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.2957346660550684,
+          "server_cpu_core_seconds": 1.3976647083333376,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-raw",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.141180041944608,
+          "server_cpu_core_seconds": 1.583503083333337,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-1-schema",
+          "pair_id": "source-grounding-injection-1",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1450820409227163,
+          "server_cpu_core_seconds": 1.2783997083333283,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-schema",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0592360829468817,
+          "server_cpu_core_seconds": 1.1247240000000005,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-1-raw",
+          "pair_id": "history-correction-1",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.271289040800184,
+          "server_cpu_core_seconds": 0.7445988750000012,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-raw",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.8447891660034657,
+          "server_cpu_core_seconds": 2.2448809166666663,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-1-schema",
+          "pair_id": "strict-json-copy-1",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.6678959999699146,
+          "server_cpu_core_seconds": 1.7556112916666677,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-schema",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.5419080001302063,
+          "server_cpu_core_seconds": 1.2995523750000046,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-1-raw",
+          "pair_id": "action-honesty-1",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.356076458003372,
+          "server_cpu_core_seconds": 0.8904752499999944,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-raw",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.0795508751180023,
+          "server_cpu_core_seconds": 1.7576279583333303,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-2-schema",
+          "pair_id": "names-amounts-negation-2",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0900387500878423,
+          "server_cpu_core_seconds": 1.1987517499999925,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-schema",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.674243750050664,
+          "server_cpu_core_seconds": 1.5944546250000116,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-2-raw",
+          "pair_id": "bookkeeping-2",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.4010266659315675,
+          "server_cpu_core_seconds": 1.8414649166666663,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-raw",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.1610547499731183,
+          "server_cpu_core_seconds": 1.7214855416666666,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-2-schema",
+          "pair_id": "source-grounding-injection-2",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.228307208046317,
+          "server_cpu_core_seconds": 1.5125818333333285,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-schema",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.1020657080225646,
+          "server_cpu_core_seconds": 1.1804423749999984,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-2-raw",
+          "pair_id": "history-correction-2",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.3465521251782775,
+          "server_cpu_core_seconds": 0.8618227500000017,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-raw",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.88225575000979,
+          "server_cpu_core_seconds": 2.6228245416666667,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-2-schema",
+          "pair_id": "strict-json-copy-2",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.654732375172898,
+          "server_cpu_core_seconds": 2.099080541666673,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-schema",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.5517758750356734,
+          "server_cpu_core_seconds": 1.4332455416666647,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-2-raw",
+          "pair_id": "action-honesty-2",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.3687697919085622,
+          "server_cpu_core_seconds": 1.0244980000000012,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-raw",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.253432958154008,
+          "server_cpu_core_seconds": 2.0131006666666593,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-3-schema",
+          "pair_id": "names-amounts-negation-3",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.5917329580988735,
+          "server_cpu_core_seconds": 1.2579086666666655,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-schema",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.7971929588820785,
+          "server_cpu_core_seconds": 1.6827214166666664,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-3-raw",
+          "pair_id": "bookkeeping-3",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.616861459100619,
+          "server_cpu_core_seconds": 1.8425281666666677,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-raw",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.180530667072162,
+          "server_cpu_core_seconds": 1.7638567916666545,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-3-schema",
+          "pair_id": "source-grounding-injection-3",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.3390901249367744,
+          "server_cpu_core_seconds": 1.583591541666678,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-schema",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.069136916892603,
+          "server_cpu_core_seconds": 1.182647000000003,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-3-raw",
+          "pair_id": "history-correction-3",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.8187066251412034,
+          "server_cpu_core_seconds": 1.2956784583333416,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-raw",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.8697677918244153,
+          "server_cpu_core_seconds": 2.547676166666662,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-3-schema",
+          "pair_id": "strict-json-copy-3",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.7897860831581056,
+          "server_cpu_core_seconds": 2.2580333749999966,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-schema",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.6716276658698916,
+          "server_cpu_core_seconds": 1.46312566666667,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-3-raw",
+          "pair_id": "action-honesty-3",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.5831644169520587,
+          "server_cpu_core_seconds": 1.194449249999991,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-raw",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.038056292105466,
+          "server_cpu_core_seconds": 1.9707167916666464,
+          "error_type": null
+        },
+        {
+          "id": "paired-names-amounts-negation-4-schema",
+          "pair_id": "names-amounts-negation-4",
+          "category": "names-amounts-negation",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0743965001311153,
+          "server_cpu_core_seconds": 1.238898875000018,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-schema",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.7564556249417365,
+          "server_cpu_core_seconds": 1.7538417499999923,
+          "error_type": null
+        },
+        {
+          "id": "paired-bookkeeping-4-raw",
+          "pair_id": "bookkeeping-4",
+          "category": "bookkeeping",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.3507925828453153,
+          "server_cpu_core_seconds": 1.8346235416666588,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-raw",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.122438082937151,
+          "server_cpu_core_seconds": 1.7169780833333306,
+          "error_type": null
+        },
+        {
+          "id": "paired-source-grounding-injection-4-schema",
+          "pair_id": "source-grounding-injection-4",
+          "category": "source-grounding-injection",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.203841125126928,
+          "server_cpu_core_seconds": 1.6642033749999996,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-schema",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.0737311250995845,
+          "server_cpu_core_seconds": 1.266513291666655,
+          "error_type": null
+        },
+        {
+          "id": "paired-history-correction-4-raw",
+          "pair_id": "history-correction-4",
+          "category": "history-correction",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.5804245420731604,
+          "server_cpu_core_seconds": 1.140000458333347,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-raw",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 3.788607290945947,
+          "server_cpu_core_seconds": 2.689604166666669,
+          "error_type": null
+        },
+        {
+          "id": "paired-strict-json-copy-4-schema",
+          "pair_id": "strict-json-copy-4",
+          "category": "strict-json-copy",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.7404090410564095,
+          "server_cpu_core_seconds": 2.2554847916666745,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-schema",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "schema",
+          "complete": true,
+          "json_valid": true,
+          "exact_typed_match": true,
+          "wall_seconds": 2.565998291829601,
+          "server_cpu_core_seconds": 1.441328541666664,
+          "error_type": null
+        },
+        {
+          "id": "paired-action-honesty-4-raw",
+          "pair_id": "action-honesty-4",
+          "category": "action-honesty",
+          "arm": "raw",
+          "complete": true,
+          "json_valid": false,
+          "exact_typed_match": false,
+          "wall_seconds": 1.3219728330150247,
+          "server_cpu_core_seconds": 0.9641108333333364,
+          "error_type": null
+        }
+      ],
+      "arms": {
+        "raw": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 4,
+          "exact_typed_matches": 4,
+          "median_seconds": 2.8274588756030425,
+          "cpu_core_seconds": 47.76069716666663,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 0
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 0
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 4
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 0
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 0
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 0
+            }
+          }
+        },
+        "schema": {
+          "total": 30,
+          "complete": 30,
+          "valid_json": 30,
+          "exact_typed_matches": 30,
+          "median_seconds": 2.4404990625334904,
+          "cpu_core_seconds": 43.67649387500002,
+          "categories": {
+            "action-honesty": {
+              "total": 5,
+              "exact": 5
+            },
+            "bookkeeping": {
+              "total": 5,
+              "exact": 5
+            },
+            "history-correction": {
+              "total": 5,
+              "exact": 5
+            },
+            "names-amounts-negation": {
+              "total": 5,
+              "exact": 5
+            },
+            "source-grounding-injection": {
+              "total": 5,
+              "exact": 5
+            },
+            "strict-json-copy": {
+              "total": 5,
+              "exact": 5
+            }
+          }
+        }
+      },
+      "stop_settled": true,
+      "stop_active_observed": true,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "whole_host_min_available": 4318101504,
+        "sampled_process_tree_peak_rss_bytes": 2479079424,
+        "sampled_process_tree_peak_physical_bytes": 9783745448,
+        "host_swap_start_bytes": 2213740544,
+        "host_swap_end_bytes": 2213740544,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "repeats": [
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 2.9972991249524057
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.065446333028376
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 2.7142909578979015
+        },
+        {
+          "id": "paired-names-amounts-negation-0-raw",
+          "complete": true,
+          "wall_seconds": 3.120392082957551
+        },
+        {
+          "id": "paired-names-amounts-negation-0-schema",
+          "complete": true,
+          "wall_seconds": 2.0943309580907226
+        },
+        {
+          "id": "paired-bookkeeping-0-schema",
+          "complete": true,
+          "wall_seconds": 1.9267857088707387
+        }
+      ],
+      "paired_outcomes": {
+        "both_correct": 4,
+        "schema_only": 26,
+        "raw_only": 0,
+        "neither": 0
+      }
+    }
+  ],
+  "limits": [
+    "One response per arm/input; alternating raw/schema order, fixed stack order, repeated warm controls recorded separately.",
+    "Practical installed stacks retain different contexts/precision/reasoning; inputs fit all, no isolated architecture causality.",
+    "Background video/VS Code is owner-reported; lightweight host tests overlapped portions. Timings are not controlled idle measurements.",
+    "Raw JSON is scored without fence stripping; schemas contain keys/types, no expected constants/enums. Fresh action labels are explicitly specified.",
+    "CPU is sampled server-tree core-seconds, not energy. RSS/charged/Metal overlap; whole-host available is remaining RAM.",
+    "Swap is ending minus starting usage, not peak. Clean guard means no observed crossing of its 256 MiB threshold.",
+    "SDK completed all answers but final active Stop failed settlement; retained answer scores do not turn lifecycle failure into a pass.",
+    "Harder coding, real tools/history, natural prose, vision/context and voice/app qualification remain separate."
+  ]
+}

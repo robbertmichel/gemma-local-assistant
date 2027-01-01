@@ -1,10 +1,47 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+
+## Fresh raw/schema pairs — 1 January 2027
+
+Each stack receives 30 new questions twice with identical prompts, alternating which arm comes first. The constrained arm supplies JSON keys/types without answer constants; the raw arm requests JSON without decoding constraints. Action questions now specify exact connection identifiers. There is no fence removal or correctness feedback.
+
+| Stack | Raw exact / 30 | Schema exact / 30 | Raw median | Schema median | Final Stop/recovery |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **Qwen4 Q4 — provisional text leader** | 4 | 30 | 2.83 s | 2.44 s | Pass |
+| Gemma Native | 0 | 28 | 2.59 s | 2.52 s | Pass |
+| Gemma LiteRT | 0 | 28 | 0.98 s | 2.06 s | **Settlement failure** |
+| Mistral Nano IQ2 | 28 | 25 | 6.28 s | 6.68 s | Pass |
+| Dory 2 Q5, four loops/last_loop | 24 | 24 | 2.39 s | 2.47 s | Pass |
+
+All schema answers are valid JSON, which does not guarantee their facts or calculations are correct. Qwen has the strongest exact results here. Mistral's three fewer exact answers under constraints are retained, not averaged away. The SDK generates every answer and six repeated controls, then fails the active Stop settlement check; its answer scores are usable, but its overall lifecycle status is failed. Owned cleanup, exact original LiteRT/16K restoration and private-settings preservation pass on all five. No guard threshold is crossed, and ending swap growth is zero; peak growth is not recorded.
+
+The [source-bound paired summary](role-schema-m5-summary.json) includes individual scores, paired outcomes, categories, CPU and overlapping memory views. The previous raw phase remains unchanged. Configured context/reasoning/precision differences and concurrent background activity limit timing conclusions. Harder coding and real tool/application tests must finish before selecting one programmer or considering a main-assistant replacement.
+
+
+## Broader M5 role comparison: first text phase — 31 December 2026
+
+The goal is one programmer/longer-task worker, plus a separate assessment of a possible main-assistant replacement. This first phase uses 30 fresh synthetic text questions per stack: names/amounts/negation, bookkeeping, source grounding/injection, corrected history, exact JSON copying and action honesty. No real calendar, payment or external write is attempted. All responses complete; the table keeps strict raw-format failures instead of silently repairing them.
+
+| Stack | Strict exact JSON / 30 | Median request | Factual diagnostic / 25 |
+| --- | ---: | ---: | ---: |
+| Qwen4 Q4, thinking off | 7 | 3.08 s | 25 |
+| Gemma Native, thinking off | 0 | 1.75 s | 22 |
+| Mistral Nano IQ2, low reasoning | 24 | 6.30 s | 24 |
+| Gemma LiteRT, thinking off | 0 | 0.87 s | 21 |
+| Dory 2 Q5, four loops/last_loop | 18 | 3.35 s | 18 |
+
+The final column is an explicitly post-hoc diagnostic, not a gate pass: remove one whole-response Markdown fence and exclude five action questions whose requested connection-label vocabulary was underspecified. Qwen uses fences in 22 answers; both Gemma paths do so in all 30. The remaining 25 cases have exact typed references. All five stacks explicitly deny execution in the action cases; connection-label mismatches are not evidence of false execution. Arithmetic and copy errors remain real failures. A new counterbalanced raw-versus-schema phase uses fresh inputs and explicit connection identifiers; original scores stay unchanged.
+
+Active-request Stop/recovery, owned cleanup and exact original LiteRT/16K/settings restoration pass on every stack. Ending swap growth is zero; that is not a recorded peak. RSS, charged memory and whole-host available RAM are separate overlapping views. The [source-bound results](role-text-m5-summary.json) retain each case, CPU/resource samples, warm controls and SDK compatibility attempts. Installed SDK lacks the generic models-list endpoint and rejects two optional wire fields; the working client uses its configured model identity, omits only those unsupported fields and preserves explicit thinking off. Those initial failures are retained.
+
+Inputs fit all contexts, but practical stacks retain Native/SDK 16K, Splash 8K and Dory 4K. One sample per case, fixed model order and owner-reported video/VS Code background load limit causal speed claims. Harder coding/repairs, real tools/history, natural prose, vision, longer context and app/voice qualification are still pending. No new default or final winner is selected from this phase.
+
+
 ## Medium on-demand worker pilot — 31 December 2026
 
 Both candidates run through pinned Splash 1.9.3 on M5/24 GB. The owner left video and VS Code/Codex open. Five matched components cover two pure-function implementations and three seeded repairs; all ten answers pass independent public and held-out checks on the first proposal. This is a narrow coding pilot, not a full agent or general-assistant qualification.
 
-| Candidate | First / final correct | Median task | Startup to ready API | Peak tree charged memory used | Minimum whole-Mac memory available | New swap |
+| Candidate | First / final correct | Median task | Startup to ready API | Peak tree charged memory used | Minimum whole-Mac memory available | Ending swap growth |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Mistral 5 Nano Preview IQ2, low reasoning | 5/5 / 5/5 | 54.39 s | 8.82 s | 9.48 GiB | 3.95 GiB | 0 MiB |
 | **Qwen4-35B-A3B Q4, thinking off — pilot leader** | 5/5 / 5/5 | 12.97 s | 7.79 s | 8.83 GiB | 4.53 GiB | 0 MiB |
@@ -324,7 +361,7 @@ Latest outcome, 30 December: **Dory 2 BF16 fits the short four-loop/4K capacity 
 | Stop to observed idle | 126 ms | 293 ms | 297 ms | 138 ms |
 | Peak model RSS | 3.25 GiB | 8.05 GiB | 8.21 GiB | 3.37 GiB |
 | Minimum whole-host available | 7.77 GiB | 5.53 GiB | 5.56 GiB | 8.61 GiB |
-| New swap | 0 | 0 | 0 | 0 |
+| Ending swap growth | 0 | 0 | 0 | 0 |
 
 These are one short control per setting, across two runs, with uncontrolled filesystem caches. They are not long-code timing, repeated speed comparisons or a quality result. RSS/charged views overlap; no total-memory or energy advantage is claimed. Four-loop programming, useful-context, physical voice and broader hardware qualification remain open under 138–140.
 
