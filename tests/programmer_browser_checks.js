@@ -1,0 +1,37 @@
+(async()=>{
+  const checks=[],assert=(ok,label)=>{if(!ok)throw Error(label);checks.push(label);};
+  const $=id=>document.getElementById(id);
+  const wait=async fn=>{for(let i=0;i<100;i++){if(fn())return;await new Promise(r=>setTimeout(r,50));}throw Error('Browser condition timed out');};
+  $('openProgrammer').focus();$('openProgrammer').click();
+  await wait(()=>$('programmerPeer').options.length===3);
+  assert($('programmerDialog').open,'native dialog opens');
+  assert($('programmerPeer').value==='' && $('programmerSubmit').disabled,'no automatic worker selection');
+  assert($('programmerPeer').options[2].disabled,'unavailable worker cannot accept a new task');
+  await wait(()=>$('programmerPeer').options[1].disabled===false);
+  assert(!$('programmerWorkers').textContent.includes('Checking'),'pending discovery finishes without another manual refresh');
+  $('programmerPeer').value='local';$('programmerPeer').dispatchEvent(new Event('change'));
+  $('programmerTask').value='literal';$('programmerSubmit').click();
+  await wait(()=>$('programmerCheck').disabled===false);
+  assert($('programmerTask').readOnly,'submitted task and worker cannot be changed');
+  $('programmerCheck').click();await wait(()=>$('programmerOutput').value.length>0);
+  assert($('programmerOutput').value.includes('<img') && !window.__modelExecuted,'model markup is literal text');
+  $('programmerDialog').requestClose();
+  assert(document.activeElement===$('openProgrammer'),'native dialog restores opener focus');
+  $('openProgrammer').click();await wait(()=>!$('programmerCheck').disabled);
+  assert($('programmerOutput').value.includes('<img'),'closing and reopening retains completed proposal');
+  $('programmerNew').click();$('programmerPeer').value='local';$('programmerPeer').dispatchEvent(new Event('change'));
+  $('programmerTask').value='defer';$('programmerSubmit').click();$('programmerCancel').click();
+  await wait(()=>$('programmerStatus').textContent.includes('Job ended'));
+  assert($('programmerOutput').value==='','cancel during submission withholds output');
+  const state=await(await fetch('/api/fixture-state')).json();
+  assert(state.cancels===1 && state.starts===2,'one deferred cancellation and no duplicate controller');
+  $('programmerNew').click();$('programmerPeer').value='local';$('programmerPeer').dispatchEvent(new Event('change'));
+  $('programmerTask').value='lost';$('programmerSubmit').click();
+  await wait(()=>$('programmerStatus').textContent.includes('unavailable'));
+  const saved=JSON.parse(localStorage.getItem('gemma-programmer-job-v1'));
+  assert(saved.task==='lost' && /^[a-f0-9]{32}$/.test(saved.id),'lost-response task keeps its submission ID');
+  $('programmerSubmit').click();await wait(()=>!$('programmerCheck').disabled);
+  const recovered=await(await fetch('/api/fixture-state')).json();
+  assert(recovered.starts===3 && recovered.retries===1,'manual same-ID recovery starts no duplicate job');
+  $('programmerDialog').close();return {checks,status:'passed',saved_id:saved.id};
+})()

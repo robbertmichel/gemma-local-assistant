@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "status": "bounded_browser_job_controls_passed",
+  "base_commit": "415a3bd",
+  "environment": "Isolated loopback full-template panel, production authentication/HTTP/MCP dispatcher, synthetic credentials; separate real M5 Qwen control.",
+  "behaviour": {
+    "explicit_worker": true,
+    "automatic_fallback": false,
+    "automatic_submission_replay": false,
+    "client_idempotent_submission": true,
+    "unchanged_task_required": true,
+    "literal_proposal_only": true,
+    "applies_code": false,
+    "executes_tests": false,
+    "closing_panel_cancels_job": false,
+    "explicit_cancel_withholds_late_output": true
+  },
+  "validation": {
+    "python_methods": 996,
+    "python_optional_skips": 15,
+    "node_checks": 46,
+    "isolated_chrome_checks": 14,
+    "real_browser_checks": 3,
+    "schema_lint": "passed",
+    "actual_native_app": false,
+    "physical_voice": false,
+    "whole_app_energy": false
+  },
+  "real_browser": {
+    "answer_matches_exact_control": true,
+    "one_new_job_across_manual_retry": true,
+    "reload_checks_existing_job": true,
+    "cleanup_confirmed": true,
+    "original_backend": "litert",
+    "exact_managed_target_healthy": true,
+    "private_settings_preserved": true,
+    "owner_credentials_untouched": true,
+    "elapsed_job_seconds": 12.211,
+    "peak_worker_tree_rss_bytes": 2561409024,
+    "peak_worker_tree_charged_bytes": 9498499264,
+    "sampled_worker_tree_cpu_seconds": 8.576922166666666,
+    "observed_host_swap_growth_bytes": 0,
+    "guard_stop_reason": null
+  },
+  "local_review": {
+    "responses_spent": 3,
+    "limit": 3,
+    "bug_independently_identified": true,
+    "host_reproduced": true,
+    "second_response": "Rejected: recursive failed-cancel retry; public bounded reproduction retained.",
+    "final_response": "Exact two-line tail applied; host public failures and independent regressions pass.",
+    "private_failed_proposals_retained": true,
+    "no_hidden_feedback": true
+  },
+  "harness_failures_retained": [
+    "Private review launcher module path omitted; no model call before correction.",
+    "Outer live control incorrectly required unchanged PID after intentional release/restoration; corrected identity and managed-target health pass.",
+    "Corrupt-storage Chrome assertion ran before new deferred script initialisation; explicit readiness and component assertions pass."
+  ],
+  "limits": [
+    "Functional controls, not matched speedup or a new general coding-quality score.",
+    "Worker tree charged/RSS/CPU are separate metrics; not whole-host RAM used, RAM remaining or energy.",
+    "Normal native-app rollout, physical owner checks, broader overlapping application resources and Large hardware qualification remain open."
+  ],
+  "source_sha256": {
+    "programmer_jobs.py": "76121fc8c7e77ee257365a79f2229ec5699499a5bac56530493b1d2b954a53cc",
+    "helper_presence.py": "9b071fa651a1bd0b4e3987fecef45a8ec72eeea1b47609e02c62acb1301f9a40",
+    "web/gemma_helper_mcp_server.py": "02e6b9d6826c45ac07a70c47fd4a52671b8d258f2ff75e7530fae39788788723",
+    "web/routes_programmer.py": "e0eca01ecd8dd9774a6b12e68dc5d34a59d2cdb306c39cbc86825aad54b5957f",
+    "web/static/index.html": "f021215baa209262ec7bd3d3c2d699f55d4008201ce7298aba079dab188647d3",
+    "web/static/programmer_jobs.js": "53c201791de70e51b65c6c53fc4c5d01f93723d93176770a17ad045a87fc214d",
+    "web/static/programmer_panel.js": "c064df1a48fb8e3e9bff9b8bc44f0c789e04ec1bb1c464cc82a906869f37efa1",
+    "web/static/programmer.css": "d6df2a0ec34278115cad65e76f62ecaecb3eddd7e2446dfdf9842b3495cec182",
+    "tests/test_programmer_jobs.py": "b9db8b8c2c80b0852e026a5f4a7b0374ddf5a7f62467c8457251d803d11ace1f",
+    "tests/test_programmer_http.py": "0ac5ced3b8db7cbc7cea44c3a63af736aebdace0577c9fe1aa9e4378503c5faa",
+    "tests/test_programmer_jobs.js": "310acb47aab6be36f326041233af3a61c282a7270fe6ebb89caf14c4b461a5e5",
+    "tests/test_helper_presence_validation.py": "86941e75571d8e1c4842088b576007d4897391130c89cd79c51e7c404fe22251",
+    "tests/test_programmer_browser.py": "461f5eb4179bade418b0ee4a1846fd8a43607f97e944943b93eb99c504f79771",
+    "tests/programmer_browser_checks.js": "023f25082b7a6e6a049b03058cba39d7a4db5e1081a3eb57df74714c76442d6a"
+  }
+}

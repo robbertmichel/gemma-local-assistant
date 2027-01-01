@@ -63,13 +63,17 @@ async def programming_job(
         action: Annotated[Literal['submit', 'status', 'cancel'], Field(description='Submit a task, inspect its status, or explicitly cancel its job')],
         task: Annotated[str, Field(description='Proposal task for submit only; no automatic code execution', max_length=9000)] = '',
         job_id: Annotated[str, Field(description='Returned job ID for status or cancel only', max_length=32)] = '',
-        peer_id: Annotated[str, Field(description='local or a registered peer ID; explicit selection, no fallback', min_length=1, max_length=80)] = 'local') -> dict:
+        peer_id: Annotated[str, Field(description='local or a registered peer ID; explicit selection, no fallback', min_length=1, max_length=80)] = 'local',
+        request_id: Annotated[str, Field(description='Optional client submission ID; repeat the same ID/task to recover existing work without replay', max_length=32, pattern='^(?:[0-9a-f]{32})?$')] = '') -> dict:
     """Explicit on-demand Qwen proposal. Submit returns immediately; poll status or cancel. Temporarily releases/restores the selected host's model. No edits/tests executed; host validation required. Never resubmit a lost response automatically."""
     if peer_id != 'local':
         from helper_peers import delegate
-        return await delegate(peer_id, 'programming_job', {'action': action, 'task': task, 'job_id': job_id})
+        arguments = {'action': action, 'task': task, 'job_id': job_id}
+        if request_id:
+            arguments['request_id'] = request_id
+        return await delegate(peer_id, 'programming_job', arguments)
     from programmer_jobs import handle
-    return await run(handle, action, task, job_id)
+    return await run(partial(handle, request_id=request_id), action, task, job_id)
 
 
 @mcp.tool(annotations=READ_ONLY)

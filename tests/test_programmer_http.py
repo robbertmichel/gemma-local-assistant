@@ -90,6 +90,22 @@ class ProgrammerHTTPTest(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             invoke.assert_awaited_once_with(**payload)
 
+    def test_client_submission_id_survives_local_and_remote_dispatch(self):
+        headers = self.login()
+        payload = dict(action='submit', task='code', request_id='b'*32)
+        with patch('programmer_jobs.handle', return_value={'status':'submitted'}) as handle:
+            self.assertEqual(self.post(json=payload, headers=headers).status_code, 200)
+        self.assertEqual(handle.call_args.kwargs['request_id'], 'b'*32)
+        remote = dict(payload, peer_id='registered-peer')
+        with patch('helper_peers.delegate', new=AsyncMock(return_value={'status':'submitted'})) as delegate:
+            self.assertEqual(self.post(json=remote, headers=headers).status_code, 200)
+        delegate.assert_awaited_once_with('registered-peer', 'programming_job',
+            dict(action='submit', task='code', job_id='', request_id='b'*32))
+        for bad in (True, 'A'*32, 'b'*31, 'b'*33):
+            with patch('web.gemma_helper_mcp_server.programming_job', new=AsyncMock()) as invoke:
+                self.assertEqual(self.post(json=dict(payload, request_id=bad), headers=headers).status_code, 400)
+                invoke.assert_not_awaited()
+
     def test_action_argument_combinations_fail_before_configuration_or_model_start(self):
         headers = self.login()
         invalid = [dict(action='submit', task='code', job_id='a'*32),

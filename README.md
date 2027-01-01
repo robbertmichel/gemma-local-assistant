@@ -26,7 +26,7 @@ These are tested setups, not a promise that every feature has passed every check
 
 Each Mac keeps its own model and documents. The helper tools can ask another registered Mac to search its documents or review an excerpt, using that computer's model. We've checked all six connection directions between the three machines.
 
-For a larger coding job, Small or Intel can explicitly ask the M5's Qwen worker. Both routes have been tested while keeping each client's own Gemma model and files in place. The returned code still needs host tests; the worker doesn't apply it.
+For a larger coding job, open **Coding help** and choose a prepared worker. Small or Intel can ask the M5 while keeping their own Gemma model and files in place. The panel saves the job ID so you can reopen it, check progress or cancel. The returned code still needs review and host tests; the worker doesn't apply it.
 
 Saved connections show whether a computer is reachable and whether its model is ready. A laptop can be asleep or away; it doesn't have to be permanently available. You can use one Mac on its own, then add the others when useful.
 
@@ -38,7 +38,7 @@ We compare useful answers, waiting time, CPU work and memory. A faster wrong ans
 
 On the M5, conversation uses the Native runtime and file work can use LiteRT. We've now chosen **Qwen4-35B-A3B Q4** as the single programmer and longer-source worker for Medium and Large. It reached the same final correctness as Mistral on the harder coding checks, with shorter waits after local tests and repairs. Mistral was stronger on the first attempt; neither model gets to approve its own work.
 
-Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and a Python launcher/API server. The M5 tests pass with a 16K context and a 9 GiB Metal cap. That cap is not the whole process's memory use. Explicit proposal jobs now support submission, status and cancellation through the CLI or SSH helper. Each job restores the previous Gemma backend. Automatic chat routing and voice qualification remain open; everyday Gemma routing is unchanged. The Dory BF16 follow-up has been cancelled.
+Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and a Python launcher/API server. The M5 tests pass with a 16K context and a 9 GiB Metal cap. That cap is not the whole process's memory use. Explicit proposal jobs support submission, status and cancellation through the browser, CLI or SSH helper. Each job restores the previous Gemma backend. Automatic chat routing and voice qualification remain open; everyday Gemma routing is unchanged. The Dory BF16 follow-up has been cancelled.
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another.
 

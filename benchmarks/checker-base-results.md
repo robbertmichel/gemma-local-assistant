@@ -6,6 +6,16 @@
 
 
 
+## Explicit browser coding jobs — 1 January 2027
+
+Coding help now offers an explicit prepared worker, task submission, progress, cancellation and literal proposal display. The client saves the task/worker/submission ID locally. Same-ID recovery returns existing work; a changed task is rejected before another controller can start. Closing the native dialog leaves the job running, reopening checks it, and cancellation withholds late proposals. Ordinary chat/audio and backend selection are unchanged.
+
+The host runs the full 996 Python methods successfully (fifteen optional skips), 46 Node checks and fourteen isolated Chrome checks with synthetic credentials and no inference. Chrome covers pending discovery, unavailable workers, focus, literal markup, deferred cancellation, lost replies, reload and explicit corrupt-storage reset. A separate real browser/API/Qwen control returns the exact requested reply, one new job across manual same-ID retry, and the original healthy managed LiteRT target/context with private settings preserved. This is a functional control, not a coding-quality score or matched speedup.
+
+Qwen independently identifies a real deferred-cancel bug: when an in-flight submission reply fails, the explicit cancellation remains unsent. Host reproduction confirms it. Qwen's second response removes too much guarding and recursively retries failed cancellation; a bounded public reproduction rejects it. Its third/final response retains the action boundary and removes only the error gate. The exact final tail is applied, passes the public failures and existing independent regressions. All three responses and failed checks remain private; this is one bounded review/repair task, not three successful repairs.
+
+Two harness errors are retained separately from model behaviour: the first private review launcher omits its module search path, and the first real-browser outer assertion wrongly demands an unchanged PID after intentionally unloading/restarting the model. The corrected identity check requires matching backend/model/context plus the actual managed target's health and unchanged private settings. A corrupt-storage browser assertion also needed to wait for the new page's deferred initialisation; separate blocked/label/reset checks now pass. [Source-bound results](programmer-browser-summary.json). Normal native-app/owner voice and broader whole-app energy/resource gates remain open, so this adds no artificial point to the performance graph.
+
 ## Authenticated programmer HTTP bridge — 1 January 2027
 
 `POST /api/programmer/jobs` now reuses the MCP tool schema and dispatcher for explicit submit/status/cancel, including selected registered peers. The existing owner-session/CSRF/origin policy applies; request bytes are bounded and malformed/duplicate/unknown fields are rejected before dispatch. No automatic retry, fallback or normal-chat routing change. Schema lint found and fixed a missing description on the MCP action parameter; a regression now covers helper schema quality.

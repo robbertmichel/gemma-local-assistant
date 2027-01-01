@@ -22,6 +22,31 @@ def fixture():
 
 
 class ProgrammerJobsTest(unittest.TestCase):
+    def test_submission_id_reuses_one_controller_and_rejects_conflicting_tasks(self):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.object(jobs, 'STORE', Path(temp)/'jobs'), \
+             patch.object(jobs, 'settings', return_value=dict(model='qwen', response_seconds=30, output_tokens=128)), \
+             patch.object(jobs.subprocess, 'Popen', return_value=Mock(pid=321)) as launch, \
+             patch.object(jobs.subprocess, 'run', return_value=Mock(returncode=0,
+                 stdout='python programmer_work.py --job '+'a'*32)):
+            first = jobs.submit('Propose a fix', 'a'*32)
+            second = jobs.submit('Propose a fix', 'a'*32)
+            self.assertEqual(first['job_id'], second['job_id'])
+            self.assertEqual(second['status'], 'submitted')
+            with self.assertRaises(ValueError):
+                jobs.submit('Different request', 'a'*32)
+            launch.assert_called_once()
+
+    def test_bad_submission_ids_and_wrong_action_combinations_do_not_start(self):
+        with patch.object(jobs, 'settings') as settings, patch.object(jobs.subprocess, 'Popen') as launch:
+            for value in (True, None, 'A'*32, 'a'*31, 'a'*33, '../outside'):
+                with self.subTest(value=value), self.assertRaises(ValueError):
+                    jobs.submit('code', value)
+            for action in ('status', 'cancel'):
+                with self.assertRaises(ValueError):
+                    jobs.handle(action, job_id='a'*32, request_id='b'*32)
+            settings.assert_not_called(); launch.assert_not_called()
+
     def test_exact_pins_hardware_and_settings_bounds(self):
         original = fixture()
         original['programmer']['enabled'] = 'true'

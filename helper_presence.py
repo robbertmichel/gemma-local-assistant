@@ -72,12 +72,14 @@ def _record_status(value: dict) -> None:
 
 def local_status() -> dict:
     import local_gemma as gemma
+    from gemma_config import setting
     from inference_backends.routing import resident
     info=resident(gemma)
     return {'available': True, 'ready': gemma._healthy() and info is not None,
             'model': info['model'] if info else gemma.TARGET.name,
             'context': info['context'] if info else gemma.PROFILE.context,
-            'backend': info['backend'] if info else None}
+            'backend': info['backend'] if info else None,
+            'programmer_enabled': setting('programmer','enabled').lower() in {'true','1','yes','on'}}
 
 
 def probe(peer: dict, *, diagnostics: dict | None = None,tcp_diagnostic: bool=False) -> dict:
@@ -117,7 +119,8 @@ def probe(peer: dict, *, diagnostics: dict | None = None,tcp_diagnostic: bool=Fa
                 or type(context) is not int or context<=0):
             raise ValueError('Invalid presence model or context')
         return {'id':peer['id'], 'label':peer.get('label','Gemma computer'),
-                **{key:result[key] for key in ('available','ready','model','context')}}
+                **{key:result[key] for key in ('available','ready','model','context')},
+                'programmer_enabled':result.get('programmer_enabled') is True}
     except subprocess.TimeoutExpired as error:
         note(error_type=type(error).__name__)
         return _unavailable(peer, 'timeout')
@@ -143,7 +146,7 @@ def _refresh(diagnose_network: bool=False) -> None:
         for peer, result in zip(peers, rows):
             row = {'id':peer['id'], 'label':peer.get('label') or 'Gemma computer',
                    'available':False, 'ready':False}
-            row.update({key:result[key] for key in ('available','ready','model','context','setup_pending','status')
+            row.update({key:result[key] for key in ('available','ready','model','context','setup_pending','status','programmer_enabled')
                         if key in result})
             servers.append(row)
         value = {'servers':servers, 'unavailable':sum(not row['available'] for row in rows), 'checking':False}

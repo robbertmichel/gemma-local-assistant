@@ -44,14 +44,26 @@ def read(path):
     return copy_object(path.read_text())
 
 
-def submit(task):
+def submit(task, request_id=''):
     if type(task) is not str or not task.strip() or len(task.encode()) > 9000:
         raise ValueError('Task must contain 1–9000 UTF-8 bytes; no truncation')
+    if type(request_id) is not str or (request_id and re.fullmatch('[0-9a-f]{32}', request_id) is None):
+        raise ValueError('Submission ID must be empty or 32 lowercase hexadecimal characters')
     config = settings()  # Disabled/missing/unqualified fails before creating a job.
     STORE.mkdir(mode=0o700, parents=True, exist_ok=True)
     if STORE.is_symlink() or STORE.stat().st_mode & 0o077:
         raise ValueError('Programmer job store must be private')
-    identifier = uuid4().hex; path = STORE/identifier; path.mkdir(mode=0o700)
+    identifier = request_id or uuid4().hex; path = STORE/identifier
+    try:
+        path.mkdir(mode=0o700)
+    except FileExistsError:
+        path = directory(identifier)
+        previous = read(path/'request.json')
+        if (set(previous) != {'task', 'response_seconds', 'output_tokens'}
+                or type(previous['task']) is not str or previous['task'] != task):
+            raise ValueError('Submission ID already belongs to another request')
+        # A repeated ID returns existing state; it never creates another controller.
+        return status(identifier)
     atomic(path/'request.json', dict(task=task, response_seconds=config['response_seconds'],
                                     output_tokens=config['output_tokens']))
     atomic(path/'state.json', dict(job_id=identifier, status='submitted', model=config['model']))
@@ -96,14 +108,14 @@ def cancel(identifier):
     return dict(status(identifier), cancellation_requested=True)
 
 
-def handle(action, task='', job_id='', cancelled=None):
+def handle(action, task='', job_id='', cancelled=None, *, request_id=''):
     if cancelled is not None and cancelled.is_set():
         raise InterruptedError('Programmer call cancelled before dispatch')
-    if type(action) is not str or type(task) is not str or type(job_id) is not str:
+    if any(type(value) is not str for value in (action, task, job_id, request_id)):
         raise ValueError('Programmer arguments must be exact strings')
     if action == 'submit' and not job_id:
-        result = submit(task)
-    elif action in ('status', 'cancel') and not task:
+        result = submit(task, request_id)
+    elif action in ('status', 'cancel') and not task and not request_id:
         result = status(job_id) if action == 'status' else cancel(job_id)
     else:
         raise ValueError('Use submit with task only, or status/cancel with job_id only')

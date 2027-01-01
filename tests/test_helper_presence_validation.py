@@ -50,7 +50,7 @@ class PresenceValidationTest(unittest.TestCase):
         before=json.dumps(payload,sort_keys=True)
         saved=dict(self.peer)
         result=self.probe(payload)
-        self.assertEqual(result,dict(self.valid,id='saved',label='Saved label'))
+        self.assertEqual(result,dict(self.valid,id='saved',label='Saved label',programmer_enabled=False))
         self.assertEqual(json.dumps(payload,sort_keys=True),before)
         result['label']='Changed'
         self.assertEqual(self.peer,saved)
@@ -92,3 +92,9 @@ class PresenceValidationTest(unittest.TestCase):
         self.assertTrue(result['available'])
         self.assertIs(result['ready'],False)
         self.assertNotIn('setup_pending',result)
+
+    def test_programmer_capability_requires_true_without_hiding_ordinary_models(self):
+        for value in (True,False,None,1,'true',{},[]):
+            result=self.probe(dict(self.valid,programmer_enabled=value))
+            self.assertTrue(result['available']);self.assertTrue(result['ready'])
+            self.assertIs(result['programmer_enabled'],value is True)
