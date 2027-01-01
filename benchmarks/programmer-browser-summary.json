@@ -77,5 +77,25 @@
     "tests/test_helper_presence_validation.py": "86941e75571d8e1c4842088b576007d4897391130c89cd79c51e7c404fe22251",
     "tests/test_programmer_browser.py": "461f5eb4179bade418b0ee4a1846fd8a43607f97e944943b93eb99c504f79771",
     "tests/programmer_browser_checks.js": "023f25082b7a6e6a049b03058cba39d7a4db5e1081a3eb57df74714c76442d6a"
+  },
+  "peer_source_checks": {
+    "revision": "b0386e0",
+    "Intel": {
+      "python_methods": 36,
+      "schema_lint": "passed",
+      "node_runtime": "unavailable; not run",
+      "private_settings_preserved": true,
+      "model_process_preserved": true,
+      "local_qwen_enabled": false
+    },
+    "Small": {
+      "python_methods": 36,
+      "schema_lint": "passed",
+      "node_runtime": "unavailable; not run",
+      "private_settings_preserved": true,
+      "model_process_preserved": true,
+      "local_qwen_enabled": false
+    },
+    "normal_native_app_restarted": false
   }
 }
