@@ -1,0 +1,552 @@
+{
+  "version": 1,
+  "machine": "M5 / 24 GB",
+  "scope": "Two fresh output-capacity coding tasks; no reset of earlier tasks or production edits",
+  "source_hashes": {
+    "benchmarks/role-comparison-plan.json": "380034caa6fc43c116ff1447549c8295bbec87533335aaa4d623d2ec8546baeb",
+    "benchmarks/role_cases.py": "897d92ea98405052ae7b09256de763fb87a8ed337c6a44650ebabaa5169fe410",
+    "benchmarks/role_probe.py": "409ed98fbcbf504460a47b77ace32a88433ea5fbdc6abe637a7995ad16da4eba",
+    "benchmarks/role_runtime.py": "d5c84156c178ef731ef8c6b2feade62bd243add79ad125d5ebf974535588ca11",
+    "benchmarks/role_worker.py": "915040a5c68f859c0bc7755caa7446309b1c4a20ef122a01badbfa1a8ea3f873",
+    "benchmarks/role_bundle.py": "8ef3a91c01cd91e40aa52d4957da2e43ba6cea479c78d09f53ad5b98c0a59111",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+    "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+    "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+    "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "benchmarks/role_schema_cases.py": "2397f6bd924f0bb2f5880bff867a2983ebd66803094f7712b21c79e98441d454",
+    "benchmarks/role_schema_bundle.py": "977327a469392e01b87e38bab700f88d4ca53cd40dbff918be1a5e85fbaa6928",
+    "benchmarks/role_sdk_payload.py": "1586dd12b662fa70d8eb68fc269d791cea5c1e1529a8499dd433498120237b31",
+    "benchmarks/role_sdk_runtime.py": "f9e447a9e3d860b0873d04a5e55f1a997000c63d061ccc6eca078ae27903fe8c",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "benchmarks/role_code_cases.py": "52805f4b1cf0aa50c762cc90f8ff19c7dc25fd76730c6f7d47537f6c4c2f8088",
+    "benchmarks/repo_case.py": "3b8d132c166150262c6911b79fe3dfaad82e5af09af5eb6fa516341aed19a242",
+    "benchmarks/repo_eval.py": "fe9c49e32fee235af6ae04570e361b24e714f336c54ed02a49c4a4ea0317e8b1",
+    "benchmarks/role_code_bundle.py": "9fc3f99da337c976afa1ca22604e6466dbf2b6c672e2061821f2fdb02a79c94d",
+    "benchmarks/role_code_worker.py": "19ffd938008a5289cb14fd0aaa6bfaffcbecb2d25c25a7e9f07d670764b67a97",
+    "benchmarks/role_capacity_cases.py": "1bb1cdf0339d890f979be4e6a5b62e223a2a9d6efb6fef6a5282ff6234399a21",
+    "benchmarks/role_capacity_bundle.py": "946515815c077ca2965ff1886533ce41ffd1f073838096f3e4ad0c165fda1276",
+    "benchmarks/role_capacity_worker.py": "22078572793f2d41a5fb42b78c318a58e6a3a2495d22baf2ad980a596a258fa9"
+  },
+  "fixture_hashes": {
+    "cases.json": "df7c58cc081de852920652e8796e0b51d6cbea2e3360d524cfb01b1766aed0e6",
+    "preflight.json": "7776ef9e2ee7f3bfba8134b6723c6159377ea6dea067218f4ae5b688277a866e"
+  },
+  "policy": {
+    "version": 1,
+    "task_seconds": 600,
+    "attempt_limit": 3,
+    "other_output_tokens": 4096,
+    "dory_output_tokens": 2048,
+    "tasks": "Two fresh tasks, interval implementation and projection seeded repair. Not a retry/reset of the prior parser/dependency tasks.",
+    "qualification": "Dory retains its qualified 4K/2K-output policy; other stacks use 4K output. Practical capacity supplement, not same-budget model causality.",
+    "feedback": "Public checks only; hidden scoring after all generation. No production edits or external actions."
+  },
+  "models": [
+    {
+      "name": "mistral",
+      "status": "complete",
+      "context": 8192,
+      "reasoning_effort": "low",
+      "load_seconds": 13.452179957879707,
+      "tasks": [
+        {
+          "id": "capacity-intervals-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 55.002111540874466,
+              "server_cpu_core_seconds": 37.504343291666665,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 55.19651041715406,
+          "stop_reason": null
+        },
+        {
+          "id": "capacity-projection-v1",
+          "kind": "function",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 164.31602424988523,
+              "server_cpu_core_seconds": 113.291970125,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 164.51956237503327,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 2,
+      "final_correct": 2,
+      "task_median_seconds": 109.85803639609367,
+      "total_cpu_core_seconds": 150.79631341666666,
+      "resources": {
+        "whole_host_min_available": 4968005632,
+        "sampled_process_tree_peak_rss_bytes": 2262073344,
+        "sampled_process_tree_peak_physical_bytes": 9990511936,
+        "host_swap_start_bytes": 2431057920,
+        "host_swap_end_bytes": 2431057920,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": null
+    },
+    {
+      "name": "gemma-native",
+      "status": "complete",
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 2.5421747921500355,
+      "tasks": [
+        {
+          "id": "capacity-intervals-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 25.140694041969255,
+              "server_cpu_core_seconds": 1.331571958333333,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 30.729127625003457,
+              "server_cpu_core_seconds": 2.050035166666667,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 2,
+          "task_seconds": 56.06213500001468,
+          "stop_reason": null
+        },
+        {
+          "id": "capacity-projection-v1",
+          "kind": "function",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 23.399472041986883,
+              "server_cpu_core_seconds": 1.815022374999999,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 17.902343292022124,
+              "server_cpu_core_seconds": 2.0872592083333332,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 11.67119483393617,
+              "server_cpu_core_seconds": 2.1470420416666673,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": null,
+          "task_seconds": 53.14920920901932,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 0,
+      "final_correct": 0,
+      "task_median_seconds": 54.605672104517,
+      "total_cpu_core_seconds": 9.43093075,
+      "resources": {
+        "whole_host_min_available": 4613423104,
+        "sampled_process_tree_peak_rss_bytes": 9956098048,
+        "sampled_process_tree_peak_physical_bytes": 2818351816,
+        "host_swap_start_bytes": 2431057920,
+        "host_swap_end_bytes": 2431057920,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": null
+    },
+    {
+      "name": "dory2",
+      "status": "complete",
+      "context": 4096,
+      "reasoning_effort": "none",
+      "load_seconds": 1.5245751671027392,
+      "tasks": [
+        {
+          "id": "capacity-intervals-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 11.108569666044787,
+              "server_cpu_core_seconds": 1.3229688333333334,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 11.918606042163447,
+              "server_cpu_core_seconds": 1.2609743333333334,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 11.98954362492077,
+              "server_cpu_core_seconds": 1.2842404583333336,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": null,
+          "task_seconds": 35.266328083118424,
+          "stop_reason": null
+        },
+        {
+          "id": "capacity-projection-v1",
+          "kind": "function",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 18.454267125111073,
+              "server_cpu_core_seconds": 2.0064820416666658,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 18.35232508298941,
+              "server_cpu_core_seconds": 1.9101170416666662,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 18.302302916999906,
+              "server_cpu_core_seconds": 1.823803333333334,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 3,
+          "task_seconds": 55.26290616695769,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 0,
+      "final_correct": 0,
+      "task_median_seconds": 45.26461712503806,
+      "total_cpu_core_seconds": 9.608586041666666,
+      "resources": {
+        "whole_host_min_available": 7280164864,
+        "sampled_process_tree_peak_rss_bytes": 3841392640,
+        "sampled_process_tree_peak_physical_bytes": 801771792,
+        "host_swap_start_bytes": 2431057920,
+        "host_swap_end_bytes": 2431057920,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": null
+    },
+    {
+      "name": "qwen",
+      "status": "complete",
+      "context": 8192,
+      "reasoning_effort": "none",
+      "load_seconds": 6.336091374978423,
+      "tasks": [
+        {
+          "id": "capacity-intervals-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 12.798114584060386,
+              "server_cpu_core_seconds": 8.877938041666663,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 12.8728945418261,
+          "stop_reason": null
+        },
+        {
+          "id": "capacity-projection-v1",
+          "kind": "function",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 19.736189832910895,
+              "server_cpu_core_seconds": 11.54605779166667,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 25.043437625048682,
+              "server_cpu_core_seconds": 19.41774375,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": true,
+          "selected_proposal": 2,
+          "task_seconds": 44.885464541148394,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 1,
+      "final_correct": 2,
+      "task_median_seconds": 28.879179541487247,
+      "total_cpu_core_seconds": 39.841739583333336,
+      "resources": {
+        "whole_host_min_available": 5171904512,
+        "sampled_process_tree_peak_rss_bytes": 2548711424,
+        "sampled_process_tree_peak_physical_bytes": 9457884336,
+        "host_swap_start_bytes": 2431057920,
+        "host_swap_end_bytes": 2431057920,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": null
+    },
+    {
+      "name": "gemma-litert",
+      "status": "complete",
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 5.764115125173703,
+      "tasks": [
+        {
+          "id": "capacity-intervals-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 15.21723712515086,
+              "server_cpu_core_seconds": 0.16046891666666685,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 1,
+          "task_seconds": 15.31304091704078,
+          "stop_reason": null
+        },
+        {
+          "id": "capacity-projection-v1",
+          "kind": "function",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 19.58289987500757,
+              "server_cpu_core_seconds": 0.22597462500000054,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 22.095262584043667,
+              "server_cpu_core_seconds": 0.25625804166666644,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 24.56288916594349,
+              "server_cpu_core_seconds": 0.22401862499999936,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": null,
+          "task_seconds": 66.39527495810762,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 0,
+      "final_correct": 0,
+      "task_median_seconds": 40.8541579375742,
+      "total_cpu_core_seconds": 0.8667202083333332,
+      "resources": {
+        "whole_host_min_available": 5756944384,
+        "sampled_process_tree_peak_rss_bytes": 857341952,
+        "sampled_process_tree_peak_physical_bytes": 2779812328,
+        "host_swap_start_bytes": 2431057920,
+        "host_swap_end_bytes": 2431057920,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": null
+    }
+  ],
+  "limits": [
+    "Interval implementation and projection seeded repair, one trial per stack; no comprehensive project-agent or language breadth claim.",
+    "600-second task / three public proposals; 4,096 output tokens except qualified Dory 2,048. Hidden checks only after all generation. Old task budgets stay spent.",
+    "Same tasks fit all prompts, practical contexts remain Native/SDK 16K, Splash 8K, Dory 4K. Incomplete context/output responses are retained.",
+    "Video is owner-reported off for this fresh phase; host tests overlap portions. Background conditions remain uncontrolled. Different output ceilings preclude same-budget architecture causality.",
+    "Task timings include permitted repairs/checks and wrong answers. Compare successful shared tasks separately; do not infer whole-app speed from these medians.",
+    "CPU is sampled server-tree core-seconds, not energy; RSS/charged/Metal overlap, whole-host available is remaining RAM.",
+    "Swap ending growth is not sampled peak; cleanup/exact restoration is required regardless of correctness."
+  ],
+  "shared_success_task_ids": []
+}

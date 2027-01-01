@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "machine": "M5 / 24 GB",
+  "model": "Mistral Nano IQ2 / low reasoning / 8K",
+  "scope": "One-proposal timing check on two already-successful tasks; no repair feedback, no replacement of prior scores or new independent task count",
+  "source_hashes": {
+    "benchmarks/role-comparison-plan.json": "380034caa6fc43c116ff1447549c8295bbec87533335aaa4d623d2ec8546baeb",
+    "benchmarks/role_cases.py": "897d92ea98405052ae7b09256de763fb87a8ed337c6a44650ebabaa5169fe410",
+    "benchmarks/role_probe.py": "409ed98fbcbf504460a47b77ace32a88433ea5fbdc6abe637a7995ad16da4eba",
+    "benchmarks/role_runtime.py": "d5c84156c178ef731ef8c6b2feade62bd243add79ad125d5ebf974535588ca11",
+    "benchmarks/role_worker.py": "915040a5c68f859c0bc7755caa7446309b1c4a20ef122a01badbfa1a8ea3f873",
+    "benchmarks/role_bundle.py": "8ef3a91c01cd91e40aa52d4957da2e43ba6cea479c78d09f53ad5b98c0a59111",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+    "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+    "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+    "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "benchmarks/role_schema_cases.py": "2397f6bd924f0bb2f5880bff867a2983ebd66803094f7712b21c79e98441d454",
+    "benchmarks/role_schema_bundle.py": "977327a469392e01b87e38bab700f88d4ca53cd40dbff918be1a5e85fbaa6928",
+    "benchmarks/role_sdk_payload.py": "1586dd12b662fa70d8eb68fc269d791cea5c1e1529a8499dd433498120237b31",
+    "benchmarks/role_sdk_runtime.py": "f9e447a9e3d860b0873d04a5e55f1a997000c63d061ccc6eca078ae27903fe8c",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "benchmarks/role_code_cases.py": "52805f4b1cf0aa50c762cc90f8ff19c7dc25fd76730c6f7d47537f6c4c2f8088",
+    "benchmarks/repo_case.py": "3b8d132c166150262c6911b79fe3dfaad82e5af09af5eb6fa516341aed19a242",
+    "benchmarks/repo_eval.py": "fe9c49e32fee235af6ae04570e361b24e714f336c54ed02a49c4a4ea0317e8b1",
+    "benchmarks/role_code_bundle.py": "9fc3f99da337c976afa1ca22604e6466dbf2b6c672e2061821f2fdb02a79c94d",
+    "benchmarks/role_code_worker.py": "19ffd938008a5289cb14fd0aaa6bfaffcbecb2d25c25a7e9f07d670764b67a97",
+    "benchmarks/role_capacity_cases.py": "1bb1cdf0339d890f979be4e6a5b62e223a2a9d6efb6fef6a5282ff6234399a21",
+    "benchmarks/role_capacity_bundle.py": "946515815c077ca2965ff1886533ce41ffd1f073838096f3e4ad0c165fda1276",
+    "benchmarks/role_capacity_worker.py": "22078572793f2d41a5fb42b78c318a58e6a3a2495d22baf2ad980a596a258fa9"
+  },
+  "fixture_hashes": {
+    "cases.json": "df7c58cc081de852920652e8796e0b51d6cbea2e3360d524cfb01b1766aed0e6",
+    "preflight.json": "7776ef9e2ee7f3bfba8134b6723c6159377ea6dea067218f4ae5b688277a866e"
+  },
+  "additional_sources": {
+    "benchmarks/role_memory_worker.py": "3a9c3f8186795e4b3da7f7cb73d418a53cd9375fda3470d8c554e1cf93c36bd6",
+    "benchmarks/role_code_memory_worker.py": "2c1f7f627b95f3e95b9578e2f8a8ac19d1ecc1f45f4238de9c1b52fd3e5b7a9d"
+  },
+  "policy": {
+    "purpose": "One first-proposal-only timing observation at measured 10.5 GiB text cap on two tasks already passed by Mistral at 9 GiB.",
+    "budgets": "Same first prompt, 4096 output/600 seconds; one proposal per task, no public or hidden feedback. Old scores remain; cumulative observed Mistral proposals two per task, no repair reset.",
+    "comparison": "Compare HTTP-generation wall time to old first-proposal HTTP time, not old task time including checks; single sample/config, fixed order and uncontrolled background limits.",
+    "correctness": "Both responses frozen and model released before actual public/hidden sandbox checks. Any incorrect result invalidates its speed comparison."
+  },
+  "cases": [
+    {
+      "id": "capacity-intervals-v1",
+      "correct": true,
+      "baseline_9g_http_seconds": 55.002111540874466,
+      "tuned_105g_http_seconds": 35.63295620889403,
+      "observed_time_reduction_percent": 35.2152940848214,
+      "same_answer_text": false,
+      "baseline_usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 895,
+        "total_tokens": 1111,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 655
+        }
+      },
+      "tuned_usage": {
+        "prompt_tokens": 216,
+        "completion_tokens": 678,
+        "total_tokens": 894,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 469
+        }
+      }
+    },
+    {
+      "id": "capacity-projection-v1",
+      "correct": true,
+      "baseline_9g_http_seconds": 164.31602424988523,
+      "tuned_105g_http_seconds": 142.7409067908302,
+      "observed_time_reduction_percent": 13.13025771987062,
+      "same_answer_text": false,
+      "baseline_usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 2399,
+        "total_tokens": 2723,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2176
+        }
+      },
+      "tuned_usage": {
+        "prompt_tokens": 324,
+        "completion_tokens": 2440,
+        "total_tokens": 2764,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "prefix_tokens": 0,
+          "state_source": null,
+          "lost_state": false,
+          "reuse_end": "nothing_matched",
+          "reuse_end_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 2216
+        }
+      }
+    }
+  ],
+  "limits": [
+    "One observation per task/configuration, fixed order and uncontrolled background conditions; not proof that memory alone caused timing changes.",
+    "Both first prompts and 4,096-token/600-second budgets match. Outputs/reasoning lengths may differ; compare actual correct-answer generation latency, not normalized token throughput.",
+    "Prior task scores/budgets stay unchanged; two cumulative Mistral proposals per task, no public or hidden feedback in this timing phase.",
+    "Both answers frozen and model released before independent public/hidden checks. No production edits or primary model changes."
+  ],
+  "resources": {
+    "whole_host_min_available": 4198006784,
+    "sampled_process_tree_peak_rss_bytes": 2496495616,
+    "sampled_process_tree_peak_physical_bytes": 11633613952,
+    "host_swap_start_bytes": 2422669312,
+    "host_swap_end_bytes": 2422669312,
+    "cleanup_confirmed": true,
+    "stop_reason": null
+  },
+  "original_restored": true,
+  "private_settings_preserved": true
+}

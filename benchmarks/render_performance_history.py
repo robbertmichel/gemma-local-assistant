@@ -69,6 +69,24 @@ def table(data):
     return '\n'.join(lines)
 
 
+
+def draw_source_worker(axis, series, xs):
+    points=series['points']
+    expected=['Native 16K source control','LiteRT 16K source control','Qwen 16K source worker']
+    if [p['label'] for p in points]!=expected:
+        raise ValueError('Source-worker steps changed; review model colours')
+    colours=['#0072b2','#0072b2','#8b5cf6']
+    names=['Gemma 12B · M5 source, Native → LiteRT','Qwen4 · M5 source, LiteRT → selected worker trial']
+    for i,name in enumerate(names,1):
+        section=dict(series,points=points[i-1:i+1])
+        axis.plot(xs[i-1:i+1],[p['seconds'] for p in points[i-1:i+1]],
+            color=colours[i],linestyle='-',linewidth=2.8,label=name+' · '+percent(section))
+    axis.scatter(xs,[p['seconds'] for p in points],c=colours,s=49,zorder=3)
+    for x,point,colour in zip(xs,points,colours):
+        axis.annotate(seconds(point)+' s',(x,point['seconds']),xytext=(0,12),
+            textcoords='offset points',ha='center',fontsize=11,color=colour)
+
+
 def draw(axis, series, positions=None):
     points = series['points']
     if not points:
@@ -78,6 +96,9 @@ def draw(axis, series, positions=None):
         (series['machine']+' · '+series['title'], '#666666', '-'))
     xs = (list(range(len(points))) if positions is None else
           [positions[(point['label'], point['date'])] for point in points])
+    if series['id']=='m5-source-worker':
+        draw_source_worker(axis,series,xs)
+        return
     if all(point.get('range_seconds') for point in points):
         lower = [point['range_seconds'][0] for point in points]
         axis.fill_between(xs, lower, values, color=color, alpha=.2)

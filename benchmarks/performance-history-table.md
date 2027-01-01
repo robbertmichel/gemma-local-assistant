@@ -9,6 +9,7 @@
 | Intel / Native CPU build | 4.025–4.061 | 2.067–2.149 | 46.6–49.1% less time |
 | M5 / Tradeoff: first token | 0.717 | 0.855 | 19.2% longer |
 | Intel / Dory coding repairs | — | — | No qualified pair |
+| M5 / Fixed long-source answer: Native / LiteRT / Qwen | 60.535 | 13.177 | 78.2% less time |
 
 Each row is its own workload, not a cumulative speedup. Intel is a derived 32-token component time; first-token wait is a separate component. Small has no qualified pair. Lower and upper range bounds are not confidence intervals.
 
@@ -32,3 +33,6 @@ Evidence: [mtp-current-summary.json](mtp-current-summary.json).
 
 **Intel / Dory coding repairs** — No qualified calendar-time pair after native/client clock disagreement. Functional/resource trial and proposal repair pass, but calendar latency remains unqualified. Raw 154.01 and 97.70 s active-time medians are preserved in benchmarks/dory2-intel-summary.json; no calendar-time percentage is inferred.
 Evidence: [dory2-intel-summary.json](dory2-intel-summary.json).
+
+**M5 / Fixed long-source answer: Native / LiteRT / Qwen** — First model request for the same approximately 8K-token source, after readiness, 16K context; one process per stack. All six source checks per stack pass. Qwen is selected for programmer work; app rollout is pending. This is a fixed-workload stack comparison, not a deployed whole-app history or causal isolated-runtime gain. Fixed order, uncontrolled background; no startup, switching, browser or voice time.
+Evidence: [role-context-m5-summary.json](role-context-m5-summary.json), [role-large-context-m5-summary.json](role-large-context-m5-summary.json).

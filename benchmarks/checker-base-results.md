@@ -5,6 +5,29 @@
 
 
 
+
+## Programmer recommendation and final controls — 1 January 2027
+
+**Recommend Qwen4-35B-A3B Q4 through Splash as the single M5 programmer/long-source worker candidate, with thinking off, tested 16K context and a 9 GiB Metal cap.** Keep mandatory host validation and bounded local repairs. This is a recommendation for the worker role; normal Gemma conversation/file routing is unchanged until application/remote integration and the bundled owner check are ready. No main-assistant replacement is qualified yet.
+
+Mistral is the stronger first-pass coder in this small sample and leads the natural-reply/tool checks. Qwen reaches the same final correctness after permitted repairs, answers much faster, supports the thinking-off harness policy and completes the visual workload within the smaller tested budget. Mistral remains a credible quality-first alternative, rather than a second permanent programmer. Dory 2 Q5/four-loop/last-loop is included; its BF16 Large comparison remains separate and unqualified.
+
+| Shortlisted worker | Harder tasks: first / final | Two fresh capacity tasks: first / final | Capacity task times including checks/repairs |
+| --- | ---: | ---: | --- |
+| **Qwen4 Q4** | 1/3 / 2/3 | 1/2 / 2/2 | 12.9 s; 44.9 s |
+| Mistral Nano IQ2, low reasoning | 2/3 / 2/3 | 2/2 / 2/2 | 55.2 s; 164.5 s |
+
+These are separate matrices, not pooled general accuracy or equal-budget architecture claims. The larger-output supplement uses 4,096 tokens for both shortlisted models; Dory keeps its qualified 2,048 output tokens. Earlier exhausted tasks are not retried. [Capacity results](role-capacity-m5-summary.json) retain every first and repaired proposal. The original five-component pilot is separate, with 5/5 for each shortlisted worker.
+
+Giving Mistral text 10.5 GiB instead of 9 GiB materially improves the repeated 4K-source query: ABBA medians 16.36 → 4.80 seconds, 70.7% less time. Two fresh processes per cap retain exact answers and all twelve Stop controls, with no guard crossing. Higher-cap charged peaks reach 10.90 GiB, with at least 3.65 GiB whole-host memory remaining. [Matched memory controls](role-memory-m5-summary.json) retain all four arms; this is a narrow model-level improvement, not a whole-app speedup.
+
+Both candidates then advertise and pass explicit 16K context controls: all six answers and three Stops each. For the ~8K-token source, Qwen first/repeat takes 13.18/2.68 seconds at 9 GiB; Mistral 23.53/4.00 seconds at 10.5 GiB. This proves these inputs fit, not a full maximum-context or application qualification. [16K results](role-large-context-m5-summary.json).
+
+A final no-feedback Mistral timing observation at 10.5 GiB preserves both already-successful coding tasks: 35.63 and 142.74 seconds of HTTP generation, versus the previous first-proposal generation times. Both answers pass independent public/hidden checks. Output lengths differ, and there is one observation per task/configuration; do not attribute all timing variation to RAM or replace earlier task scores. [Coding memory control](role-code-memory-m5-summary.json).
+
+Mistral cannot fully disable reasoning in this pinned runtime; low is its minimum. Its 12.5 GiB vision attempt triggers the actual swap guard, so it is not qualified for that workload under the measured concurrent load. Qwen still needs strict output validation: one required lookup was skipped and one truthful history correction added prose outside JSON. API/schema constraints and real execution receipts are required; neither model may self-certify success. Remaining work is application/voice/remote integration and owner usability, not another unbounded search for a better score.
+
+
 ## Source context, repeat latency and Stop controls — 1 January 2027
 
 Each admitted source is sent twice consecutively, with no correctness feedback. Preflight counts the full concatenated source text and reserves 512 template tokens plus 512 output tokens; it does not trim inputs. All admitted answers are exact, including current names, corrected integer amounts and window negation. Sources are roughly 1.4K, 4K and 8K tokens; this does not prove a full 16K capacity.

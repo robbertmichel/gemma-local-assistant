@@ -18,9 +18,9 @@ We test on three machines, because a solution that works on the newer laptop can
 | --- | --- | --- |
 | M1 Mac, 8 GB | Gemma 4 E2B | Local chat, image attachments, Kokoro speech and shared helper work. Memory is the main constraint. |
 | Intel iMac, 32 GB | Gemma 4 E2B on CPU | Local chat, speech and shared helper work, with a locally compiled CPU runtime. |
-| M5 Mac, 24 GB | Gemma 4 12B | Chat, file tools, voice and the newer runtime/coding comparisons. |
+| M5 Mac, 24 GB | Gemma 4 12B; Qwen4 worker selected | Chat, file tools, voice and guarded coding, context and image comparisons. Qwen application rollout is being qualified. |
 
-These are tested setups, not a promise that every feature has passed every check on every Mac. The optional 26B profile needs at least 32 GB of **unified** memory and is still awaiting a suitable Apple Silicon test machine. The Intel Mac's 32 GB doesn't establish that qualification.
+These are tested setups, not a promise that every feature has passed every check on every Mac. The planned Large setup combines the Gemma 26B baseline with the same Qwen programmer family as Medium. It needs at least 32 GB of **unified** memory and is still awaiting a suitable Apple Silicon test machine. The Intel Mac's 32 GB doesn't establish that qualification.
 
 ## Working together
 
@@ -34,13 +34,15 @@ Connections use SSH. The web page stays local, with a browser password; remote b
 
 We compare useful answers, waiting time, CPU work and memory. A faster wrong answer doesn't finish the job. We keep failed tests and rollbacks, and record which changes actually help each machine.
 
-On the M5, conversation uses the Native runtime. File work can use LiteRT, which did better on our coding trial but added delay to short cached follow-ups. For longer coding jobs we've also tested **Dory**, a separate small model that proposes work for us to check. We now use Dory 2.0: the repairs both versions got right fell from a median 39.2 seconds to 12.7 seconds. It still makes mistakes, so tests and repairs remain part of the job.
+On the M5, conversation uses the Native runtime and file work can use LiteRT. We've now chosen **Qwen4-35B-A3B Q4** as the single programmer and longer-source worker for Medium and Large. It reached the same final correctness as Mistral on the harder coding checks, with shorter waits after local tests and repairs. Mistral was stronger on the first attempt; neither model gets to approve its own work.
+
+Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and a Python launcher/API server. The M5 tests pass with a 16K context and a 9 GiB Metal cap. That cap is not the whole process's memory use. Application, voice and remote-worker integration are still being qualified; everyday Gemma routing is unchanged. The Dory BF16 follow-up has been cancelled.
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another.
 
-![One performance graph: Gemma 12B in blue, Dory in orange and Intel E2B in green, over measured implementation steps](docs/images/performance-history.svg)
+![One performance graph: Gemma 12B in blue, Qwen in purple, historical Dory in orange and Intel E2B in green](docs/images/performance-history.svg)
 
-The colours identify the model families; each connected line keeps the same task and computer. Where we measure a combined setup, its point can connect too. Separate tests aren't added together. The timings start with workers loaded and exclude switching, browser and voice delays. Small has no qualified pair yet. Intel's dashed green line estimates 32 generated tokens; its Dory timing stays unqualified because the clocks disagree. The dotted blue line shows MTP's longer first-token wait. [Values, conditions and sources](benchmarks/performance-history-table.md) and [the generator](docs/REFERENCE.md#updating-the-performance-history) stay with the graph.
+The colours identify the models; each connected line keeps the same task and computer. The new long-source line compares Native, LiteRT and Qwen on the same correctly answered question. It is a model-level trial, not a deployed whole-app speedup. Separate tests aren't added together. Timings exclude switching, browser and voice delays. Small has no qualified pair yet. Intel's dashed green line estimates 32 generated tokens; its historical Dory timing stays unqualified because the clocks disagree. The dotted blue line shows MTP's longer first-token wait. [Values, conditions and sources](benchmarks/performance-history-table.md) and [the generator](docs/REFERENCE.md#updating-the-performance-history) stay with the graph.
 
 ## What you can use it for
 
@@ -63,14 +65,14 @@ flowchart TD
     A --> V["Apple speech / Whisper · Listening"]
     A --> K["Kokoro · Speaking"]
     A --> F["FLUX · Making images"]
-    A -. "Explicit coding / longer job" .-> D["Dory 2.0 · guarded task worker"]
+    A -. "Coding / longer work · integration pending" .-> D["Qwen4 · selected Medium / Large worker"]
     D --> T["Host tests and reconciliation"]
     T -. "Repair · Up to 3 proposals" .-> D
     T --> P["Accept only after validation passes"]
     A -. "Selected helper over SSH" .-> M["Another reachable Mac · Its own Gemma and documents"]
 ```
 
-Dory runs through a guarded command, with the normal model restored afterwards. The Dory 2 Q5 version has passed its fit tests on all three Macs, including Small and Intel. Tests still need to check each proposed fix. Browser auto-routing remains Native/LiteRT; the separate BF16 comparison is still pending. [Model details](MODEL_ARCHITECTURE.md) and [coding workflow](docs/REFERENCE.md#coding-and-longer-task-proposals) explain the current boundaries.
+The guarded worker trials release the normal model temporarily and restore it afterwards. Small and Intel keep their fitting Native models; Qwen is not automatically downloaded onto them. Its Medium and Large rollout must preserve that independence and the shared SSH workflow. Earlier Dory and Mistral measurements remain in the benchmark history, rather than define additional permanent programmer workers.
 
 <a id="install"></a>
 <a id="verification-on-the-8-gb-m1"></a>

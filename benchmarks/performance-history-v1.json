@@ -235,6 +235,78 @@
       "caveat": "Functional/resource trial and proposal repair pass, but calendar latency remains unqualified. Raw 154.01 and 97.70 s active-time medians are preserved in benchmarks/dory2-intel-summary.json; no calendar-time percentage is inferred.",
       "points": [],
       "missing_reason": "Clock counters do not reconcile on the Intel baseline; raw active timings remain in the source summary."
+    },
+    {
+      "id": "m5-source-worker",
+      "machine": "M5",
+      "title": "Fixed long-source answer: Native / LiteRT / Qwen",
+      "metric": "answer_seconds",
+      "definition": "First model request for the same approximately 8K-token source, after readiness, 16K context; one process per stack",
+      "status": "component_only",
+      "caveat": "All six source checks per stack pass. Qwen is selected for programmer work; app rollout is pending. This is a fixed-workload stack comparison, not a deployed whole-app history or causal isolated-runtime gain. Fixed order, uncontrolled background; no startup, switching, browser or voice time.",
+      "points": [
+        {
+          "label": "Native 16K source control",
+          "date": "2027-01-01",
+          "seconds": 60.53517654212192,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/role-context-m5-summary.json",
+            "pointer": [
+              "models",
+              4,
+              "cases",
+              2,
+              "responses",
+              0,
+              "wall_seconds"
+            ],
+            "divisor": 1,
+            "sha256": "5ae4a2511900460fff46f97cfdf108621de46381139aa74e80962298b6601ffc"
+          }
+        },
+        {
+          "label": "LiteRT 16K source control",
+          "date": "2027-01-01",
+          "seconds": 51.30826683295891,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/role-context-m5-summary.json",
+            "pointer": [
+              "models",
+              2,
+              "cases",
+              2,
+              "responses",
+              0,
+              "wall_seconds"
+            ],
+            "divisor": 1,
+            "sha256": "5ae4a2511900460fff46f97cfdf108621de46381139aa74e80962298b6601ffc"
+          }
+        },
+        {
+          "label": "Qwen 16K source worker",
+          "date": "2027-01-01",
+          "seconds": 13.177239208016545,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/role-large-context-m5-summary.json",
+            "pointer": [
+              "models",
+              0,
+              "cases",
+              2,
+              "responses",
+              0,
+              "wall_seconds"
+            ],
+            "divisor": 1,
+            "sha256": "43f6586374ff3839eff36ca2aa246d635428de6243291c2b9ce1e45148d1d716"
+          }
+        }
+      ],
+      "missing_reason": null
     }
   ]
 }

@@ -179,3 +179,17 @@ class PerformanceHistoryTests(unittest.TestCase):
         self.assertEqual(len({STYLES[key][1] for key in
             ('m5-short', 'm5-dory-repair', 'intel-build')}), 3)
         self.assertEqual(STYLES['m5-dory-repair'][1], STYLES['intel-dory-repair'][1])
+
+    def test_source_worker_joins_only_same_workload_and_keeps_model_colours(self):
+        from benchmarks.performance_history import load
+        data=load();series=next(s for s in data['series'] if s['id']=='m5-source-worker')
+        axis=Mock();draw(axis,series)
+        self.assertEqual(len(axis.plot.call_args_list),2)
+        self.assertEqual(axis.plot.call_args_list[0].args[0],[0,1])
+        self.assertEqual(axis.plot.call_args_list[1].args[0],[1,2])
+        self.assertEqual(axis.plot.call_args_list[0].kwargs['color'],'#0072b2')
+        self.assertEqual(axis.plot.call_args_list[1].kwargs['color'],'#8b5cf6')
+        self.assertEqual(axis.scatter.call_args.kwargs['c'],['#0072b2','#0072b2','#8b5cf6'])
+        self.assertEqual(series['status'],'component_only')
+        bad=copy.deepcopy(series);bad['points'][2]['label']='Another model'
+        with self.assertRaises(ValueError):draw(Mock(),bad)
