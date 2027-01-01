@@ -126,7 +126,7 @@ class Worker:
             '--offline', '--language-only', '--host', '127.0.0.1', '--port', str(port),
             '--no-webui', '--max-memory', str(c['metal_bytes']), '--max-context', str(c['context']),
             '--max-concurrent-requests', '1', '--max-cache-disk', '0', '--idle-release', 'off',
-            '--request-timeout', str(c['response_seconds']), '--reasoning-effort', 'none',
+            '--request-timeout', str(c['response_seconds']), '--reasoning-effort', c.get('reasoning_effort', 'none'),
             '--verify-rows', 'auto']
         env = os.environ.copy()
         env.update(HF_HOME=str(c['cache']), SPLASH_DATA_DIR=str(c['data']),

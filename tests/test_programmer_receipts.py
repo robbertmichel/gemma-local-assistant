@@ -19,6 +19,21 @@ def example(identifier='a'*32):
 
 
 class ProgrammerReceiptsTest(unittest.TestCase):
+    def test_declared_thinking_receipt_and_legacy_off_receipt_both_validate(self):
+        legacy=example();self.assertEqual(receipt(legacy,'a'*32),legacy)
+        row=dict(legacy,thinking=True,reasoning_effort='low',reasoning_characters=128)
+        before=copy.deepcopy(row)
+        self.assertEqual(receipt(row,'a'*32),before);self.assertEqual(row,before)
+        for key,value in [('reasoning_effort',None),('reasoning_effort',True),
+                ('reasoning_effort','high'),('reasoning_effort','none'),
+                ('reasoning_characters',True),('reasoning_characters',-1),('reasoning_characters',2**64)]:
+            bad=dict(row);bad[key]=value
+            with self.subTest(key=key,value=value),self.assertRaises(ValueError):receipt(bad,'a'*32)
+        for field in ('reasoning_effort','reasoning_characters'):
+            bad=dict(row);del bad[field]
+            with self.assertRaises(ValueError):receipt(bad,'a'*32)
+        with self.assertRaises(ValueError):receipt(dict(legacy,reasoning_characters=1),'a'*32)
+
     def test_complete_receipt_is_valid_and_is_not_mutated(self):
         row=example(); before=copy.deepcopy(row)
         self.assertEqual(receipt(row,'a'*32),before)

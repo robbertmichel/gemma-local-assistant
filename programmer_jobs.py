@@ -59,13 +59,17 @@ def submit(task, request_id=''):
     except FileExistsError:
         path = directory(identifier)
         previous = read(path/'request.json')
-        if (set(previous) != {'task', 'response_seconds', 'output_tokens'}
+        if (set(previous) not in ({'task', 'response_seconds', 'output_tokens'},
+                                {'task', 'response_seconds', 'output_tokens', 'reasoning_effort'})
                 or type(previous['task']) is not str or previous['task'] != task):
             raise ValueError('Submission ID already belongs to another request')
+        if type(previous.get('reasoning_effort', 'none')) is not str or previous.get('reasoning_effort', 'none') not in ('none', 'low'):
+            raise ValueError('Invalid saved reasoning mode')
         # A repeated ID returns existing state; it never creates another controller.
         return status(identifier)
     atomic(path/'request.json', dict(task=task, response_seconds=config['response_seconds'],
-                                    output_tokens=config['output_tokens']))
+                                    output_tokens=config['output_tokens'],
+                                    reasoning_effort=config.get('reasoning_effort', 'none')))
     atomic(path/'state.json', dict(job_id=identifier, status='submitted', model=config['model']))
     try:
         with (path/'controller.log').open('x') as log:

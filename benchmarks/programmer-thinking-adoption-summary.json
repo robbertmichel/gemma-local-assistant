@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "scope": "M5/24 GiB explicit Qwen proposal jobs; thinking low adoption, not a new quality release or compiled-engine speed result",
+  "policy": {
+    "reasoning_effort": "low",
+    "output_tokens": 4096,
+    "response_seconds": 600,
+    "context": 16384,
+    "metal_bytes": 9663676416,
+    "swap_growth_limit": 268435456,
+    "legacy_jobs": "none",
+    "mode_frozen_at_submission": true
+  },
+  "source_hashes": {
+    "programmer_config.py": "c028957da31e932c5a82509c6a68fae791c7527d5719cf8c307e260cb941a34b",
+    "programmer_jobs.py": "34f22d079984da3a21b3b5859bbc6c7f387507f8440a6c6dd3e51054e483b5ba",
+    "programmer_receipts.py": "ead651e34fc0e17f4684daf511571f8b1d20e90eaedb1eabb1409208b9c8ddd6",
+    "programmer_runtime.py": "261044d07ddd6f34bc15a8a57f6da8002a27dc5a442689c4e5e81e58815e6cb7",
+    "programmer_work.py": "330968233352fd9c1f7f0e5eb12708c62d22ddbe72011587b155ff37c42de408",
+    "configure_programmer.py": "7a5b1f2de2ae3fe6318869553aba3500eb7f6f42b46c03d7d5535a553077be29",
+    "gemma.ini.example": "c733d2d02490790248c2c1c5c84b2a1eee9944c6bbaee432413ee92a5e46ac64",
+    "benchmarks/role_probe.py": "4fda120ac7c8bd76a78b9c0cf205756f6f0efe912b742f6d63ff7dc93daa1515",
+    "benchmarks/qwen_thinking.py": "06ef3869f38b8ca542cf766b858ea9faca2763b5d37307c1e54c20253bfd5bf3",
+    "web/static/programmer_jobs.js": "ab399d3ed8bfdda12205023b678d4382588df7054c8191e78d89bc8bc6061f5c",
+    "web/static/programmer_panel.js": "094044871f01e578136e0aa300fb44d13e6f1fb56edb28f5e2d7f310bf8f6be8",
+    "web/static/index.html": "b61d2e9f406288831bf6a2dc1d31e5c32e0d7e754594254955d703f365784605",
+    "tests/test_programmer_jobs.py": "3422f0a4144250dbbdc6cc7f6bc8ab0e023f2d983b08de1db3b1a2c9da3856b9",
+    "tests/test_programmer_receipts.py": "a54daf4f476904bf1f0fbebddc349ef8f54c8835a8044f2e63d2995c459680b8",
+    "tests/test_programmer_runtime.py": "64a01d1f95d0a9d7126fd0d8db7de681dc2f009474206be5dee5454d885bc695",
+    "tests/test_role_probe.py": "806c463a04dcb1a96e618f413eb54dc9c37d8d4a8d227a1eeb30ccd7eef23ad6",
+    "tests/test_programmer_jobs.js": "e93e934420924e1338cb73c95993d10a5593d1ebd3cca8771eb63f3de2867d39",
+    "tests/test_programmer_browser.py": "fb6ece73c9f0d71334e454ef256d9a7ad7342c0c5508eef0a8901a8dc717e122"
+  },
+  "checks": {
+    "python_methods": 1008,
+    "optional_python_skips": 15,
+    "node_checks": 47,
+    "isolated_authenticated_chrome": "passed; synthetic credentials and low-mode receipt; no inference",
+    "configuration": "private low explicitly saved; unrelated settings preserved"
+  },
+  "live_proposals": [
+    {
+      "status": "unverified_proposal",
+      "thinking": true,
+      "reasoning_effort": "low",
+      "reasoning_characters": 1046,
+      "generation_seconds": 32.987540459027514,
+      "elapsed_seconds": 48.25,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "code_applied": false,
+      "tests_executed": false,
+      "resources": {
+        "peak_tree_rss_bytes": 2407399424,
+        "peak_tree_charged_bytes": 9728121096,
+        "sampled_tree_cpu_seconds": 25.432612291666665,
+        "host_swap_before": 2129068032,
+        "host_swap_peak": 2129068032,
+        "host_swap_after": 2129068032,
+        "guard_stop_reason": null
+      },
+      "public_pass": false,
+      "heldout_pass": false,
+      "original_identity_matches": true,
+      "retained_failure": "Unexpected Markdown and explanatory prose rejected by strict code parser; public-only feedback used for proposal two."
+    },
+    {
+      "status": "unverified_proposal",
+      "thinking": true,
+      "reasoning_effort": "low",
+      "reasoning_characters": 418,
+      "generation_seconds": 17.721907542087138,
+      "elapsed_seconds": 26.619,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "code_applied": false,
+      "tests_executed": false,
+      "resources": {
+        "peak_tree_rss_bytes": 2442166272,
+        "peak_tree_charged_bytes": 9727187184,
+        "sampled_tree_cpu_seconds": 13.485577833333334,
+        "host_swap_before": 2129068032,
+        "host_swap_peak": 2129068032,
+        "host_swap_after": 2129068032,
+        "guard_stop_reason": null
+      },
+      "public_pass": true,
+      "heldout_pass": true,
+      "original_identity_matches": true
+    }
+  ],
+  "repair_budget": {
+    "spent": 2,
+    "limit": 3,
+    "feedback": "Only first public syntax/formatting failure and previous proposal; no hidden feedback"
+  },
+  "limits": [
+    "Long-lived web/helper processes require restart/reconnection and browser reload to load changed handlers.",
+    "Physical voice, current native-app owner interaction, Large hardware and thinking-on energy/active-engine Stop latency are not qualified here.",
+    "Proposal code ran only in the existing bounded validator sandbox; no production files were changed by model code."
+  ],
+  "private_evidence_directory": ".native-runtime/qwen-local-build-20270101"
+}

@@ -1,5 +1,15 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Qwen thinking-low adoption — 2 January 2027
+
+Explicit proposal jobs now carry a saved `none` or `low` mode through the launcher, streamed request, validated receipt and browser panel. New installation defaults select low; the M5 private setting was explicitly saved. Legacy receipts/jobs remain off, and changing the default cannot change an already submitted task. Context, 4,096-token app output budget, 600-second response limit, 9 GiB Metal cap and swap/restoration guards remain unchanged. Gemma conversation and file routing are unchanged.
+
+All 1,008 Python methods pass (fifteen optional skips), 47 Node checks and the isolated authenticated Chrome fixture pass. The initial sandboxed suite exposed the changed explicit template expectation plus two socket-permission failures; the expectation is updated and the full suite passes with local socket access. No assertion was weakened to accept a model error.
+
+Actual M5 proposal one observes 1,046 reasoning characters and completes generation in 32.99 seconds, but adds Markdown and notes that the strict code parser rejects. Public-only formatting feedback yields proposal two: 418 reasoning characters, 17.72 seconds generation, public and held-out sandbox checks pass. Both owned workers clean up, restore the exact original LiteRT identity and preserve private settings with zero new swap. Two of three allowed proposals are spent; the first failure remains evidence. This verifies the mode/receipt path and one bounded repair, not a broader coding quality release. Proposed code is never applied to production. Physical owner/browser interaction, voice, active-engine cancellation latency, energy and Large hardware qualification remain separate. Existing long-lived handlers need normal app/helper restart and browser reload. [Source-bound summary](programmer-thinking-adoption-summary.json).
+
+The same-revision local Splash C++/Metal build now succeeds with Xcode 27.3. SDK-selected `metal` points at a nonworking stub; direct installed compiler/linker paths build both shader libraries. Packaged and isolated local engines are being compared with identical thinking-low/DFlash2 policy, independent of the later speculation controls. Compilation success alone establishes no inference speed gain. [MTP source assessment](../docs/SOURCE_ASSESSMENTS.md#mtp-slowdowns-and-local-metal-builds--assessed-2027-01-02).
+
 
 
 

@@ -22,6 +22,50 @@ def fixture():
 
 
 class ProgrammerJobsTest(unittest.TestCase):
+    def test_declared_mode_is_frozen_across_default_changes(self):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.object(jobs, 'STORE', Path(temp)/'jobs'), \
+             patch.object(jobs, 'settings', return_value=dict(model='qwen', response_seconds=30,
+                 output_tokens=128, reasoning_effort='low')) as settings, \
+             patch.object(jobs.subprocess, 'Popen', return_value=Mock(pid=321)) as launch, \
+             patch.object(jobs.subprocess, 'run', return_value=Mock(returncode=0,
+                 stdout='python programmer_work.py --job '+'a'*32)):
+            identifier = 'a'*32
+            jobs.submit('Propose a fix', identifier)
+            request = jobs.directory(identifier)/'request.json'
+            original = request.read_bytes()
+            self.assertEqual(jobs.read(request)['reasoning_effort'], 'low')
+            settings.return_value['reasoning_effort'] = 'none'
+            jobs.submit('Propose a fix', identifier)
+            self.assertEqual(request.read_bytes(), original)
+            launch.assert_called_once()
+
+    def test_reasoning_configuration_is_explicit_atomic_and_strict(self):
+        import configure_programmer
+        self.assertEqual(fixture()['programmer']['reasoning_effort'], 'low')
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'gemma.ini'
+            source = fixture()
+            with path.open('w') as stream:
+                source.write(stream)
+            with patch.object(configure_programmer, 'settings'):
+                configure_programmer.configure(path, True, reasoning_effort='none')
+                gemma_config.load.cache_clear()
+                changed = gemma_config.load(path)
+                self.assertEqual(changed['programmer']['reasoning_effort'], 'none')
+                for section in source.sections():
+                    for key, value in source[section].items():
+                        if (section, key) not in {('programmer', 'enabled'), ('programmer', 'reasoning_effort')}:
+                            self.assertEqual(changed[section][key], value)
+                before = path.read_bytes()
+                for mode in (True, 1, '', 'high', 'LOW', ' low'):
+                    with self.subTest(mode=mode), self.assertRaises(ValueError):
+                        configure_programmer.configure(path, True, reasoning_effort=mode)
+                    self.assertEqual(path.read_bytes(), before)
+                configure_programmer.configure(path, True, reasoning_effort='low')
+                gemma_config.load.cache_clear()
+                self.assertEqual(gemma_config.load(path)['programmer']['reasoning_effort'], 'low')
+
     def test_submission_id_reuses_one_controller_and_rejects_conflicting_tasks(self):
         with tempfile.TemporaryDirectory() as temp, \
              patch.object(jobs, 'STORE', Path(temp)/'jobs'), \

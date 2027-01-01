@@ -98,7 +98,8 @@ def fixture_check():
         return dict(job_id=job_id,status='unverified_proposal',model='qwen',
             proposal='<img src=x onerror="window.__modelExecuted=true">',cleanup_confirmed=True,
             original_state_restored=True,private_settings_preserved=True,validation_required=True,
-            code_applied=False,tests_executed=False,thinking=False)
+            code_applied=False,tests_executed=False,thinking=True,
+            reasoning_effort='low',reasoning_characters=128)
     values=dict(password_hash=generate_password_hash(PASSWORD),session_secret='synthetic-secret-'*4,
                 instance_id='0123456789abcdef')
     with patch('web.access.setting',side_effect=lambda _,key:values[key]):install(app)

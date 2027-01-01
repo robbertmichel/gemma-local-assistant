@@ -42,7 +42,7 @@ Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another.
 
-The paired Qwen coding trial favours thinking for first-pass reliability: 9/10 correct first proposals versus 4/10 without it. After permitted repairs the scores are 9/10 versus 8/10. Median task time rises from 22.7 to 41.7 seconds, with similar measured worker memory and no new swap. We've selected thinking on for Qwen coding; the app rollout is a separate step. [Results and limits](benchmarks/checker-base-results.md#qwen-thinking-onoff-coding-comparison--1-january-2027).
+The paired Qwen coding trial favours thinking for first-pass reliability: 9/10 correct first proposals versus 4/10 without it. After permitted repairs the scores are 9/10 versus 8/10. Median task time rises from 22.7 to 41.7 seconds, with similar measured worker memory and no new swap. Qwen proposal jobs now use thinking on at low effort. Each submitted job keeps its chosen mode, and older thinking-off receipts still work. Proposals still need host checks: a live trial needed one formatting repair before passing. [Comparison](benchmarks/checker-base-results.md#qwen-thinking-onoff-coding-comparison--1-january-2027), [rollout checks](benchmarks/programmer-thinking-adoption-summary.json).
 
 ![One performance graph: Gemma 12B in blue, Qwen in purple, historical Dory in orange and Intel E2B in green](docs/images/performance-history.svg)
 

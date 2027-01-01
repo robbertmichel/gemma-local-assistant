@@ -53,6 +53,7 @@
     $('programmerIdentity').textContent=active?`Job ${state.job.id} · Worker ${state.job.peer}`:'';
     const phase=state.row?.status?.replaceAll('_',' ') || (active?'Saved job — check progress before retrying.':'Choose a prepared worker.');
     let message=state.error || phase;
+    if (!state.error && state.row?.status==='unverified_proposal') message+=state.row.thinking?' · Thinking on (low).':' · Thinking off.';
     if (state.job?.cancelWanted) message=state.terminal?'Job ended; output withheld after your cancellation.':`Cancellation requested. ${message}`;
     if (state.row?.status==='failed' && state.row.cleanup_confirmed!==true) message+=' Cleanup is not confirmed; inspect the worker.';
     message=[message,state.notice,storageError].filter(Boolean).join(' ');

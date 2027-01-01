@@ -53,7 +53,7 @@ class RoleProbeTests(unittest.TestCase):
         self.assertEqual(body['tools'], case['tools'])
         self.assertEqual(json.dumps(case), before)
         low = json.loads(payload(case, 'model', 'low', 100))
-        self.assertNotIn('chat_template_kwargs', low)
+        self.assertEqual(low['chat_template_kwargs'], {'enable_thinking': True})
         for value in (True, 0, 6145):
             with self.assertRaises(ValueError):
                 payload(case, 'model', 'none', value)

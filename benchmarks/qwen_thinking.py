@@ -28,7 +28,7 @@ def adjusted(command,config,effort):
     if command[2]!='serve':raise ValueError('Owned launcher must be a server')
     expected={'--model':config['model'],'--revision':config['revision'],
         '--max-context':'16384','--max-memory':str(9*1024**3),
-        '--reasoning-effort':'none','--request-timeout':'600'}
+        '--reasoning-effort':config.get('reasoning_effort','none'),'--request-timeout':'600'}
     for flag,value in expected.items():
         if command.count(flag)!=1 or command.index(flag)+1>=len(command) or command[command.index(flag)+1]!=value:
             raise ValueError('Owned benchmark launcher differs from frozen policy: '+flag)

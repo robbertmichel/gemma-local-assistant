@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 KEYS = {'enabled', 'package', 'cache', 'data', 'model', 'revision', 'draft',
-        'draft_revision', 'context', 'metal_bytes', 'response_seconds', 'output_tokens'}
+        'draft_revision', 'context', 'metal_bytes', 'response_seconds', 'output_tokens', 'reasoning_effort'}
 
 
 def pinned():
@@ -18,6 +18,8 @@ def validate(config):
     if set(row) != KEYS:
         raise ValueError('Unknown or missing programmer setting')
     enabled = config.getboolean('programmer', 'enabled')
+    if row['reasoning_effort'] not in ('none', 'low'):
+        raise ValueError('Programmer reasoning_effort must be none or low')
     for key, low, high in [('context', 16384, 16384), ('metal_bytes', 9*1024**3, 9*1024**3),
                             ('response_seconds', 1, 600), ('output_tokens', 32, 4096)]:
         if not low <= config.getint('programmer', key) <= high:

@@ -6,7 +6,8 @@ FLAGS = {'cleanup_confirmed', 'original_state_restored', 'validation_required',
          'private_settings_preserved'}
 FIELDS = FLAGS | {'job_id', 'status', 'elapsed_seconds', 'original_backend', 'load_seconds',
     'model', 'backend', 'proposal', 'generation_seconds', 'input_tokens', 'context',
-    'metal_budget_bytes', 'thinking', 'code_applied', 'tests_executed', 'resources', 'error_type', 'trust'}
+    'metal_budget_bytes', 'thinking', 'reasoning_effort', 'reasoning_characters',
+    'code_applied', 'tests_executed', 'resources', 'error_type', 'trust'}
 METRICS = {'peak_tree_rss_bytes', 'peak_tree_charged_bytes', 'sampled_tree_cpu_seconds',
            'host_swap_before', 'host_swap_peak', 'host_swap_after'}
 
@@ -27,6 +28,14 @@ def receipt(row, identifier):
     for key in ('thinking', 'code_applied', 'tests_executed'):
         if key in row and type(row[key]) is not bool:
             raise ValueError('Invalid proposal action flag')
+    effort = row.get('reasoning_effort', 'none')
+    if type(effort) is not str or effort not in ('none', 'low'):
+        raise ValueError('Invalid reasoning mode')
+    if 'thinking' in row and row['thinking'] is not (effort != 'none'):
+        raise ValueError('Thinking flag differs from declared mode')
+    if 'reasoning_characters' in row and (type(row['reasoning_characters']) is not int
+            or not 0 <= row['reasoning_characters'] <= 2**63):
+        raise ValueError('Invalid observed reasoning count')
     for key in ('elapsed_seconds', 'load_seconds', 'generation_seconds'):
         if key in row and (type(row[key]) not in (int, float) or not 0 <= row[key] <= 2**63 or not math.isfinite(row[key])):
             raise ValueError('Invalid job metric')
@@ -55,7 +64,9 @@ def receipt(row, identifier):
     required = {'proposal', 'model', 'backend', 'thinking', 'code_applied', 'tests_executed',
                 'load_seconds', 'generation_seconds', 'input_tokens', 'context', 'metal_budget_bytes', 'trust'}
     if (not required <= row.keys() or not all(row[key] for key in FLAGS) or 'error_type' in row
-            or any(row[key] is not False for key in ('thinking', 'code_applied', 'tests_executed'))
+            or any(row[key] is not False for key in ('code_applied', 'tests_executed'))
+            or (effort == 'low' and 'reasoning_characters' not in row)
+            or (effort == 'none' and row.get('reasoning_characters', 0) != 0)
             or row['backend'] != 'splash' or row['model'] != pinned()['weights']['repository']+':UD-Q4_K_M'
             or type(row['context']) is not int or row['context'] != 16384
             or type(row['metal_budget_bytes']) is not int or row['metal_budget_bytes'] != 9*1024**3

@@ -25,8 +25,13 @@
     if (!row || Array.isArray(row) || row.job_id!==job.id ||
         (!phases.has(row.status) && !final.has(row.status))) throw new Error('Invalid job identity or status.');
     if (row.status==='unverified_proposal') {
+      const effort=Object.hasOwn(row,'reasoning_effort')?row.reasoning_effort:'none';
+      const counted=Object.hasOwn(row,'reasoning_characters');
+      if (!['none','low'].includes(effort) || typeof row.thinking!=='boolean' || row.thinking!==(effort==='low') ||
+          (effort==='low' && (!counted || !Number.isSafeInteger(row.reasoning_characters) || row.reasoning_characters<0)) ||
+          (effort==='none' && counted && row.reasoning_characters!==0)) throw new Error('Invalid thinking receipt; output withheld.');
       if (!['cleanup_confirmed','original_state_restored','private_settings_preserved','validation_required'].every(k=>row[k]===true) ||
-          row.code_applied!==false || row.tests_executed!==false || row.thinking!==false ||
+          row.code_applied!==false || row.tests_executed!==false ||
           !text(row.proposal) || bytes(row.proposal)>32000) throw new Error('Proposal receipt is incomplete; output withheld.');
     } else if (Object.hasOwn(row,'proposal')) throw new Error('Unexpected proposal before successful cleanup.');
     return JSON.parse(JSON.stringify(row));

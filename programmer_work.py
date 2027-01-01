@@ -25,13 +25,17 @@ def generation(worker, task, config):
         raise ValueError('Invalid programmer tokenizer response')
     if len(tokens)+512+config['output_tokens'] > config['context']:
         raise ValueError('Task exceeds context; no truncation or generation')
-    response = probe(worker.base, dict(id='proposal', messages=messages), worker.model, 'none',
+    effort = config.get('reasoning_effort', 'none')
+    if effort not in ('none', 'low'):
+        raise ValueError('Unsupported programmer reasoning mode')
+    response = probe(worker.base, dict(id='proposal', messages=messages), worker.model, effort,
         key=worker.key, seconds=config['response_seconds'], tokens=config['output_tokens'],
         cancel=worker.cancelled)
     atomic(worker.directory/'response.json', response)
     if worker.cancelled.is_set():
         raise InterruptedError('Programmer request cancelled or deadline reached')
-    if (not completed(response) or response.get('reasoning_characters') != 0
+    if (not completed(response) or (effort == 'none' and response.get('reasoning_characters') != 0)
+            or type(response.get('reasoning_characters')) is not int or response['reasoning_characters'] < 0
             or not response['answer'].strip() or len(response['answer'].encode()) > 32000):
         raise RuntimeError('Incomplete, reasoning or tool output; proposal withheld')
     # A completed stream alone is not proof that the server became idle.
@@ -81,10 +85,17 @@ def controlled(identifier, path, gemma, protected, resident, target, restore,
     began = time.monotonic(); before = protected()
     try:
         config = settings(); request = read(path/'request.json')
-        if set(request) != {'task', 'response_seconds', 'output_tokens'} \
+        if set(request) not in ({'task', 'response_seconds', 'output_tokens'},
+                               {'task', 'response_seconds', 'output_tokens', 'reasoning_effort'}) \
                 or type(request['task']) is not str or not request['task'].strip() \
                 or len(request['task'].encode()) > 9000:
             raise ValueError('Invalid job request')
+        effort = request.get('reasoning_effort', 'none')
+        if type(effort) is not str or effort not in ('none', 'low'):
+            raise ValueError('Invalid saved reasoning mode')
+        # A queued job keeps its submitted mode when the installation default changes.
+        config = dict(config, reasoning_effort=effort)
+        record.update(reasoning_effort=effort, thinking=effort != 'none')
         for key in ('response_seconds', 'output_tokens'):
             if type(request[key]) is not int or request[key] != config[key]:
                 raise ValueError('Job budgets changed before execution')
@@ -168,7 +179,9 @@ def perform(config, request, path, gemma, resident, target, restore,
         record.update(model=config['model'], backend='splash', proposal=response['answer'],
             generation_seconds=response['wall_seconds'], input_tokens=count,
             context=config['context'], metal_budget_bytes=config['metal_bytes'],
-            thinking=False, code_applied=False, tests_executed=False)
+            thinking=config.get('reasoning_effort', 'none') != 'none',
+            reasoning_effort=config.get('reasoning_effort', 'none'),
+            reasoning_characters=response['reasoning_characters'], code_applied=False, tests_executed=False)
     finally:
         try:
             close_error = None

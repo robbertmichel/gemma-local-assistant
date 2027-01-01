@@ -12,6 +12,23 @@ import programmer_work as work
 
 
 class ProgrammerRuntimeTest(unittest.TestCase):
+    def test_thinking_mode_allows_reasoning_but_still_rejects_bad_counts_and_tools(self):
+        with tempfile.TemporaryDirectory() as temp:
+            worker=Mock(directory=Path(temp),base='http://127.0.0.1:1',model='qwen',key='synthetic')
+            worker.cancelled=threading.Event()
+            config=dict(output_tokens=4096,context=16384,response_seconds=10,reasoning_effort='low')
+            good=dict(answer='code',finish_reason='stop',reasoning_characters=128,tool_calls=[])
+            worker.get.side_effect=[{'tokens':[1]},{'active_requests':[]}]
+            with patch('benchmarks.role_probe.probe',return_value=good) as probe:
+                result,count=work.generation(worker,'code',config)
+            self.assertEqual(result,good);self.assertEqual(count,1)
+            self.assertEqual(probe.call_args.args[3],'low')
+            for change in (dict(reasoning_characters=True),dict(reasoning_characters=-1),
+                           dict(finish_reason='length'),dict(tool_calls=[{'name':'execute'}])):
+                worker.get.side_effect=[{'tokens':[1]}]
+                with patch('benchmarks.role_probe.probe',return_value=dict(good,**change)),self.assertRaises(RuntimeError):
+                    work.generation(worker,'code',config)
+
     def test_restoration_stays_in_the_lease_and_restores_module_globals(self):
         from inference_backends.selection import target
         original = {key: object() for key in ('PROFILE', 'TARGET', 'DRAFT', 'MMPROJ')}
@@ -43,7 +60,7 @@ class ProgrammerRuntimeTest(unittest.TestCase):
         worker.start.return_value = .1; worker.close.side_effect = close_error
         result = dict(cleanup_confirmed=True, original_state_restored=False)
         with patch.object(work, 'generation', side_effect=failure,
-                return_value=({'answer':'proposal', 'wall_seconds':.2}, 10)), \
+                return_value=({'answer':'proposal', 'wall_seconds':.2, 'reasoning_characters':0}, 10)), \
              patch.object(work.subprocess, 'Popen'), patch('overnight_coding.stop_child'):
             try:
                 work.perform(dict(model='qwen', context=16384, metal_bytes=9*1024**3),

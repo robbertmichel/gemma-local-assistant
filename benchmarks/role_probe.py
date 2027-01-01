@@ -34,8 +34,7 @@ def payload(case, model, effort, tokens):
     body = dict(model=model, messages=case['messages'], stream=True,
                 stream_options={'include_usage': True}, max_tokens=tokens,
                 temperature=0, seed=42, reasoning_effort=effort)
-    if effort == 'none':
-        body['chat_template_kwargs'] = {'enable_thinking': False}
+    body['chat_template_kwargs'] = {'enable_thinking': effort != 'none'}
     for field in ('tools', 'tool_choice', 'response_format'):
         if field in case:
             body[field] = case[field]

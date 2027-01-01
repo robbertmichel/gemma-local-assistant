@@ -44,6 +44,7 @@ context = 16384
 metal_bytes = 9663676416
 response_seconds = 600
 output_tokens = 4096
+reasoning_effort = low
 
 [web]
 ; Web stays on loopback. Set credentials locally with configure_web_access.py.

@@ -75,3 +75,14 @@ test('a failed cancellation stops after one call and remains manually retryable'
   session.send=async()=>({job_id:id,status:'cancelled'});
   assert.equal(await session.cancel(),true);assert.equal(session.proposal,'');
 });
+
+test('declared thinking is accepted without weakening receipt or action validation',()=>{
+  const on={...proposal,thinking:true,reasoning_effort:'low',reasoning_characters:128};
+  assert.equal(result(on,job).proposal,on.proposal);
+  for(const row of [{...on,reasoning_effort:null},{...on,reasoning_effort:'none'},
+    {...on,reasoning_effort:'high'},{...on,reasoning_characters:true},
+    {...on,reasoning_characters:-1},{...on,code_applied:true},
+    {...on,cleanup_confirmed:false},{...proposal,reasoning_characters:1}]) assert.throws(()=>result(row,job));
+  const missing={...on};delete missing.reasoning_characters;assert.throws(()=>result(missing,job));
+  assert.equal(result(proposal,job).thinking,false);
+});
