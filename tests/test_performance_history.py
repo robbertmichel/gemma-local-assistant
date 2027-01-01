@@ -137,7 +137,7 @@ class PerformanceHistoryTests(unittest.TestCase):
         series['points'][1]['seconds'] = 3
         self.assertEqual(percent(series), '50.0% longer')
         with self.assertRaises(ValueError):
-            render({'series': [series]*9}, None)
+            render({'series': [series]*10}, None)
 
     def test_production_data_loads_and_has_all_three_machines(self):
         from benchmarks.performance_history import load

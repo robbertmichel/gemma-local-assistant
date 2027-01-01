@@ -6,6 +6,28 @@
 
 
 
+## Qwen thinking on/off coding comparison — 1 January 2027
+
+Thinking helps first-pass reliability in this small M5 trial, with more waiting. Five existing strict coding tasks each run twice per mode, in alternating/reversed order: money parsing, dependency ordering, two-file repair, intervals and nested projection repair. Both modes use the same pinned Qwen/Splash/draft, 16K context, 9 GiB Metal cap, temperature 0/seed 42, 6,144 output tokens, 600-second task limit and at most three proposals. Only public checks drive repairs; held-out scoring waits until all generation finishes.
+
+| Measure | Thinking off | Thinking on, low |
+| --- | ---: | ---: |
+| Correct first proposal, public plus held-out | 4/10 | **9/10** |
+| Correct after permitted public repairs | 8/10 | **9/10** |
+| Proposals used | 15 | 10 |
+| Median task time, checks/repairs included | **22.72 s** | 41.65 s |
+| Median job time, startup/control/restoration included | **32.63 s** | 51.95 s |
+| Median task CPU core-seconds, GPU excluded | **11.93 s** | 26.26 s |
+| Peak worker-tree charged memory | 9.09 GiB | 9.07 GiB |
+| Peak worker-tree RSS | 2.45 GiB | 2.47 GiB |
+| Observed new swap | 0 | 0 |
+
+Both modes pass every public final check, but held-out checks still catch a wrong exception for an empty dependency ID: both off repetitions and one on repetition fail. That defect remains in the scores and never enters feedback. All twenty owned workers clean up and restore the original actual Gemma identity/private settings. Lowest sampled host available RAM across both sampler windows is 3.76 GiB. Charged memory, RSS, Metal cap and host available RAM overlap; do not add them. CPU seconds are not energy. All responses fit below 1,971 generated tokens despite the shared 6,144 ceiling; the app's 4K limit is unchanged during measurement.
+
+The eight task instances correct in both modes take mean 21.917 seconds off versus 40.447 seconds on, an 84.5% increase. The graph uses that matched-success subset, while the table preserves overall correctness. Two repetitions, uncontrolled desktop/file caches and an inter-pair pause limit generalisation. The owner selects thinking on for Qwen coding after reviewing these results; application rollout and local-build comparison follow separately. No Gemma conversation setting changes from this decision.
+
+Failures remain auditable: the first arithmetic-plus-READY control includes extra final text before coding begins; the simpler established readiness prompt is then frozen. The second revision's immutable progress writer fails after two completed jobs. Revision 3 changes only progress filenames, imports those two hash-verified jobs without replay, and runs the remaining eighteen. A regression covers multiple immutable progress receipts. All reference/defective-seed preflights pass, 1,004 Python methods pass (fifteen optional skips), and 46 Node checks pass. [Paired scores, resources and source hashes](qwen-thinking-m5-summary.json).
+
 ## Explicit browser coding jobs — 1 January 2027
 
 Coding help now offers an explicit prepared worker, task submission, progress, cancellation and literal proposal display. The client saves the task/worker/submission ID locally. Same-ID recovery returns existing work; a changed task is rejected before another controller can start. Closing the native dialog leaves the job running, reopening checks it, and cancellation withholds late proposals. Ordinary chat/audio and backend selection are unchanged.

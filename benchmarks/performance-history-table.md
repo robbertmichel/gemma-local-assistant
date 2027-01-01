@@ -10,6 +10,7 @@
 | M5 / Tradeoff: first token | 0.717 | 0.855 | 19.2% longer |
 | Intel / Dory coding repairs | — | — | No qualified pair |
 | M5 / Fixed long-source answer: Native / LiteRT / Qwen | 60.535 | 13.177 | 78.2% less time |
+| M5 / Qwen coding thinking control | 21.917 | 40.447 | 84.5% longer |
 
 Each row is its own workload, not a cumulative speedup. Intel is a derived 32-token component time; first-token wait is a separate component. Small has no qualified pair. Lower and upper range bounds are not confidence intervals.
 
@@ -36,3 +37,6 @@ Evidence: [dory2-intel-summary.json](dory2-intel-summary.json).
 
 **M5 / Fixed long-source answer: Native / LiteRT / Qwen** — First model request for the same approximately 8K-token source, after readiness, 16K context; one process per stack. All six source checks per stack pass. Qwen is selected for programmer work; app rollout is pending. This is a fixed-workload stack comparison, not a deployed whole-app history or causal isolated-runtime gain. Fixed order, uncontrolled background; no startup, switching, browser or voice time.
 Evidence: [role-context-m5-summary.json](role-context-m5-summary.json), [role-large-context-m5-summary.json](role-large-context-m5-summary.json).
+
+**M5 / Qwen coding thinking control** — Mean task time for eight matched correct task instances, public checks/repairs included. Five tasks, two repetitions, 16K/6144-token policy; overall correctness off 8/10 versus on 9/10. Eight shared successes timed. Thinking low is an isolated component trial, not whole-app latency.
+Evidence: [qwen-thinking-m5-summary.json](qwen-thinking-m5-summary.json).

@@ -307,6 +307,48 @@
         }
       ],
       "missing_reason": null
+    },
+    {
+      "id": "m5-qwen-thinking",
+      "machine": "M5",
+      "title": "Qwen coding thinking control",
+      "metric": "answer_seconds",
+      "definition": "Mean task time for eight matched correct task instances, public checks/repairs included",
+      "status": "component_only",
+      "caveat": "Five tasks, two repetitions, 16K/6144-token policy; overall correctness off 8/10 versus on 9/10. Eight shared successes timed. Thinking low is an isolated component trial, not whole-app latency.",
+      "points": [
+        {
+          "label": "Qwen coding thinking off",
+          "date": "2027-01-01",
+          "seconds": 21.917462640441954,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/qwen-thinking-m5-summary.json",
+            "pointer": [
+              "matched_correct_task_mean_seconds",
+              "none"
+            ],
+            "divisor": 1,
+            "sha256": "1dda3557644d2b0d326aa3a2fec3a47e3a020eff6aa5cc2125c906f736b8cd61"
+          }
+        },
+        {
+          "label": "Qwen coding thinking on",
+          "date": "2027-01-01",
+          "seconds": 40.44671474973438,
+          "source": {
+            "kind": "json",
+            "path": "benchmarks/qwen-thinking-m5-summary.json",
+            "pointer": [
+              "matched_correct_task_mean_seconds",
+              "low"
+            ],
+            "divisor": 1,
+            "sha256": "1dda3557644d2b0d326aa3a2fec3a47e3a020eff6aa5cc2125c906f736b8cd61"
+          }
+        }
+      ],
+      "missing_reason": null
     }
   ]
 }

@@ -8,6 +8,7 @@ import textwrap
 from benchmarks.performance_history import ROOT, change, load
 
 STYLES = {
+    'm5-qwen-thinking': ('Qwen4 · M5 coding, thinking off → on trial', '#8b5cf6', '--'),
     'm5-short': ('Gemma 4 12B · M5 short replies', '#0072b2', '-'),
     'm5-gemma-code': ('Gemma 4 12B · M5 coding, Native → LiteRT', '#0072b2', '-.'),
     'm5-dory-repair': ('Dory 4B · M5 repairs, version 1 → 2', '#d55e00', '-'),
@@ -119,14 +120,14 @@ def normalize_svg(path):
 
 
 def render(data, output, preview=None):
-    if not 1 <= len(data['series']) <= 8:
-        raise ValueError('This figure needs one to eight histories; never silently omit series')
+    if not 1 <= len(data['series']) <= 9:
+        raise ValueError('This figure needs one to nine histories; never silently omit series')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     plt.rcParams.update({'svg.fonttype': 'none', 'svg.hashsalt': 'gemma-history-unified-v1',
                          'font.family': 'DejaVu Sans', 'font.size': 11})
-    fig, axis = plt.subplots(figsize=(16, 9.5))
+    fig, axis = plt.subplots(figsize=(18, 10.5))
     keys = steps(data)
     positions = {key: index for index, key in enumerate(keys)}
     for series in data['series']:

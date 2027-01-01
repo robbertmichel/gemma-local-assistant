@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "status": "paired_experiment_complete",
+  "quality_release_gate_passed": false,
+  "machine": {
+    "cpu": "Apple M5",
+    "memory_bytes": 25769803776,
+    "os": "27.2.1"
+  },
+  "runtime": "Splash 1.9.3, pinned prepared Qwen4-35B-A3B UD-Q4_K_M and DFlash2",
+  "policy": {
+    "context": 16384,
+    "metal_bytes": 9663676416,
+    "output_tokens": 6144,
+    "task_seconds": 600,
+    "attempts": 3,
+    "repetitions": 2,
+    "seed": 42,
+    "temperature": 0,
+    "feedback": "Public only; held-out scoring after every generation is finished.",
+    "setup": "Fresh worker per task; identical readiness warmup; OS file caches uncontrolled.",
+    "default_change": false,
+    "swap_growth_limit": 268435456
+  },
+  "modes": {
+    "none": "Thinking off; explicit enable_thinking false",
+    "low": "Thinking on at low effort; explicit enable_thinking true"
+  },
+  "results": {
+    "none": {
+      "tasks": 10,
+      "first_correct": 4,
+      "final_correct": 8,
+      "public_pass": 10,
+      "attempts": 15,
+      "incomplete_attempts": 0,
+      "median_task_seconds": 22.723977312562056,
+      "total_task_seconds": 289.6716207906138,
+      "median_job_seconds": 32.63310856244061,
+      "median_load_seconds": 3.525335020967759,
+      "peak_tree_rss_bytes": 2635284480,
+      "peak_tree_charged_bytes": 9764133104,
+      "median_task_cpu_core_seconds": 11.932083416666668,
+      "peak_swap_growth_bytes": 0,
+      "completion_tokens": 5628,
+      "reasoning_tokens": 0,
+      "reasoning_characters": 0
+    },
+    "low": {
+      "tasks": 10,
+      "first_correct": 9,
+      "final_correct": 9,
+      "public_pass": 10,
+      "attempts": 10,
+      "incomplete_attempts": 0,
+      "median_task_seconds": 41.65303010400385,
+      "total_task_seconds": 454.35609620576724,
+      "median_job_seconds": 51.945364354527555,
+      "median_load_seconds": 3.686367208021693,
+      "peak_tree_rss_bytes": 2647588864,
+      "peak_tree_charged_bytes": 9743472928,
+      "median_task_cpu_core_seconds": 26.257728166666663,
+      "peak_swap_growth_bytes": 0,
+      "completion_tokens": 11028,
+      "reasoning_tokens": 7461,
+      "reasoning_characters": 30137
+    }
+  },
+  "cases": [
+    {
+      "task": "strict-eur-v1",
+      "none": {
+        "first_correct": 0,
+        "final_correct": 2,
+        "attempts": 4,
+        "task_seconds": [
+          25.747175708180293,
+          23.509249708149582
+        ]
+      },
+      "low": {
+        "first_correct": 2,
+        "final_correct": 2,
+        "attempts": 2,
+        "task_seconds": [
+          38.8728357499931,
+          44.43322445801459
+        ]
+      }
+    },
+    {
+      "task": "dependency-order-v1",
+      "none": {
+        "first_correct": 0,
+        "final_correct": 0,
+        "attempts": 3,
+        "task_seconds": [
+          92.39321475010365,
+          21.93870491697453
+        ]
+      },
+      "low": {
+        "first_correct": 1,
+        "final_correct": 1,
+        "attempts": 2,
+        "task_seconds": [
+          74.1459830829408,
+          56.63639512495138
+        ]
+      }
+    },
+    {
+      "task": "two-file-ledger-v1",
+      "none": {
+        "first_correct": 2,
+        "final_correct": 2,
+        "attempts": 2,
+        "task_seconds": [
+          15.679975292179734,
+          16.024667541030794
+        ]
+      },
+      "low": {
+        "first_correct": 2,
+        "final_correct": 2,
+        "attempts": 2,
+        "task_seconds": [
+          26.447260790970176,
+          27.31012954097241
+        ]
+      }
+    },
+    {
+      "task": "capacity-intervals-v1",
+      "none": {
+        "first_correct": 2,
+        "final_correct": 2,
+        "attempts": 2,
+        "task_seconds": [
+          13.11655404116027,
+          11.629448499996215
+        ]
+      },
+      "low": {
+        "first_correct": 2,
+        "final_correct": 2,
+        "attempts": 2,
+        "task_seconds": [
+          31.1893996251747,
+          36.64053791598417
+        ]
+      }
+    },
+    {
+      "task": "capacity-projection-v1",
+      "none": {
+        "first_correct": 0,
+        "final_correct": 2,
+        "attempts": 4,
+        "task_seconds": [
+          32.76074999989942,
+          36.87188033293933
+        ]
+      },
+      "low": {
+        "first_correct": 2,
+        "final_correct": 2,
+        "attempts": 2,
+        "task_seconds": [
+          57.195435541914776,
+          61.48489437485114
+        ]
+      }
+    }
+  ],
+  "paired_outcomes": {
+    "both_correct": 8,
+    "on_only": 1,
+    "off_only": 0,
+    "both_incorrect": 1
+  },
+  "matched_correct_task_mean_seconds": {
+    "none": 21.917462640441954,
+    "low": 40.44671474973438
+  },
+  "matched_correct_instances": 8,
+  "host": {
+    "minimum_sampled_available_bytes": 4034904064,
+    "maximum_sampled_used_bytes": 16344432640,
+    "samples": 3767
+  },
+  "restoration": {
+    "all_20_owned_workers_cleaned": true,
+    "all_20_original_identities_restored": true,
+    "all_private_settings_preserved": true,
+    "app_thinking_default_changed": false,
+    "physical_voice_tested": false
+  },
+  "remaining_defect": "Dependency ordering returns the wrong exception for an empty ID: one thinking-on and both thinking-off repetitions fail that held-out check. Never supplied as feedback.",
+  "maximum_completion_tokens": {
+    "none": 1026,
+    "low": 1970
+  },
+  "recommendation": "Thinking merits selective heavier-code use for first-pass reliability; keep mandatory host validation and routine thinking-off policy. No blanket app/default adoption.",
+  "failures_retained": [
+    "Revision 1 arithmetic-plus-READY control produced extra final text; no coding began; cleanup/restoration pass.",
+    "Revision 2 immutable progress writer fails after two completed jobs. Revision 3 changes only progress filenames; both jobs and budgets retained without replay."
+  ],
+  "continuation": {
+    "inherited_completed_jobs": 2,
+    "new_jobs_after_fix": 18,
+    "adapter_sha256": "9449f909b18aa408436538847bf5d3d934b2a33df263758d23fe41df9e151821",
+    "manifest_sha256": "f1ea2db4e733523a91a3cd68d3889231e35af153f9f93865be8ab0ca8d3f10c7",
+    "origin_plan_sha256": "ebe66f6abbce8b78c31aed2b353745a7737ac90da7c18ac2a6f8a391ae02c59d"
+  },
+  "scoring": {
+    "public_feedback_only": true,
+    "heldout_after_all_generation": true,
+    "production_code_applied": false,
+    "scorer_sha256": "45e19c577132948a416c4eef8022cd2b72a11aeacfa58e6ed22e55c6a3bec4d3"
+  },
+  "source_sha256": {
+    "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+    "benchmarks/qwen_thinking.py": "34a369ed2bbbd19b8b16fbc4b2a5b4dda08933c33acf1be76302829283db81dd",
+    "benchmarks/qwen_thinking_trial.py": "8f80e9ffbf5e3e88e47b678a91f8f08683669c5de4cdf95eecb2f403067b081b",
+    "benchmarks/repo_case.py": "3b8d132c166150262c6911b79fe3dfaad82e5af09af5eb6fa516341aed19a242",
+    "benchmarks/repo_eval.py": "fe9c49e32fee235af6ae04570e361b24e714f336c54ed02a49c4a4ea0317e8b1",
+    "benchmarks/role-comparison-plan.json": "380034caa6fc43c116ff1447549c8295bbec87533335aaa4d623d2ec8546baeb",
+    "benchmarks/role_bundle.py": "8ef3a91c01cd91e40aa52d4957da2e43ba6cea479c78d09f53ad5b98c0a59111",
+    "benchmarks/role_capacity_bundle.py": "946515815c077ca2965ff1886533ce41ffd1f073838096f3e4ad0c165fda1276",
+    "benchmarks/role_capacity_cases.py": "1bb1cdf0339d890f979be4e6a5b62e223a2a9d6efb6fef6a5282ff6234399a21",
+    "benchmarks/role_capacity_worker.py": "22078572793f2d41a5fb42b78c318a58e6a3a2495d22baf2ad980a596a258fa9",
+    "benchmarks/role_cases.py": "897d92ea98405052ae7b09256de763fb87a8ed337c6a44650ebabaa5169fe410",
+    "benchmarks/role_code_bundle.py": "9fc3f99da337c976afa1ca22604e6466dbf2b6c672e2061821f2fdb02a79c94d",
+    "benchmarks/role_code_cases.py": "52805f4b1cf0aa50c762cc90f8ff19c7dc25fd76730c6f7d47537f6c4c2f8088",
+    "benchmarks/role_code_worker.py": "19ffd938008a5289cb14fd0aaa6bfaffcbecb2d25c25a7e9f07d670764b67a97",
+    "benchmarks/role_probe.py": "409ed98fbcbf504460a47b77ace32a88433ea5fbdc6abe637a7995ad16da4eba",
+    "benchmarks/role_runtime.py": "d5c84156c178ef731ef8c6b2feade62bd243add79ad125d5ebf974535588ca11",
+    "benchmarks/role_schema_bundle.py": "977327a469392e01b87e38bab700f88d4ca53cd40dbff918be1a5e85fbaa6928",
+    "benchmarks/role_schema_cases.py": "2397f6bd924f0bb2f5880bff867a2983ebd66803094f7712b21c79e98441d454",
+    "benchmarks/role_sdk_payload.py": "1586dd12b662fa70d8eb68fc269d791cea5c1e1529a8499dd433498120237b31",
+    "benchmarks/role_sdk_runtime.py": "f9e447a9e3d860b0873d04a5e55f1a997000c63d061ccc6eca078ae27903fe8c",
+    "benchmarks/role_worker.py": "915040a5c68f859c0bc7755caa7446309b1c4a20ef122a01badbfa1a8ea3f873",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "programmer_config.py": "6b92d99fb7c5ca5dc4f73c3330ddb12d5c628d1b27e40db52bb9116e749dfffd",
+    "programmer_runtime.py": "789fb3b5cc73d1753bf69784652f4706a6636ccd864c74ed6d8f2c24a15f2a0c",
+    "programmer_work.py": "e665a820d18bae1dbfc976d50bbec67cb41d27adaa04298dda04d54d7d8cb729",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/splash-provenance.json": "acd0d57bce6a8f159a7bc8cab44a03df549249e5a2b1f55d4c5c951cefa08bd4",
+    "tests/test_qwen_thinking.py": "af3132b8bb53b2bded684db4eeb8917c369b74c4c6a7610a82b435b88ff9260c"
+  },
+  "limits": [
+    "Five existing synthetic project-derived tasks, two repetitions; not a broad repository coding benchmark.",
+    "Both arms use 6144 output tokens, above the deployed 4096 limit; no app setting changed.",
+    "First two jobs retained from revision 2; revision 3 fixes only progress receipt filenames. Sources/outputs and continuation are hash-bound.",
+    "Background desktop load and OS file caches uncontrolled. Job times include load/warmup/checking/restoration; task times include public checks/repairs.",
+    "Worker RSS, charged memory, Metal cap and whole-host available RAM overlap and are not additive. CPU core seconds are not GPU energy.",
+    "Two failed harness phases retained; no completed coding proposal replayed; held-out scoring only after all generation."
+  ]
+}
