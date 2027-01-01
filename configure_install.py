@@ -44,6 +44,9 @@ def configure(path: Path, *, profile: str | None = None,
             config['installation']['profile'] = ALIASES.get(name, name)
     selected = config['installation']['profile']
     config['installation']['profile'] = ALIASES.get(selected, selected)
+    if (config['installation']['profile'] != 'medium' or facts.get('cpu') != 'Apple M5'
+            or facts.get('architecture') != 'arm64' or facts.get('memory_bytes') != str(24*1024**3)):
+        config['programmer']['enabled'] = 'false'
     if config['installation']['profile'] != 'medium':
         config['chat']['backend'] = 'llama'
         config['chat']['work_backend'] = ''

@@ -10,7 +10,7 @@ Run the commands below from the project checkout, unless a step says otherwise. 
 
 The standard installer prepares the selected Gemma profile and speech components. Small and Intel keep their fitting Native models. Medium uses Gemma 12B, with the configured LiteRT work backend on the tested M5.
 
-Qwen4-35B-A3B Q4 through Splash is the selected programmer/long-source worker for Medium and Large. Its application and remote-worker rollout is still being qualified; the general installer does not yet prepare it. Large also retains the Gemma 26B baseline and needs its own Apple Silicon hardware qualification. See the [current worker status](REFERENCE.md#coding-and-longer-task-proposals).
+Qwen4-35B-A3B Q4 through Splash is the selected programmer/long-source worker for Medium and Large. The prepared M5 supports explicit proposal jobs; enable them locally with `configure_programmer.py --enable` and use the CLI or SSH helper. The general installer does not yet download/prepare Qwen. Other Macs keep local jobs disabled and can explicitly select the qualified host. Large also retains the Gemma 26B baseline and needs its own Apple Silicon hardware qualification. See [job commands and limits](REFERENCE.md#coding-and-longer-task-proposals).
 
 Dory and Mistral are retired worker candidates. The Dory BF16 test is cancelled. Do not download their weights or build their experimental runtimes for a current installation. Historical trial source and measurements remain in `benchmarks/`; the former live command and installer hooks are recoverable from Git revision `2698a37`.
 

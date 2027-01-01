@@ -6,6 +6,22 @@
 
 
 
+## Explicit Qwen proposal jobs — 1 January 2027
+
+The prepared M5 now has opt-in `[programmer]` settings, private asynchronous CLI/MCP jobs and registered-peer delegation. Each explicit job owns one loopback/offline Splash worker, uses thinking off with tested 16K/9 GiB Metal settings, and restores the backend that was actually resident. The browser's Native/LiteRT policy is unchanged. Disabled/unsupported destinations decline local submission; Large qualification stays open. Model output is a proposal, with no automatic project edits or execution. Stored receipts reject malformed fields/types, failed cleanup/restoration, unexpected reasoning/tools, output overflow and swap-guard inconsistencies before exposing a completed answer.
+
+| M5 functional control | Controller total | Loading | Generating | Result |
+| --- | ---: | ---: | ---: | --- |
+| Python proposal | 17.49 s | 5.43 s | 6.14 s | 11 independent sandbox checks pass |
+| Cancellation after generating phase | 13.45 s | 5.81 s | Interrupted | Answer withheld; original LiteRT restored |
+| Fresh recovery reply | 13.21 s | 5.49 s | 1.32 s | Only the requested fresh reply |
+| Native was originally running | 15.08 s | 10.59 s | 1.43 s | Exact Native backend restored |
+| No model was originally running | 7.52 s | 5.91 s | 1.39 s | No Gemma backend loaded afterward |
+
+All five confirm owned cleanup, exact original state restoration, unchanged private settings and zero observed swap growth. The outer state-control driver restores its initial LiteRT backend after testing Native and inactive states. Peak summed worker-tree charged memory is 8.71–9.01 GiB; RSS 2.17–2.42 GiB. CPU samples include startup, about 8.4–12.7 CPU seconds per job. Shared accounting can overlap; these exclude browser/Kokoro and do not measure host RAM remaining or energy. Submission returns promptly; the totals still include preparation/switching/restoration. Full model-byte verification was already cached. This is a functional integration trial, not a new speed comparison or coding-quality score. Cancellation timing does not independently prove when the engine became active.
+
+The first trial retained a restoration deadlock: a helper process waited on a lease held by its caller. Qwen had exited cleanly; after timeout released the lock, original LiteRT recovered. The repaired implementation restores synchronously under its reentrant lease; a regression covers that path. The failed source/receipt remains private. All 983 Python tests pass, fifteen optional skips. Actual generation receipts also pass the final strict stored-receipt validator. [Source-bound summary](programmer-jobs-m5-summary.json). Selected-peer SSH exercise, browser/voice/resource qualification and Large hardware remain separate gates.
+
 ## Model retirement — 1 January 2027
 
 The owner selects Qwen for the Medium/Large programmer role and cancels Dory BF16. Recovery revision `2698a37` was committed and pushed before any removal. Retired Mistral/Dory weights, experimental builds, oMLX/E4B trial environments and superseded M5 model copies were removed after checking configuration and live open files. The live Dory command, its six specific tests and optional installer/native-build hooks are retired; historical benchmark source, scores, failures and model provenance remain.

@@ -206,7 +206,22 @@ The focused comparison now enables LiteRT's optional local-attention ring-buffer
 
 **Qwen4-35B-A3B Q4** is selected as the single programmer and longer-source worker for Medium and Large. On the M5, the guarded Splash trials pass tested 16K source controls with thinking off and a 9 GiB Metal cap. That cap is separate from total process and host memory. Large settings still require their own measured qualification.
 
-Application, voice and remote-worker integration is pending. Until that is ready, the standard M5 app keeps Native conversation and its configured LiteRT file/coding/bookkeeping backend; Small and Intel keep their own Native models. No extra Qwen weights are installed on those two machines. A model proposal remains unverified until host tests and source/arithmetic reconciliation pass, with failures retained and at most three proposals per bounded task.
+Explicit proposal jobs use the prepared M5 worker. They temporarily release the currently owned Gemma backend and restore that same backend after completion, cancellation or a failed request. The browser still uses Native conversation and the configured LiteRT file/coding/bookkeeping backend; automatic Qwen chat routing and physical voice qualification remain separate. Small and Intel keep their own Native models and receive no extra Qwen weights.
+
+On the qualified M5 with the pinned Splash/Qwen files already prepared:
+
+```bash
+.venv-app/bin/python configure_programmer.py --enable
+.venv-app/bin/python programmer_work.py --submit "Gemma Files/coding-task.txt"
+.venv-app/bin/python programmer_work.py --status JOB_ID
+.venv-app/bin/python programmer_work.py --cancel JOB_ID
+```
+
+Replace `JOB_ID` with the returned identifier. Submit returns a job ID immediately. The first job verifies the complete model bytes; unchanged file identities reuse that private verification cache. Status reports preparation, loading, generation and restoration separately. A completed answer is labelled `unverified_proposal`, with resource/restoration receipts and `code_applied=false`, `tests_executed=false`. Task text, proposals and logs stay under ignored `.native-runtime/programmer/`. No proposed code executes automatically. Host tests and source/arithmetic reconciliation must pass, retaining failures and at most three proposals per bounded task. There is no automatic replay or fallback.
+
+The SSH helper exposes `programming_job`: use `action="submit"` with `task`, then `action="status"` or `"cancel"` with the returned `job_id`. Select the same registered `peer_id` for every call. A job keeps running if a short status connection closes; explicitly cancel it to stop. If a submission response is lost, inspect the selected host's private jobs before resubmitting. A disabled or unsupported host declines local submission; remote callers must explicitly select the qualified M5. Existing helper calls keep their own models and permissions.
+
+All settings live in `[programmer]` in private `gemma.ini`. The feature defaults disabled; `configure_programmer.py --disable` prevents new jobs without revoking status/cancel for existing jobs. The current qualification is M5/24 GiB Medium only. Large remains the selected Qwen family, with its own future hardware/settings qualification.
 
 Dory and Mistral are retired candidates, and the Dory BF16 follow-up is cancelled. Their [comparison results](../benchmarks/checker-base-results.md) and benchmark source remain historical evidence. The former `dory_work.py` command and optional installer hooks are recoverable from Git revision `2698a37`; they are no longer part of the current installation. Replaying a historical trial needs its pinned assets and compatible source, rather than a current live-worker claim.
 

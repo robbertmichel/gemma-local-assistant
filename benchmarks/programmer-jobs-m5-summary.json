@@ -1,0 +1,163 @@
+{
+  "version": 1,
+  "status": "bounded_controls_passed",
+  "machine": "M5 Apple Silicon / 24 GiB",
+  "profile": "medium",
+  "runtime": "Splash 1.9.3",
+  "model": "Qwen4-35B-A3B UD-Q4_K_M",
+  "thinking": false,
+  "context": 16384,
+  "metal_budget_bytes": 9663676416,
+  "original_backend": "litert",
+  "response_limit_seconds": 600,
+  "max_output_tokens": 4096,
+  "swap_growth_limit_bytes": 268435456,
+  "cases": [
+    {
+      "case": "sandboxed_proposal",
+      "status": "unverified_proposal",
+      "submit_seconds": 0.0064,
+      "load_seconds": 5.4259,
+      "generation_seconds": 6.1354,
+      "controller_seconds": 17.488,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "peak_tree_rss_bytes": 2341830656,
+        "peak_tree_charged_bytes": 9669400768,
+        "sampled_tree_cpu_seconds": 12.718794625,
+        "host_swap_before": 2313617408,
+        "host_swap_peak": 2313617408,
+        "host_swap_after": 2313617408,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "case": "generation_phase_cancel",
+      "status": "cancelled",
+      "submit_seconds": 0.004,
+      "load_seconds": 5.814,
+      "generation_seconds": null,
+      "controller_seconds": 13.449,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "peak_tree_rss_bytes": 2481356800,
+        "peak_tree_charged_bytes": 9356695576,
+        "sampled_tree_cpu_seconds": 10.2276475,
+        "host_swap_before": 2313617408,
+        "host_swap_peak": 2313617408,
+        "host_swap_after": 2313617408,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "case": "fresh_recovery",
+      "status": "unverified_proposal",
+      "submit_seconds": 0.0111,
+      "load_seconds": 5.495,
+      "generation_seconds": 1.3172,
+      "controller_seconds": 13.208,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "peak_tree_rss_bytes": 2602106880,
+        "peak_tree_charged_bytes": 9533118632,
+        "sampled_tree_cpu_seconds": 10.158919916666665,
+        "host_swap_before": 2313617408,
+        "host_swap_peak": 2313617408,
+        "host_swap_after": 2313617408,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "case": "restore_native",
+      "original_backend": "llama",
+      "status": "unverified_proposal",
+      "load_seconds": 10.5859,
+      "generation_seconds": 1.4322,
+      "controller_seconds": 15.082,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "peak_tree_rss_bytes": 2379071488,
+        "peak_tree_charged_bytes": 9526007976,
+        "sampled_tree_cpu_seconds": 8.4474165,
+        "host_swap_before": 2305228800,
+        "host_swap_peak": 2305228800,
+        "host_swap_after": 2305228800,
+        "guard_stop_reason": null
+      }
+    },
+    {
+      "case": "preserve_inactive",
+      "original_backend": null,
+      "status": "unverified_proposal",
+      "load_seconds": 5.9086,
+      "generation_seconds": 1.3866,
+      "controller_seconds": 7.516,
+      "cleanup_confirmed": true,
+      "original_state_restored": true,
+      "private_settings_preserved": true,
+      "resources": {
+        "peak_tree_rss_bytes": 2331836416,
+        "peak_tree_charged_bytes": 9617463512,
+        "sampled_tree_cpu_seconds": 10.072067791666665,
+        "host_swap_before": 2305228800,
+        "host_swap_peak": 2305228800,
+        "host_swap_after": 2305228800,
+        "guard_stop_reason": null
+      }
+    }
+  ],
+  "independent_sandbox_checks": {
+    "passed": true,
+    "checks": 11
+  },
+  "retained_failure": {
+    "version": "live-v1",
+    "reason": "Restoration subprocess waited on the model lease held by its caller.",
+    "candidate_cleanup_confirmed": true,
+    "restoration_receipt_passed": false,
+    "original_service_recovered_after_lease_release": true,
+    "repair": "Synchronous restoration inside the reentrant lease; exact owned target readiness before detaching."
+  },
+  "runtime_source_hashes": {
+    "programmer_config.py": "6b92d99fb7c5ca5dc4f73c3330ddb12d5c628d1b27e40db52bb9116e749dfffd",
+    "programmer_runtime.py": "789fb3b5cc73d1753bf69784652f4706a6636ccd864c74ed6d8f2c24a15f2a0c",
+    "programmer_work.py": "e665a820d18bae1dbfc976d50bbec67cb41d27adaa04298dda04d54d7d8cb729",
+    "configure_programmer.py": "dc88cfd62784a002ececdc7048bb10856d2a4e8f96c3d1762e3c302d0a5486f8",
+    "gemma_config.py": "1772460edfab14620b08654c7a37589c6ef95152434e6b56fd28811315d24da8",
+    "gemma.ini.example": "0d4d07b089a55c5ca1b5e25117d8995e8be973e48f5509e583552f9ba570bb54",
+    "helper_peers.py": "cc5faad108bdc5b57d1df7e22a9046257403540d6919760d7c2bf00770a40a47",
+    "web/gemma_helper_mcp_server.py": "f028b76f5aa7a32384f58cc4b420e52396dfce3184da4ea72b41e34ebc23bbff",
+    "configure_install.py": "ad1b4a45ffe4823ac177ebcc05255ccd13a3ff6c066c9ba558afa9c4a5d23f9b"
+  },
+  "receipt_reader_source_hashes": {
+    "programmer_jobs.py": "094eb83655790f44995eac48a017cb330c07b955d07b97d831d8359a07b226bc",
+    "programmer_receipts.py": "4f55e9903a5c3438895058f1faf10ff0233440995ceaf8f937a8522936380208"
+  },
+  "tests": {
+    "methods": 983,
+    "optional_skips": 15,
+    "result": "passed"
+  },
+  "limitations": [
+    "Functional transport controls, not additional coding-quality or before/after speed scores.",
+    "Cancellation requested after generating phase; engine-active latency was not independently sampled.",
+    "Resource peaks cover the owned worker process tree; shared memory may overlap. They exclude browser and Kokoro.",
+    "CPU is sampled tree CPU including startup, not whole-host energy or CPU percentage. Remaining host RAM was not measured.",
+    "First full asset verification is cached by file identity; timing arms use that cache.",
+    "Real selected-peer SSH jobs, browser routing, physical voice and Large hardware qualification remain separate."
+  ],
+  "original_state_controls": {
+    "native_running": "passed",
+    "originally_inactive": "passed",
+    "initial_litert_restored": true,
+    "private_settings_preserved": true
+  }
+}

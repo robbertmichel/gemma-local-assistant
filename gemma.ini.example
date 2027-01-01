@@ -29,6 +29,22 @@ cache_ram = 0
 python = .native-runtime/litert-qualification/venv/bin/python
 model = .native-runtime/litert-qualification/assets/gemma-4-12B-it-gpu.litertlm
 
+[programmer]
+; Explicit Qwen proposal jobs. No automatic chat routing or model downloads.
+; Enable only on the qualified M5/24 GiB Medium installation.
+enabled = false
+package = .native-runtime/splash/package/splash-1.9.3-arm64-macos26
+cache = .native-runtime/splash/hf-cache
+data = .native-runtime/splash/data
+model = unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+revision = e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda
+draft = incoai/Qwen4-35B-A3B-DFlash2
+draft_revision = c57d1bbcaafd9d1f76926faeec721d46328d4272
+context = 16384
+metal_bytes = 9663676416
+response_seconds = 600
+output_tokens = 4096
+
 [web]
 ; Web stays on loopback. Set credentials locally with configure_web_access.py.
 password_hash =

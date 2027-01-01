@@ -48,6 +48,25 @@ m.run(transport="stdio")
             self.assertEqual(first['result']['answer'],'4')
             self.assertEqual(second['result']['sources'][0]['file'],'fixture.md')
 
+    async def test_explicit_jobs_can_poll_while_normal_model_is_released(self):
+        script='''from mcp.server.fastmcp import FastMCP
+m=FastMCP("Synthetic programmer peer")
+@m.tool()
+def helper_status():return {"ready":False,"model":"normal-model"}
+@m.tool()
+def programming_job(action:str,task:str='',job_id:str=''):
+    return {"status":"generating","job_id":job_id,"model":"qwen-worker"}
+m.run(transport="stdio")
+'''
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp)/'peer.py';source.write_text(script)
+            with patch.object(peers,'connection',return_value={'command':sys.executable,'args':[str(source)]}), \
+                 patch('programmer_jobs.handle',side_effect=AssertionError('No local fallback')):
+                result=await server.programming_job('status',job_id='a'*32,peer_id='small')
+            self.assertEqual(result['model'],'qwen-worker')
+            self.assertEqual(result['result']['status'],'generating')
+            self.assertEqual(result['result']['job_id'],'a'*32)
+
     async def test_real_stdio_stop_reaches_peer_and_reaps_session(self):
         script='''import asyncio,sys
 from pathlib import Path

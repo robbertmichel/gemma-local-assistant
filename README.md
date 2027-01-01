@@ -36,7 +36,7 @@ We compare useful answers, waiting time, CPU work and memory. A faster wrong ans
 
 On the M5, conversation uses the Native runtime and file work can use LiteRT. We've now chosen **Qwen4-35B-A3B Q4** as the single programmer and longer-source worker for Medium and Large. It reached the same final correctness as Mistral on the harder coding checks, with shorter waits after local tests and repairs. Mistral was stronger on the first attempt; neither model gets to approve its own work.
 
-Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and a Python launcher/API server. The M5 tests pass with a 16K context and a 9 GiB Metal cap. That cap is not the whole process's memory use. Application, voice and remote-worker integration are still being qualified; everyday Gemma routing is unchanged. The Dory BF16 follow-up has been cancelled.
+Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and a Python launcher/API server. The M5 tests pass with a 16K context and a 9 GiB Metal cap. That cap is not the whole process's memory use. Explicit proposal jobs now support submission, status and cancellation through the CLI or SSH helper. Each job restores the previous Gemma backend. Automatic chat routing and voice qualification remain open; everyday Gemma routing is unchanged. The Dory BF16 follow-up has been cancelled.
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another.
 
@@ -65,14 +65,14 @@ flowchart TD
     A --> V["Apple speech / Whisper · Listening"]
     A --> K["Kokoro · Speaking"]
     A --> F["FLUX · Making images"]
-    A -. "Coding / longer work · integration pending" .-> D["Qwen4 · selected Medium / Large worker"]
+    A -. "Explicit coding / longer-work jobs" .-> D["Qwen4 · M5 worker / Large qualification pending"]
     D --> T["Host tests and reconciliation"]
     T -. "Repair · Up to 3 proposals" .-> D
     T --> P["Accept only after validation passes"]
     A -. "Selected helper over SSH" .-> M["Another reachable Mac · Its own Gemma and documents"]
 ```
 
-The guarded worker trials release the normal model temporarily and restore it afterwards. Small and Intel keep their fitting Native models; Qwen is not automatically downloaded onto them. Its Medium and Large rollout must preserve that independence and the shared SSH workflow. Dory and Mistral are retired worker candidates. Their measurements remain in the benchmark history; current installations need only their selected models and speech components. [Worker status and setup](docs/REFERENCE.md#coding-and-longer-task-proposals) distinguish the working app from the remaining Qwen integration.
+The guarded worker releases the normal model temporarily and restores it afterwards. Its answer is a proposal: it hasn't changed files or run tests. Small and Intel keep their fitting Native models; Qwen is not automatically downloaded onto them. Dory and Mistral are retired worker candidates. Their measurements remain in the benchmark history; current installations need only their selected models and speech components. [Job commands and setup](docs/REFERENCE.md#coding-and-longer-task-proposals) explain what is ready and what still needs qualification.
 
 <a id="install"></a>
 <a id="verification-on-the-8-gb-m1"></a>

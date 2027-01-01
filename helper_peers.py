@@ -1,4 +1,4 @@
-"""Explicit read-only delegation to registered peers; no fallback or model loads."""
+"""Explicit advisory delegation; only programmer jobs may load an on-demand worker."""
 
 import json
 
@@ -54,8 +54,8 @@ async def request(session, name: str, arguments: dict, timeout: int) -> dict:
 
 
 async def delegate(identifier: str, name: str, arguments: dict) -> dict:
-    if name not in {'ask_documents', 'review_excerpt'}:
-        raise ValueError('Only document questions and excerpt reviews may be delegated')
+    if name not in {'ask_documents', 'review_excerpt', 'programming_job'}:
+        raise ValueError('Only document, excerpt and explicit programmer jobs may be delegated')
     row = selected_peer(identifier)
     settings = connection(row['address'], row['project'])
     timeout = int(setting('helper', 'timeout_seconds'))
@@ -71,7 +71,7 @@ async def delegate(identifier: str, name: str, arguments: dict) -> dict:
                     with anyio.fail_after(15):
                         await session.initialize()
                     status = await request(session, 'helper_status', {}, 10)
-                    if not status.get('ready'):
+                    if name != 'programming_job' and not status.get('ready'):
                         raise RuntimeError('Selected peer model is inactive; start its local helper host')
                     # Omit peer_id: destination always runs its own local model.
                     result = await request(session, name, arguments, timeout)

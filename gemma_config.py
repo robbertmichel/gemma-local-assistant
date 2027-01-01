@@ -20,6 +20,8 @@ def resolve_path(value: str) -> Path:
 
 
 def validate(config: configparser.ConfigParser) -> None:
+    from programmer_config import validate as validate_programmer
+    validate_programmer(config)
     if config.getint('installation', 'schema') != 1:
         raise ValueError('Unsupported gemma.ini schema; rerun installation')
     name = config['installation']['profile']

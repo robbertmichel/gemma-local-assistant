@@ -7,6 +7,7 @@ import anyio
 from mcp.server.fastmcp import FastMCP
 from pydantic import Field
 from typing import Annotated
+from typing import Literal
 
 from gemma_config import setting
 import helper_service
@@ -58,11 +59,26 @@ def available_helpers() -> dict:
 
 
 @mcp.tool(annotations=READ_ONLY)
+async def programming_job(
+        action: Literal['submit', 'status', 'cancel'],
+        task: Annotated[str, Field(description='Proposal task for submit only; no automatic code execution', max_length=9000)] = '',
+        job_id: Annotated[str, Field(description='Returned job ID for status or cancel only', max_length=32)] = '',
+        peer_id: Annotated[str, Field(description='local or a registered peer ID; explicit selection, no fallback', min_length=1, max_length=80)] = 'local') -> dict:
+    """Explicit on-demand Qwen proposal. Submit returns immediately; poll status or cancel. Temporarily releases/restores the selected host's model. No edits/tests executed; host validation required. Never resubmit a lost response automatically."""
+    if peer_id != 'local':
+        from helper_peers import delegate
+        return await delegate(peer_id, 'programming_job', {'action': action, 'task': task, 'job_id': job_id})
+    from programmer_jobs import handle
+    return await run(handle, action, task, job_id)
+
+
+@mcp.tool(annotations=READ_ONLY)
 def helper_status() -> dict:
     """Check host model availability without loading, switching or indexing anything."""
     from helper_presence import local_status
     status=local_status()
     return {**status, 'cpu_only': helper_service.gemma.CPU_ONLY,
+            'programmer_enabled': setting('programmer', 'enabled').lower() in {'true', '1', 'yes', 'on'},
             'transport': 'stdio; SSH may carry this stream',
             'service': 'Attach-only when inactive; configured M5 file work may switch an active own runtime.'}
 
