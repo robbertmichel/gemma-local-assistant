@@ -6,6 +6,12 @@
 
 
 
+## Authenticated programmer HTTP bridge — 1 January 2027
+
+`POST /api/programmer/jobs` now reuses the MCP tool schema and dispatcher for explicit submit/status/cancel, including selected registered peers. The existing owner-session/CSRF/origin policy applies; request bytes are bounded and malformed/duplicate/unknown fields are rejected before dispatch. No automatic retry, fallback or normal-chat routing change. Schema lint found and fixed a missing description on the MCP action parameter; a regression now covers helper schema quality.
+
+Seven new HTTP test methods and full 992-method Python discovery pass (fifteen optional skips); MCP schema lint passes. An isolated real loopback server uses production access middleware/dispatch with synthetic credentials and the actual M5 worker. Anonymous submission returns 401, missing request token and foreign origin return 403. Signed-in submission/polling returns exactly the requested control reply; cancellation withholds its proposal and confirms cleanup/original LiteRT restoration. Actual owner password/settings and browser session remain untouched. This qualifies the backend bridge, not a browser job interface, physical audio or whole-app release. [Source-bound evidence](programmer-http-summary.json).
+
 ## Qwen jobs from Small and Intel; validated repairs — 1 January 2027
 
 Both clients now submit/poll M5 Qwen jobs through the actual registered SSH/stdio helper route. Each retains its own Gemma process, private settings and local model files; local Qwen stays disabled. Small also cancels a real generation-phase job remotely: no proposal is returned, the cancellation flag is confirmed, no resource guard confounds it, and original M5 LiteRT is restored. The roughly 10.33-second cancel-to-final interval includes SSH reconnections, polling and restoration; it is not engine Stop latency or speech cancellation latency.

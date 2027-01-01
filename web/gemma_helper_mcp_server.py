@@ -60,7 +60,7 @@ def available_helpers() -> dict:
 
 @mcp.tool(annotations=READ_ONLY)
 async def programming_job(
-        action: Literal['submit', 'status', 'cancel'],
+        action: Annotated[Literal['submit', 'status', 'cancel'], Field(description='Submit a task, inspect its status, or explicitly cancel its job')],
         task: Annotated[str, Field(description='Proposal task for submit only; no automatic code execution', max_length=9000)] = '',
         job_id: Annotated[str, Field(description='Returned job ID for status or cancel only', max_length=32)] = '',
         peer_id: Annotated[str, Field(description='local or a registered peer ID; explicit selection, no fallback', min_length=1, max_length=80)] = 'local') -> dict:

@@ -51,12 +51,14 @@ from web.routes_files import file_api  # noqa: E402
 from web.routes_tools import tool_api  # noqa: E402
 from web.routes_speech import speech_api  # noqa: E402
 from web.routes_tasks import task_api  # noqa: E402
+from web.routes_programmer import programmer_api  # noqa: E402
 
 app.register_blueprint(chat_api)
 app.register_blueprint(file_api)
 app.register_blueprint(tool_api)
 app.register_blueprint(speech_api)
 app.register_blueprint(task_api)
+app.register_blueprint(programmer_api)
 
 from web.access import install as install_access  # noqa: E402
 install_access(app)

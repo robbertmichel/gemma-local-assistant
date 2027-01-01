@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "status": "bounded_authenticated_http_controls_passed",
+  "base_commit": "46d1d6f",
+  "route": "POST /api/programmer/jobs",
+  "dispatcher": "Same validated MCP programming_job schema and function; no separate model routing.",
+  "environment": "Isolated loopback Flask server with production access middleware and synthetic credentials; actual M5 worker.",
+  "authentication": {
+    "anonymous": 401,
+    "signed_in_missing_csrf": 403,
+    "signed_in_foreign_origin": 403,
+    "owner_password_unchanged": true,
+    "existing_browser_session_untouched": true
+  },
+  "submission": {
+    "status": "unverified_proposal",
+    "answer_matches_exact_control": true,
+    "submit_seconds": 0.122,
+    "cleanup_confirmed": true,
+    "original_state_restored": true,
+    "private_settings_preserved": true
+  },
+  "cancellation": {
+    "status": "cancelled",
+    "proposal_withheld": true,
+    "cancel_flag_confirmed": true,
+    "resource_guard_triggered": false,
+    "cancel_to_final_seconds": 6.3933,
+    "cleanup_confirmed": true,
+    "original_state_restored": true
+  },
+  "original_model_identity_restored": true,
+  "private_settings_preserved": true,
+  "tests": {
+    "methods": 992,
+    "optional_skips": 15,
+    "result": "passed",
+    "mcp_schema_lint": "passed",
+    "http_test_methods": 7
+  },
+  "retained_schema_failure": "programming_job.action lacked a description; fixed with an annotated description and regression.",
+  "source_hashes": {
+    "web/routes_programmer.py": "e0eca01ecd8dd9774a6b12e68dc5d34a59d2cdb306c39cbc86825aad54b5957f",
+    "web/app.py": "d5982df5697961f6af44f9cb8c957e3d1cda65407ecbe4cf344e67273bd6207c",
+    "web/gemma_helper_mcp_server.py": "cad213088836767ed2743db2e47b82b134d0f2cee551c61010896787bfc069f5",
+    "web/access.py": "29c241eec30908cfae4bdaaffab15ee93c19db35d2e7c1c768980dc51b8c3ea4",
+    "web/access_sessions.py": "e06351c2b071e2cb7e2c5a35f838150f2b666d3663326dd9c861f68cd9eefa32",
+    "web/tool_checks.py": "d6f4bdb40054b5dd8251c3dcf9feb39a83c91f01a2f962502791145b0860a45c",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "programmer_jobs.py": "ac3306a7c9240f56185cbf69507c0b5b4ffe483c8adf16a1bb8e2c4cee4bee5f",
+    "programmer_receipts.py": "0aa214b9fb5ab31ab2104b2ae840dad631b26b3dac812f54efcebced239c0dcd",
+    "programmer_runtime.py": "789fb3b5cc73d1753bf69784652f4706a6636ccd864c74ed6d8f2c24a15f2a0c",
+    "programmer_work.py": "e665a820d18bae1dbfc976d50bbec67cb41d27adaa04298dda04d54d7d8cb729",
+    "programmer_config.py": "6b92d99fb7c5ca5dc4f73c3330ddb12d5c628d1b27e40db52bb9116e749dfffd",
+    "tests/test_programmer_http.py": "95b202806d36ca5acfcb5bfa6ae9634fe476fdd69b2285dca433a60b464ad38d"
+  },
+  "limitations": [
+    "Backend HTTP bridge, not yet a browser job interface or physical voice qualification.",
+    "Real HTTP controls used a separate synthetic authenticated server, not the owner browser session or production web restart.",
+    "Timing includes model switching/restoration and polling; no paired speedup or active-engine Stop latency claim.",
+    "No automatic code application, normal chat routing change or Large hardware qualification."
+  ]
+}

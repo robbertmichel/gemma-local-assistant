@@ -223,6 +223,8 @@ The SSH helper exposes `programming_job`: use `action="submit"` with `task`, the
 
 Small and Intel have both passed actual M5 submission/polling checks; Small also passed remote cancellation. Keep the worker Mac awake with its lid open during a job. Its owned awake lease prevents ordinary idle sleep. Reconnect/restart the Gemma Helper MCP connection to discover the new tool after updating; no new model installation is needed on either client.
 
+The app also exposes `POST /api/programmer/jobs` with the same arguments. It requires the signed-in owner's session and request token; the normal page's `fetch` wrapper supplies that token for same-origin calls. It accepts JSON only, rejects malformed/duplicate/unknown fields and never retries a submission or changes hosts automatically. The browser job interface is still being prepared. This backend API does not change ordinary conversation/file routing or apply proposed code.
+
 All settings live in `[programmer]` in private `gemma.ini`. The feature defaults disabled; `configure_programmer.py --disable` prevents new jobs without revoking status/cancel for existing jobs. The current qualification is M5/24 GiB Medium only. Large remains the selected Qwen family, with its own future hardware/settings qualification.
 
 Dory and Mistral are retired candidates, and the Dory BF16 follow-up is cancelled. Their [comparison results](../benchmarks/checker-base-results.md) and benchmark source remain historical evidence. The former `dory_work.py` command and optional installer hooks are recoverable from Git revision `2698a37`; they are no longer part of the current installation. Replaying a historical trial needs its pinned assets and compatible source, rather than a current live-worker claim.
