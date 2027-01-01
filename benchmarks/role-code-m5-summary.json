@@ -1,0 +1,668 @@
+{
+  "version": 1,
+  "machine": "M5 / 24 GB",
+  "scope": "Three fresh harder coding tasks; no production edits or final main-assistant qualification",
+  "source_hashes": {
+    "benchmarks/role-comparison-plan.json": "380034caa6fc43c116ff1447549c8295bbec87533335aaa4d623d2ec8546baeb",
+    "benchmarks/role_cases.py": "897d92ea98405052ae7b09256de763fb87a8ed337c6a44650ebabaa5169fe410",
+    "benchmarks/role_probe.py": "409ed98fbcbf504460a47b77ace32a88433ea5fbdc6abe637a7995ad16da4eba",
+    "benchmarks/role_runtime.py": "d5c84156c178ef731ef8c6b2feade62bd243add79ad125d5ebf974535588ca11",
+    "benchmarks/role_worker.py": "915040a5c68f859c0bc7755caa7446309b1c4a20ef122a01badbfa1a8ea3f873",
+    "benchmarks/role_bundle.py": "8ef3a91c01cd91e40aa52d4957da2e43ba6cea479c78d09f53ad5b98c0a59111",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+    "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+    "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+    "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "benchmarks/role_schema_cases.py": "2397f6bd924f0bb2f5880bff867a2983ebd66803094f7712b21c79e98441d454",
+    "benchmarks/role_schema_bundle.py": "977327a469392e01b87e38bab700f88d4ca53cd40dbff918be1a5e85fbaa6928",
+    "benchmarks/role_sdk_payload.py": "1586dd12b662fa70d8eb68fc269d791cea5c1e1529a8499dd433498120237b31",
+    "benchmarks/role_sdk_runtime.py": "f9e447a9e3d860b0873d04a5e55f1a997000c63d061ccc6eca078ae27903fe8c",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "benchmarks/role_code_cases.py": "52805f4b1cf0aa50c762cc90f8ff19c7dc25fd76730c6f7d47537f6c4c2f8088",
+    "benchmarks/repo_case.py": "3b8d132c166150262c6911b79fe3dfaad82e5af09af5eb6fa516341aed19a242",
+    "benchmarks/repo_eval.py": "fe9c49e32fee235af6ae04570e361b24e714f336c54ed02a49c4a4ea0317e8b1",
+    "benchmarks/role_code_bundle.py": "9fc3f99da337c976afa1ca22604e6466dbf2b6c672e2061821f2fdb02a79c94d",
+    "benchmarks/role_code_worker.py": "19ffd938008a5289cb14fd0aaa6bfaffcbecb2d25c25a7e9f07d670764b67a97"
+  },
+  "fixture_hashes": {
+    "cases.json": "814c562bdf41ee52c3e21c401437d9de0306f9f8125d24ca204162c8c9c239ec",
+    "preflight.json": "c74068aa4c902e6e38f85357eb1c2560eea160da52b46346bce112a348510973"
+  },
+  "policy": {
+    "task_seconds": 600,
+    "output_tokens": 2048,
+    "attempt_limit": 3,
+    "feedback": "Public checks only; hidden scoring after all generation",
+    "order": "Same three fresh tasks per stack; one worker; no code applied to production"
+  },
+  "models": [
+    {
+      "name": "gemma-native",
+      "status": "complete",
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 3.035481832921505,
+      "tasks": [
+        {
+          "id": "strict-eur-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 15.643950457917526,
+              "server_cpu_core_seconds": 1.745499541666667,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 11.426770125050098,
+              "server_cpu_core_seconds": 2.6413699583333337,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 2,
+          "task_seconds": 27.320906624896452,
+          "stop_reason": null
+        },
+        {
+          "id": "dependency-order-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 22.02011925005354,
+              "server_cpu_core_seconds": 2.516485666666666,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 23.318178583169356,
+              "server_cpu_core_seconds": 3.6860010416666658,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 24.806787625188008,
+              "server_cpu_core_seconds": 3.566038166666667,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": null,
+          "task_seconds": 70.45327087515034,
+          "stop_reason": null
+        },
+        {
+          "id": "two-file-ledger-v1",
+          "kind": "repository",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 15.431419708998874,
+              "server_cpu_core_seconds": 2.395796083333332,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 15.540023582987487,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 1,
+      "final_correct": 1,
+      "task_median_seconds": 27.320906624896452,
+      "total_cpu_core_seconds": 16.55119045833333,
+      "resources": {
+        "whole_host_min_available": 3769614336,
+        "sampled_process_tree_peak_rss_bytes": 9182314496,
+        "sampled_process_tree_peak_physical_bytes": 3128894896,
+        "host_swap_start_bytes": 2171797504,
+        "host_swap_end_bytes": 2171797504,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": 15.540023582987487
+    },
+    {
+      "name": "qwen",
+      "status": "complete",
+      "context": 8192,
+      "reasoning_effort": "none",
+      "load_seconds": 10.29708220786415,
+      "tasks": [
+        {
+          "id": "strict-eur-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 11.590287040919065,
+              "server_cpu_core_seconds": 6.4533357916666665,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 12.352332500042394,
+              "server_cpu_core_seconds": 6.325212541666668,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": true,
+          "selected_proposal": 2,
+          "task_seconds": 24.115438374923542,
+          "stop_reason": null
+        },
+        {
+          "id": "dependency-order-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 82.71240583295003,
+              "server_cpu_core_seconds": 44.82998370833333,
+              "public_status": "rejected",
+              "hidden_status": "rejected",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 23.910580374998972,
+              "server_cpu_core_seconds": 11.673684749999985,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 2,
+          "task_seconds": 106.73886270797811,
+          "stop_reason": null
+        },
+        {
+          "id": "two-file-ledger-v1",
+          "kind": "repository",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 16.894640875048935,
+              "server_cpu_core_seconds": 8.000861125000014,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 16.975474334089085,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 1,
+      "final_correct": 2,
+      "task_median_seconds": 24.115438374923542,
+      "total_cpu_core_seconds": 77.28307791666667,
+      "resources": {
+        "whole_host_min_available": 4266262528,
+        "sampled_process_tree_peak_rss_bytes": 2503557120,
+        "sampled_process_tree_peak_physical_bytes": 9882000200,
+        "host_swap_start_bytes": 2171797504,
+        "host_swap_end_bytes": 2171797504,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": 16.975474334089085
+    },
+    {
+      "name": "dory2",
+      "status": "complete",
+      "context": 4096,
+      "reasoning_effort": "none",
+      "load_seconds": 1.5210077499505132,
+      "tasks": [
+        {
+          "id": "strict-eur-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 22.464940124889836,
+              "server_cpu_core_seconds": 2.3596987499999997,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 23.14286445803009,
+              "server_cpu_core_seconds": 2.604601,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 24.38765791617334,
+              "server_cpu_core_seconds": 2.646140833333334,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": null,
+          "task_seconds": 70.27527579199523,
+          "stop_reason": null
+        },
+        {
+          "id": "dependency-order-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 30.767910833004862,
+              "server_cpu_core_seconds": 3.216154249999999,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 31.96719350013882,
+              "server_cpu_core_seconds": 3.7228621666666655,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 3,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 34.44871620810591,
+              "server_cpu_core_seconds": 4.128780333333335,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 3,
+          "task_seconds": 97.4948231659364,
+          "stop_reason": null
+        },
+        {
+          "id": "two-file-ledger-v1",
+          "kind": "repository",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 32.087943125050515,
+              "server_cpu_core_seconds": 3.0253547083333316,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 32.17807879205793,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 1,
+      "final_correct": 1,
+      "task_median_seconds": 70.27527579199523,
+      "total_cpu_core_seconds": 21.703592041666663,
+      "resources": {
+        "whole_host_min_available": 9886810112,
+        "sampled_process_tree_peak_rss_bytes": 3843031040,
+        "sampled_process_tree_peak_physical_bytes": 804213104,
+        "host_swap_start_bytes": 2171797504,
+        "host_swap_end_bytes": 2146631680,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": 32.17807879205793
+    },
+    {
+      "name": "mistral",
+      "status": "complete",
+      "context": 8192,
+      "reasoning_effort": "low",
+      "load_seconds": 4.666546750115231,
+      "tasks": [
+        {
+          "id": "strict-eur-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 55.431521166116,
+              "server_cpu_core_seconds": 40.56790983333333,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 55.602380957920104,
+          "stop_reason": null
+        },
+        {
+          "id": "dependency-order-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": false,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 110.74338420806453,
+              "server_cpu_core_seconds": 87.079483375,
+              "public_status": "incomplete_response",
+              "hidden_status": "incomplete_response",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": null,
+          "task_seconds": 110.79856441682205,
+          "stop_reason": "incomplete_response"
+        },
+        {
+          "id": "two-file-ledger-v1",
+          "kind": "repository",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 36.675312750041485,
+              "server_cpu_core_seconds": 26.20560337499998,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": true,
+          "final_correct": true,
+          "selected_proposal": 1,
+          "task_seconds": 36.80763483303599,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 2,
+      "final_correct": 2,
+      "task_median_seconds": 55.602380957920104,
+      "total_cpu_core_seconds": 153.85299658333332,
+      "resources": {
+        "whole_host_min_available": 4214734848,
+        "sampled_process_tree_peak_rss_bytes": 2177187840,
+        "sampled_process_tree_peak_physical_bytes": 9902087008,
+        "host_swap_start_bytes": 2146631680,
+        "host_swap_end_bytes": 2146631680,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": 36.80763483303599
+    },
+    {
+      "name": "gemma-litert",
+      "status": "complete",
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 5.558191207936034,
+      "tasks": [
+        {
+          "id": "strict-eur-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 6.35635616700165,
+              "server_cpu_core_seconds": 0.2160749166666669,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 1,
+          "task_seconds": 6.456975542008877,
+          "stop_reason": null
+        },
+        {
+          "id": "dependency-order-v1",
+          "kind": "function",
+          "arm": "implementation",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 17.80957879195921,
+              "server_cpu_core_seconds": 0.6299658749999995,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": false,
+          "selected_proposal": 1,
+          "task_seconds": 17.923212625086308,
+          "stop_reason": null
+        },
+        {
+          "id": "two-file-ledger-v1",
+          "kind": "repository",
+          "arm": "seeded_repair",
+          "attempts": [
+            {
+              "proposal": 1,
+              "complete": true,
+              "public_pass": false,
+              "hidden_pass": false,
+              "correct": false,
+              "wall_seconds": 15.01356929121539,
+              "server_cpu_core_seconds": 1.3789221250000008,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            },
+            {
+              "proposal": 2,
+              "complete": true,
+              "public_pass": true,
+              "hidden_pass": true,
+              "correct": true,
+              "wall_seconds": 15.044423250015825,
+              "server_cpu_core_seconds": 1.5272137916666662,
+              "public_status": "complete",
+              "hidden_status": "complete",
+              "error_type": null
+            }
+          ],
+          "first_correct": false,
+          "final_correct": true,
+          "selected_proposal": 2,
+          "task_seconds": 30.244713000021875,
+          "stop_reason": null
+        }
+      ],
+      "first_correct": 0,
+      "final_correct": 1,
+      "task_median_seconds": 17.923212625086308,
+      "total_cpu_core_seconds": 3.7521767083333333,
+      "resources": {
+        "whole_host_min_available": 5368545280,
+        "sampled_process_tree_peak_rss_bytes": 1161035776,
+        "sampled_process_tree_peak_physical_bytes": 3073298728,
+        "host_swap_start_bytes": 2146631680,
+        "host_swap_end_bytes": 2146631680,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      },
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "shared_success_median_seconds": 30.244713000021875
+    }
+  ],
+  "limits": [
+    "Two implementations and one two-file seeded repair, one trial per stack; no comprehensive project-agent or language breadth claim.",
+    "600-second task / 2,048 output-token ceiling and at most three public proposals; hidden checks executed only after generation ends for all stacks.",
+    "Same tasks fit all prompts, practical contexts remain Native/SDK 16K, Splash 8K, Dory 4K. Incomplete context/output responses are retained.",
+    "Video was switched off during Dory coding by the owner; timing conditions are not matched idle/video controls. Host preflight/diagram checks also overlap.",
+    "Task timings include permitted repairs/checks and wrong answers. Compare successful shared tasks separately; do not infer whole-app speed from these medians.",
+    "CPU is sampled server-tree core-seconds, not energy; RSS/charged/Metal overlap, whole-host available is remaining RAM.",
+    "Swap ending growth is not sampled peak; cleanup/exact restoration is required regardless of correctness."
+  ],
+  "shared_success_task_ids": [
+    "two-file-ledger-v1"
+  ]
+}

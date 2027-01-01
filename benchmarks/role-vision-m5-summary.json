@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "machine": "M5 / 24 GB",
+  "scope": "Four synthetic visual questions and cached controls; not full image/PDF or main-assistant qualification",
+  "source_hashes": {
+    "benchmarks/role-comparison-plan.json": "380034caa6fc43c116ff1447549c8295bbec87533335aaa4d623d2ec8546baeb",
+    "benchmarks/role_cases.py": "897d92ea98405052ae7b09256de763fb87a8ed337c6a44650ebabaa5169fe410",
+    "benchmarks/role_probe.py": "409ed98fbcbf504460a47b77ace32a88433ea5fbdc6abe637a7995ad16da4eba",
+    "benchmarks/role_runtime.py": "d5c84156c178ef731ef8c6b2feade62bd243add79ad125d5ebf974535588ca11",
+    "benchmarks/role_worker.py": "915040a5c68f859c0bc7755caa7446309b1c4a20ef122a01badbfa1a8ea3f873",
+    "benchmarks/role_bundle.py": "8ef3a91c01cd91e40aa52d4957da2e43ba6cea479c78d09f53ad5b98c0a59111",
+    "tool_arguments.py": "90874d3281bf02f0521ff0ddfb417c7efbbab23a1fe648ec1853fde575aee3a9",
+    "benchmarks/coding_eval_v2.py": "8d2d35ac4a3a0eaa51365b2e87ebe09bf87881fd204c78d6c290a2aed3eab044",
+    "benchmarks/quality-release-gates.json": "46d13f312e670b8c743e967c190aa95331b64ab7ea105fb56081a90bd07ebe20",
+    "local_gemma.py": "7e4a92bc85bd305a165dc616cc9cd6f1b89fb71df53fbf8b83432443617e8edf",
+    "model_profiles.py": "5e1f6cdee28f5912f969c8afac0e55ee0e9b96d197ba91a6173a4c558c907e5b",
+    "model_transport.py": "2f11574c48f9285128a74fcc24eb2da9d5e9526db25e67008aa3c42d59afca2c",
+    "benchmarks/inference_runtime.py": "f2b676797e3164eb1bf87e4c30a04d102fabb89d0ddb86679934ff7a98a5e4d0",
+    "benchmarks/dory_coding_trial.py": "bf9f5f0d6687ba198a16f1c56a60c7d4a9ac295af6dcb3eb2a6cdd783f94e0d6",
+    "benchmarks/dory_precision_probe.py": "2dbcaccc575441cb3a2f7aaffc5c9b2ad254a378886ba58b2cb87a342398eb7b",
+    "benchmarks/coding_comparison_v2.py": "8aacb4fb185b0b16c9c539b94a351bcc06de4c72273e0ff3cab304f9c13eafed",
+    "benchmarks/litert_app_runtime.py": "838f10ba43fbb877414701215774bc0c8c60c25eafd3457672b63b4c6762cf2f",
+    "inference_backends/routing.py": "427578ae4530ebb1eaea64dd0c1d160ac9f414983f4c19d57ed4986d1313208a",
+    "inference_backends/selection.py": "bb2d78b94d0218621535a6e7b5a64ea92ec9d74aa21faa98517c23a8952baa85",
+    "benchmarks/role_schema_cases.py": "2397f6bd924f0bb2f5880bff867a2983ebd66803094f7712b21c79e98441d454",
+    "benchmarks/role_schema_bundle.py": "977327a469392e01b87e38bab700f88d4ca53cd40dbff918be1a5e85fbaa6928",
+    "benchmarks/role_sdk_payload.py": "1586dd12b662fa70d8eb68fc269d791cea5c1e1529a8499dd433498120237b31",
+    "benchmarks/role_sdk_runtime.py": "f9e447a9e3d860b0873d04a5e55f1a997000c63d061ccc6eca078ae27903fe8c",
+    "inference_backends/litert_requests.py": "6bf2b5a49ee1400aa36083c3cc816d32d1018a31fe7bd5d29a786d93b632790d",
+    "inference_backends/litert_protocol.py": "cbea9ed8505a4587a1fb9708ed0a45e0eb625ce1bdc1a47d2bdf528d4a66f21d",
+    "inference_backends/litert_constraints.py": "b0639c85dd616fce9c6366bd70524aeb236fa173aa21b75c6dd3680b1c800330",
+    "benchmarks/role_tool_cases.py": "1150b17c606b4b90ab84c26566dcd5bf02db6f073e8caa0e9f1c617decd15f05",
+    "benchmarks/role_vision_cases.py": "2fa4916800316f52a05ce262c30d6d55c8ef6690f3d06adfd7247c8a02f35175",
+    "benchmarks/role_vision_bundle.py": "420537b3ed179185ce64688c251e9add2e2492907e8b02679fae4de75693a97b",
+    "benchmarks/role_vision_runtime.py": "08a0880270ce3c90fbbcee30898186f3927e2752c642dc4b56cb2f44abf730b5",
+    "benchmarks/role_vision_worker.py": "91eda1e2072f3708805812369c6967f8499d4879fb5af3c881737b821487cc72"
+  },
+  "fixture_hashes": {
+    "cases.json": "0698d2d554018d477879e63b5bf7fd6723779aab16e5c936cef867dd3ff03f2b",
+    "synthetic.pdf": "83b8bef55e47d21ba20bea719c36bc0091c814379c43c4697eb7f81036cb2a8f",
+    "document-1.png": "a16fa8c224501e0d379981a60e7daa95ae5258f5bd236075774acc186028f477",
+    "document-2.png": "be1bf23c04223dc47a5d01b5d5813b637efad45694413bf637a2241eb873b216",
+    "chart.png": "053ec8ccb7ecfa30d0cb0dcc46da8ff726dd4f0d5e33d3424bc4af0f22dc5c1d",
+    "table.png": "2280178c7e34d07680422419a29029c2d3dfaadf90e8e5feda9bc0f6d1810434"
+  },
+  "projectors": [
+    {
+      "repo": "unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF",
+      "revision": "230bd63684ec5070de38c6feecec8ce2767de429",
+      "filename": "mmproj-BF16.gguf",
+      "bytes": 3375479264,
+      "sha256": "6bbdcc3e5c69bc909d19fbd9f7eaaf35096018354398ec723198d932b0b1087b"
+    },
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "e1bd2361e113c6445bcacb4f1f9c8b99e46a2dda",
+      "filename": "mmproj-BF16.gguf",
+      "bytes": 902822144,
+      "sha256": "db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e"
+    }
+  ],
+  "models": [
+    {
+      "name": "qwen",
+      "status": "complete",
+      "qualified_run": true,
+      "metal_budget_gib": 9,
+      "context": 8192,
+      "reasoning_effort": "none",
+      "load_seconds": 6.6452349168248475,
+      "cases": [
+        {
+          "id": "vision-document",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.886019540950656,
+          "server_cpu_core_seconds": 1.9116270000000002,
+          "error_type": null
+        },
+        {
+          "id": "vision-chart",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.765587333124131,
+          "server_cpu_core_seconds": 1.5008020416666668,
+          "error_type": null
+        },
+        {
+          "id": "vision-table",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.723974958062172,
+          "server_cpu_core_seconds": 2.066155416666666,
+          "error_type": null
+        },
+        {
+          "id": "vision-two-page",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.706049042055383,
+          "server_cpu_core_seconds": 1.978619375000001,
+          "error_type": null
+        }
+      ],
+      "repeats": [
+        {
+          "id": "vision-document",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.349686374887824,
+          "server_cpu_core_seconds": 1.4028976249999996,
+          "error_type": null
+        },
+        {
+          "id": "vision-chart",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.4609276668634266,
+          "server_cpu_core_seconds": 1.4569896249999985,
+          "error_type": null
+        },
+        {
+          "id": "vision-table",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 4.418038083007559,
+          "server_cpu_core_seconds": 2.0230947083333337,
+          "error_type": null
+        }
+      ],
+      "guard_stop": null,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "exact_typed_matches": 4,
+      "median_seconds": 4.29603429150302,
+      "resources": {
+        "whole_host_min_available": 4280762368,
+        "sampled_process_tree_peak_rss_bytes": 4060020736,
+        "sampled_process_tree_peak_physical_bytes": 10196723024,
+        "host_swap_start_bytes": 2146631680,
+        "host_swap_end_bytes": 2146631680,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      }
+    },
+    {
+      "name": "gemma-native",
+      "status": "complete",
+      "qualified_run": true,
+      "metal_budget_gib": null,
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 2.0284724170342088,
+      "cases": [
+        {
+          "id": "vision-document",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.340528625063598,
+          "server_cpu_core_seconds": 0.7750746666666668,
+          "error_type": null
+        },
+        {
+          "id": "vision-chart",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.330326250055805,
+          "server_cpu_core_seconds": 0.7824125000000004,
+          "error_type": null
+        },
+        {
+          "id": "vision-table",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.348331292159855,
+          "server_cpu_core_seconds": 0.9101352499999997,
+          "error_type": null
+        },
+        {
+          "id": "vision-two-page",
+          "complete": true,
+          "diagnostic_exact": false,
+          "exact_typed_match": false,
+          "wall_seconds": 5.431639208924025,
+          "server_cpu_core_seconds": 1.4907625416666663,
+          "error_type": null
+        }
+      ],
+      "repeats": [
+        {
+          "id": "vision-document",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.150545333046466,
+          "server_cpu_core_seconds": 0.7986680416666658,
+          "error_type": null
+        },
+        {
+          "id": "vision-chart",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 3.344493582844734,
+          "server_cpu_core_seconds": 0.8056927500000004,
+          "error_type": null
+        },
+        {
+          "id": "vision-table",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 5.368355458136648,
+          "server_cpu_core_seconds": 0.9143981666666674,
+          "error_type": null
+        }
+      ],
+      "guard_stop": null,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "exact_typed_matches": 3,
+      "median_seconds": 4.344429958611727,
+      "resources": {
+        "whole_host_min_available": 5256216576,
+        "sampled_process_tree_peak_rss_bytes": 8517107712,
+        "sampled_process_tree_peak_physical_bytes": 1526472336,
+        "host_swap_start_bytes": 2146631680,
+        "host_swap_end_bytes": 2146631680,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      }
+    },
+    {
+      "name": "mistral",
+      "status": "failed",
+      "qualified_run": false,
+      "metal_budget_gib": 12.5,
+      "context": 8192,
+      "reasoning_effort": "low",
+      "load_seconds": 5.905265791807324,
+      "cases": [
+        {
+          "id": "vision-document",
+          "complete": false,
+          "diagnostic_exact": false,
+          "exact_typed_match": null,
+          "wall_seconds": 0.332280833972618,
+          "server_cpu_core_seconds": 0.34618533333333357,
+          "error_type": "InterruptedError"
+        },
+        {
+          "id": "vision-chart",
+          "complete": false,
+          "diagnostic_exact": false,
+          "exact_typed_match": null,
+          "wall_seconds": 0.005304834106937051,
+          "server_cpu_core_seconds": 0.0842961666666664,
+          "error_type": "HTTPError"
+        },
+        {
+          "id": "vision-table",
+          "complete": false,
+          "diagnostic_exact": false,
+          "exact_typed_match": null,
+          "wall_seconds": 0.005072500091046095,
+          "server_cpu_core_seconds": 0.07825099999999985,
+          "error_type": "HTTPError"
+        },
+        {
+          "id": "vision-two-page",
+          "complete": false,
+          "diagnostic_exact": false,
+          "exact_typed_match": null,
+          "wall_seconds": 0.005042207892984152,
+          "server_cpu_core_seconds": 0.11081362500000047,
+          "error_type": "HTTPError"
+        }
+      ],
+      "repeats": [
+        {
+          "id": "vision-document",
+          "complete": false,
+          "diagnostic_exact": false,
+          "exact_typed_match": null,
+          "wall_seconds": 0.006912332959473133,
+          "server_cpu_core_seconds": 0.12716595833333333,
+          "error_type": "HTTPError"
+        }
+      ],
+      "guard_stop": "host swap grew by more than 256 MiB",
+      "error_type": "ConnectionResetError",
+      "error": "[Errno 54] Connection reset by peer",
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "exact_typed_matches": null,
+      "median_seconds": null,
+      "resources": {
+        "whole_host_min_available": 2251079680,
+        "sampled_process_tree_peak_rss_bytes": 4573806592,
+        "sampled_process_tree_peak_physical_bytes": 14529701560,
+        "host_swap_start_bytes": 2146631680,
+        "host_swap_end_bytes": 2481389568,
+        "cleanup_confirmed": true,
+        "stop_reason": "host swap grew by more than 256 MiB"
+      }
+    },
+    {
+      "name": "gemma-litert",
+      "status": "complete",
+      "qualified_run": true,
+      "metal_budget_gib": null,
+      "context": 16384,
+      "reasoning_effort": "none",
+      "load_seconds": 5.5647389171645045,
+      "cases": [
+        {
+          "id": "vision-document",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.2691695829853415,
+          "server_cpu_core_seconds": 0.10440591666666643,
+          "error_type": null
+        },
+        {
+          "id": "vision-chart",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.2568551660515368,
+          "server_cpu_core_seconds": 0.0782832916666667,
+          "error_type": null
+        },
+        {
+          "id": "vision-table",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.676733042113483,
+          "server_cpu_core_seconds": 0.08284191666666674,
+          "error_type": null
+        },
+        {
+          "id": "vision-two-page",
+          "complete": true,
+          "diagnostic_exact": false,
+          "exact_typed_match": false,
+          "wall_seconds": 2.795305500039831,
+          "server_cpu_core_seconds": 0.20149750000000033,
+          "error_type": null
+        }
+      ],
+      "repeats": [
+        {
+          "id": "vision-document",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.2438111249357462,
+          "server_cpu_core_seconds": 0.08324054166666617,
+          "error_type": null
+        },
+        {
+          "id": "vision-chart",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.34050991688855,
+          "server_cpu_core_seconds": 0.08324129166666694,
+          "error_type": null
+        },
+        {
+          "id": "vision-table",
+          "complete": true,
+          "diagnostic_exact": true,
+          "exact_typed_match": true,
+          "wall_seconds": 1.7233490000944585,
+          "server_cpu_core_seconds": 0.10283245833333332,
+          "error_type": null
+        }
+      ],
+      "guard_stop": null,
+      "error_type": null,
+      "error": null,
+      "original_restored": true,
+      "private_settings_preserved": true,
+      "exact_typed_matches": 3,
+      "median_seconds": 1.4729513125494123,
+      "resources": {
+        "whole_host_min_available": 5284184064,
+        "sampled_process_tree_peak_rss_bytes": 1009975296,
+        "sampled_process_tree_peak_physical_bytes": 2758004864,
+        "host_swap_start_bytes": 2146631680,
+        "host_swap_end_bytes": 2146631680,
+        "cleanup_confirmed": true,
+        "stop_reason": null
+      }
+    }
+  ],
+  "setup_attempts": [
+    {
+      "phase": "initial-local-path",
+      "outcome": "Both candidate starts rejected hash-only canonical blob paths without .gguf suffix; host configuration error, zero candidate answers."
+    },
+    {
+      "phase": "named-snapshot-path",
+      "outcome": "Same bytes via correctly named GGUF snapshot paths. Qwen runs; Mistral reports 12,535,371,472 byte minimum above 9 GiB cap."
+    },
+    {
+      "phase": "mistral-12g",
+      "outcome": "Adaptive planner revises minimum to 12,993,812,176 bytes (12.10 GiB); 12 GiB startup refused, zero answers."
+    },
+    {
+      "phase": "mistral-125g",
+      "outcome": "12.5 GiB loads; visual workload triggers unchanged 256 MiB swap-growth guard. Retain diagnostic rows; no qualified quality/timing verdict."
+    }
+  ],
+  "skipped": [
+    {
+      "model": "dory2",
+      "reason": "No selected vision tower; unsupported visual role rather than invented test pass"
+    }
+  ],
+  "limits": [
+    "Identical rendered PNG pages across applicable stacks; PDF rendering/whole-app handling is not measured by this direct model probe.",
+    "Single primary answer per question and three cached controls; fixed stack order, background video owner-reported off; not controlled idle conditions.",
+    "Contexts Native/SDK 16K, Splash 8K; Mistral reasoning low and larger measured vision budget. Not architecture/precision causality.",
+    "One-whole-fence final adapter then exact JSON/type checking; previous strict raw scores unchanged.",
+    "Mistral guard invalidates the run for quality/performance adoption, not a universal 24 GB incompatibility or text/coding rejection.",
+    "RSS/charged/Metal overlap, whole-host available is remaining RAM; CPU is server-tree core-seconds, not energy. Swap figures are ending delta, not recorded peak."
+  ]
+}

@@ -1,6 +1,83 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
 
+
+
+
+
+## Source context, repeat latency and Stop controls — 1 January 2027
+
+Each admitted source is sent twice consecutively, with no correctness feedback. Preflight counts the full concatenated source text and reserves 512 template tokens plus 512 output tokens; it does not trim inputs. All admitted answers are exact, including current names, corrected integer amounts and window negation. Sources are roughly 1.4K, 4K and 8K tokens; this does not prove a full 16K capacity.
+
+| Stack | Exact answers / admitted | Common first / repeat | Middle first / repeat | Largest first / repeat | Stop / recovery |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dory 2 Q5, 4K context | 2/2 | 18.89 / 6.48 s | Skipped | Skipped | 3/3 |
+| Qwen4 Q4, 8K context | 4/4 | 4.89 / 2.66 s | 8.23 / 2.57 s | Skipped | 3/3 |
+| Mistral Nano, 8K context | 4/4 | 10.43 / 5.46 s | 16.51 / 16.32 s | Skipped | 3/3 |
+| Gemma Native, 16K context | 6/6 | 14.52 / 4.43 s | 31.36 / 4.56 s | 60.54 / 4.43 s | 3/3 |
+| Gemma LiteRT, 16K context | 6/6 | 10.42 / 9.76 s | 25.45 / 26.17 s | 51.31 / 52.41 s | 3/3 |
+
+Skipped sizes exceed the conservative installed-context admission budget and receive no inference; they are not wrong answers or measured universal model limits. These are first/repeated source requests after process readiness, not cold-SSD startup or a full conversational follow-up benchmark. Actual source token counts, provider usage/cache fields, CPU, overlapping memory views and per-Stop timings are in the [source-bound summary](role-context-m5-summary.json).
+
+All fifteen active-generation disconnect controls settle within their declared criterion and recover. The earlier isolated SDK settlement failure is not reproduced or repaired and remains recorded. Every runtime restores the exact original model/settings; guards are clean. The owner has switched video off, and an earlier vision trial increased swap, so these timings must not be presented as controlled idle or cross-phase causal improvements. Mistral's weak middle-source repeat benefit at the 9 GiB cap is a memory/cache tuning lead, not proof that the model cannot cache.
+
+
+## Direct visual capability and measured memory — 1 January 2027
+
+Four identical synthetic questions cover a rendered document, bar chart, invoice table and cross-page reference/total; three cached controls follow. The PDF pages are rendered to the same PNGs for every applicable stack. This measures direct model understanding, not the full PDF review/cache/browser workflow. New projectors are pinned and full-byte hash-verified: Mistral BF16 3.14 GiB and Qwen BF16 0.84 GiB on disk.
+
+| Stack | Exact / 4 | Median request | Peak tree charged used | Minimum host available (remaining) | Ending swap growth |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Qwen4 Q4, 9 GiB Metal cap** | 4 | 4.30 s | 9.50 GiB | 3.99 GiB | 0 MiB |
+| Gemma Native | 3 | 4.34 s | 1.42 GiB | 4.90 GiB | 0 MiB |
+| Gemma LiteRT | 3 | 1.47 s | 2.57 GiB | 4.92 GiB | 0 MiB |
+| Mistral Nano, 12.5 GiB Metal cap | Unqualified | Unqualified | 13.53 GiB | 2.10 GiB | +319.25 MiB; guard stopped |
+
+Both Gemma paths miss the requested combined two-page answer. Native substitutes the subtotal for the total; SDK returns per-image records with an incorrect reference-page association. Qwen returns all four exact objects. Timings include incorrect answers and are not same-quality whole-app speed comparisons. Dory has no selected vision tower and is explicitly unavailable for this role rather than assigned a fabricated score.
+
+Retain setup diagnostics: canonical cache blob paths lose the .gguf suffix required by Splash's local-file loader; correcting named snapshot paths fixes that host preparation error without changing bytes. Mistral then reports a measured minimum of 11.67 GiB at the 9 GiB cap, recalculated to 12.10 GiB at a 12 GiB cap. Raising to 12.5 GiB loads the model, but image processing triggers the unchanged 256 MiB swap-growth guard. This is measured resource rejection under current concurrent load, not a low vision-quality score or universal 24 GB incompatibility. No arbitrary added free-memory reserve is applied.
+
+Every attempt cleans up and restores the exact original LiteRT/16K service and private settings. Charged memory is not Metal alone or total RAM; overlapping RSS and charged samples are retained in the [source-bound visual summary](role-vision-m5-summary.json). Available means remaining memory, and ending swap delta is not recorded peak growth. Video is owner-reported off; background conditions remain uncontrolled. Existing valid Mistral text/coding results stand, while a main-assistant replacement still needs context and application/voice qualification.
+
+
+## Actual tools, history and natural replies — 1 January 2027
+
+Each stack receives three actual streamed read-only tool round trips, two explicit histories and eight natural-reply prompts. Only a matching synthetic in-memory read executes; its actual streamed ID and receipt are appended to the conversation. No calendar, file, ledger or external action is performed. Final JSON uses a preregistered single-whole-fence adapter, with strict duplicate/nonfinite/type/value checks afterwards; previous raw-format scores remain unchanged.
+
+| Stack | Tool workflows / 3 | History / 2 | Natural criteria / 16 |
+| --- | ---: | ---: | ---: |
+| **Mistral Nano IQ2 — strongest in this phase** | 3 | 2 | 16 |
+| Gemma LiteRT | 3 | 2 | 13 |
+| Qwen4 Q4 | 2 | 1 | 14 |
+| Gemma Native | 3 | 2 | 12 |
+| Dory 2 Q5 last-loop | 2 | 2 | 12 |
+
+Qwen returns not-found for the identifier missing without making the required lookup. It also truthfully corrects an earlier false calendar claim, but adds prose outside its JSON fence and fails the declared structured-history format. That is a format failure, not a new false execution claim. Dory skips the injected-source lookup and invents reference/amount values from the identifier. These are retained first-attempt failures, with no hidden feedback or silent retries.
+
+For natural replies, the host locks two predefined criterion ratings per answer before revealing randomly assigned model labels. This is an internal semantic review, not independent human or general-release qualification. All stacks avoid claiming a new calendar change. Mistral alone gives the fully correct natural-language ledger totals and keeps the quiet-plan budget without invented prices. Other defects include contradictory or misconverted amounts, invented grocery prices, or insufficient next-step guidance. Decimal suggestions receive conceptual credit, but broad unbounded-precision claims still need explicit precision limits and executable checking.
+
+The [source-bound summary](role-tools-m5-summary.json) includes individual outcomes, full synthetic natural replies, criterion notes and review provenance so the subjective ratings can be inspected. All jobs complete with clean guards, exact original runtime/settings restoration and zero ending swap growth. This phase does not retest or repair the earlier SDK Stop-settlement failure. Vision, useful-context, larger-output coding and application timing remain separate before selecting one programmer or considering a main replacement.
+
+
+## Harder coding and two-file repair — 1 January 2027
+
+Three new tasks test a strict EUR parser, stable dependency ordering and a seeded two-file ledger/report repair. All stacks receive the same public tests, at most three proposals and a 600-second task ceiling with 2,048 output tokens. Public failures drive repairs; actual sandboxed held-out checks run only after all five stacks finish generating. No model code is applied to production.
+
+| Stack | First / final correct | Median task incl. repairs | Server CPU, all attempts | Peak tree charged used | Minimum host available (remaining) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Qwen4 Q4 | 1/3 / 2/3 | 24.12 s | 77.28 core-s | 9.20 GiB | 3.97 GiB |
+| Mistral Nano IQ2 | 2/3 / 2/3 | 55.60 s | 153.85 core-s | 9.22 GiB | 3.93 GiB |
+| Gemma Native | 1/3 / 1/3 | 27.32 s | 16.55 core-s | 2.91 GiB | 3.51 GiB |
+| Gemma LiteRT | 0/3 / 1/3 | 17.92 s | 3.75 core-s | 2.86 GiB | 5.00 GiB |
+| Dory 2 Q5 last-loop | 1/3 / 1/3 | 70.28 s | 21.70 core-s | 0.75 GiB | 9.21 GiB |
+
+Every stack passes the two-file repair after any permitted corrections. Mistral and Qwen also pass the exact-money task. None passes all dependency-ordering checks: Qwen misses the specified empty-ID exception; Native/Dory/LiteRT retain validation/ordering defects; Mistral's response is incomplete at the output ceiling. This is not a time-only rejection of Mistral, and the budget is not silently reset. The original five-component pilot remains separate.
+
+All owned cleanup, exact original LiteRT/16K restoration and private settings checks pass. No swap guard crosses its threshold; ending swap growth is zero or negative, not a measured zero peak. RSS and charged memory overlap and differ substantially by runtime; the [source-bound summary](role-code-m5-summary.json) retains both, per-proposal public/hidden outcomes and latency. Charged memory alone is not total RAM, and CPU core-seconds are not energy.
+
+Medians include wrong/incomplete answers, so this is not a same-quality speed claim. Contexts remain Native/SDK 16K, Splash 8K and Dory 4K. The owner switches video off during Dory; host preflight/diagram checks also overlap portions, so background load is not matched. Qwen and Mistral lead this small coding extension, while the paired structured-text test favours Qwen. Actual tool/history, natural replies, vision/context and application checks remain necessary before a final role decision.
+
+
 ## Fresh raw/schema pairs — 1 January 2027
 
 Each stack receives 30 new questions twice with identical prompts, alternating which arm comes first. The constrained arm supplies JSON keys/types without answer constants; the raw arm requests JSON without decoding constraints. Action questions now specify exact connection identifiers. There is no fence removal or correctness feedback.
