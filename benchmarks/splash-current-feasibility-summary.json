@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "scope": "Resolve Small hardware compatibility; retain M5 whole-app investigation gates",
+  "runtime_version": "1.9.3",
+  "runtime_revision": "0f6074d4fb75d46f692ba410fe993916ae7b6cec",
+  "source_hashes": {
+    "runtime/metal/DeviceCapabilities.cpp": "84061199ad8712b239ed4efa6cc55a5f3ffd9907d6c76d67331f2d05158f839b",
+    "runtime/metal/DeviceCapabilities.hpp": "c6ef5dc690f2d09a3e7df4a7f2a9f791b6df90d6e5ef77397262a56c1bb80056",
+    "install/families.py": "90a32819c8b87941827986e67ad51effc100b68116394deffb2cd7941f9d3173",
+    "README.md": "667b300c69c1f498b2878d00e2e59c3d332e598541addc3c3a48372604deb9ec"
+  },
+  "gemma": {
+    "supported_in_pinned_family_registry": false,
+    "decision": "Keep Native/LiteRT for Gemma; no Gemma performance pass claimed."
+  },
+  "m5": {
+    "qwen_supported": true,
+    "role_comparison": "benchmarks/role-code-m5-summary.json",
+    "thinking_comparison": "benchmarks/qwen-thinking-m5-summary.json",
+    "build_comparison": "benchmarks/qwen-local-build-m5-summary.json",
+    "deployment": "Explicit Qwen thinking-low proposals via packaged Splash",
+    "broader_overlap_qualification": "Retained in the active selected-worker and voice-pipeline tasks."
+  },
+  "small": {
+    "hardware": "Apple M1 / 8 GiB",
+    "actual_gpu_family": 7,
+    "required_gpu_family": 9,
+    "result": "Unsupported hardware; rejected before model loading",
+    "returncode": 70,
+    "diagnostic": "error: Splash needs Apple GPU family 9 or newer (M3 or later) on macOS 26.4 or newer; this Mac has Apple M1 (Apple GPU family 7) on macOS 27.2.1 (apple_gpu_family_9_required)",
+    "device_probe_engine_sha256": "7d43f32bb6efdd55a2fd868000da41402660ff33e529d9e1fb39f732d70d2371",
+    "private_settings_preserved": true,
+    "model_pid_preserved": true,
+    "inference": false,
+    "model_downloads": false,
+    "owned_probe_binary_removed": true,
+    "decision": "Keep own Native E2B; no Splash memory/quality qualification."
+  },
+  "intel": {
+    "architecture": "x86_64",
+    "decision": "Keep Native CPU; Splash ARM/Metal prerequisite is unsupported. No inference trial."
+  },
+  "original_todo_ids": [
+    56
+  ],
+  "limits": [
+    "The rejected Small probe does not establish that an alternative unsupported runtime could never work.",
+    "M5 pilot/coding results do not qualify physical voice, whole-app energy or Large hardware.",
+    "Remaining selected-worker first-token/speech/checker overlap and whole-app memory requirements are retained, not waived."
+  ],
+  "remaining_original_todo_ids": [
+    54,
+    55
+  ]
+}
