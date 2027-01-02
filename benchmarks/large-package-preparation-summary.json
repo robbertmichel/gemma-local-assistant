@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "status": "prepared_not_hardware_qualified",
+  "large_defaults_enabled": false,
+  "scope": "Shareable isolated source/setup/coding-and-Stop runner; actual Large inference remains pending.",
+  "requirements": {
+    "native_minimum_unified_memory_gib": 32,
+    "splash_minimum_gpu_family": 9,
+    "splash_minimum_macos": "26.4"
+  },
+  "checks": {
+    "focused_methods": 16,
+    "focused_passed": true,
+    "full_regression_baseline_methods": 1039,
+    "full_regression_baseline_skips": 15,
+    "independently_extracted_reference_tasks": 3,
+    "documented_lean_dependencies_installed_and_imported": true,
+    "private_ini_full_profile_and_auto_metal_budget_validated": true,
+    "production_programmer_stays_disabled": true,
+    "m5_actual_24_gib_admission_blocked": true,
+    "model_loaded_by_preflight": false,
+    "m5_local_hardware_probe_compiled": true,
+    "m5_gpu_family": 10,
+    "large_models_downloaded_on_m5": false,
+    "source_archive_allowlist_and_privacy_tests_passed": true,
+    "inline_user_data_in_archive": false,
+    "results_zip_members": [
+      "summary.json",
+      "README.txt"
+    ]
+  },
+  "trial": {
+    "variants": [
+      "gemma26b-native",
+      "qwen4-splash"
+    ],
+    "context": 16384,
+    "qwen_thinking": "low",
+    "native_thinking": "off",
+    "qwen_metal_budget": "auto",
+    "output_tokens": 6144,
+    "response_seconds": 600,
+    "max_public_only_proposals": 3,
+    "repetitions": 2,
+    "swap_growth_limit_bytes": 268435456,
+    "heldout_scoring": "After ALL generation",
+    "source_setup_command": "python3.13 -m large_trial --setup-run --output NEW_DIRECTORY"
+  },
+  "failure_repairs": [
+    "Missing dynamically imported fixed-reference source added to archive allowlist.",
+    "Direct Clang framework-header lookup fixed with per-process SDKROOT; actual M5 hardware-only compile/run passes.",
+    "Synthetic controller test corrected to mock only caffeinate; actual sandbox reference checks pass.",
+    "An invalid ModelProfile.name assertion in the extraction harness is corrected to actual full-profile equality."
+  ],
+  "source_sha256": {
+    "large_trial/package.py": "2d815c1673a689875638787cbed62dcbc90defb489dd4ebe936e74f35b5f4987",
+    "large_trial/run.py": "87d8b180d7e419ce7991e0a347befcde956bec76e8f0bc8b6e39d04a2c125e12",
+    "large_trial/config.py": "6762de21853e81e40eee8f5387bc6fa4530c417518311918e89dc2904d53bbcd",
+    "large_trial/monitor.py": "5e4cb3cfceecde2780082c597426305f3a1a4d1ae53c6e2a7f8b1da5bcc04366",
+    "large_trial/results.py": "22581ee4984990bdaa498eb4935b595f0ec90e081ce8ae7898becd9879a3da8f",
+    "large_trial/runtimes.py": "45db7ac859b21843a748212414004fadc03dca170bfa5d621108314653b6b5a0",
+    "large_trial/__init__.py": "f557cbc1b4a7394429a12bacf09c994bee2a6c7f8adcbc70fa27cc7dc4d73b77",
+    "large_trial/core.py": "1dcfeba886b1c426d89d0173e90e7882fa94f652c8fd7f8fb820d50b8a2599e7",
+    "large_trial/setup.py": "a9e9cc7b42f944cdc5033d15fa35eb3967a0dab35a249c350ba7759bd557fe58",
+    "large_trial/__main__.py": "3dac9fea0161de0034e6b6537abe48a6f6bf059c45a15d2d8a69aba15484d5e5",
+    "large_trial/preflight.py": "6b2b15fac08ec37647a2b6c7a10695adf291cc055fbd68896873ce03c81062df",
+    "large_trial/hardware.mm": "a1b6d2e230db6ff89683471c28aed5c182124aa6b3c44b8bf7002547525f109e",
+    "tests/test_large_trial.py": "fb905b3152b87bfa62e7f06f93114d70d41a4882d059ec155bc50224436f49ae",
+    "docs/LARGE_TEST.md": "db4853ce86c1206d8d183c72eb5881a8c24467e6605d8c1741172b09e335e88e",
+    "benchmarks/large-provenance.json": "6438430d36b68fe3d65cf8a020701ddb3db5cbf7325f80df51b7d695723d8452"
+  },
+  "limitations": [
+    "No Large hardware/model inference qualification; 32 GiB+ Apple Silicon and an external tester are pending.",
+    "M1/M2 or older macOS may run only the Native baseline; unsupported Qwen is reported without download.",
+    "No physical microphone/voice or energy qualification; no model-code application, remote enrolment or automatic upload.",
+    "Whole-host used/remaining counters are separate from worker RSS/charged; unavailable values stay null.",
+    "The complete setup is not executed on this 24 GiB Mac; helper compilation/imports/fixtures are bounded component evidence."
+  ]
+}

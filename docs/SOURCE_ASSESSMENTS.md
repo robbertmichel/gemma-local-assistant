@@ -1,5 +1,9 @@
 # Source assessments for Gemma
 
+## Large trial source pins — prepared 2027-01-02
+
+The Large trial freezes the existing [Gemma 26B GGUF baseline](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF/tree/c099eb48e663fd284577b04978a94ffccb261841) rather than inherit the full profile's mutable `main` revision. Public repository metadata supplies SHA-256 and byte sizes for the target, matching MTP head and BF16 projector; no Large weights were downloaded on the M5. `benchmarks/large-provenance.json` records those identities and the installed Native source versions (llama.cpp 1.2.0 plus external GGML 1.3.0). The Qwen/Splash pins remain the selected Medium pins, with a separate Large trial and automatic hardware-derived Metal budget. Neither metadata nor compilation qualifies Large inference. Actual 32 GiB+ Apple Silicon checks and the external tester remain pending; M1/M2 and older macOS cannot qualify the current Splash worker.
+
 ## MTP slowdowns and local Metal builds — assessed 2027-01-02
 
 The [requested Reddit report](https://www.reddit.com/r/LocalLLaMA/comments/1w4dfi1/getting_slower_speeds_with_mtp_on_gemma_4_12b_qat/) describes an AMD 9060 XT / Docker / Vulkan setup, not Apple Metal. Its author reports roughly 33 tokens/s without MTP and 23 with draft length four; the edit reports 60 with MTP versus 30 without after switching to ROCm. This is uncontrolled community evidence for backend-dependent behaviour, not proof of our cause. Comments proposing head quantization or mismatched modified weights do not establish either diagnosis. Preserve our official target/draft pair and pinned runtime.

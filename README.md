@@ -22,6 +22,8 @@ We test on three machines, because a solution that works on the newer laptop can
 
 These are tested setups, not a promise that every feature has passed every check on every Mac. The planned Large setup combines the Gemma 26B baseline with the same Qwen programmer family as Medium. It needs at least 32 GB of **unified** memory and is still awaiting a suitable Apple Silicon test machine. The Intel Mac's 32 GB doesn't establish that qualification.
 
+If you can help test a larger Mac, the [Large test instructions](docs/LARGE_TEST.md) explain the separate setup, guarded comparison and results to send back. Start with the read-only hardware check. Large model and toolchain qualification remains open.
+
 ## Working together
 
 Each Mac keeps its own model and documents. The helper tools can ask another registered Mac to search its documents or review an excerpt, using that computer's model. We've checked all six connection directions between the three machines.
