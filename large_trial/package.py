@@ -8,7 +8,8 @@ import zipfile
 
 from large_trial.core import ROOT,sha256
 
-EXACT={'LICENSE','gemma.ini.example','benchmarks/large-provenance.json',
+EXACT={'LICENSE','THIRD_PARTY_NOTICES.md','licenses/Apache-2.0.txt',
+    'licenses/Splash-THIRD_PARTY_NOTICES.txt','gemma.ini.example','benchmarks/large-provenance.json',
     'benchmarks/splash-provenance.json','benchmarks/role-comparison-plan.json',
     'benchmarks/quality-release-gates.json','docs/LARGE_TEST.md','large_trial/hardware.mm',
     'tests/__init__.py','tests/test_large_trial.py','tests/test_gemma_thinking.py',

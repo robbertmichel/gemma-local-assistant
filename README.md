@@ -40,6 +40,8 @@ We compare useful answers, waiting time, CPU work and memory. A faster wrong ans
 
 On the M5, conversation uses the Native runtime and file work can use LiteRT. We've now chosen **Qwen4-35B-A3B Q4** as the single programmer and longer-source worker for Medium and Large. It reached the same final correctness as Mistral on the harder coding checks, with shorter waits after local tests and repairs. Mistral was stronger on the first attempt; neither model gets to approve its own work.
 
+We keep **Gemma's thinking off** for a quick front end. Qwen uses low thinking for the slower, more considered technical work in the back office. In the broader Gemma coding trial, bounded thinking doubled the median wait against Native without thinking, while still leaving most runs short of complete correctness. It helped some tasks, but that is not enough to slow down everyday conversation. Both models' coding proposals still need tests and repairs. [Trial results](benchmarks/checker-base-results.md#broader-gemma-coding-comparison--2-january-2027).
+
 Qwen runs through **Splash**, with a C++ inference engine, Metal GPU kernels and a Python launcher/API server. The M5 tests pass with a 16K context and a 9 GiB Metal cap. That cap is not the whole process's memory use. Explicit proposal jobs support submission, status and cancellation through the browser, CLI or SSH helper. Each job restores the previous Gemma backend. Automatic chat routing and voice qualification remain open; everyday Gemma routing is unchanged. The Dory BF16 follow-up has been cancelled.
 
 The [benchmark report](benchmarks/checker-base-results.md) keeps the timings, memory measurements and limitations. Results from one task or Mac don't automatically apply to another. Compiling Splash and its Metal kernels on the M5 gave essentially the same speed and memory as the packaged build, so we keep that package. Both passed all six coding checks. [Local build comparison](benchmarks/qwen-local-build-m5-summary.json).
@@ -115,7 +117,7 @@ This project brings together existing tools and models, including Gemma, llama.c
 
 ## Licence
 
-Original code and documentation © 2026 Robbert Michel. Licensed under the [MIT License](LICENSE). Third-party projects, models, and assets retain their own licences.
+Original code and documentation © 2026 Robbert Michel. Licensed under the [MIT License](LICENSE). [Third-party notices](THIRD_PARTY_NOTICES.md) identify the components used, their upstream projects and the parts they supply. Apache components share one [Apache 2.0 licence file](licenses/Apache-2.0.txt); model weights and other third-party material retain their own terms.
 
 This is a personal project. It is not affiliated with or supported by my employer.
 

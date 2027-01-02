@@ -1,5 +1,33 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Broader Gemma coding comparison — 2 January 2027
+
+**Owner decision: keep Gemma thinking off for the quick front end, with Qwen low thinking as the technical back office.** Thirty runs cover five synthetic coding tasks twice under three configurations. Native thinking is capped at 512 tokens; this does not evaluate every possible reasoning budget. The selected public-passing proposal must pass every held-out check to count as a strict success. A public failure counts as a strict failure even if some individual hidden checks pass.
+
+| Configuration | Public passes | Strict successes | Median task time including repairs | Median controller CPU time |
+| --- | ---: | ---: | ---: | ---: |
+| Native, thinking off | 6/10 | 2/10 | 79.34 s | 0.180 s |
+| Native, thinking on, budget 512 | 8/10 | 4/10 | 160.03 s | 0.340 s |
+| LiteRT, thinking off | 8/10 | 2/10 | 28.90 s | 0.058 s |
+
+Thinking costs 2.02 times Native-off and 5.54 times LiteRT-off across this fixed mixed workload. Quality differs, so these ratios are not equal-quality speed improvements. Thinking solves both capacity-projection runs that the other modes fail, but fails both interval tasks and retains strict money/dependency defects. Every mode passes both repaired two-file ledger runs. Two repetitions frequently reproduce the same defects; these are not ten independent representative tasks. No Qwen trial is mixed into these figures.
+
+| Task | Native off: strict successes; median time | Native 512: strict successes; median time | LiteRT off: strict successes; median time |
+| --- | --- | --- | --- |
+| Strict EUR parser | 0/2; 79.34 s | 0/2; 87.01 s | 0/2; 12.90 s |
+| Dependency order | 0/2; 196.53 s | 0/2; 160.03 s | 0/2; 28.90 s |
+| Two-file ledger | 2/2; 40.42 s | 2/2; 173.51 s | 2/2; 46.83 s |
+| Interval merging | 0/2; 56.06 s | 0/2; 538.05 s | 0/2; 14.75 s |
+| Capacity projection | 0/2; 88.03 s | 2/2; 156.77 s | 0/2; 64.58 s |
+
+Every job uses 16K context, a 6,144-token output cap, a 600-second task budget and at most three public-only proposals. Task/mode ordering rotates and reverses for the second repetition. Reference implementations pass the real sandbox preflight. All hidden scoring waits until all 30 generations finish; it never becomes repair feedback. Frozen sources, fixture/driver hashes and per-run metrics are in the [summary](gemma-broader-coding-m5-summary.json). The SDK's separate asset encoding and built-in speculation prevent backend-only attribution.
+
+All 30 runs confirm cleanup, exact actual prior backend/model/context restoration and private-setting preservation. No swap growth or memory-guard stop occurs. Peak worker RSS is 8.71 GiB Native off, 8.72 GiB Native thinking and 1.02 GiB SDK; SDK charged memory reaches 2.81 GiB. Those counters have different accounting and exclude whole-system/GPU allocations, so they are not comparable total-memory savings. Per-run whole-host available/used bounds remain in the summary. Sampled server CPU excludes GPU work. Controller request/render CPU totals are tiny beside elapsed time; these data do not justify rewriting Python orchestration into C++.
+
+The six Native-512 strict failures are two runs each of money parsing, dependency ordering and interval merging. Each parser response uses 958 completion tokens and stops normally; each dependency response uses 1,767 and stops normally. Both interval responses consume all 6,144 output tokens and finish with `length`. Separate reasoning/content token counts are absent, so these counters cannot prove a mid-thought reasoning-cap failure. The installed SDK actually exposes `ThinkingConfig.thinking_token_budget` and forwards it through its native binding; our current diagnostic has not exercised that field. LiteRT with a 512-token cap remains a valid follow-up, not a measured result. The earlier single-parser MTP-off and 1,024/1,536 budget sweeps are not a full five-task comparison.
+
+No production thinking, routing, model asset or chart point is changed. Existing Gemma defaults already use thinking off, and selected Qwen jobs use low effort. Human checks, tools/history, sustained whole-app/voice/energy and other hardware gates remain separate. This trial completes a bounded coding portion of tasks 1–3, not the whole runtime qualification.
+
 ## Gemma thinking, MTP and local Native build — 2 January 2027
 
 **Keep the current defaults.** This diagnostic completes 38 groups and all 114 short literal/code controls. Its one strict money-parser task exposes remaining correctness defects: 28 runs pass public checks, but no selected answer passes every held-out check. This is one coding task, not a representative coding score. Bounded Native thinking and LiteRT fix the large-integer case that thinking-off Native misses; all selected public-passing answers still accept non-ASCII digits despite the ASCII-only contract. Held-out failures never become repair feedback.
