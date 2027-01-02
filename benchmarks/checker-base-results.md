@@ -1,5 +1,30 @@
 # Module refactoring and Python / C/C++ / Rust benchmarks — 2026-12-18
 
+## Gemma thinking, MTP and local Native build — 2 January 2027
+
+**Keep the current defaults.** This diagnostic completes 38 groups and all 114 short literal/code controls. Its one strict money-parser task exposes remaining correctness defects: 28 runs pass public checks, but no selected answer passes every held-out check. This is one coding task, not a representative coding score. Bounded Native thinking and LiteRT fix the large-integer case that thinking-off Native misses; all selected public-passing answers still accept non-ASCII digits despite the ASCII-only contract. Held-out failures never become repair feedback.
+
+All runs use the current 12B assets, fixed sampling, a 6,144-token output cap, 600 seconds per coding task and at most three public-only proposals. Native MTP off/1/2/4 keeps f16 KV fixed; budgets and 8K context are separate phases. Two repetitions reverse the order. The SDK asset has its own encoding and built-in speculation; it is not a pure backend substitution for the GGUF. SDK accepted/drafted counters are unavailable.
+
+| Configuration | Median coding workflow | Public / strict held-out runs | Selected held-out checks |
+| --- | ---: | --- | --- |
+| Native, thinking off, MTP 2, 16K | 76.20 s | 2/2; 0/2 | 44/48 |
+| Native, thinking off, MTP 4, 16K | 62.07 s | 2/2; 0/2 | 44/48 |
+| Native, thinking on, MTP 2, unbounded reasoning | 536.61 s to exhaustion | 0/2; 0/2 | Not executed: incomplete |
+| Native, reasoning budget 512, MTP 2, 16K | 32.22 s | 2/2; 0/2 | 46/48 |
+| Native, reasoning budget 1,024, MTP 2, 16K | 43.28 s | 2/2; 0/2 | 46/48 |
+| Native, reasoning budget 1,536, MTP 2, 16K | 57.94 s | 2/2; 0/2 | 46/48 |
+| LiteRT, thinking off, 16K | 12.59 s | 2/2; 0/2 | 46/48 |
+| LiteRT, thinking on, 16K | 229.78 s to token exhaustion | 0/2; 0/2 | Not executed: incomplete |
+
+These are waits including failures and repairs, not timings for fully correct answers. There is no qualified useful-answer speed gain or new performance-history point. Native's 8K/1,024-budget pair takes 119.65 seconds versus 43.28 seconds in the earlier 16K phase. The phases are temporally staged; desktop/GPU state and observed rate variation prevent attributing that difference to context alone. Smaller context is not established as a fix.
+
+Verbose Native logs confirm 49/49 target layers and 5/5 draft layers on the M5 GPU, Flash Attention enabled, f16 KV, and 656 MiB target plus 62 MiB draft KV at 16K. No group grows host swap. Minimum sampled remaining host memory is 3.71 GiB for Native off/MTP 2, 3.58 GiB for the 512-budget phase and 4.00 GiB for LiteRT off. Worker RSS/charged views are separate from host remaining memory and from each other; the JSON retains both. These measurements do not support swap or a 256K allocation as the cause here.
+
+The exact installed llama.cpp commit and GGML 1.3.0 compile successfully with local Xcode/Metal. A fresh balanced build comparison gives thinking-off medians of 53.59 seconds installed and 53.51 local; the 512-budget medians are 32.26 and 61.69 seconds. Local repeats vary substantially (88.68 then 34.71 seconds for the budgeted case), and proposal counts vary. Same source commit does not mean identical compiler/backend flags. No reliable local-build advantage is established; retain the installed runtime. Compilation and the final full regression suite run outside timed inference. All 1,039 Python tests pass with 15 optional skips.
+
+Ordinary Native history omits old thoughts and unfinished tool history retains its required marker. The SDK final-tool template diagnostic is unqualified; do not infer its thinking/tool-history compatibility from text-only passes. The first SDK diagnostic startup fails before inference on a host-only dependency; a separate SDK-only process fixes it. Both failure and correction are retained, and every completed phase restores the exact original backend and private settings. Broader coding/repair, conversation/tools/long-source and hardware gates remain open. [Source-bound results](gemma-thinking-m5-summary.json).
+
 ## Qwen packaged versus local C++/Metal build — 2 January 2027
 
 Xcode 27.3 / Apple Clang 21 and Metal 32023.928 compile the pinned Splash 1.9.3 source revision into a separate engine and both Metal libraries. The SDK-qualified Metal command selects a nonworking stub; resolving the installed compiler/linker directly fixes the build. No global developer setting, model weights, runtime source or Python API modules changed. Actual engine command/hash and runtime status are verified on each run; the packaged runtime remains available.
