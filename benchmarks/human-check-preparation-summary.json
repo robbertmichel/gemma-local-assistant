@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "date": "2027-01-02",
+  "status": "prepared_not_human_verified",
+  "environments": [
+    "m5",
+    "small",
+    "intel"
+  ],
+  "private_sheet": "tests/HUMAN_TESTS.md",
+  "ready_checks_per_environment": [
+    "QWEN-OWNER: saved job/proposal, page recovery, ordinary chat and speech",
+    "QWEN-CANCEL: active-job cancellation, withheld late output and fresh chat/speech"
+  ],
+  "results_collected": false,
+  "owner_checks_passed": null,
+  "checks": {
+    "all_three_sheets_present": true,
+    "private_mode_600": true,
+    "git_ignored": true,
+    "second_preparation_does_not_change_files": true,
+    "existing_answers_preserved": true,
+    "unrelated_source_commit_and_task_renumber_do_not_duplicate_checks": true,
+    "focused_methods": 6,
+    "full_python_methods": 1045,
+    "full_python_optional_skips": 15,
+    "full_passed": true,
+    "status_probe_loads_no_model": true,
+    "installed_peer_settings_and_models_preserved": true
+  },
+  "local_review": {
+    "model": "gemma-4-E2B-it-Q4_K_M.gguf",
+    "answer": "No such defect found.",
+    "source_matches": true,
+    "independent": false,
+    "acceptance": "Executed host tests/source inspection, not model advice"
+  },
+  "source_sha256": {
+    "prepare_human_tests.py": "06660580b1c27b6a30ec5aa1547d8452233e231f620fbcdb85245e8748ca6627",
+    "tests/test_human_test_sheets.py": "a42bca54e545b29eb400945678d3a629f597cd6f525171a7a2ed333f1d276b41"
+  },
+  "limitations": [
+    "No human observation is inferred from creating these files.",
+    "Resource/energy, held-out speech, fresh-install and external hardware gates remain pending.",
+    "One client at a time uses the M5 worker; check availability before timing.",
+    "Private plans, sheet contents, answers, connection details and private paths are excluded from this summary."
+  ]
+}
