@@ -2,6 +2,7 @@
 /flux/images/
 /web/EXCEL_MCP_CHECKPOINT.md
 /TODO.md
+/tests/HUMAN_TESTS.md
 
 # Local Python environments and generated Python files
 /.venv*/
